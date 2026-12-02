@@ -222,6 +222,15 @@ function stickDir(v: { x: number; y: number }): PadFrame['nav'] {
 }
 
 /** Read every pad and return this frame's merged state. Call once per frame. */
+// Someone is playing with a controller: told at most once a second, for the
+// heartbeat's idle check (state.tsx), which otherwise only hears DOM input.
+const activity = new Set<() => void>();
+let lastActivityPing = -Infinity;
+export function subscribePadActivity(fn: () => void): () => void {
+	activity.add(fn);
+	return () => activity.delete(fn);
+}
+
 export function pollPads(now: number): PadFrame {
 	const pads = readPads();
 	const down = new Set<number>();
@@ -260,6 +269,10 @@ export function pollPads(now: number): PadFrame {
 	if (pads.length && (pressed.size || Math.hypot(left.x, left.y) > 0.5 || Math.hypot(right.x, right.y) > 0.5)) {
 		setFamily(familyFromId(pads[0].id));
 		setInputMode('pad');
+		if (now - lastActivityPing > 1000) {
+			lastActivityPing = now;
+			activity.forEach((fn) => fn());
+		}
 	}
 
 	const dpad: PadFrame['nav'] = down.has(BTN.UP)

@@ -23,7 +23,7 @@ import { padVars, usePadState } from '../gamepad/glyphs';
 import { padHint } from '../gamepad/padHints';
 import { TasksWidget } from './TasksWidget';
 import { TUTORIAL_MENUS_STEP, tutorialReached } from './Tutorial';
-import { liveTime } from '../weather';
+import { liveDayProgress, liveTime } from '../weather';
 
 export function Meter({
 	label,
@@ -101,21 +101,11 @@ function DayTimer() {
 		return () => window.clearInterval(id);
 	}, []);
 	const snap = state?.weather;
-	const dayMs = snap?.dayMs || 24 * 60 * 1000;
-	// Free-running wall-clock anchor. The shared liveTime() yanks back to the
-	// snapshot every few seconds, which (in solo, where the snapshot rarely
-	// refreshes) leaves the clock stuck — so we keep our own anchor here and
-	// re-sync it only when the server's day actually moves.
-	const anchor = useRef<{ base: number; wall: number } | null>(null);
-	const dayIndex = snap?.dayIndex,
-		dayProgress = snap?.dayProgress;
-	useEffect(() => {
-		if (dayIndex == null || dayProgress == null) return;
-		anchor.current = { base: (dayIndex + dayProgress) * dayMs, wall: Date.now() };
-	}, [dayIndex, dayProgress, dayMs]);
-	if (!snap || !anchor.current) return null;
-	const now = anchor.current.base + (Date.now() - anchor.current.wall);
-	const progress = (((now % dayMs) + dayMs) % dayMs) / dayMs;
+	// The same clock the world's lighting runs on (weather.ts), so the dial and
+	// the sky can never disagree. It used to keep its own anchor, which after a
+	// night's sleep read morning while the meadow was still lit for night.
+	const progress = liveDayProgress(snap);
+	if (progress == null) return null;
 	const hour = Math.floor(progress * 24) % 24; // whole in-game hour, 0–23
 	// Star vs sun follows the real night band (data/weather.json), keyed off the
 	// displayed hour so the knob icon matches both the clock and the weather chip.
