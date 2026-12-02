@@ -179,6 +179,7 @@ export function Toolbelt() {
 						<button
 							key={meta.id}
 							className={`tool-slot ${selected ? 'on' : ''}`}
+							data-tut={`tool-${meta.id}`}
 							// `title` doubles as the screen-reader description (what the tool does),
 							// so the name stays short for navigation and the explanation follows.
 							title={foldable && selected ? `${title} — ${t('app.toolbelt.brushToggleHint')}` : title}

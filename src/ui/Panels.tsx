@@ -631,7 +631,7 @@ export function CraftingPanel() {
 								);
 							}
 							return (
-								<button key={id} onClick={() => startPlacement(id)}>
+								<button key={id} onClick={() => startPlacement(id)} data-tut={`place-${id}`}>
 									<ObjectIcon shape={def?.shape} color={def?.color} size={18} /> {defName} ×{qty}
 								</button>
 							);
@@ -666,7 +666,7 @@ export function CraftingPanel() {
 								(g) => g.kind === 'craft' && g.itemId === r.output.itemId,
 							);
 							return (
-								<div className={`recipe ${ok || made ? '' : 'recipe-off'}`} key={r.id}>
+								<div className={`recipe ${ok || made ? '' : 'recipe-off'}`} key={r.id} data-tut={`recipe-${r.id}`}>
 									{/* the same sprite the world will draw once it's placed */}
 									<ObjectIcon shape={def?.shape} color={def?.color} size={34} />
 									<div className="grow">
@@ -731,7 +731,7 @@ export function CraftingPanel() {
 												<Icon name="target" size={13} />
 											</button>
 										)}
-										<button disabled={!ok} onClick={() => craft(r.id)}>
+										<button disabled={!ok} onClick={() => craft(r.id)} data-tut="craft">
 											{made ? t('panels.crafting.crafted') : t('panels.crafting.craft')}
 										</button>
 									</div>

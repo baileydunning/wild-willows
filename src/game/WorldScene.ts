@@ -6511,6 +6511,7 @@ export class WorldScene extends Phaser.Scene {
 		this.handleGhost();
 		this.handleInteraction();
 		this.publishForPad();
+		this.publishTutorialPoint();
 		this.syncPosition(dt);
 		this.positionSkyOverlay(); // keep the sunset glow hugging the top of the view
 		this.updateNightLights(); // lamplight follows the player, fires burn bright after dark
@@ -6790,6 +6791,94 @@ export class WorldScene extends Phaser.Scene {
 			ps.aimX = ax;
 			ps.aimY = ay;
 		}
+	}
+
+	// The tutorial arrow's world target (see src/ui/TutorialArrow.tsx). Looking
+	// one up walks the nodes, animals or terrain, so it is redone a few times a
+	// second rather than every frame; turning it into screen space is every frame,
+	// so the arrow stays pinned while the camera moves.
+	private tutPick = { key: '', at: -Infinity, found: false, wx: 0, wy: 0, lift: 0 };
+	private publishTutorialPoint() {
+		const want = bridge.shared.tutorialWorld;
+		if (!want || this.isIndoors) {
+			bridge.shared.tutorialPoint = null;
+			return;
+		}
+		const now = this.time.now;
+		const pick = this.tutPick;
+		if (pick.key !== want || now - pick.at > 250) {
+			pick.key = want;
+			pick.at = now;
+			const hit = this.findTutorialTarget(want);
+			pick.found = !!hit;
+			if (hit) {
+				pick.wx = hit.x;
+				pick.wy = hit.y;
+				pick.lift = hit.lift;
+			}
+		}
+		if (!pick.found) {
+			bridge.shared.tutorialPoint = null;
+			return;
+		}
+		const cam = this.cameras.main;
+		const wv = cam.worldView;
+		const x = (pick.wx - wv.x) * cam.zoom;
+		const y = (pick.wy - wv.y) * cam.zoom;
+		const lift = pick.lift * cam.zoom;
+		const tp = bridge.shared.tutorialPoint;
+		if (!tp) bridge.shared.tutorialPoint = { x, y, lift };
+		else {
+			tp.x = x;
+			tp.y = y;
+			tp.lift = lift;
+		}
+	}
+
+	/** The nearest thing of a kind, for the tutorial arrow: a ready gathering spot
+	 *  ('gather:seeds,fiber'), an animal ('animal:grasshopper') or a kind of
+	 *  ground ('terrain:watered'). World coordinates of its middle, and how far
+	 *  above that its top is. */
+	private findTutorialTarget(want: string): { x: number; y: number; lift: number } | null {
+		const [kind, arg = ''] = want.split(':');
+		// Just above the thing. Once the caretaker's interact ring lands on it, the
+		// ring and its key badge take over and the arrow steps aside (below).
+		const BADGE_CLEAR = TILE * 0.55;
+		const px = this.player.x;
+		const py = this.player.y;
+		let best: { x: number; y: number; lift: number } | null = null;
+		let bestD = Infinity;
+		const consider = (x: number, y: number, lift: number) => {
+			const d = (x - px) * (x - px) + (y - py) * (y - py);
+			if (d < bestD) {
+				bestD = d;
+				best = { x, y, lift };
+			}
+		};
+		if (kind === 'gather') {
+			const only = arg ? new Set(arg.split(',')) : null;
+			for (const node of this.nodes) {
+				if (only && !only.has(node.resourceId)) continue;
+				if (!this.nodeAvailable(node)) continue;
+				consider(node.tx * TILE + TILE / 2, node.ty * TILE + TILE / 2, BADGE_CLEAR);
+			}
+		} else if (kind === 'animal') {
+			for (const obj of this.animals.getChildren()) {
+				const img = obj as Phaser.GameObjects.Image;
+				if (!img.active || !img.visible || img.getData('animal')?.id !== arg) continue;
+				consider(img.x, img.y, img.displayHeight / 2);
+			}
+		} else if (kind === 'terrain') {
+			for (const tt of bridge.shared.state?.terrain || []) {
+				if (tt.area !== this.area || tt.type !== arg) continue;
+				consider(tt.x * TILE + TILE / 2, tt.y * TILE + TILE / 2, BADGE_CLEAR);
+			}
+		}
+		// The interact ring and key badge are on it now: they say "press here" more
+		// clearly than an arrow stacked on top of them would.
+		const b = best as { x: number; y: number } | null;
+		if (b && this.lastFocusSource === 'near' && this.lastFocusX === b.x && this.lastFocusY === b.y) return null;
+		return best;
 	}
 
 	/** The tile a controller's actions land on (see padAim). */

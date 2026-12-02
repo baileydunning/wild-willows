@@ -14,9 +14,6 @@
 				"text": "Walk to the chest by your tent. Press E or Space to open it. Put spare stuff in when your basket is full. You can still craft with it from anywhere, so you do not need to carry it.",
 				"touch": "Walk to the chest by your tent and tap it. Put spare stuff in when your basket is full. You can still craft with it from anywhere, so you do not need to carry it."
 			},
-			"crafting": {
-				"touch": "Tap the hammer button to open crafting. It uses your basket from anywhere. Now let us build the grasshopper a home."
-			},
 			"toolbelt": {
 				"text": "Your tools are at the bottom. 1 is the basket to gather. 2 is the shovel to dig. 3 is the watering can. Press T to open Tools. Spend materials there to make them better. Better ones gather and dig more. This area's guide is on the same page.",
 				"touch": "Your tools are at the bottom. The basket gathers. The shovel digs. The watering can waters. Tap the tools button to make each one better. Better tools gather more and dig more. Some upgrades open up as land gets healthier."
@@ -25,10 +22,6 @@
 				"text": "Press T to open Tools. Spend stuff to make your basket, shovel, watering can, or journal better. Better tools gather more and dig more. They also unlock the next field journal tier. Some upgrades open up as land gets healthier.",
 				"touch": "Tap the tools button to open Tools. Spend stuff to make your basket, shovel, watering can, or journal better. Better tools gather more and dig more. Some upgrades open up as land gets healthier."
 			},
-			"journal": {
-				"text": "Press J to open your journal. It shows every animal that can come back to each area. It also shows who came back. Each area has one guide. Write it up once to open the whole page for each animal. Write it up again to see exactly what each animal is waiting for. You do that in Tools.",
-				"touch": "Tap the journal button. It shows every animal that can come back to each area and who came back. Each area has one guide. Write it up once to open the whole page. Write it up again to see what each animal is waiting for. You do that in Tools."
-			},
 			"map": {
 				"text": "Press M to open the Preserve. It tracks how healthy each area is and who lives there. It shows what you need to open the next one. You can also travel back to any area you have been. Tap the walk icon on its row.",
 				"touch": "Tap the map button to open the Preserve. It tracks how healthy each area is and who lives there. It shows what you need to open the next one. You can also travel back to any area you have been."
@@ -36,10 +29,6 @@
 			"menus": {
 				"text": "Your menus are at the top right. Learn holds your journal and stars. Build holds your basket, crafting, tools, and goals. World holds the map and weather. Each one explains itself the first time you open it.",
 				"touch": "Your menus are at the top right. Learn holds your journal and stars. Build holds your basket, crafting, tools, and goals. World holds the map and weather. Each one explains itself the first time you open it."
-			},
-			"proximity": {
-				"text": "Here is a secret. Animals come back to neighborhoods, not to single pieces. Put food, water, and shelter close together. A patch by a pond by a shrub works well. Far more animals will move in that way.",
-				"touch": "Here is a secret. Animals come back to neighborhoods, not to single pieces. Put food, water, and shelter close together. A patch by a pond by a shrub works well. Far more animals will move in that way."
 			},
 			"star": {
 				"text": "That is the whole loop. The grasshopper just earned your first star, First Friend. There are 50 stars to find. You earn them for healing land, bringing back big animals, and mastering tools. They are not easy. Press K to see them all. New ones go to the top. Next, a quick look at your other menus.",

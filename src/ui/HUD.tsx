@@ -224,6 +224,7 @@ export function HUD() {
 				onClick={() => toggle(id)}
 				title={label}
 				aria-label={label}
+				data-tut={`nav-${id}`}
 				// These toggle a panel open and shut, so the state has to be spoken too —
 				// otherwise there's no way to tell what's already open.
 				aria-pressed={panel === id}
@@ -244,7 +245,7 @@ export function HUD() {
 			<div className="hud-left-col">
 				{/* Indoors the card carries no goal line, so it stops at its own width
 				    rather than filling the column — see .hud-card-home. */}
-				<div className={`hud-top-left ${isHome || tentBiome ? 'hud-card-home' : ''}`}>
+				<div className={`hud-top-left ${isHome || tentBiome ? 'hud-card-home' : ''}`} data-tut="meadow-card">
 					{isHome ? (
 						<>
 							<div className="hud-area-name">

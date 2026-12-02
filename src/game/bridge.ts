@@ -36,6 +36,13 @@ class Bridge {
 		// and planting menus can show a picture of what you're making. Keyed by the
 		// object's `shape` (several items can share one sprite).
 		objectIcons: Record<string, string>;
+		// What the tutorial's guide arrow wants pointed at in the world, set by
+		// src/ui/TutorialArrow.tsx: 'gather:<resource,...>', 'animal:<id>' or
+		// 'terrain:<type>'. Null when the arrow has nothing in the world to show.
+		tutorialWorld: string | null;
+		// Where that thing is on the canvas, in canvas (game) pixels, written by the
+		// world each frame. `lift` is how far above the point the arrow should float.
+		tutorialPoint: { x: number; y: number; lift: number } | null;
 	} = {
 		data: null,
 		state: null,
@@ -46,6 +53,8 @@ class Bridge {
 		uiBlocking: false,
 		resourceIcons: {},
 		objectIcons: {},
+		tutorialWorld: null,
+		tutorialPoint: null,
 	};
 
 	on(event: string, fn: Handler) {

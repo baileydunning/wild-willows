@@ -7052,6 +7052,113 @@ a.demo-nudge-store.primary:hover {
 	animation: none;
 }
 
+/* ── Tutorial: the one-line hint over a menu, and the guide arrow ──────────
+   The banner takes the coach banner's place (that tip waits while the tutorial
+   is using the menu) and its look, so it reads as the same voice. */
+.tutorial-banner {
+	position: fixed;
+	top: 14px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 80;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: max-content;
+	max-width: min(calc(560px * var(--panel-grow)), calc(100vw - 24px));
+	padding: 9px 14px 9px 11px;
+	background: var(--surface-float-solid);
+	border: 2px solid var(--green-deep);
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(3px);
+	pointer-events: none;
+	animation: coach-banner-in 0.28s ease-out;
+}
+.tutorial-banner-icon {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--tint-leaf-strong);
+	color: var(--green-deep);
+}
+.tutorial-banner.celebrate .tutorial-banner-icon {
+	background: var(--green);
+	color: var(--on-accent);
+}
+.tutorial-banner-text {
+	font-size: 0.88rem;
+	line-height: 1.35;
+	color: var(--ink);
+}
+.tutorial-banner-text b {
+	color: var(--green-deep);
+	font-family: var(--font-display);
+	margin-right: 4px;
+}
+[data-reduce-motion='1'] .tutorial-banner {
+	animation: none;
+}
+
+/* A small cream arrow with a dark green edge: reads on grass, sand, snow and
+   water alike, and matches the cards rather than looking like a quest marker.
+   Positioned and turned from TutorialArrow.tsx; it drifts a few pixels toward
+   what it points at and back. */
+.tutorial-arrow {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 44px;
+	height: 44px;
+	z-index: 85;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s ease-out;
+	will-change: transform, opacity;
+}
+.tutorial-arrow[data-on] {
+	opacity: 1;
+	transition: opacity 0.4s ease-in;
+}
+.tutorial-arrow-turn {
+	width: 100%;
+	height: 100%;
+	transform: rotate(var(--tut-arrow-angle, 90deg));
+}
+.tutorial-arrow-bob {
+	display: block;
+	overflow: visible;
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+	animation: tutorial-arrow-bob 1.4s ease-in-out infinite;
+}
+/* White with a black edge: reads on every ground and in both themes. */
+.tutorial-arrow-bob path {
+	fill: #fff;
+	stroke: #1a1a1a;
+	stroke-width: 1.8;
+}
+@keyframes tutorial-arrow-bob {
+	0%,
+	100% {
+		transform: translateX(-5px);
+	}
+	50% {
+		transform: translateX(1px);
+	}
+}
+[data-reduce-motion='1'] .tutorial-arrow-bob {
+	animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.tutorial-arrow-bob {
+		animation: none;
+	}
+}
+
 /* ── Demo goal pill (always-visible 5-animal target) ────────────────────── */
 .hud-demo-goal {
 	display: inline-flex;

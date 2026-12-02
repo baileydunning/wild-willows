@@ -447,9 +447,9 @@
 		"goToStep": "Ir al paso {step}",
 		"chapters": {
 			"moveGather": "Primeros pasos",
-			"healLand": "Sanar la tierra",
-			"buildWelcome": "Construir y dar la bienvenida",
-			"settleIn": "Explorar e instalarse"
+			"healLand": "Crea hábitat",
+			"buildWelcome": "Haz crecer la pradera",
+			"settleIn": "Por tu cuenta"
 		},
 		"minimize": "Minimizar",
 		"expand": "Expandir",
@@ -463,9 +463,10 @@
 		"finish": "Terminar",
 		"welcome": {
 			"title": "Bienvenida, cuidadora",
-			"text": "Bienvenida, cuidadora, me alegra tenerte aquí. Esta pradera quedó desnuda y su fauna se marchó, pero con una mano amable puede volver a la vida. Empecemos con un paseo: muévete con WASD o las flechas.",
-			"touch": "Bienvenida, cuidadora, me alegra tenerte aquí. Esta pradera quedó desnuda y su fauna se marchó, pero con una mano amable puede volver a la vida. Empecemos con un paseo: muévete con el joystick de la esquina.",
-			"pad": "Bienvenida, cuidadora. Esta pradera quedó desnuda, pero puede volver a la vida. Camina con el {stick}. ({down} en la cruceta muestra el siguiente consejo.)"
+			"text": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con {move} o las flechas.",
+			"touch": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con el joystick de la esquina.",
+			"pad": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con el {stick}. Pulsa {down} en la cruceta cuando quieras para ver el siguiente consejo.",
+			"done": "Puedes caminar por toda la pradera."
 		},
 		"coreLoop": {
 			"title": "Cómo sanas la tierra",
@@ -480,9 +481,10 @@
 		},
 		"gather": {
 			"title": "Reúne materiales",
-			"text": "Con la cesta seleccionada (pulsa 1), acércate a un punto que brilla y pulsa E para recoger. Consigue semillas y fibra vegetal.",
-			"touch": "Con la cesta seleccionada, acércate a un punto que brilla y tócalo para recoger. Consigue semillas y fibra vegetal.",
-			"pad": "Acércate a un punto que brilla y pulsa {a} para recoger semillas y fibra vegetal."
+			"text": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y pulsa {interact}, o haz clic en él cuando estés cerca. Consigue semillas y fibra vegetal.",
+			"touch": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y tócalo. Consigue semillas y fibra vegetal.",
+			"pad": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y pulsa {a}. Consigue semillas y fibra vegetal.",
+			"done": "Ya tienes suficiente para tu primera mata de hierba."
 		},
 		"chest": {
 			"title": "Usa el cofre del campamento",
@@ -491,28 +493,35 @@
 			"pad": "Pulsa {a} junto al cofre de tu tienda para abrirlo y guardar materiales."
 		},
 		"land": {
-			"title": "Sana el suelo",
-			"text": "Ahora la tierra. Pulsa 2 para la pala y cava una casilla desnuda, luego 3 para la regadera y riégala.",
-			"touch": "Ahora la tierra. Toca la pala y cava una casilla desnuda, luego toca la regadera y riégala.",
-			"pad": "Pulsa {rb} para la pala y luego {a} para cavar la casilla delante de ti."
+			"title": "Prepara un lecho",
+			"text": "Las plantas necesitan tierra suelta y húmeda. Pulsa {tool2} para la pala y haz clic en una casilla desnuda junto a ti para cavarla. Luego pulsa {tool3} para la regadera y haz clic en la misma casilla.",
+			"touch": "Las plantas necesitan tierra suelta y húmeda. Toca la pala y luego una casilla desnuda junto a ti para cavarla. Después toca la regadera y la misma casilla.",
+			"pad": "Las plantas necesitan tierra suelta y húmeda. Pulsa {rb} para la pala y {a} para cavar la casilla marcada delante de ti. Luego {rb} otra vez para la regadera y {a} para regarla. El {rstick} mueve la marca.",
+			"done": "Un lecho regado, listo para plantar."
 		},
 		"plant": {
-			"title": "Planta algo vivo",
-			"text": "Acércate a tu lecho regado y pulsa E para plantar una flor, hierba o árbol. Crecerá hasta ser hábitat real.",
-			"touch": "Acércate a tu lecho regado y tócalo para plantar una flor, hierba o árbol. Crecerá hasta ser hábitat real.",
-			"pad": "Ahora riega ese lecho con la regadera, vuelve a la cesta y pulsa {a} sobre el lecho para plantar."
+			"title": "Planta algo",
+			"text": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Pulsa {tool1} para la cesta y reúne algunas semillas más si te faltan. Luego acércate a tu lecho regado y pulsa {interact} para plantar.",
+			"touch": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Toca la cesta y reúne algunas semillas más si te faltan. Luego toca tu lecho regado para plantar.",
+			"pad": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Pulsa {lb} hasta tener la cesta y reúne algunas semillas más si te faltan. Luego acércate al lecho y pulsa {a} para plantar.",
+			"done": "Plantado. Dale tiempo para crecer."
 		},
 		"water": {
-			"title": "Da forma al agua",
-			"text": "Riega un lecho otra vez para inundarlo. Une varias casillas para hacer un estanque, río o lago: muchos animales necesitan agua. Ten en cuenta que algunos estanques para hábitats se fabrican.",
-			"touch": "Riega un lecho otra vez para inundarlo. Une varias casillas para hacer un estanque, río o lago: muchos animales necesitan agua. Ten en cuenta que algunos estanques para hábitats se fabrican.",
-			"pad": "Riega un lecho dos veces para inundarlo. Varias casillas inundadas juntas forman un estanque."
+			"title": "Haz un estanque",
+			"text": "Muchos animales necesitan agua para beber y criar. Con la regadera ({tool3}), haz clic otra vez en un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
+			"touch": "Muchos animales necesitan agua para beber y criar. Con la regadera, toca otra vez un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
+			"pad": "Muchos animales necesitan agua para beber y criar. Con la regadera, pulsa {a} sobre un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Cambia a la cesta y recoge más en un charco.",
+			"done": "¡Un estanque! La pradera es ahora más acogedora."
 		},
 		"journal": {
-			"title": "Abre tu diario de campo",
-			"text": "Presiona J para abrir tu diario de campo — enumera todos los animales que pueden regresar a cada área y quiénes han vuelto hasta ahora. Cada área tiene su propia guía, que se redacta en el panel de Herramientas: la guía de campo abre la ficha completa de cada animal, y la edición ampliada que viene después detalla exactamente qué está esperando cada uno.",
-			"touch": "Toca el botón del diario para abrir tu diario de campo — enumera todos los animales que pueden regresar a cada área y quiénes han vuelto hasta ahora. Cada área tiene su propia guía, que se redacta en el panel de Herramientas: la guía de campo abre la ficha completa de cada animal, y la edición ampliada que viene después detalla exactamente qué está esperando cada uno.",
-			"pad": "Pulsa {y} para abrir tu diario de campo. Enumera cada animal que puede volver y lo que necesita."
+			"title": "Lo que necesitan los animales",
+			"text": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Pulsa {journal} o haz clic en el libro del menú.",
+			"touch": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Toca el libro del menú.",
+			"pad": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Pulsa {y} para abrirlo.",
+			"inPanel": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
+			"inPanelTouch": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
+			"inPanelPad": "La ficha de cada animal dice lo que necesita para volver. {b} cierra el diario.",
+			"done": "Ya sabes qué construir después."
 		},
 		"tools": {
 			"title": "Herramientas y mejoras",
@@ -540,31 +549,42 @@
 		},
 		"crafting": {
 			"title": "Abre la fabricación",
-			"text": "Pulsa C para abrir la fabricación: usa tu cesta desde cualquier lugar. Construyamos el hogar del saltamontes.",
-			"touch": "Toca el botón del martillo para abrir la fabricación: usa tu cesta desde cualquier lugar. Construyamos el hogar del saltamontes.",
-			"pad": "Pulsa {x} para abrir la fabricación. Construyamos el hogar del saltamontes."
+			"text": "La fabricación convierte materiales en hábitat para los animales. Pulsa {crafting} o haz clic en el martillo del menú de arriba a la derecha.",
+			"touch": "La fabricación convierte materiales en hábitat para los animales. Toca el martillo del menú de arriba a la derecha.",
+			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla.",
+			"done": "Aquí es donde se crea el hábitat."
 		},
 		"craftGrass": {
 			"title": "Fabrica una mata de hierba",
-			"text": "Busca la Mata de Hierba y pulsa Fabricar. Se ilumina cuando lleves suficientes semillas y fibra.",
-			"pad": "Busca la Mata de Hierba y pulsa {a} sobre Fabricar."
+			"text": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación ({crafting}), busca la Mata de Hierba y haz clic en Fabricar.",
+			"touch": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación, busca la Mata de Hierba y toca Fabricar.",
+			"pad": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación ({x}), busca la Mata de Hierba y pulsa {a} sobre Fabricar.",
+			"inPanel": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba y haz clic en Fabricar.",
+			"inPanelTouch": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba y toca Fabricar.",
+			"inPanelPad": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba con el {stick} y pulsa {a} sobre Fabricar.",
+			"done": "¡Fabricada! Ahora necesita un sitio en la pradera."
 		},
 		"placeGrass": {
 			"title": "Colócala en la tierra",
-			"text": "Pulsa «Listo para colocar», en la parte superior del menú de Fabricación, y haz clic en suelo despejado. Mira subir la salud de la pradera.",
-			"touch": "Toca «Listo para colocar», en la parte superior del menú de Fabricación, y toca suelo despejado. Mira subir la salud de la pradera.",
-			"pad": "Elige «Listo para colocar», camina hasta suelo despejado y pulsa {a}."
+			"text": "Abre la fabricación ({crafting}) y haz clic en la Mata de Hierba en «Listo para colocar». Luego haz clic en suelo despejado cerca de ti.",
+			"touch": "Abre la fabricación y toca la Mata de Hierba en «Listo para colocar». Luego toca suelo despejado cerca de ti.",
+			"pad": "Abre la fabricación ({x}) y elige la Mata de Hierba en «Listo para colocar». Camina hasta suelo despejado y pulsa {a} para colocarla.",
+			"inPanel": "Haz clic en la Mata de Hierba en «Listo para colocar» y luego en suelo despejado cerca de ti.",
+			"inPanelTouch": "Toca la Mata de Hierba en «Listo para colocar» y luego suelo despejado cerca de ti.",
+			"inPanelPad": "Elige la Mata de Hierba en «Listo para colocar», camina hasta suelo despejado y pulsa {a}.",
+			"done": "La salud de la pradera acaba de subir."
 		},
 		"proximity": {
 			"title": "Crea pequeños vecindarios",
-			"text": "Un secreto: los animales regresan a vecindarios, no a piezas dispersas. Coloca comida, agua y refugio cerca unos de otros — un parche junto a un estanque junto a un arbusto — y volverá mucha más fauna que si todo está separado.",
-			"touch": "Un secreto: los animales regresan a vecindarios, no a piezas dispersas. Coloca comida, agua y refugio cerca unos de otros — un parche junto a un estanque junto a un arbusto — y volverá mucha más fauna que si todo está separado."
+			"text": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas.",
+			"touch": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas."
 		},
 		"grasshopper": {
-			"title": "Da la bienvenida a tu primer vecino",
-			"text": "Un saltamontes vuelve al 8 % de salud con una mata colocada. Haz clic en él para anotarlo en tu diario: ¡ese es todo el ciclo! Además ganas tu primer logro, ★ Primer Amigo.",
-			"touch": "Un saltamontes vuelve al 8 % de salud con una mata colocada. Tócalo para anotarlo en tu diario: ¡ese es todo el ciclo! Además ganas tu primer logro, ★ Primer Amigo.",
-			"pad": "¡Volvió un saltamontes! Acércate y pulsa {a} para conocerlo."
+			"title": "Tu primera visita",
+			"text": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y haz clic en él para anotarlo en tu diario.",
+			"touch": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y tócalo para anotarlo en tu diario.",
+			"pad": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y pulsa {a} para anotarlo en tu diario.",
+			"done": "¡Anotado! Es el primer animal que vuelve."
 		},
 		"star": {
 			"title": "Tu primera estrella",
@@ -574,9 +594,9 @@
 		},
 		"goals": {
 			"title": "Tus objetivos",
-			"text": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
-			"touch": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
-			"pad": "Tus metas están a la izquierda. Cuando completes una, presiona el stick izquierdo ({ls}) para reclamar su recompensa. ({down} en la cruceta oculta el tablero.)"
+			"text": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, pulsa {claim} o haz clic en Reclamar para recoger su recompensa, y otro ocupará su lugar.",
+			"touch": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, toca Reclamar para recoger su recompensa, y otro ocupará su lugar.",
+			"pad": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, pulsa el stick izquierdo ({ls}) para recoger su recompensa, y otro ocupará su lugar."
 		},
 		"home": {
 			"title": "Siéntete como en casa",
@@ -598,17 +618,18 @@
 			"pad": "Tus herramientas están abajo. {lb} y {rb} cambian entre ellas."
 		},
 		"navigate": {
-			"title": "Orientarte en la pantalla",
-			"text": "Ubícate. Arriba a la izquierda ves la salud, el equilibrio y los animales de la pradera, además del clima y la estación actuales. Pulsa H para ayuda.",
-			"touch": "Ubícate. Arriba a la izquierda ves la salud, el equilibrio y los animales de la pradera, además del clima y la estación actuales. Toca el botón ? para ayuda.",
-			"pad": "Arriba a la izquierda ves cómo está la pradera: su salud, los animales que han vuelto y el clima de hoy."
+			"title": "Mira cómo está la pradera",
+			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por una barra para saber más y luego haz clic en Siguiente.",
+			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube.",
+			"pad": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pulsa {down} cuando estés lista."
 		},
 		"moreAnimals": {
-			"title": "Devuelve la vida a la pradera",
-			"text": "Comida, agua y refugio juntos traen más animales. Consulta tu diario (J) para saber qué necesita cada uno. ¡La pradera está en buenas manos!",
-			"touch": "Comida, agua y refugio juntos traen más animales. Consulta tu diario para saber qué necesita cada uno. ¡La pradera está en buenas manos!",
-			"pad": "Comida, agua y refugio juntos traen más animales. ¡La pradera está en buenas manos!"
-		}
+			"title": "Explora a tu ritmo",
+			"text": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({journal}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa ({map}) muestra lo que hace falta.",
+			"touch": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa muestra lo que hace falta.",
+			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa."
+		},
+		"keyOr": "{a} o {b}"
 	},
 	"help": {
 		"title": "Cómo jugar",
