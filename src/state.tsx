@@ -41,10 +41,10 @@ import {
 } from './actionPatch';
 import { coalesceAfter, cancelCoalesced } from './perf';
 import { narrativeBeats, nextFeedFact, healthMilestoneLine, HEALTH_THRESHOLDS } from './ui/narrative';
-import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar } from './weather';
+import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar, resyncLiveClock } from './weather';
 import type { Appearance, GameData, GameState, PanelId } from './types';
 import { notePanelOpen, resetPanelOpens, settlePanelOpens, snapshotPanelOpens } from './menuMetrics';
-import { getInputMode } from './gamepad/pad';
+import { getInputMode, subscribePadActivity } from './gamepad/pad';
 import { padVars } from './gamepad/glyphs';
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
@@ -463,8 +463,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		};
 		const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
 		for (const e of events) window.addEventListener(e, seen, { passive: true });
+		// A controller counts too. Without it, half an hour of playing on a Steam
+		// Deck read as idle: play time stopped being credited, the world's clock
+		// stalled on the server, and the sky and the HUD's dial drifted apart.
+		const unsubPad = subscribePadActivity(seen);
 		return () => {
 			for (const e of events) window.removeEventListener(e, seen);
+			unsubPad();
 		};
 	}, []);
 
@@ -1666,7 +1671,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	const rest = useCallback(
 		() =>
 			act(
-				() => api.rest(),
+				// Sleeping skips the clock to dawn: drop the lighting's clock back onto
+				// the server's, so the sky wakes up when the caretaker does.
+				() =>
+					api.rest().then((r: any) => {
+						resyncLiveClock();
+						return r;
+					}),
 				() => {
 					toast(t('app.toast.rested'), 'unlock');
 					pushLog('drop', t('app.log.rested'), true);
