@@ -525,7 +525,7 @@
 			"title": "Open the Preserve map",
 			"text": "Press M (or the map button) to open the Preserve. It tracks every area’s health and animals, shows exactly what’s needed to unlock the next one, and lets you fast-travel back to any area you’ve already visited — tap the walk icon on its row.",
 			"touch": "Tap the map button to open the Preserve. It tracks every area’s health and animals, shows exactly what’s needed to unlock the next one, and lets you fast-travel back to any area you’ve already visited — tap the walk icon on its row.",
-			"pad": "The map of the preserve is one of your menus: open any menu and press {lb} or {rb} to reach it."
+			"pad": "Press {up} on the d-pad to open the map of the preserve and travel between areas."
 		},
 		"weather": {
 			"title": "Weather & seasons",
@@ -537,7 +537,7 @@
 			"title": "Good things to know",
 			"text": "Misplaced something? Shift+click any placed object to pick it back up. Esc closes menus or cancels placing. New areas open through trail gates at the edge of the map. The gear button holds Settings (change your character, lock or delete your save), and the ? button reopens this guide anytime.",
 			"touch": "Misplaced something? Press and hold a placed object to pick it back up. New areas open through trail gates at the edge of the map. The gear button holds Settings (change your character, lock or delete your save), and the ? button reopens this guide anytime.",
-			"pad": "Need to point at something, like a small button? Press either stick in for mouse mode: the stick moves a pointer and {a} clicks. Press a stick in again to walk."
+			"pad": "Need to point at something, like a small button? Press the right stick in ({rs}) for mouse mode: either stick moves a pointer and {a} clicks. Press {rs} again to walk."
 		},
 		"crafting": {
 			"title": "Open crafting",
@@ -577,7 +577,7 @@
 			"title": "Your goals",
 			"text": "The board on the left, under the meadow's health, is your goal list. There are ten starter goals to work through, three on the board at a time — finish one to claim its reward and the next takes its place. When all ten are done, you set your own goals and play the preserve your way.",
 			"touch": "The board on the left, under the meadow's health, is your goal list. There are ten starter goals to work through, three on the board at a time — finish one to claim its reward and the next takes its place. When all ten are done, you set your own goals and play the preserve your way.",
-			"pad": "Your goals are on the left. When one is done, press {view} to claim its reward."
+			"pad": "Your goals are on the left. When one is done, press the left stick in ({ls}) to claim its reward. ({down} on the d-pad tucks the board away.)"
 		},
 		"home": {
 			"title": "Make yourself at home",
@@ -675,7 +675,8 @@
 			"settings": "Open settings",
 			"help": "Open this How to Play guide",
 			"zoom": "Zoom the camera in / out",
-			"esc": "Close menus · cancel placing"
+			"esc": "Close menus · cancel placing",
+			"claim": "Claim a finished goal"
 		},
 		"demoNote": "You're playing the free demo — restore the meadow to open the forest, then explore it. The demo wraps up 15 minutes after the forest opens, and your save carries into the full game.",
 		"moreLabel": "Going further",
@@ -725,8 +726,11 @@
 			"menuCycle": "Previous / next menu",
 			"journal": "Field journal",
 			"toolsMenu": "Tools & Upgrades",
-			"mouseMode": "Mouse mode: either stick moves a pointer, A clicks, the d-pad scrolls. Press a stick in again to walk.",
-			"claim": "Claim a finished goal's reward"
+			"mouseMode": "Mouse mode: either stick moves a pointer, A clicks, the d-pad scrolls. Press R3 again to walk.",
+			"claim": "Claim a finished goal's reward",
+			"map": "Preserve map",
+			"goalBoard": "Show or hide the goal board",
+			"toMenus": "Jump to the menu bar and goal board"
 		}
 	},
 	"tasks": {

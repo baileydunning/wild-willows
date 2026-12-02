@@ -142,7 +142,9 @@ if (typeof window !== 'undefined') {
 	window.addEventListener(
 		'keydown',
 		(e) => {
-			if (e.isTrusted) setInputMode('kbm');
+			// Not on a Steam Deck: there, key presses are usually Steam's own
+			// mappings (a layout's extra binds on the back grips), not a keyboard.
+			if (e.isTrusted && family !== 'deck') setInputMode('kbm');
 		},
 		true,
 	);

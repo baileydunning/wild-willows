@@ -524,7 +524,7 @@
 			"title": "Abre el mapa de la Reserva",
 			"text": "Presiona M (o el botón del mapa) para abrir la Reserva. Registra la salud y los animales de cada área, muestra exactamente qué falta para desbloquear la siguiente y te permite viajar rápido a cualquier área que ya hayas visitado — toca el ícono de caminar en su fila.",
 			"touch": "Toca el botón del mapa para abrir la Reserva. Registra la salud y los animales de cada área, muestra exactamente qué falta para desbloquear la siguiente y te permite viajar rápido a cualquier área que ya hayas visitado — toca el ícono de caminar en su fila.",
-			"pad": "El mapa de la reserva es uno de tus menús: abre cualquier menú y pulsa {lb} o {rb} para llegar a él."
+			"pad": "Pulsa {up} en la cruceta para abrir el mapa de la reserva y viajar entre áreas."
 		},
 		"weather": {
 			"title": "Clima y estaciones",
@@ -536,7 +536,7 @@
 			"title": "Cosas útiles que saber",
 			"text": "¿Colocaste algo mal? Haz Shift+clic sobre cualquier objeto colocado para recogerlo de nuevo. Esc cierra los menús o cancela la colocación. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
 			"touch": "¿Colocaste algo mal? Mantén presionado un objeto colocado para recogerlo de nuevo. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
-			"pad": "¿Necesitas señalar algo, como un botón pequeño? Presiona cualquier stick para el modo ratón: el stick mueve un puntero y {a} hace clic. Presiona un stick otra vez para caminar."
+			"pad": "¿Necesitas señalar algo, como un botón pequeño? Presiona el stick derecho ({rs}) para el modo ratón: cualquier stick mueve un puntero y {a} hace clic. Pulsa {rs} otra vez para caminar."
 		},
 		"crafting": {
 			"title": "Abre la fabricación",
@@ -576,7 +576,7 @@
 			"title": "Tus objetivos",
 			"text": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
 			"touch": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
-			"pad": "Tus metas están a la izquierda. Cuando completes una, pulsa {view} para reclamar su recompensa."
+			"pad": "Tus metas están a la izquierda. Cuando completes una, presiona el stick izquierdo ({ls}) para reclamar su recompensa. ({down} en la cruceta oculta el tablero.)"
 		},
 		"home": {
 			"title": "Siéntete como en casa",
@@ -674,7 +674,8 @@
 			"settings": "Abrir los ajustes",
 			"help": "Abrir esta guía de Cómo jugar",
 			"zoom": "Acercar / alejar la cámara",
-			"esc": "Cerrar menús · cancelar la colocación"
+			"esc": "Cerrar menús · cancelar la colocación",
+			"claim": "Reclamar una meta completada"
 		},
 		"demoNote": "Estás jugando la demo gratuita: restaura el prado para abrir el bosque y luego explóralo. La demo termina 15 minutos después de que se abra el bosque, y tu partida se puede llevar al juego completo.",
 		"moreLabel": "Ir más allá",
@@ -724,8 +725,11 @@
 			"menuCycle": "Menú anterior / siguiente",
 			"journal": "Diario de campo",
 			"toolsMenu": "Herramientas y mejoras",
-			"mouseMode": "Modo ratón: cualquier stick mueve un puntero, A hace clic y la cruceta desplaza. Presiona un stick otra vez para caminar.",
-			"claim": "Reclamar la recompensa de una meta completada"
+			"mouseMode": "Modo ratón: cualquier stick mueve un puntero, A hace clic y la cruceta desplaza. Pulsa R3 otra vez para caminar.",
+			"claim": "Reclamar la recompensa de una meta completada",
+			"map": "Mapa de la reserva",
+			"goalBoard": "Mostrar u ocultar el tablero de metas",
+			"toMenus": "Ir a la barra de menús y al tablero de metas"
 		}
 	},
 	"tasks": {

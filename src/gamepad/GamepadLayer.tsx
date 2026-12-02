@@ -6,12 +6,14 @@
 //  everything: interacts with what is beside you, or with a tool or an object
 //  in hand, works the tile marked in front of you (the right stick moves the
 //  mark). L1/R1 change tools, L2/R2 zoom, Y opens the journal, X crafting,
-//  Menu Tools & Upgrades.
+//  Menu Tools & Upgrades, d-pad ↑ the map and ↓ folds the goal board.
 //
-//  MOUSE MODE (L3 or R3 toggles it, anywhere): either stick moves a drawn
-//  pointer, A clicks, the d-pad scrolls, B backs out (src/gamepad/mouseMode.ts).
+//  MOUSE MODE (R3 toggles it, anywhere): either stick moves a drawn pointer,
+//  A clicks, the d-pad scrolls, B backs out (src/gamepad/mouseMode.ts).
 //
-//  View (the two-boxes button) claims a finished goal's reward.
+//  L3 claims a finished goal's reward.
+//
+//  View (the two-boxes button) jumps the focus ring up to the menu bar.
 //
 //  MENUS (a panel, popup, dialog or the title screen is up, or the HUD is in
 //  focus mode): the d-pad / left stick move a focus ring between controls, A
@@ -47,6 +49,8 @@ import {
 	inHudMode,
 	isTextField,
 	moveRing,
+	dpadScrolls,
+	scrollStep,
 	refreshAutoRing,
 	ringed,
 	scrollSurface,
@@ -199,14 +203,26 @@ export function GamepadLayer() {
 			return { panel: g.panel, helpOpen: g.helpOpen, setPanel: g.setPanel, setHelpOpen: g.setHelpOpen };
 		};
 
-		// View: claim the first finished goal on the board, the same as pressing
-		// its Claim button. Says so when there is nothing ready yet.
+		// L3: claim the first finished goal on the board, the same as pressing its
+		// Claim button (or the keyboard's claim key). Says so when nothing is ready.
 		const claimReward = () => {
 			const g = gameRef.current;
-			const tasks = g.state?.dailyTasks?.tasks || [];
-			const ready = tasks.find((task) => !task.claimed && !task.pinned && task.progress >= task.target);
+			const ready = (g.state?.dailyTasks?.tasks || []).find(
+				(task) => !task.claimed && !task.pinned && task.progress >= task.target,
+			);
 			if (ready) void g.claimTask(ready.id);
 			else g.notify(t('app.padHints.nothingToClaim'), 'info');
+		};
+
+		// View: jump up to the HUD. The focus ring lands on the menu bar (and can
+		// move on to the goal board and its Claim buttons); A opens, B or View
+		// again comes back down to walking.
+		const enterHud = () => {
+			const toggle = document.querySelector<HTMLElement>('.hud-top-right.nav-collapsed .nav-toggle');
+			toggle?.click(); // unfold a tucked-away menu bar first
+			setHudMode(true);
+			clearRing();
+			lastSurface = null;
 		};
 
 		const frame = (now: number) => {
@@ -240,10 +256,10 @@ export function GamepadLayer() {
 			const surface = activeSurface();
 
 			// ------------------------------------------------------- mouse mode
-			// Pressing either stick in (L3 or R3) switches between walking (and the
+			// R3 (pressing the right stick in) switches between walking (and the
 			// focus ring) and a drawn mouse pointer, anywhere: in the world, in a
 			// menu, on the title screen.
-			if (f.pressed.has(BTN.RS) || f.pressed.has(BTN.LS)) {
+			if (f.pressed.has(BTN.RS)) {
 				if (mouseModeOn()) {
 					setMouseMode(false);
 					showCursor(false); // the world loop re-parks it, invisible, on the aim tile
@@ -294,7 +310,12 @@ export function GamepadLayer() {
 						else openMenu(menus(), 'tools');
 					}
 				}
-				if (inGame && !surface && f.pressed.has(BTN.VIEW)) claimReward();
+				if (inGame && f.pressed.has(BTN.LS)) claimReward();
+				if (inGame && !surface && f.pressed.has(BTN.VIEW)) {
+					setMouseMode(false);
+					showCursor(false);
+					enterHud();
+				}
 				if (!surface) {
 					if (f.pressed.has(BTN.RT)) bridge.emit('pad-zoom', 1);
 					if (f.pressed.has(BTN.LT)) bridge.emit('pad-zoom', -1);
@@ -331,7 +352,9 @@ export function GamepadLayer() {
 				const nav: Dir | null = sweep ? f.dpadNav : f.nav;
 				if (nav) {
 					const cur = ringed();
-					if (!(cur && surface.contains(cur) && adjustControl(cur, nav))) moveRing(surface, nav);
+					// In a menu that scrolls, d-pad ↑↓ scrolls it; the left stick picks.
+					if (f.dpadNav && (nav === 'up' || nav === 'down') && dpadScrolls(surface)) scrollStep(surface, nav);
+					else if (!(cur && surface.contains(cur) && adjustControl(cur, nav))) moveRing(surface, nav);
 				}
 				// The on-screen keyboard: A types the key under the ring (below), and
 				// the face buttons are its shortcuts. B closes it, keeping the text.
@@ -357,6 +380,7 @@ export function GamepadLayer() {
 					else ensureRing(surface);
 				}
 				if (f.pressed.has(BTN.B)) back(surface);
+				if (f.pressed.has(BTN.VIEW) && inHudMode() && surface.classList.contains('ui-layer')) setHudMode(false);
 				// L1/R1 move between the game's menus (journal → achievements → …);
 				// L2/R2 switch the tabs inside one. A popup that isn't one of those
 				// menus (a chest, an animal card) keeps L1/R1 for its tabs.
@@ -404,16 +428,27 @@ export function GamepadLayer() {
 				else pressKey('Escape');
 			}
 			// X crafting, Y journal, ☰ Tools & Upgrades; L1/R1 reach the rest.
-			// View (the two-boxes button) claims a finished goal's reward.
+			// View (the two-boxes button) jumps up to the menu bar.
 			if (f.pressed.has(BTN.X)) openMenu(menus(), 'crafting');
 			if (f.pressed.has(BTN.Y)) openMenu(menus(), 'journal');
 			if (f.pressed.has(BTN.MENU)) openMenu(menus(), 'tools');
-			if (f.pressed.has(BTN.VIEW)) claimReward();
+			if (f.pressed.has(BTN.VIEW)) enterHud();
+			// L3 (pressing the left stick in) claims a finished goal's reward.
+			if (f.pressed.has(BTN.LS)) claimReward();
 			if (f.pressed.has(BTN.LB)) cycleTool(-1);
 			if (f.pressed.has(BTN.RB)) cycleTool(1);
-			// D-pad ↓/↑ press the tutorial card's Next / Back while it's showing.
-			if (f.pressed.has(BTN.DOWN)) document.querySelector<HTMLElement>('[data-pad-next]:not(:disabled)')?.click();
-			if (f.pressed.has(BTN.UP)) document.querySelector<HTMLElement>('[data-pad-prev]:not(:disabled)')?.click();
+			// D-pad ↓/↑: the tutorial card's Next / Back while it's showing; the
+			// rest of the time ↑ opens the map and ↓ shows or hides the goal board.
+			const tutorialNext = document.querySelector<HTMLElement>('[data-pad-next]');
+			if (f.pressed.has(BTN.DOWN)) {
+				if (tutorialNext) {
+					if (!(tutorialNext as HTMLButtonElement).disabled) tutorialNext.click();
+				} else pressKey('Tab'); // the goal board's own toggle (TasksWidget)
+			}
+			if (f.pressed.has(BTN.UP)) {
+				if (tutorialNext) document.querySelector<HTMLElement>('[data-pad-prev]:not(:disabled)')?.click();
+				else openMenu(menus(), 'biomes');
+			}
 			// The triggers zoom: R2 in, L2 out.
 			if (f.pressed.has(BTN.RT)) bridge.emit('pad-zoom', 1);
 			if (f.pressed.has(BTN.LT)) bridge.emit('pad-zoom', -1);

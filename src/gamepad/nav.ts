@@ -244,7 +244,8 @@ function center(r: DOMRect) {
 /** Move the ring one step in a direction. Returns false when nothing lies that way. */
 export function moveRing(surface: HTMLElement, dir: Dir): boolean {
 	const all = focusables(surface);
-	if (!all.length) return false;
+	const vertical = dir === 'up' || dir === 'down';
+	if (!all.length) return vertical && scrollStep(surface, dir);
 	let cur = ringed();
 	if (!cur || !surface.contains(cur) || !visible(cur)) {
 		const first = initialFocus(surface);
@@ -262,7 +263,6 @@ export function moveRing(surface: HTMLElement, dir: Dir): boolean {
 	}
 	const cr = cur.getBoundingClientRect();
 	const cc = center(cr);
-	const vertical = dir === 'up' || dir === 'down';
 	const cands: Array<{ el: HTMLElement; primary: number; ortho: number; overlap: boolean }> = [];
 	for (const el of all) {
 		if (el === cur || cur.contains(el) || el.contains(cur)) continue;
@@ -284,7 +284,7 @@ export function moveRing(surface: HTMLElement, dir: Dir): boolean {
 		}
 		cands.push({ el, primary: Math.max(0, primary), ortho, overlap });
 	}
-	if (!cands.length) return false;
+	if (!cands.length) return vertical && scrollStep(surface, dir);
 	let best: HTMLElement | null = null;
 	if (vertical) {
 		// Up/down go to the NEXT ROW, then to whatever in it sits closest
@@ -316,6 +316,29 @@ export function moveRing(surface: HTMLElement, dir: Dir): boolean {
 	if (!best) return false;
 	setRing(best);
 	autoPlaced = false;
+	return true;
+}
+
+/** In a menu panel that scrolls, the d-pad's up/down scroll it and the left
+ *  stick picks things. Small pickers, the keyboard and confirm boxes keep the
+ *  d-pad for moving between their choices. */
+export function dpadScrolls(surface: HTMLElement): boolean {
+	if (!surface.matches('.panel-backdrop') || surface.matches('.sp-backdrop, .cp-backdrop, .confirm-backdrop'))
+		return false;
+	if (surface.querySelector('[data-pad-keyboard], [data-pad-sweep]')) return false;
+	const sp = surfaceScroller(surface);
+	return !!sp && sp.scrollHeight > sp.clientHeight + 2;
+}
+
+/** One step of scrolling. False when there is nothing left to scroll that way. */
+export function scrollStep(surface: HTMLElement, dir: Dir): boolean {
+	if (surface.classList.contains('ui-layer')) return false; // the HUD's menu bar, not a panel
+	const sp = surfaceScroller(surface);
+	if (!sp) return false;
+	const room = dir === 'down' ? sp.scrollHeight - sp.clientHeight - sp.scrollTop : sp.scrollTop;
+	if (room < 2) return false;
+	const step = Math.max(60, Math.round(sp.clientHeight * 0.45));
+	sp.scrollBy({ top: dir === 'down' ? step : -step });
 	return true;
 }
 
@@ -361,6 +384,10 @@ export function adjustControl(el: HTMLElement, dir: Dir): boolean {
 
 /** Scroll the panel under the ring (or the surface's main scroller). */
 export function scrollSurface(surface: HTMLElement, dy: number) {
+	surfaceScroller(surface)?.scrollBy({ top: dy });
+}
+
+function surfaceScroller(surface: HTMLElement): HTMLElement | null {
 	const cur = ringed();
 	let sp = cur && surface.contains(cur) ? scrollParent(cur) : null;
 	if (!sp) {
@@ -374,7 +401,7 @@ export function scrollSurface(surface: HTMLElement, dy: number) {
 		);
 		sp = all.sort((a, b) => b.clientHeight - a.clientHeight)[0] || null;
 	}
-	sp?.scrollBy({ top: dy });
+	return sp;
 }
 
 /** LB/RB: step through the surface's tab row, if it has one. */

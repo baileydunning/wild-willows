@@ -600,6 +600,16 @@ function GameScreen() {
 				game.setHelpOpen(!game.helpOpen);
 				return;
 			}
+			// Claim the first finished goal on the board, like pressing its Claim
+			// button (L3 does the same on a controller).
+			if (boundAction === 'claim') {
+				const ready = (game.state?.dailyTasks?.tasks || []).find(
+					(task) => !task.claimed && !task.pinned && task.progress >= task.target,
+				);
+				if (ready) void game.claimTask(ready.id);
+				else notify(t('app.padHints.nothingToClaim'), 'info');
+				return;
+			}
 			const boundDef = boundAction ? BIND_ACTIONS.find((a) => a.id === boundAction) : null;
 			if (boundDef?.panel) setPanel(panel === boundDef.panel ? null : (boundDef.panel as typeof panel));
 			if (boundDef?.tool) game.setSelectedTool(boundDef.tool);

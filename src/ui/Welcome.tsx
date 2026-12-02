@@ -539,7 +539,11 @@ export function WelcomeScreen() {
 											value={name}
 											onChange={(e) => setName(e.target.value)}
 											maxLength={24}
-											autoFocus
+											// With a controller the name box is where the focus ring starts,
+											// and A opens the game's keyboard. Focusing it straight away is
+											// what made Steam's own keyboard pop up.
+											autoFocus={!onPad}
+											data-pad-default=""
 										/>
 										<button
 											type="button"
@@ -667,7 +671,7 @@ export function WelcomeScreen() {
 									placeholder={t('app.welcome.namePlaceholder')}
 									value={name}
 									onChange={(e) => setName(e.target.value)}
-									autoFocus
+									autoFocus={!onPad}
 								/>
 							</label>
 							<label className="field">

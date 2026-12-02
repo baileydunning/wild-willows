@@ -1,7 +1,7 @@
-// Mouse mode: pressing either stick in (L3 or R3) turns the controller into a
+// Mouse mode: pressing the right stick in (R3) turns the controller into a
 // mouse. Either stick moves a drawn pointer, the d-pad scrolls what is under
-// it, A clicks and B still backs out. Pressing a stick in again goes back to
-// walking (and to the focus ring in menus). For anything that is easier to point at than to
+// it, A clicks and B still backs out. R3 again goes back to walking (and to
+// the focus ring in menus). For anything that is easier to point at than to
 // reach with the ring: claiming a reward on the goal board, a small button in a
 // busy panel, an animal wandering past.
 

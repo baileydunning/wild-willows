@@ -69,6 +69,9 @@ async function stick(page: Page, axes: [number, number, number, number], ms: num
 	await page.waitForTimeout(150);
 }
 
+/** One left-stick step down, which picks the next thing in a menu. */
+const stickDown = (page: Page) => stick(page, [0, 1, 0, 0], 160);
+
 const ring = (page: Page) => page.locator('[data-pad-focus]');
 
 /** Title screen → named caretaker in the meadow, using only the controller. */
@@ -87,6 +90,10 @@ async function enterWithPad(page: Page) {
 	await expect(ring(page)).toHaveAttribute('placeholder', 'Caretaker name');
 	await press(page, A);
 	await expect(page.locator('.osk')).toBeVisible();
+	// The field never takes editable focus, which is what would summon Steam's
+	// own keyboard on a Deck.
+	await expect(page.getByPlaceholder('Caretaker name')).not.toBeFocused();
+	await expect(page.getByPlaceholder('Caretaker name')).toHaveAttribute('readonly', '');
 	await press(page, A);
 	await press(page, A);
 	await press(page, MENU);
@@ -146,8 +153,41 @@ test.describe('controller', () => {
 		for (let i = 0; i < 3 && (await page.locator('.panel').count()); i++) await press(page, B);
 		await expect(page.locator('.panel')).toHaveCount(0);
 
-		// View claims a finished goal's reward; with none finished, it says so.
+		// The d-pad scrolls a long read-only page like How to Play (one step back
+		// from the journal in the menu cycle).
+		await press(page, Y);
+		await press(page, LB);
+		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', /How to play/i);
+		const body = page.locator('.panel .panel-body').first();
+		await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
+		for (let i = 0; i < 4; i++) await press(page, DOWN);
+		await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+		for (let i = 0; i < 3 && (await page.locator('.panel').count()); i++) await press(page, B);
+		await expect(page.locator('.panel')).toHaveCount(0);
+
+		// With the tutorial closed, d-pad ↑ opens the map and ↓ folds the goal
+		// board away and back.
+		await press(page, 12);
+		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', 'Preserve map');
+		for (let i = 0; i < 3 && (await page.locator('.panel').count()); i++) await press(page, B);
+		await expect(page.locator('.panel')).toHaveCount(0);
+		await expect(page.locator('.tasks-board')).toBeVisible();
+		await press(page, DOWN);
+		await expect(page.locator('.tasks-board')).toHaveCount(0);
+		await expect(page.locator('.tasks-pill')).toBeVisible();
+		await press(page, DOWN);
+		await expect(page.locator('.tasks-board')).toBeVisible();
+
+		// View jumps the focus ring up to the menu bar; B comes back down.
 		await press(page, VIEW);
+		await expect(ring(page)).toHaveAttribute('aria-label', /Field journal/);
+		await press(page, 15);
+		await expect(ring(page)).toHaveAttribute('aria-label', /Progress/);
+		await press(page, B);
+		await expect(ring(page)).toHaveCount(0);
+
+		// L3 claims a finished goal's reward; with none finished, it says so.
+		await press(page, LS);
 		await expect(page.locator('.toast').last()).toContainText('Nothing to claim yet');
 
 		// Menu opens Tools & Upgrades.
@@ -157,7 +197,7 @@ test.describe('controller', () => {
 		await expect(page.locator('.panel')).toHaveCount(0);
 	});
 
-	test('pressing a stick in switches to mouse mode and back', async ({ page }) => {
+	test('R3 switches to mouse mode and back', async ({ page }) => {
 		await enterWithPad(page);
 		await page.getByRole('button', { name: 'Skip tutorial' }).click();
 		await press(page, RS);
@@ -172,8 +212,8 @@ test.describe('controller', () => {
 		expect(afterLeft).not.toBe(before);
 		await stick(page, [0, 0, -1, 0.3], 500);
 		expect(await at()).not.toBe(afterLeft);
-		// …and pressing either stick in switches back.
-		await press(page, LS);
+		// …and R3 again switches back.
+		await press(page, RS);
 		await expect(page.locator('.mouse-mode-hint')).toHaveCount(0);
 		await expect(page.locator('.pad-cursor.on')).toHaveCount(0);
 
@@ -201,7 +241,7 @@ test.describe('controller', () => {
 		const select = page.locator('select[aria-label="Colorblind mode"]');
 		for (let i = 0; i < 30; i++) {
 			if (await select.evaluate((el) => el.hasAttribute('data-pad-focus'))) break;
-			await press(page, DOWN);
+			await stickDown(page);
 		}
 		await expect(select).toHaveAttribute('data-pad-focus', '');
 		// Pushing past it changes nothing…
@@ -231,6 +271,9 @@ test.describe('keyboard and mouse', () => {
 		await page.getByRole('button', { name: 'Skip tutorial' }).click();
 		await expect(ring(page)).toHaveCount(0);
 		await expect(page.locator('.tool-key').first()).toHaveText('1');
+		// R claims a finished goal (the key a Deck's L4 is mapped to); none yet.
+		await page.keyboard.press('r');
+		await expect(page.locator('.toast').last()).toContainText('Nothing to claim yet');
 		await page.keyboard.press('j');
 		await expect(page.locator('.panel-head h2')).toContainText('Field Guide');
 		await expect(page.locator('.menu-tabs')).toHaveCount(0);

@@ -28,6 +28,8 @@ export const BIND_ACTIONS: BindAction[] = [
 	{ id: 'moveRight', def: ['d', 'arrowright'], category: 'movement', label: 'app.settings.keybinds.action.moveRight' },
 	{ id: 'interact', def: ['e', 'space'], category: 'action', label: 'app.settings.keybinds.action.interact' },
 	{ id: 'help', def: ['h'], category: 'action', label: 'app.settings.keybinds.action.help' },
+	// Claims the first finished goal on the board (L3 on a controller).
+	{ id: 'claim', def: ['r'], category: 'action', label: 'app.settings.keybinds.action.claim' },
 	{ id: 'tool1', def: ['1'], category: 'tools', label: 'app.settings.keybinds.action.tool1', tool: 'basket' },
 	{ id: 'tool2', def: ['2'], category: 'tools', label: 'app.settings.keybinds.action.tool2', tool: 'shovel' },
 	{ id: 'tool3', def: ['3'], category: 'tools', label: 'app.settings.keybinds.action.tool3', tool: 'watering-can' },

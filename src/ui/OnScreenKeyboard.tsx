@@ -14,7 +14,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n/react';
 import { usePadState } from '../gamepad/glyphs';
 import { preferRing, setFieldValue } from '../gamepad/nav';
-import { getPadFamily } from '../gamepad/pad';
+import { getInputMode, getPadFamily } from '../gamepad/pad';
 import { Icon } from './icons';
 import { PadCap } from './PadCap';
 
@@ -35,7 +35,7 @@ export function openKeyboard(el: Field) {
 	// Keep Steam's own keyboard (and Chromium's) out of the way: a focused text
 	// field is what summons them. This keyboard writes into the field without
 	// needing focus, so the field gives it up while this one is open.
-	el.setAttribute('inputmode', 'none');
+	lockField(el);
 	if (document.activeElement === el) el.blur();
 	target = el;
 	openId++;
@@ -107,6 +107,7 @@ function KeyboardCard({ field }: { field: Field }) {
 			const el = field;
 			target = null;
 			emit();
+			allowRealTyping(el);
 			el.focus();
 		};
 		const gone = window.setInterval(() => {
@@ -295,9 +296,6 @@ function KeyboardCard({ field }: { field: Field }) {
 	);
 }
 
-/* On a Steam Deck any click on a text field opens the keyboard too: there is
- * no physical one, and in Game Mode Steam turns screen taps and trackpad
- * clicks into ordinary mouse clicks, so this can't wait for a touch event. */
 const TEXT_TYPES = ['text', 'search', 'email', 'password', 'number', 'tel', 'url', ''];
 function textFieldOf(el: HTMLElement | null): Field | null {
 	if (!el) return null;
@@ -308,26 +306,77 @@ function textFieldOf(el: HTMLElement | null): Field | null {
 	const inLabel = el.closest('label')?.querySelector<HTMLInputElement>('input, textarea');
 	return inLabel && !el.closest('button') ? textFieldOf(inLabel) : null;
 }
+/* Steam's own keyboard must never appear: it covers the screen, types into the
+ * wrong place and fights this one. Steam (and Chromium) summon a virtual
+ * keyboard whenever an editable text field takes focus, so while a controller
+ * is in use (always, on a Deck) text fields are made read-only the moment they
+ * are pressed or focused. A read-only field asks for no keyboard at all, and
+ * this keyboard still writes into it through the native value setter. A field
+ * typed into with a real keyboard is handed back as editable (see onKey above),
+ * and a mouse click on a laptop leaves fields alone. */
+const OWNED = 'wwNoVk';
+function padLike() {
+	return getPadFamily() === 'deck' || getInputMode() === 'pad';
+}
+function lockField(field: Field) {
+	if (field.dataset.wwKeys) return; // a real keyboard is typing in it
+	if (field.readOnly && !field.dataset[OWNED]) return; // read-only by design
+	field.readOnly = true;
+	field.dataset[OWNED] = '1';
+	field.setAttribute('inputmode', 'none');
+}
+function unlockField(field: Field) {
+	if (!field.dataset[OWNED]) return;
+	field.readOnly = false;
+	delete field.dataset[OWNED];
+	field.removeAttribute('inputmode');
+}
+/** Let a real keyboard type into the field (called before focusing it). */
+export function allowRealTyping(field: Field) {
+	unlockField(field);
+	field.dataset.wwKeys = '1';
+}
 if (typeof window !== 'undefined') {
-	// Mark a field "no virtual keyboard" the moment it takes focus, before a click
-	// finishes, so neither Steam's keyboard nor Chromium's gets there first.
+	// pointerdown runs before the press focuses the field, so the field is
+	// already read-only when focus lands and nothing gets the chance to pop up.
+	const guard = (e: Event) => {
+		const field = textFieldOf(e.target as HTMLElement | null);
+		if (!field || field.disabled) return;
+		if (padLike()) lockField(field);
+		else if (e.type === 'pointerdown') unlockField(field);
+	};
+	window.addEventListener('pointerdown', guard, true);
+	window.addEventListener('focusin', guard, true);
 	window.addEventListener(
-		'focusin',
+		'focusout',
 		(e) => {
-			if (getPadFamily() !== 'deck') return;
-			const el = e.target as HTMLElement | null;
-			if (el && textFieldOf(el) === el) el.setAttribute('inputmode', 'none');
+			const field = textFieldOf(e.target as HTMLElement | null);
+			if (field) delete field.dataset.wwKeys;
 		},
 		true,
 	);
+	// Typing on a real keyboard while a laptop's controller was last used.
+	window.addEventListener(
+		'keydown',
+		(e) => {
+			if (!e.isTrusted) return;
+			const el = document.activeElement as HTMLElement | null;
+			const field = el && textFieldOf(el) === el ? (el as Field) : null;
+			if (field?.dataset[OWNED] && getPadFamily() !== 'deck') allowRealTyping(field);
+		},
+		true,
+	);
+	// On a Deck any click on a text field opens this keyboard: there is no
+	// physical one, and in Game Mode Steam turns screen taps and trackpad clicks
+	// into ordinary mouse clicks, so this can't wait for a touch event.
 	window.addEventListener(
 		'click',
 		(e) => {
-			if (!e.isTrusted || getPadFamily() !== 'deck') return;
+			if (!e.isTrusted || !padLike()) return;
 			const t = e.target as HTMLElement | null;
 			if (!t || t.closest('.osk')) return;
 			const field = textFieldOf(t);
-			if (field && !field.disabled && !field.readOnly) openKeyboard(field);
+			if (field && !field.disabled && (!field.readOnly || field.dataset[OWNED])) openKeyboard(field);
 		},
 		true,
 	);
