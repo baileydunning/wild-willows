@@ -16,7 +16,9 @@ const A = 0,
 	Y = 3,
 	LB = 4,
 	RB = 5,
+	LS = 10,
 	RS = 11,
+	VIEW = 8,
 	MENU = 9,
 	DOWN = 13;
 
@@ -144,6 +146,10 @@ test.describe('controller', () => {
 		for (let i = 0; i < 3 && (await page.locator('.panel').count()); i++) await press(page, B);
 		await expect(page.locator('.panel')).toHaveCount(0);
 
+		// View claims a finished goal's reward; with none finished, it says so.
+		await press(page, VIEW);
+		await expect(page.locator('.toast').last()).toContainText('Nothing to claim yet');
+
 		// Menu opens Tools & Upgrades.
 		await press(page, MENU);
 		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', /Tool upgrades/);
@@ -151,7 +157,7 @@ test.describe('controller', () => {
 		await expect(page.locator('.panel')).toHaveCount(0);
 	});
 
-	test('R3 switches to mouse mode and back', async ({ page }) => {
+	test('pressing a stick in switches to mouse mode and back', async ({ page }) => {
 		await enterWithPad(page);
 		await page.getByRole('button', { name: 'Skip tutorial' }).click();
 		await press(page, RS);
@@ -160,10 +166,14 @@ test.describe('controller', () => {
 		await expect(cursor).toBeVisible();
 		const at = () => cursor.evaluate((el) => (el as HTMLElement).style.transform);
 		const before = await at();
-		// The left stick now moves the pointer instead of the caretaker…
+		// Either stick now moves the pointer instead of the caretaker…
 		await stick(page, [1, 0.4, 0, 0], 500);
-		expect(await at()).not.toBe(before);
-		await press(page, RS);
+		const afterLeft = await at();
+		expect(afterLeft).not.toBe(before);
+		await stick(page, [0, 0, -1, 0.3], 500);
+		expect(await at()).not.toBe(afterLeft);
+		// …and pressing either stick in switches back.
+		await press(page, LS);
 		await expect(page.locator('.mouse-mode-hint')).toHaveCount(0);
 		await expect(page.locator('.pad-cursor.on')).toHaveCount(0);
 

@@ -607,7 +607,8 @@
 		"goalCraft": "Abre la fabricación ({x}) y créalo. Su tarjeta indica los materiales que necesita.",
 		"goalBuild": "Fabrícalo ({x}) y luego colócalo en el bioma desde la barra 'listo para colocar'.",
 		"goalGrow": "Cava un bancal con la pala, riégalo con la regadera y luego plántalo desde el menú del bancal ({a}).",
-		"bedJustWatered": "Ese bancal acaba de regarse. Vuelve a pulsar {a} sobre él con la regadera si quieres inundarlo y convertirlo en agua abierta."
+		"bedJustWatered": "Ese bancal acaba de regarse. Vuelve a pulsar {a} sobre él con la regadera si quieres inundarlo y convertirlo en agua abierta.",
+		"nothingToClaim": "Todavía no hay nada que reclamar. Completa primero una meta del tablero."
 	},
 	"mouseMode": {
 		"on": "Modo ratón",

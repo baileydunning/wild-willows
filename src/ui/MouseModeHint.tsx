@@ -20,6 +20,7 @@ export function MouseModeHint() {
 			<span className="mouse-mode-sep" aria-hidden="true">
 				·
 			</span>
+			<PadCap btn="LS" />
 			<PadCap btn="RS" /> {t('app.mouseMode.back')}
 		</div>
 	);

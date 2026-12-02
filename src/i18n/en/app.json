@@ -607,7 +607,8 @@
 		"goalCraft": "Open crafting ({x}) and make it. Its card lists the materials it needs.",
 		"goalBuild": "Craft it ({x}), then place it out in the biome from the 'ready to place' bar.",
 		"goalGrow": "Dig a bed with the shovel, water it with the can, then plant it from the bed's menu ({a}).",
-		"bedJustWatered": "That bed just finished watering. Press {a} on it again with the can if you want to flood it into open water."
+		"bedJustWatered": "That bed just finished watering. Press {a} on it again with the can if you want to flood it into open water.",
+		"nothingToClaim": "Nothing to claim yet. Finish a goal on the board first."
 	},
 	"mouseMode": {
 		"on": "Mouse mode",
