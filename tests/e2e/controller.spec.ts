@@ -16,6 +16,7 @@ const A = 0,
 	Y = 3,
 	LB = 4,
 	RB = 5,
+	RS = 11,
 	MENU = 9,
 	DOWN = 13;
 
@@ -148,6 +149,32 @@ test.describe('controller', () => {
 		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', /Tool upgrades/);
 		await press(page, MENU);
 		await expect(page.locator('.panel')).toHaveCount(0);
+	});
+
+	test('R3 switches to mouse mode and back', async ({ page }) => {
+		await enterWithPad(page);
+		await page.getByRole('button', { name: 'Skip tutorial' }).click();
+		await press(page, RS);
+		await expect(page.locator('.mouse-mode-hint')).toBeVisible();
+		const cursor = page.locator('.pad-cursor.on');
+		await expect(cursor).toBeVisible();
+		const at = () => cursor.evaluate((el) => (el as HTMLElement).style.transform);
+		const before = await at();
+		// The left stick now moves the pointer instead of the caretaker…
+		await stick(page, [1, 0.4, 0, 0], 500);
+		expect(await at()).not.toBe(before);
+		await press(page, RS);
+		await expect(page.locator('.mouse-mode-hint')).toHaveCount(0);
+		await expect(page.locator('.pad-cursor.on')).toHaveCount(0);
+
+		// A clicks wherever the pointer is. Mouse mode starts the pointer where the
+		// real mouse last was, so park the mouse on the journal button first.
+		const btn = await page.locator('.nav-group-btns .icon-btn').first().boundingBox();
+		await page.mouse.move(btn!.x + btn!.width / 2, btn!.y + btn!.height / 2);
+		await press(page, RS);
+		await expect(page.locator('.mouse-mode-hint')).toBeVisible();
+		await press(page, A);
+		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', 'Field journal');
 	});
 
 	test('a dropdown changes only when picked with A', async ({ page }) => {

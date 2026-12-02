@@ -39,6 +39,7 @@ import { OnScreenKeyboard } from './ui/OnScreenKeyboard';
 import { MenuTabs } from './ui/MenuTabs';
 import { ColorPicker } from './ui/ColorPicker';
 import { SelectPicker } from './ui/SelectPicker';
+import { MouseModeHint } from './ui/MouseModeHint';
 
 /* ---------------------------------------------------------------- lazy panels
  *
@@ -1005,6 +1006,7 @@ export default function App() {
 				<OnScreenKeyboard />
 				<ColorPicker />
 				<SelectPicker />
+				<MouseModeHint />
 				<GamepadLayer />
 			</GameProvider>
 		</KeyboardGate>

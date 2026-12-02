@@ -537,7 +537,7 @@
 			"title": "Good things to know",
 			"text": "Misplaced something? Shift+click any placed object to pick it back up. Esc closes menus or cancels placing. New areas open through trail gates at the edge of the map. The gear button holds Settings (change your character, lock or delete your save), and the ? button reopens this guide anytime.",
 			"touch": "Misplaced something? Press and hold a placed object to pick it back up. New areas open through trail gates at the edge of the map. The gear button holds Settings (change your character, lock or delete your save), and the ? button reopens this guide anytime.",
-			"pad": "Misplaced something? With your basket, press {a} on it to move it or pick it up."
+			"pad": "Misplaced something? With your basket, press {a} on it to move it or pick it up. Need to point at something? {rs} (press the right stick in) turns on mouse mode."
 		},
 		"crafting": {
 			"title": "Open crafting",
@@ -577,7 +577,7 @@
 			"title": "Your goals",
 			"text": "The board on the left, under the meadow's health, is your goal list. There are ten starter goals to work through, three on the board at a time — finish one to claim its reward and the next takes its place. When all ten are done, you set your own goals and play the preserve your way.",
 			"touch": "The board on the left, under the meadow's health, is your goal list. There are ten starter goals to work through, three on the board at a time — finish one to claim its reward and the next takes its place. When all ten are done, you set your own goals and play the preserve your way.",
-			"pad": "Your goals are on the left. Open any menu and press {lb} or {rb} to reach the full list."
+			"pad": "Your goals are on the left. To claim a reward, push the right stick in ({rs}) for mouse mode: move the pointer with the {stick}, press {a} on Claim, then {rs} again to walk."
 		},
 		"home": {
 			"title": "Make yourself at home",
@@ -712,7 +712,6 @@
 			"interact": "Use what is next to you, or work the marked tile with the tool in your hand: dig, water, paint, place. On a placed item, opens its menu (move, pick up)",
 			"back": "Close, or stop placing",
 			"pointer": "Move the marked tile around you",
-			"recenter": "Put the marked tile back in front of you",
 			"tools": "Previous / next tool",
 			"adjust": "Rotate what you are placing, or change brush size or paint color",
 			"zoom": "Zoom out / in",
@@ -727,7 +726,8 @@
 			"slider": "Change a slider",
 			"menuCycle": "Previous / next menu",
 			"journal": "Field journal",
-			"toolsMenu": "Tools & Upgrades"
+			"toolsMenu": "Tools & Upgrades",
+			"mouseMode": "Mouse mode: the left stick moves a pointer and A clicks. Press again to walk."
 		}
 	},
 	"tasks": {

@@ -608,5 +608,10 @@
 		"goalBuild": "Fabrícalo ({x}) y luego colócalo en el bioma desde la barra 'listo para colocar'.",
 		"goalGrow": "Cava un bancal con la pala, riégalo con la regadera y luego plántalo desde el menú del bancal ({a}).",
 		"bedJustWatered": "Ese bancal acaba de regarse. Vuelve a pulsar {a} sobre él con la regadera si quieres inundarlo y convertirlo en agua abierta."
+	},
+	"mouseMode": {
+		"on": "Modo ratón",
+		"click": "clic",
+		"back": "volver a caminar"
 	}
 }

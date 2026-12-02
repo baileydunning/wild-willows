@@ -88,7 +88,7 @@ export const PAD_SHORTCUTS: PadShortcut[] = [
 	{ caps: ['A'], does: 'panels.help.pad.interact' },
 	{ caps: ['B'], does: 'panels.help.pad.back' },
 	{ caps: ['RSTICK'], does: 'panels.help.pad.pointer' },
-	{ caps: ['RS'], does: 'panels.help.pad.recenter' },
+	{ caps: ['RS'], does: 'panels.help.pad.mouseMode' },
 	{ caps: ['LB', 'RB'], does: 'panels.help.pad.tools' },
 	{ caps: ['LT', 'RT'], does: 'panels.help.pad.zoom' },
 	{ caps: ['DPAD_LR'], does: 'panels.help.pad.adjust' },
@@ -104,4 +104,5 @@ export const PAD_SHORTCUTS: PadShortcut[] = [
 	{ caps: ['LT', 'RT'], does: 'panels.help.pad.tabs', menus: true },
 	{ caps: ['RSTICK'], does: 'panels.help.pad.scroll', menus: true },
 	{ caps: ['DPAD_LR'], does: 'panels.help.pad.slider', menus: true },
+	{ caps: ['RS'], does: 'panels.help.pad.mouseMode', menus: true },
 ];

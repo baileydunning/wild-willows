@@ -536,7 +536,7 @@
 			"title": "Cosas útiles que saber",
 			"text": "¿Colocaste algo mal? Haz Shift+clic sobre cualquier objeto colocado para recogerlo de nuevo. Esc cierra los menús o cancela la colocación. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
 			"touch": "¿Colocaste algo mal? Mantén presionado un objeto colocado para recogerlo de nuevo. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
-			"pad": "¿Colocaste algo mal? Con la cesta, pulsa {a} sobre ello para moverlo o recogerlo."
+			"pad": "¿Colocaste algo mal? Con la cesta, pulsa {a} sobre ello para moverlo o recogerlo. ¿Necesitas señalar algo? {rs} (presiona el stick derecho) activa el modo ratón."
 		},
 		"crafting": {
 			"title": "Abre la fabricación",
@@ -576,7 +576,7 @@
 			"title": "Tus objetivos",
 			"text": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
 			"touch": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
-			"pad": "Tus metas están a la izquierda. Abre cualquier menú y pulsa {lb} o {rb} para ver la lista completa."
+			"pad": "Tus metas están a la izquierda. Para reclamar una recompensa, presiona el stick derecho ({rs}) para el modo ratón: mueve el puntero con el {stick}, pulsa {a} sobre Reclamar y luego {rs} otra vez para caminar."
 		},
 		"home": {
 			"title": "Siéntete como en casa",
@@ -711,7 +711,6 @@
 			"interact": "Usar lo que tienes al lado, o trabajar la casilla marcada con la herramienta en mano: cavar, regar, pintar, colocar. Sobre un objeto colocado, abre su menú (mover, recoger)",
 			"back": "Cerrar, o dejar de colocar",
 			"pointer": "Mover la casilla marcada a tu alrededor",
-			"recenter": "Volver a poner la casilla marcada delante de ti",
 			"tools": "Herramienta anterior / siguiente",
 			"adjust": "Girar lo que colocas, o cambiar el tamaño del pincel o el color",
 			"zoom": "Alejar / acercar",
@@ -726,7 +725,8 @@
 			"slider": "Cambiar un control deslizante",
 			"menuCycle": "Menú anterior / siguiente",
 			"journal": "Diario de campo",
-			"toolsMenu": "Herramientas y mejoras"
+			"toolsMenu": "Herramientas y mejoras",
+			"mouseMode": "Modo ratón: el stick izquierdo mueve un puntero y A hace clic. Pulsa otra vez para caminar."
 		}
 	},
 	"tasks": {

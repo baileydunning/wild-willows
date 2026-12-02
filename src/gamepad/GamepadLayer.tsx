@@ -8,6 +8,9 @@
 //  mark). L1/R1 change tools, L2/R2 zoom, Y opens the journal, X crafting,
 //  Menu Tools & Upgrades.
 //
+//  MOUSE MODE (R3 toggles it, anywhere): the left stick moves a drawn pointer,
+//  A clicks, the right stick scrolls, B backs out (src/gamepad/mouseMode.ts).
+//
 //  MENUS (a panel, popup, dialog or the title screen is up, or the HUD is in
 //  focus mode): the d-pad / left stick move a focus ring between controls, A
 //  presses, B backs out, L1/R1 move between menus, L2/R2 switch tabs inside
@@ -19,7 +22,17 @@
 import { useEffect, useRef } from 'react';
 import { bridge } from '../game/bridge';
 import { useGame } from '../state';
-import { clickAtCursor, cursorShown, moveCursorTo, showCursor } from './cursor';
+import {
+	clickAtCursor,
+	cursorShown,
+	driveCursor,
+	flashCursor,
+	moveCursorTo,
+	placeCursorForMouseMode,
+	scrollAtCursor,
+	showCursor,
+} from './cursor';
+import { mouseModeOn, setMouseMode } from './mouseMode';
 import { closeMenu, currentMenu, openMenu, stepMenu } from './menus';
 import {
 	activeSurface,
@@ -221,6 +234,63 @@ export function GamepadLayer() {
 			if (!inGame && inHudMode()) setHudMode(false);
 			const surface = activeSurface();
 
+			// ------------------------------------------------------- mouse mode
+			// R3 switches between walking (and the focus ring) and a drawn mouse
+			// pointer, anywhere: in the world, in a menu, on the title screen.
+			if (f.pressed.has(BTN.RS)) {
+				if (mouseModeOn()) {
+					setMouseMode(false);
+					showCursor(false); // the world loop re-parks it, invisible, on the aim tile
+					lastSurface = null; // menus put their focus ring back
+				} else {
+					setMouseMode(true);
+					clearRing();
+					if (inHudMode()) setHudMode(false);
+					releaseSweep();
+					placeCursorForMouseMode();
+					showCursor(true, true);
+				}
+			}
+			if (mouseModeOn()) {
+				setPad(0, 0); // the stick drives the pointer, not the caretaker
+				showCursor(true, true);
+				driveCursor(f.left.x, f.left.y, dt);
+				if (Math.abs(f.right.y) > 0) scrollAtCursor(f.right.y * 1100 * dt);
+				if (f.pressed.has(BTN.A)) {
+					flashCursor();
+					clickAtCursor(false);
+				}
+				if (f.pressed.has(BTN.B)) {
+					if (surface) back(surface);
+					else if (bridge.shared.placing) bridge.emit('pad-cancel');
+					else pressKey('Escape');
+				}
+				// The shortcuts work the same as when walking.
+				const inMenuM = inGame && !!currentMenu(menus());
+				if (f.pressed.has(BTN.LB)) {
+					if (inMenuM) stepMenu(menus(), -1);
+					else if (!surface) cycleTool(-1);
+				}
+				if (f.pressed.has(BTN.RB)) {
+					if (inMenuM) stepMenu(menus(), 1);
+					else if (!surface) cycleTool(1);
+				}
+				if (inGame && (!surface || inMenuM)) {
+					if (f.pressed.has(BTN.X)) openMenu(menus(), 'crafting');
+					if (f.pressed.has(BTN.Y)) openMenu(menus(), 'journal');
+					if (f.pressed.has(BTN.VIEW)) openMenu(menus(), 'biomes');
+					if (f.pressed.has(BTN.MENU)) {
+						if (inMenuM) closeMenu(menus());
+						else openMenu(menus(), 'tools');
+					}
+				}
+				if (!surface) {
+					if (f.pressed.has(BTN.RT)) bridge.emit('pad-zoom', 1);
+					if (f.pressed.has(BTN.LT)) bridge.emit('pad-zoom', -1);
+				}
+				return;
+			}
+
 			// ------------------------------------------------------------ menus
 			if (surface) {
 				setPad(0, 0);
@@ -333,7 +403,6 @@ export function GamepadLayer() {
 			// L3 puts the focus ring on the HUD itself: the goals board, the task
 			// board, the tutorial card's buttons, the menu bar.
 			if (f.pressed.has(BTN.LS)) enterHud();
-			if (f.pressed.has(BTN.RS)) bridge.emit('pad-aim-reset');
 			// D-pad ↓/↑ press the tutorial card's Next / Back while it's showing.
 			if (f.pressed.has(BTN.DOWN)) document.querySelector<HTMLElement>('[data-pad-next]:not(:disabled)')?.click();
 			if (f.pressed.has(BTN.UP)) document.querySelector<HTMLElement>('[data-pad-prev]:not(:disabled)')?.click();
@@ -363,6 +432,7 @@ export function GamepadLayer() {
 		// Switching back to keyboard/mouse drops the ring and the virtual pointer.
 		const unsub = subscribePad(() => {
 			if (getInputMode() === 'kbm') {
+				setMouseMode(false);
 				clearRing();
 				showCursor(false);
 				if (inHudMode()) setHudMode(false);

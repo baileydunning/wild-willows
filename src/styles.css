@@ -8334,32 +8334,77 @@ kbd.pad-cap {
 	position: fixed;
 	left: 0;
 	top: 0;
-	width: 22px;
-	height: 22px;
-	margin: -11px 0 0 -11px;
-	border-radius: 50%;
-	border: 2.5px solid var(--cream);
-	box-shadow:
-		0 0 0 2px var(--green-deep),
-		0 2px 6px rgba(0, 0, 0, 0.35);
+	width: 26px;
+	height: 26px;
+	margin: -2px 0 0 -3px; /* the arrow's tip sits exactly on the click point */
 	pointer-events: none;
 	z-index: 10000;
 	opacity: 0;
 	transition: opacity 0.15s;
-}
-.pad-cursor::after {
-	content: '';
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	width: 4px;
-	height: 4px;
-	margin: -2px 0 0 -2px;
-	border-radius: 50%;
-	background: var(--cream);
+	/* An arrow pointer whose tip is the click point: cream with a dark outline,
+	   so it reads on grass, water and the cream panels alike. */
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24 L15 22.5 L11.7 15 L19 15 Z' fill='%23fffdf6' stroke='%23263020' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")
+		no-repeat 0 0 / contain;
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
 }
 .pad-cursor.on {
 	opacity: 1;
+}
+/* A ring that pops at the tip when A clicks. */
+.pad-cursor::after {
+	content: '';
+	position: absolute;
+	left: -9px;
+	top: -8px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: 2px solid var(--green-2);
+	opacity: 0;
+}
+.pad-cursor.press::after {
+	animation: pad-cursor-press 0.35s ease-out;
+}
+@keyframes pad-cursor-press {
+	from {
+		transform: scale(0.4);
+		opacity: 1;
+	}
+	to {
+		transform: scale(1.3);
+		opacity: 0;
+	}
+}
+
+/* The mouse-mode pill (src/ui/MouseModeHint.tsx). */
+.mouse-mode-hint {
+	position: fixed;
+	left: 50%;
+	bottom: 10px;
+	transform: translateX(-50%);
+	z-index: 9600;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	background: var(--paper);
+	border: 2px solid var(--panel-edge);
+	border-radius: 999px;
+	box-shadow: 0 4px 14px rgba(33, 41, 25, 0.25);
+	font-size: calc(13px * var(--ui-scale));
+	color: var(--ink);
+	pointer-events: none;
+	white-space: nowrap;
+}
+.mouse-mode-hint b {
+	color: var(--green-deep);
+}
+.mouse-mode-sep {
+	color: var(--ink-soft);
+}
+/* While mouse mode is on the menu tab bar steps aside for the pill. */
+.pad-mouse-mode .menu-tabs {
+	bottom: 52px;
 }
 
 /* In-game confirm (src/ui/ConfirmDialog.tsx), standing in for window.confirm. */

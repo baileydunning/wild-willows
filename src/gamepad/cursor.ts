@@ -105,6 +105,57 @@ export function moveCursorTo(nx: number, ny: number) {
 	if (shown) hover();
 }
 
+/** Nudge the cursor by a stick vector for one frame (mouse mode). A squared
+ *  response: a light push creeps a few pixels for precise clicks, a full push
+ *  crosses the screen in about a second and a half. */
+export function driveCursor(sx: number, sy: number, dt: number) {
+	const mag = Math.hypot(sx, sy);
+	if (!mag) return;
+	const speed = 90 + 1000 * mag * mag; // px/s
+	moveCursorTo(x + (sx / mag) * speed * dt, y + (sy / mag) * speed * dt);
+}
+
+/** Start the drawn pointer where the real mouse last was (or mid-screen), so
+ *  switching into mouse mode doesn't make it jump somewhere unexpected. */
+let realX = -1;
+let realY = -1;
+if (typeof window !== 'undefined') {
+	window.addEventListener(
+		'mousemove',
+		(e) => {
+			if (!e.isTrusted) return;
+			realX = e.clientX;
+			realY = e.clientY;
+		},
+		{ passive: true, capture: true },
+	);
+}
+export function placeCursorForMouseMode() {
+	const nx = realX >= 0 ? realX : innerWidth / 2;
+	const ny = realY >= 0 ? realY : innerHeight / 2;
+	x = -1; // force moveCursorTo to treat this as a move
+	moveCursorTo(nx, ny);
+}
+
+/** A press ripple under the drawn pointer, so a click can be seen landing. */
+export function flashCursor() {
+	const c = ensureEl();
+	c.classList.remove('press');
+	void c.offsetWidth; // restart the animation
+	c.classList.add('press');
+}
+
+/** Scroll whatever scrollable area is under the cursor (mouse mode, right stick). */
+export function scrollAtCursor(dy: number) {
+	for (let n = under() as HTMLElement | null; n; n = n.parentElement) {
+		const cs = getComputedStyle(n);
+		if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 2) {
+			n.scrollBy({ top: dy });
+			return;
+		}
+	}
+}
+
 /** Click at the cursor. `shift` makes it a Shift-click (pick up in the world). */
 export function clickAtCursor(shift = false) {
 	const t = under();
