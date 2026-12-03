@@ -332,16 +332,54 @@ export function ActivityLog() {
 		if (el && !hovering.current) el.scrollTop = el.scrollHeight;
 	}, [log, open]);
 
+	// Never let the feed grow up into the column above it (meadow card + goal
+	// board). On a short window, or with the goal board open, the room between
+	// the two can be less than the feed's usual height, and the bubbles ended up
+	// underneath the goals. So the feed's height is whatever room is left, and
+	// with no useful room it steps aside until there is.
+	const rootRef = useRef<HTMLDivElement | null>(null);
+	const [room, setRoom] = useState<number | null>(null);
+	useEffect(() => {
+		let raf = 0;
+		const fit = () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				const root = rootRef.current;
+				const col = document.querySelector('.hud-left-col');
+				if (!root || !col) return setRoom(null);
+				const toggleH = (root.querySelector('.log-toggle') as HTMLElement | null)?.offsetHeight ?? 0;
+				const free = root.getBoundingClientRect().bottom - toggleH - 3 - col.getBoundingClientRect().bottom - 10;
+				setRoom(Math.floor(free));
+			});
+		};
+		fit();
+		const col = document.querySelector('.hud-left-col');
+		const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+		if (col && ro) ro.observe(col);
+		window.addEventListener('resize', fit);
+		const poll = window.setInterval(fit, 1500); // the column can mount after the feed
+		return () => {
+			cancelAnimationFrame(raf);
+			ro?.disconnect();
+			window.removeEventListener('resize', fit);
+			window.clearInterval(poll);
+		};
+	}, []);
+	const FEED_MAX = 168; // .activity-scroll's own cap
+	const MIN_USEFUL = 28; // about one bubble
+	const fits = room == null || room >= MIN_USEFUL;
+
 	// Collapse the side feed entirely while the full Feed menu (F) is open — it
 	// reappears (at its prior open/closed state) the moment the menu is closed.
 	if (panel === 'feed') return null;
 
 	return (
-		<div className="activity-log" aria-live="polite">
-			{open && (
+		<div className="activity-log" aria-live="polite" ref={rootRef}>
+			{open && fits && (
 				<div
 					className="activity-scroll"
 					ref={scrollRef}
+					style={room == null ? undefined : { maxHeight: Math.min(FEED_MAX, room) }}
 					onMouseEnter={() => {
 						hovering.current = true;
 					}}
