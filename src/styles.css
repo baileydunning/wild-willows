@@ -8971,9 +8971,26 @@ kbd.pad-cap.pad-cap-dpad {
 	font-weight: 800;
 }
 
-/* The View button's glyph beside the HUD menu bar, in controller mode. */
-.hud-top-right .hud-menu-pad-cap {
-	align-self: center;
+/* The View button's glyph beside the HUD menu bar, in controller mode: a
+   bigger cap with a soft green ring, then a divider so it reads as "press this
+   to get into these". */
+.hud-menu-pad-hint {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
 	flex: none;
+	padding-right: 10px;
 	margin-right: 2px;
+	border-right: 1.5px solid var(--line);
+}
+.hud-menu-pad-hint kbd.pad-cap.pad-cap-system {
+	min-width: calc(40px * var(--ui-scale));
+	height: calc(32px * var(--ui-scale));
+	padding: 0 calc(9px * var(--ui-scale));
+	font-size: calc(17px * var(--ui-scale));
+	box-shadow:
+		0 0 0 2px var(--green-2),
+		inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+		0 1px 3px rgba(0, 0, 0, 0.3);
 }

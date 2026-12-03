@@ -418,7 +418,11 @@ export function HUD() {
 				{/* On a controller the View button jumps up to this menu bar (and
 				    unfolds it if it's tucked away), so its glyph sits beside it the
 				    way a key letter sits on each button for the keyboard. */}
-				{onPad && <PadCap btn="VIEW" className="hud-menu-pad-cap" />}
+				{onPad && (
+					<span className="hud-menu-pad-hint">
+						<PadCap btn="VIEW" className="hud-menu-pad-cap" />
+					</span>
+				)}
 				{/* Collapse toggle so the whole menu can tuck out of the way. */}
 				<button
 					className="icon-btn nav-toggle"
