@@ -8970,3 +8970,10 @@ kbd.pad-cap.pad-cap-dpad {
 	color: #f4f1e8;
 	font-weight: 800;
 }
+
+/* The View button's glyph beside the HUD menu bar, in controller mode. */
+.hud-top-right .hud-menu-pad-cap {
+	align-self: center;
+	flex: none;
+	margin-right: 2px;
+}

@@ -106,7 +106,8 @@
 		"moved": "Lo moviste a un nuevo lugar.",
 		"rotated": "Lo giraste un cuarto de vuelta.",
 		"rested": "Dormiste hasta el amanecer — comienza un nuevo día y todos los puntos de recolección se han renovado.",
-		"plantedHeadStart": "Plantaste {name} — la mano verde de tu casita le dio un {pct}% de ventaja."
+		"plantedHeadStart": "Plantaste {name} — la mano verde de tu casita le dio un {pct}% de ventaja.",
+		"dugNoRoom": "Desenterraste {name}, pero tu cesta está llena. Guarda algo en un cofre para hacer sitio."
 	},
 	"welcomeBack": {
 		"matured": {

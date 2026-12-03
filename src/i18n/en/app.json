@@ -106,7 +106,8 @@
 		"moved": "Moved it to a new spot.",
 		"rotated": "Turned it a quarter-turn.",
 		"rested": "You slept through to dawn — a new day begins, and every gathering spot has refreshed.",
-		"plantedHeadStart": "Planted {name} — your cottage's green thumb gave it a {pct}% head start."
+		"plantedHeadStart": "Planted {name} — your cottage's green thumb gave it a {pct}% head start.",
+		"dugNoRoom": "You turned up some {name}, but your basket is full. Store some things in a chest to make room."
 	},
 	"welcomeBack": {
 		"matured": {

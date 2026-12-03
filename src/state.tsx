@@ -1375,6 +1375,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 							const name = resDef ? content('resource', resDef.id, 'name', resDef.name) : r.dug.resourceId;
 							pushLog('shovel', t('app.log.dugTurnedUp', { qty: r.dug.amount, name }));
 							toast(t('app.toast.dugUp', { qty: r.dug.amount, name }), 'info');
+						} else if (r?.dugNoRoom) {
+							const resDef = data?.resources.find((x: any) => x.id === r.dugNoRoom);
+							const name = resDef ? content('resource', resDef.id, 'name', resDef.name) : r.dugNoRoom;
+							pushLog('shovel', t('app.log.dugNoRoom', { name }));
+							toast(t('app.log.dugNoRoom', { name }), 'info');
 						} else {
 							pushLog('shovel', t('app.log.preparedBed'));
 						}
