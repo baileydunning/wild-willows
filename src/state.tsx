@@ -41,9 +41,11 @@ import {
 } from './actionPatch';
 import { coalesceAfter, cancelCoalesced } from './perf';
 import { narrativeBeats, nextFeedFact, healthMilestoneLine, HEALTH_THRESHOLDS } from './ui/narrative';
-import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar } from './weather';
+import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar, resyncLiveClock } from './weather';
 import type { Appearance, GameData, GameState, PanelId } from './types';
 import { notePanelOpen, resetPanelOpens, settlePanelOpens, snapshotPanelOpens } from './menuMetrics';
+import { getInputMode, subscribePadActivity } from './gamepad/pad';
+import { padVars } from './gamepad/glyphs';
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -461,8 +463,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		};
 		const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
 		for (const e of events) window.addEventListener(e, seen, { passive: true });
+		// A controller counts too. Without it, half an hour of playing on a Steam
+		// Deck read as idle: play time stopped being credited, the world's clock
+		// stalled on the server, and the sky and the HUD's dial drifted apart.
+		const unsubPad = subscribePadActivity(seen);
 		return () => {
 			for (const e of events) window.removeEventListener(e, seen);
+			unsubPad();
 		};
 	}, []);
 
@@ -1368,6 +1375,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 							const name = resDef ? content('resource', resDef.id, 'name', resDef.name) : r.dug.resourceId;
 							pushLog('shovel', t('app.log.dugTurnedUp', { qty: r.dug.amount, name }));
 							toast(t('app.toast.dugUp', { qty: r.dug.amount, name }), 'info');
+						} else if (r?.dugNoRoom) {
+							const resDef = data?.resources.find((x: any) => x.id === r.dugNoRoom);
+							const name = resDef ? content('resource', resDef.id, 'name', resDef.name) : r.dugNoRoom;
+							pushLog('shovel', t('app.log.dugNoRoom', { name }));
+							toast(t('app.log.dugNoRoom', { name }), 'info');
 						} else {
 							pushLog('shovel', t('app.log.preparedBed'));
 						}
@@ -1378,7 +1390,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 							bridge.emit('audio-sfx', { id: 'water' });
 						} else {
 							pushLog('drop', t('app.log.watered'));
-							toast(t('app.toast.bedReady'));
+							toast(getInputMode() === 'pad' ? t('app.toast.bedReadyPad', padVars(t)) : t('app.toast.bedReady'));
 							bridge.emit('audio-sfx', { id: 'waterground' });
 						}
 					} else pushLog('shovel', t('app.log.clearedBed'));
@@ -1664,7 +1676,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	const rest = useCallback(
 		() =>
 			act(
-				() => api.rest(),
+				// Sleeping skips the clock to dawn: drop the lighting's clock back onto
+				// the server's, so the sky wakes up when the caretaker does.
+				() =>
+					api.rest().then((r: any) => {
+						resyncLiveClock();
+						return r;
+					}),
 				() => {
 					toast(t('app.toast.rested'), 'unlock');
 					pushLog('drop', t('app.log.rested'), true);

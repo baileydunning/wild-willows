@@ -7,22 +7,37 @@ import { useDraggable } from './useDraggable';
 import { Icon } from './icons';
 import { isTouchDevice } from './MobileControls';
 import { DEMO } from '../demo';
+import { hasKey } from '../i18n';
+import { padVars, usePadState } from '../gamepad/glyphs';
+import { PadCap } from './PadCap';
+import { TutorialArrow, type ArrowTarget } from './TutorialArrow';
+import { getBindings, keyLabel } from '../keybindings';
+import { usePrefs } from '../prefs';
 
 interface StepDef {
 	icon: string;
-	/** Catalog key prefix — `.title`, `.text` and (optionally) `.touch` hang off it. */
+	/** Catalog key prefix — `.title`, `.text` and (optionally) `.touch` hang off it.
+	 *  `.pad` is the controller wording, `.done` the line shown when the step is
+	 *  finished, and `.inPanel` (`.inPanelPad`, `.inPanelTouch`) the short version
+	 *  shown over the menu named by `inPanel` while it is open. */
 	key: string;
 	/** Whether the step has a touch-specific variant (`<key>.touch`). */
 	hasTouch?: boolean;
 	/** Which named chapter (1-based) this step belongs to. The card shows
-	 *  "Chapter N of 4" + dots for the current chapter only, so a new caretaker
-	 *  never faces an intimidating "step 1 of 18". */
+	 *  the chapter's name and its own dots, so a new caretaker never faces an
+	 *  intimidating "step 1 of 18". */
 	chapter: number;
+	/** The menu this step is carried out in. While it is open the card steps
+	 *  aside for a one-line version above the menu, and a step can move on to the
+	 *  next one without the menu being closed first if that one lives there too. */
+	inPanel?: string;
 	done: (args: { state: any; flags: Flags }) => boolean;
+	/** What the guide arrow points at, best first (see TutorialArrow.tsx). */
+	arrow?: (args: { state: any; panel: string | null }) => ArrowTarget[];
 }
 
-// The four named phases of the new-caretaker arc. Intro steps fold into
-// chapter 1. Labels live in panels.tutorial.chapters.*.
+// Four named chapters. Labels live in panels.tutorial.chapters.* (the keys are
+// older than the current names).
 const CHAPTERS = [
 	'panels.tutorial.chapters.moveGather',
 	'panels.tutorial.chapters.healLand',
@@ -57,23 +72,39 @@ const grassPlaced = (state: any) =>
 	state?.player?.standing
 		? (state.player.standing.placed?.['grass-patch'] || 0) > 0
 		: state?.placements?.some((p: any) => p.objectId === 'grass-patch');
-const hasWateredBed = (state: any) => state?.terrain?.some((t: any) => t.type === 'watered' || t.type === 'water');
+const hasTerrain = (state: any, type: string) => state?.terrain?.some((t: any) => t.type === type);
+const hasWateredBed = (state: any) => hasTerrain(state, 'watered') || hasTerrain(state, 'water');
 const hasPlanted = (state: any) =>
 	state?.player?.standing
 		? Object.keys(state.player.standing.planted || {}).length > 0
 		: state?.placements?.some((p: any) => typeof p.plantedAt === 'number');
 const openWaterTiles = (state: any) => state?.terrain?.filter((t: any) => t.type === 'water').length || 0;
-const upgradedAnyTool = (state: any) =>
-	Object.values(state?.player?.tools || {}).some((tier: any) => (tier as number) > 1);
+// What a Grass Patch is made of, and which of it the caretaker still has to find.
+const GRASS_MATS = ['seeds', 'fiber'];
+const missingGrassMats = (state: any) => GRASS_MATS.filter((id) => !((state?.player?.inventory?.[id] || 0) > 0));
 
-// The tutorial is ordered as a natural new-caretaker arc: learn to move and
-// gather, manage storage, work the land (terraform + plant), read the info
-// panels, then put it all together — building toward the emotional payoff of
-// welcoming your very first animal, the grasshopper, as the finale.
-// Step copy lives in the panels.tutorial.* catalog keys.
-// contextual tips in CoachTips.tsx, which pop up the first time you actually do
-// each thing. Keeps the opening from being a wall of text. Copy is reused from
-// the panels.tutorial.* catalog; the unused keys there now feed CoachTips + Help.
+// The fewest seeds any meadow planting takes (data/habitat-objects.json).
+const PLANT_SEEDS = 2;
+const seedCount = (state: any) =>
+	(state?.player?.inventory?.seeds || 0) +
+	(state?.chests || []).reduce((n: number, c: any) => n + (c.contents?.seeds || 0), 0);
+
+// The guide arrow's usual targets.
+const NAV = (id: string): ArrowTarget => ({ dom: `[data-tut="nav-${id}"]` });
+// A tool on the belt, only while it is not the one in hand.
+const TOOL = (id: string): ArrowTarget => ({ dom: `.tool-slot[data-tut="tool-${id}"]:not(.on)` });
+
+// The tutorial teaches the loop the whole game runs on, one piece at a time:
+// look around and gather → see why the meadow is struggling → craft habitat and
+// place it → an animal comes back because it now has what it needs → the
+// journal says what everyone else is waiting for → shape soil and water for
+// more → then hand over, with the goal board and the way onward.
+//
+// Every step that can be finished by doing something is; the few that only
+// explain wait for Next. Each says WHY as well as how, in one or two short
+// sentences, worded for the input in hand (keys and clicks, a controller, or a
+// touchscreen). Step copy lives in the panels.tutorial.* catalog keys; the
+// menus explain themselves the first time they open (CoachTips.tsx).
 const BASE_STEPS: StepDef[] = [
 	{
 		icon: 'walk',
@@ -83,89 +114,111 @@ const BASE_STEPS: StepDef[] = [
 		done: ({ flags }) => flags.moved,
 	},
 	{
-		icon: 'help',
-		key: 'panels.tutorial.navigate',
-		hasTouch: true,
-		chapter: 1,
-		done: () => false,
-	},
-	{
-		icon: 'tools',
-		key: 'panels.tutorial.toolbelt',
-		hasTouch: true,
-		chapter: 1,
-		done: ({ flags }) => flags.openedTools,
-	},
-	{
-		icon: 'sparkle',
-		key: 'panels.tutorial.menus',
-		hasTouch: true,
-		chapter: 1,
-		done: () => false,
-	},
-	{
-		icon: 'sparkle',
-		key: 'panels.tutorial.coreLoop',
-		hasTouch: true,
-		chapter: 1,
-		done: () => false,
-	},
-	{
 		icon: 'basket',
 		key: 'panels.tutorial.gather',
 		hasTouch: true,
 		chapter: 1,
-		done: ({ flags }) => flags.gathered,
+		// Enough for the Grass Patch that comes next, not just one pickup: the very
+		// next thing asked of the player is to craft one.
+		done: ({ state }) => missingGrassMats(state).length === 0 || hasGrassPatch(state) || !!grassPlaced(state),
+		arrow: ({ state }) => {
+			const missing = missingGrassMats(state);
+			return [{ world: `gather:${(missing.length ? missing : GRASS_MATS).join(',')}` }];
+		},
+	},
+	{
+		icon: 'leaf',
+		key: 'panels.tutorial.navigate',
+		hasTouch: true,
+		chapter: 1,
+		done: () => false,
+		arrow: () => [{ dom: '[data-tut="meadow-card"]' }],
 	},
 	{
 		icon: 'hammer',
 		key: 'panels.tutorial.crafting',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 2,
+		inPanel: 'crafting',
 		done: ({ flags }) => flags.openedCrafting,
+		arrow: () => [NAV('crafting')],
 	},
 	{
 		icon: 'sparkle',
 		key: 'panels.tutorial.craftGrass',
-		chapter: 1,
+		hasTouch: true,
+		chapter: 2,
+		inPanel: 'crafting',
 		done: ({ state }) => hasGrassPatch(state),
+		arrow: () => [{ dom: '[data-tut="recipe-grass-patch"] [data-tut="craft"]' }, NAV('crafting')],
 	},
 	{
 		icon: 'pin',
 		key: 'panels.tutorial.placeGrass',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 2,
+		inPanel: 'crafting',
 		done: ({ state }) => grassPlaced(state),
+		// Once it is in hand the card says where to put it; any open ground will do.
+		arrow: () => (bridge.shared.placing ? [] : [{ dom: '[data-tut="place-grass-patch"]' }, NAV('crafting')]),
 	},
 	{
 		icon: 'paw',
 		key: 'panels.tutorial.grasshopper',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 2,
 		done: ({ state }) => state?.discoveries?.some((d: any) => (d.timesObserved || 0) > 0),
+		arrow: () => [{ world: 'animal:grasshopper' }],
 	},
-	// After the first animal, keep the loop going: terraform, plant, shape water,
-	// then bring more of the meadow home.
+	{
+		icon: 'journal',
+		key: 'panels.tutorial.journal',
+		hasTouch: true,
+		chapter: 3,
+		inPanel: 'journal',
+		done: ({ flags }) => flags.openedJournal,
+		arrow: () => [NAV('journal')],
+	},
 	{
 		icon: 'spade',
 		key: 'panels.tutorial.land',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 3,
 		done: ({ state }) => hasWateredBed(state),
+		// Shovel first; once a tile is dug, the can and then that tile.
+		arrow: ({ state }) =>
+			hasTerrain(state, 'tilled') ? [TOOL('watering-can'), { world: 'terrain:tilled' }] : [TOOL('shovel')],
 	},
 	{
 		icon: 'leaf',
 		key: 'panels.tutorial.plant',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 3,
 		done: ({ state }) => hasPlanted(state),
+		// Every meadow planting costs at least two seeds, and the Grass Patch just
+		// spent what the player gathered, so this sends them back for more first.
+		arrow: ({ state }) => [
+			TOOL('basket'),
+			{ world: seedCount(state) < PLANT_SEEDS ? 'gather:seeds' : 'terrain:watered' },
+		],
 	},
 	{
 		icon: 'drop',
 		key: 'panels.tutorial.water',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 3,
 		done: ({ state }) => openWaterTiles(state) >= 3,
+		// Each watering spends water from the basket, and three flooded tiles take
+		// more than a new caretaker starts with: when it runs out, the nearest puddle.
+		arrow: ({ state }) =>
+			(state?.player?.inventory?.water || 0) > 0 ? [TOOL('watering-can')] : [{ world: 'gather:water' }],
+	},
+	{
+		icon: 'home',
+		key: 'panels.tutorial.proximity',
+		hasTouch: true,
+		chapter: 4,
+		done: () => false,
 	},
 	// The hand-off: reveal the goal board (see TUTORIAL_GOALS_STEP below) and say
 	// what's on it. Second-to-last on purpose — the tutorial's closing word should
@@ -174,14 +227,16 @@ const BASE_STEPS: StepDef[] = [
 		icon: 'target',
 		key: 'panels.tutorial.goals',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 4,
 		done: () => false,
+		// Beside it rather than above, where the meadow card sits.
+		arrow: () => [{ dom: '.tasks-board', side: 'right' }],
 	},
 	{
 		icon: 'paw',
 		key: 'panels.tutorial.moreAnimals',
 		hasTouch: true,
-		chapter: 1,
+		chapter: 4,
 		done: () => false,
 	},
 ];
@@ -201,8 +256,8 @@ const DONE_STEP = 99;
  * Derived by key rather than written as numbers, so inserting a step can't
  * quietly point these at the wrong card.
  */
-export const TUTORIAL_MENUS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.menus');
-export const TUTORIAL_TOOLBELT_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.toolbelt');
+export const TUTORIAL_MENUS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.crafting');
+export const TUTORIAL_TOOLBELT_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.land');
 export const TUTORIAL_GOALS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.goals');
 
 /**
@@ -269,10 +324,11 @@ export function savedTutorialPos(): number {
 // How long the "nice job!" check animation plays before we move on.
 const CELEBRATE_MS = 850;
 
-// The opening card stays up a good long while (30s) so new caretakers can read
-// the intro before being whisked into the loop — even if they move right away.
-// It never auto-advances before this, though the player can always click Next.
-const FIRST_STEP_HOLD = 30000;
+// The opening card stays up long enough to read the intro before the player is
+// moved on, even if they start walking right away. (It used to be 30s, which
+// read as the game not noticing they had done what it asked.) Next is always
+// there to go sooner.
+const FIRST_STEP_HOLD = 8000;
 
 // Minimum time a step's card stays up before it's allowed to auto-advance, so
 // the player always gets a chance to read it (and isn't yanked forward the
@@ -284,6 +340,44 @@ const readMs = (text: string, step: number) => {
 	const words = text.trim().split(/\s+/).length;
 	return Math.min(4200, Math.max(1600, words * 150));
 };
+
+/**
+ * The keys to name in keyboard wording, from the player's CURRENT bindings
+ * (Settings can change every one of them), so a card never says "press E" to
+ * someone who moved interact to F.
+ */
+function keyVars(t: (key: string, vars?: Record<string, string>) => string): Record<string, string> {
+	const b = getBindings();
+	const first = (id: string) => keyLabel((b[id] || [])[0] || '');
+	// Every key bound to it ("E or Space"), for the one action with two by default.
+	const all = (id: string) =>
+		(b[id] || [])
+			.map(keyLabel)
+			.filter(Boolean)
+			.map((k) => (/^[A-Z]{2,}$/.test(k) ? k[0] + k.slice(1).toLowerCase() : k)) // SPACE → Space
+			.reduce((acc, k) => (acc ? t('panels.tutorial.keyOr', { a: acc, b: k }) : k), '');
+	const move = ['moveUp', 'moveLeft', 'moveDown', 'moveRight'].map(first);
+	return {
+		move: move.every((k) => k.length === 1) ? move.join('') : move.join(' '),
+		interact: all('interact'),
+		crafting: first('crafting'),
+		journal: first('journal'),
+		map: first('preserve'),
+		claim: first('claim'),
+		tool1: first('tool1'),
+		tool2: first('tool2'),
+		tool3: first('tool3'),
+	};
+}
+
+/** Is the tutorial in the middle of a step carried out in this menu? The menu's
+ *  own first-time tip (CoachTips) holds off then, so the two don't talk over
+ *  each other. */
+export function tutorialOwnsPanel(state: any, panel: string | null): boolean {
+	if (!panel || !state?.player) return false;
+	const step = state.player.tutorialStep ?? DONE_STEP;
+	return BASE_STEPS[step]?.inPanel === panel;
+}
 
 export function Tutorial() {
 	const { state, setTutorialStep, panel, helpOpen } = useGame();
@@ -304,6 +398,22 @@ export function Tutorial() {
 	const stepShownAt = useRef<number>(Date.now());
 	const [celebrating, setCelebrating] = useState(false);
 	const touch = isTouchDevice();
+	const onPad = usePadState().mode === 'pad';
+	usePrefs(); // re-render with new key names when bindings change
+	// Copy for the input in hand: controller wording (with that pad's button caps)
+	// when one is being used, touch wording on a touchscreen, keys otherwise. It
+	// follows the input live, so picking up a controller mid-step rewords the card
+	// without touching progress.
+	const variant = (base: string, padSuffix: string, touchSuffix: string, keySuffix: string): string | null => {
+		if (onPad && hasKey(`${base}${padSuffix}`)) return t(`${base}${padSuffix}`, padVars(t));
+		if (touch && hasKey(`${base}${touchSuffix}`)) return t(`${base}${touchSuffix}`);
+		return hasKey(`${base}${keySuffix}`) ? t(`${base}${keySuffix}`, keyVars(t)) : null;
+	};
+	const stepText = (def: StepDef): string => variant(def.key, '.pad', '.touch', '.text') || '';
+	// The one-liner shown over the step's own menu, falling back to the card text.
+	const panelText = (def: StepDef): string =>
+		variant(def.key, '.inPanelPad', '.inPanelTouch', '.inPanel') || stepText(def);
+	const doneText = (def: StepDef): string | null => (hasKey(`${def.key}.done`) ? t(`${def.key}.done`) : null);
 	// The card can be dragged anywhere by its header; the spot is remembered.
 	const { ref: dragRef, handleProps, style: dragStyle } = useDraggable('wild-willows:tutorial-cardpos');
 	// Collapse to just the header bar to get it out of the way; state is remembered.
@@ -388,7 +498,8 @@ export function Tutorial() {
 		};
 		window.addEventListener('keydown', onKey);
 		const joyPoll = window.setInterval(() => {
-			if (Math.abs(bridge.shared.joy.x) > 0.3 || Math.abs(bridge.shared.joy.y) > 0.3) {
+			const { joy, pad } = bridge.shared;
+			if (Math.abs(joy.x) > 0.3 || Math.abs(joy.y) > 0.3 || Math.abs(pad.x) > 0.3 || Math.abs(pad.y) > 0.3) {
 				setFlags((f) => (f.moved ? f : { ...f, moved: true }));
 			}
 		}, 400);
@@ -426,7 +537,12 @@ export function Tutorial() {
 		// closes the menu to find the tutorial has moved on without them. Any pending
 		// advance is dropped and the clock restarted, so whatever comes next gets its
 		// full reading time on a clear screen.
-		if (panel || helpOpen) {
+		// The exception is a step carried out IN a menu whose next step is in the
+		// same menu (open crafting → craft → place): those go on while it is open,
+		// with the one-line hint over the menu following along.
+		const def0 = STEPS[step];
+		const staysInPanel = !!panel && def0.inPanel === panel && STEPS[step + 1]?.inPanel === panel;
+		if (helpOpen || (panel && !staysInPanel)) {
 			if (advanceTimer.current) {
 				window.clearTimeout(advanceTimer.current);
 				advanceTimer.current = null;
@@ -451,7 +567,7 @@ export function Tutorial() {
 			// Hold the card up until the player has had time to read it. If the
 			// goal was met before that, wait out the remainder first; otherwise
 			// celebrate and move on right away.
-			const text = touch && def.hasTouch ? t(`${def.key}.touch`) : t(`${def.key}.text`);
+			const text = stepText(def);
 			const remaining = readMs(text, step) - (Date.now() - stepShownAt.current);
 			if (remaining <= 0) {
 				celebrateThenAdvance();
@@ -474,107 +590,143 @@ export function Tutorial() {
 		.filter((x) => x.s.chapter === curChapter)
 		.map((x) => x.i);
 
+	// A menu is open. If this step is carried out in it, a one-line version of
+	// the card sits above the menu, where the player is looking; any other menu
+	// (or Help) has the screen to itself and the card waits until it closes.
+	const inOwnPanel = !!panel && def.inPanel === panel && !helpOpen;
+	const covered = (!!panel && !inOwnPanel) || helpOpen;
+	// The arrow is for the live step only: not while reviewing an earlier card or
+	// a finished tutorial, not once the step is done, and not behind a menu.
+	const arrowTargets =
+		!covered && !celebrating && !replaying && step === frontier && def.arrow ? def.arrow({ state, panel }) : null;
+	const done = celebrating ? doneText(def) : null;
+
+	if (covered) return null;
+	if (inOwnPanel) {
+		return (
+			<>
+				<div className={`tutorial-banner ${celebrating ? 'celebrate' : ''}`} role="status">
+					<div className="tutorial-banner-icon">
+						<Icon name={celebrating ? 'check' : def.icon} size={18} />
+					</div>
+					<div className="tutorial-banner-text">
+						<b>{celebrating ? t('panels.tutorial.niceWork') : t(`${def.key}.title`)}</b>{' '}
+						{celebrating ? done || '' : panelText(def)}
+					</div>
+				</div>
+				<TutorialArrow targets={arrowTargets} overUi />
+			</>
+		);
+	}
+
 	return (
-		<div
-			ref={dragRef}
-			className={`tutorial-card ${celebrating ? 'celebrate' : ''} ${minimized ? 'minimized' : ''}`}
-			style={dragStyle}
-		>
-			<div className="tutorial-head tutorial-head-drag" {...handleProps}>
-				<span className="tutorial-eyebrow">
-					<Icon name="sparkle" size={13} /> {t(CHAPTERS[curChapter - 1])}
-				</span>
-				<span className="tutorial-count">
-					{t('panels.tutorial.stepCount', { step: step + 1, total: STEPS.length })}
-				</span>
-				<button
-					className="tutorial-close"
-					title={minimized ? t('panels.tutorial.expand') : t('panels.tutorial.minimize')}
-					aria-label={minimized ? t('panels.tutorial.expand') : t('panels.tutorial.minimize')}
-					aria-expanded={!minimized}
-					onClick={toggleMinimized}
-				>
-					<Icon name="forward" size={14} className={minimized ? 'chev-up' : 'chev-down'} />
-				</button>
-				<button
-					className="tutorial-close"
-					title={replaying ? t('panels.tutorial.closeTutorial') : t('panels.tutorial.skipTutorial')}
-					aria-label={replaying ? t('panels.tutorial.closeTutorial') : t('panels.tutorial.skipTutorial')}
-					onClick={() => {
-						saveTutorialPos(step);
-						goTo(DONE_STEP);
-					}}
-				>
-					<Icon name="close" size={14} />
-				</button>
-			</div>
-			{!minimized && (
-				<>
-					<div className="tutorial-main">
-						<div className="tutorial-icon">
-							<Icon name={celebrating ? 'check' : def.icon} size={22} />
-						</div>
-						<div className="grow">
-							<div className="tutorial-title">
-								{celebrating ? t('panels.tutorial.niceWork') : t(`${def.key}.title`)}
+		<>
+			<TutorialArrow targets={arrowTargets} />
+			<div
+				ref={dragRef}
+				className={`tutorial-card ${celebrating ? 'celebrate' : ''} ${minimized ? 'minimized' : ''}`}
+				style={dragStyle}
+			>
+				<div className="tutorial-head tutorial-head-drag" {...handleProps}>
+					<span className="tutorial-eyebrow">
+						<Icon name="sparkle" size={13} /> {t(CHAPTERS[curChapter - 1])}
+					</span>
+					<span className="tutorial-count">
+						{t('panels.tutorial.stepCount', { step: step + 1, total: STEPS.length })}
+					</span>
+					<button
+						className="tutorial-close"
+						title={minimized ? t('panels.tutorial.expand') : t('panels.tutorial.minimize')}
+						aria-label={minimized ? t('panels.tutorial.expand') : t('panels.tutorial.minimize')}
+						aria-expanded={!minimized}
+						onClick={toggleMinimized}
+					>
+						<Icon name="forward" size={14} className={minimized ? 'chev-up' : 'chev-down'} />
+					</button>
+					<button
+						className="tutorial-close"
+						title={replaying ? t('panels.tutorial.closeTutorial') : t('panels.tutorial.skipTutorial')}
+						aria-label={replaying ? t('panels.tutorial.closeTutorial') : t('panels.tutorial.skipTutorial')}
+						onClick={() => {
+							saveTutorialPos(step);
+							goTo(DONE_STEP);
+						}}
+					>
+						<Icon name="close" size={14} />
+					</button>
+				</div>
+				{!minimized && (
+					<>
+						<div className="tutorial-main">
+							<div className="tutorial-icon">
+								<Icon name={celebrating ? 'check' : def.icon} size={22} />
 							</div>
-							<div className="tutorial-text">
-								{touch && def.hasTouch ? t(`${def.key}.touch`) : t(`${def.key}.text`)}
-							</div>
-							{DEMO && def.key === 'panels.tutorial.welcome' && !celebrating && (
-								<div className="tutorial-demo-note">
-									<Icon name="sparkle" size={13} /> {t('panels.tutorial.demoNote')}
+							<div className="grow">
+								<div className="tutorial-title">
+									{celebrating ? t('panels.tutorial.niceWork') : t(`${def.key}.title`)}
 								</div>
-							)}
+								<div className="tutorial-text">{celebrating && done ? done : stepText(def)}</div>
+								{DEMO && def.key === 'panels.tutorial.welcome' && !celebrating && (
+									<div className="tutorial-demo-note">
+										<Icon name="sparkle" size={13} /> {t('panels.tutorial.demoNote')}
+									</div>
+								)}
+							</div>
 						</div>
-					</div>
-					<div className="tutorial-footer">
-						<div className="tutorial-dots">
-							{chapterStepIdxs.map((i) => (
+						<div className="tutorial-footer">
+							<div className="tutorial-dots">
+								{chapterStepIdxs.map((i) => (
+									<button
+										key={i}
+										type="button"
+										className={`dot ${i < step ? 'done' : i === step ? 'now' : ''}`}
+										onClick={() => goTo(i)}
+										aria-label={t('panels.tutorial.goToStep', { step: i + 1 })}
+										aria-current={i === step ? 'step' : undefined}
+									/>
+								))}
+							</div>
+							<div className="tutorial-nav">
 								<button
-									key={i}
-									type="button"
-									className={`dot ${i < step ? 'done' : i === step ? 'now' : ''}`}
-									onClick={() => goTo(i)}
-									aria-label={t('panels.tutorial.goToStep', { step: i + 1 })}
-									aria-current={i === step ? 'step' : undefined}
-								/>
-							))}
-						</div>
-						<div className="tutorial-nav">
-							<button
-								className="tutorial-skip"
-								onClick={() => goTo(step - 1)}
-								disabled={step === 0}
-								title={t('panels.tutorial.prevStep')}
-								aria-label={t('panels.tutorial.prevStep')}
-							>
-								<Icon name="back" size={14} /> {t('panels.tutorial.back')}
-							</button>
-							{isLast ? (
-								<button
-									className="tutorial-btn"
-									onClick={() => {
-										clearTutorialPos();
-										goTo(DONE_STEP);
-									}}
+									className="tutorial-skip"
+									data-pad-prev=""
+									onClick={() => goTo(step - 1)}
+									disabled={step === 0}
+									title={t('panels.tutorial.prevStep')}
+									aria-label={t('panels.tutorial.prevStep')}
 								>
-									<Icon name="check" size={15} /> {t('panels.tutorial.finish')}
+									{onPad && <PadCap btn="UP" className="tutorial-pad-cap" />}
+									<Icon name="back" size={14} /> {t('panels.tutorial.back')}
 								</button>
-							) : (
-								<button
-									className="tutorial-btn"
-									onClick={() => goTo(step + 1)}
-									title={t('panels.tutorial.nextStep')}
-									aria-label={t('panels.tutorial.nextStep')}
-								>
-									{t('panels.tutorial.next')} <Icon name="forward" size={15} />
-								</button>
-							)}
+								{isLast ? (
+									<button
+										className="tutorial-btn"
+										data-pad-next=""
+										onClick={() => {
+											clearTutorialPos();
+											goTo(DONE_STEP);
+										}}
+									>
+										<Icon name="check" size={15} /> {t('panels.tutorial.finish')}
+										{onPad && <PadCap btn="DOWN" className="tutorial-pad-cap" />}
+									</button>
+								) : (
+									<button
+										className="tutorial-btn"
+										data-pad-next=""
+										onClick={() => goTo(step + 1)}
+										title={t('panels.tutorial.nextStep')}
+										aria-label={t('panels.tutorial.nextStep')}
+									>
+										{t('panels.tutorial.next')} <Icon name="forward" size={15} />
+										{onPad && <PadCap btn="DOWN" className="tutorial-pad-cap" />}
+									</button>
+								)}
+							</div>
 						</div>
-					</div>
-				</>
-			)}
-		</div>
+					</>
+				)}
+			</div>
+		</>
 	);
 }

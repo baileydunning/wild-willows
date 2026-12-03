@@ -447,9 +447,9 @@
 		"goToStep": "Ir al paso {step}",
 		"chapters": {
 			"moveGather": "Primeros pasos",
-			"healLand": "Sanar la tierra",
-			"buildWelcome": "Construir y dar la bienvenida",
-			"settleIn": "Explorar e instalarse"
+			"healLand": "Crea hábitat",
+			"buildWelcome": "Haz crecer la pradera",
+			"settleIn": "Por tu cuenta"
 		},
 		"minimize": "Minimizar",
 		"expand": "Expandir",
@@ -463,8 +463,10 @@
 		"finish": "Terminar",
 		"welcome": {
 			"title": "Bienvenida, cuidadora",
-			"text": "Bienvenida, cuidadora, me alegra tenerte aquí. Esta pradera quedó desnuda y su fauna se marchó, pero con una mano amable puede volver a la vida. Empecemos con un paseo: muévete con WASD o las flechas.",
-			"touch": "Bienvenida, cuidadora, me alegra tenerte aquí. Esta pradera quedó desnuda y su fauna se marchó, pero con una mano amable puede volver a la vida. Empecemos con un paseo: muévete con el joystick de la esquina."
+			"text": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con {move} o las flechas.",
+			"touch": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con el joystick de la esquina.",
+			"pad": "Esta pradera quedó desnuda y sus animales se marcharon. Estás aquí para ayudarla a sanar. Camina con el {stick}. Pulsa {down} en la cruceta cuando quieras para ver el siguiente consejo.",
+			"done": "Puedes caminar por toda la pradera."
 		},
 		"coreLoop": {
 			"title": "Cómo sanas la tierra",
@@ -474,118 +476,160 @@
 		"basket": {
 			"title": "Revisa tu cesta",
 			"text": "Presiona B (o el botón de la cesta, arriba a la derecha) para ver lo que llevas. Tu cesta tiene un límite — cuando se llene, guardarás lo que sobre en un cofre. La barra de herramientas de abajo (o las teclas 1, 2, 3) cambia entre tu cesta, la pala y la regadera.",
-			"touch": "Toca el botón de la cesta (arriba a la derecha) para ver lo que llevas. Tu cesta tiene un límite — cuando se llene, guardarás lo que sobre en un cofre. La barra de herramientas de abajo cambia entre tu cesta, la pala y la regadera."
+			"touch": "Toca el botón de la cesta (arriba a la derecha) para ver lo que llevas. Tu cesta tiene un límite — cuando se llene, guardarás lo que sobre en un cofre. La barra de herramientas de abajo cambia entre tu cesta, la pala y la regadera.",
+			"pad": "Tu cesta guarda lo que llevas. Cuando se llene, guarda lo que sobre en un cofre."
 		},
 		"gather": {
 			"title": "Reúne materiales",
-			"text": "Con la cesta seleccionada (pulsa 1), acércate a un punto que brilla y pulsa E para recoger. Consigue semillas y fibra vegetal.",
-			"touch": "Con la cesta seleccionada, acércate a un punto que brilla y tócalo para recoger. Consigue semillas y fibra vegetal."
+			"text": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y pulsa {interact}, o haz clic en él cuando estés cerca. Consigue semillas y fibra vegetal.",
+			"touch": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y tócalo. Consigue semillas y fibra vegetal.",
+			"pad": "Todo lo que construyes empieza con materiales. Acércate a un punto que brilla y pulsa {a}. Consigue semillas y fibra vegetal.",
+			"done": "Ya tienes suficiente para tu primera mata de hierba."
 		},
 		"chest": {
 			"title": "Usa el cofre del campamento",
 			"text": "Camina hasta el cofre junto a tu tienda y presiona E o Espacio para abrirlo. Deposita aquí los materiales que te sobren cuando la cesta se llene — todo lo que esté en un cofre sigue contando para fabricar desde cualquier lugar, así que nunca tienes que cargarlo todo.",
-			"touch": "Camina hasta el cofre junto a tu tienda y tócalo para abrirlo. Deposita aquí los materiales que te sobren cuando la cesta se llene — todo lo que esté en un cofre sigue contando para fabricar desde cualquier lugar, así que nunca tienes que cargarlo todo."
+			"touch": "Camina hasta el cofre junto a tu tienda y tócalo para abrirlo. Deposita aquí los materiales que te sobren cuando la cesta se llene — todo lo que esté en un cofre sigue contando para fabricar desde cualquier lugar, así que nunca tienes que cargarlo todo.",
+			"pad": "Pulsa {a} junto al cofre de tu tienda para abrirlo y guardar materiales."
 		},
 		"land": {
-			"title": "Sana el suelo",
-			"text": "Ahora la tierra. Pulsa 2 para la pala y cava una casilla desnuda, luego 3 para la regadera y riégala.",
-			"touch": "Ahora la tierra. Toca la pala y cava una casilla desnuda, luego toca la regadera y riégala."
+			"title": "Prepara un lecho",
+			"text": "Las plantas necesitan tierra suelta y húmeda. Pulsa {tool2} para la pala y haz clic en una casilla desnuda junto a ti para cavarla. Luego pulsa {tool3} para la regadera y haz clic en la misma casilla.",
+			"touch": "Las plantas necesitan tierra suelta y húmeda. Toca la pala y luego una casilla desnuda junto a ti para cavarla. Después toca la regadera y la misma casilla.",
+			"pad": "Las plantas necesitan tierra suelta y húmeda. Pulsa {rb} para la pala y {a} para cavar la casilla marcada delante de ti. Luego {rb} otra vez para la regadera y {a} para regarla. El {rstick} mueve la marca.",
+			"done": "Un lecho regado, listo para plantar."
 		},
 		"plant": {
-			"title": "Planta algo vivo",
-			"text": "Acércate a tu lecho regado y pulsa E para plantar una flor, hierba o árbol. Crecerá hasta ser hábitat real.",
-			"touch": "Acércate a tu lecho regado y tócalo para plantar una flor, hierba o árbol. Crecerá hasta ser hábitat real."
+			"title": "Planta algo",
+			"text": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Pulsa {tool1} para la cesta y reúne algunas semillas más si te faltan. Luego acércate a tu lecho regado y pulsa {interact} para plantar.",
+			"touch": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Toca la cesta y reúne algunas semillas más si te faltan. Luego toca tu lecho regado para plantar.",
+			"pad": "Las plantas vivas se convierten en hábitat con el tiempo, y plantar cuesta semillas. Pulsa {lb} hasta tener la cesta y reúne algunas semillas más si te faltan. Luego acércate al lecho y pulsa {a} para plantar.",
+			"done": "Plantado. Dale tiempo para crecer."
 		},
 		"water": {
-			"title": "Da forma al agua",
-			"text": "Riega un lecho otra vez para inundarlo. Une varias casillas para hacer un estanque, río o lago: muchos animales necesitan agua. Ten en cuenta que algunos estanques para hábitats se fabrican.",
-			"touch": "Riega un lecho otra vez para inundarlo. Une varias casillas para hacer un estanque, río o lago: muchos animales necesitan agua. Ten en cuenta que algunos estanques para hábitats se fabrican."
+			"title": "Haz un estanque",
+			"text": "Muchos animales necesitan agua para beber y criar. Con la regadera ({tool3}), haz clic otra vez en un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
+			"touch": "Muchos animales necesitan agua para beber y criar. Con la regadera, toca otra vez un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
+			"pad": "Muchos animales necesitan agua para beber y criar. Con la regadera, pulsa {a} sobre un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Cambia a la cesta y recoge más en un charco.",
+			"done": "¡Un estanque! La pradera es ahora más acogedora."
 		},
 		"journal": {
-			"title": "Abre tu diario de campo",
-			"text": "Presiona J para abrir tu diario de campo — enumera todos los animales que pueden regresar a cada área y quiénes han vuelto hasta ahora. Cada área tiene su propia guía, que se redacta en el panel de Herramientas: la guía de campo abre la ficha completa de cada animal, y la edición ampliada que viene después detalla exactamente qué está esperando cada uno.",
-			"touch": "Toca el botón del diario para abrir tu diario de campo — enumera todos los animales que pueden regresar a cada área y quiénes han vuelto hasta ahora. Cada área tiene su propia guía, que se redacta en el panel de Herramientas: la guía de campo abre la ficha completa de cada animal, y la edición ampliada que viene después detalla exactamente qué está esperando cada uno."
+			"title": "Lo que necesitan los animales",
+			"text": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Pulsa {journal} o haz clic en el libro del menú.",
+			"touch": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Toca el libro del menú.",
+			"pad": "Tu diario enumera todos los animales que podrían vivir aquí y lo que necesita cada uno para volver. Pulsa {y} para abrirlo.",
+			"inPanel": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
+			"inPanelTouch": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
+			"inPanelPad": "La ficha de cada animal dice lo que necesita para volver. {b} cierra el diario.",
+			"done": "Ya sabes qué construir después."
 		},
 		"tools": {
 			"title": "Herramientas y mejoras",
 			"text": "Presiona T para abrir Herramientas y mejoras. Invierte materiales para mejorar tu cesta, pala y regadera — los niveles más altos recolectan y moldean más. La guía de campo del lugar donde estés aparece en la misma página. Algunas mejoras se abren a medida que un bioma se vuelve más saludable, así que vuelve a revisarlas de vez en cuando.",
-			"touch": "Toca el botón de herramientas para abrir Herramientas y mejoras. Invierte materiales para mejorar tu cesta, pala y regadera — los niveles más altos recolectan y moldean más. La guía de campo del lugar donde estés aparece en la misma página. Algunas mejoras se abren a medida que un bioma se vuelve más saludable, así que vuelve a revisarlas de vez en cuando."
+			"touch": "Toca el botón de herramientas para abrir Herramientas y mejoras. Invierte materiales para mejorar tu cesta, pala y regadera — los niveles más altos recolectan y moldean más. La guía de campo del lugar donde estés aparece en la misma página. Algunas mejoras se abren a medida que un bioma se vuelve más saludable, así que vuelve a revisarlas de vez en cuando.",
+			"pad": "Pulsa {menu} para Herramientas y mejoras. Invierte materiales ahí para mejorar tus herramientas."
 		},
 		"map": {
 			"title": "Abre el mapa de la Reserva",
 			"text": "Presiona M (o el botón del mapa) para abrir la Reserva. Registra la salud y los animales de cada área, muestra exactamente qué falta para desbloquear la siguiente y te permite viajar rápido a cualquier área que ya hayas visitado — toca el ícono de caminar en su fila.",
-			"touch": "Toca el botón del mapa para abrir la Reserva. Registra la salud y los animales de cada área, muestra exactamente qué falta para desbloquear la siguiente y te permite viajar rápido a cualquier área que ya hayas visitado — toca el ícono de caminar en su fila."
+			"touch": "Toca el botón del mapa para abrir la Reserva. Registra la salud y los animales de cada área, muestra exactamente qué falta para desbloquear la siguiente y te permite viajar rápido a cualquier área que ya hayas visitado — toca el ícono de caminar en su fila.",
+			"pad": "Pulsa {up} en la cruceta para abrir el mapa de la reserva y viajar entre áreas."
 		},
 		"weather": {
 			"title": "Clima y estaciones",
 			"text": "Presiona N para abrir la guía de Clima y estaciones. Cada área tiene su propio clima, que cambia por sí solo y avanza lentamente por las estaciones — la guía muestra qué está pasando en toda la reserva y explica, con ecología real, cómo el clima y la estación de hoy moldean el área donde estás. Mira también el cielo: un clima inusual puede dejar materiales raros para recolectar mientras dure.",
-			"touch": "Toca el botón del clima (la nube, arriba a la derecha) para abrir la guía de Clima y estaciones. Cada área tiene su propio clima, que cambia por sí solo y avanza lentamente por las estaciones — la guía muestra qué está pasando en toda la reserva y explica cómo el clima y la estación de hoy moldean el área donde estás. Mira el cielo: un clima inusual puede dejar materiales raros para recolectar mientras dure."
+			"touch": "Toca el botón del clima (la nube, arriba a la derecha) para abrir la guía de Clima y estaciones. Cada área tiene su propio clima, que cambia por sí solo y avanza lentamente por las estaciones — la guía muestra qué está pasando en toda la reserva y explica cómo el clima y la estación de hoy moldean el área donde estás. Mira el cielo: un clima inusual puede dejar materiales raros para recolectar mientras dure.",
+			"pad": "La guía del Clima, uno de tus menús, muestra cómo el clima y las estaciones cambian cada área."
 		},
 		"tips": {
 			"title": "Cosas útiles que saber",
 			"text": "¿Colocaste algo mal? Haz Shift+clic sobre cualquier objeto colocado para recogerlo de nuevo. Esc cierra los menús o cancela la colocación. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
-			"touch": "¿Colocaste algo mal? Mantén presionado un objeto colocado para recogerlo de nuevo. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras."
+			"touch": "¿Colocaste algo mal? Mantén presionado un objeto colocado para recogerlo de nuevo. Las áreas nuevas se abren por las puertas del sendero en el borde del mapa. El botón del engranaje guarda los Ajustes (cambiar tu personaje, bloquear o borrar tu partida), y el botón ? vuelve a abrir esta guía cuando quieras.",
+			"pad": "¿Necesitas señalar algo, como un botón pequeño? Presiona el stick derecho ({rs}) para el modo ratón: cualquier stick mueve un puntero y {a} hace clic. Pulsa {rs} otra vez para caminar."
 		},
 		"crafting": {
 			"title": "Abre la fabricación",
-			"text": "Pulsa C para abrir la fabricación: usa tu cesta desde cualquier lugar. Construyamos el hogar del saltamontes.",
-			"touch": "Toca el botón del martillo para abrir la fabricación: usa tu cesta desde cualquier lugar. Construyamos el hogar del saltamontes."
+			"text": "La fabricación convierte materiales en hábitat para los animales. Pulsa {crafting} o haz clic en el martillo del menú de arriba a la derecha.",
+			"touch": "La fabricación convierte materiales en hábitat para los animales. Toca el martillo del menú de arriba a la derecha.",
+			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla.",
+			"done": "Aquí es donde se crea el hábitat."
 		},
 		"craftGrass": {
 			"title": "Fabrica una mata de hierba",
-			"text": "Busca la Mata de Hierba y pulsa Fabricar. Se ilumina cuando lleves suficientes semillas y fibra."
+			"text": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación ({crafting}), busca la Mata de Hierba y haz clic en Fabricar.",
+			"touch": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación, busca la Mata de Hierba y toca Fabricar.",
+			"pad": "La hierba da comida y refugio a los insectos, así que es lo primero que necesita la pradera. Abre la fabricación ({x}), busca la Mata de Hierba y pulsa {a} sobre Fabricar.",
+			"inPanel": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba y haz clic en Fabricar.",
+			"inPanelTouch": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba y toca Fabricar.",
+			"inPanelPad": "La hierba da comida y refugio a los insectos. Busca la Mata de Hierba con el {stick} y pulsa {a} sobre Fabricar.",
+			"done": "¡Fabricada! Ahora necesita un sitio en la pradera."
 		},
 		"placeGrass": {
 			"title": "Colócala en la tierra",
-			"text": "Pulsa «Listo para colocar», en la parte superior del menú de Fabricación, y haz clic en suelo despejado. Mira subir la salud de la pradera.",
-			"touch": "Toca «Listo para colocar», en la parte superior del menú de Fabricación, y toca suelo despejado. Mira subir la salud de la pradera."
+			"text": "Abre la fabricación ({crafting}) y haz clic en la Mata de Hierba en «Listo para colocar». Luego haz clic en suelo despejado cerca de ti.",
+			"touch": "Abre la fabricación y toca la Mata de Hierba en «Listo para colocar». Luego toca suelo despejado cerca de ti.",
+			"pad": "Abre la fabricación ({x}) y elige la Mata de Hierba en «Listo para colocar». Camina hasta suelo despejado y pulsa {a} para colocarla.",
+			"inPanel": "Haz clic en la Mata de Hierba en «Listo para colocar» y luego en suelo despejado cerca de ti.",
+			"inPanelTouch": "Toca la Mata de Hierba en «Listo para colocar» y luego suelo despejado cerca de ti.",
+			"inPanelPad": "Elige la Mata de Hierba en «Listo para colocar», camina hasta suelo despejado y pulsa {a}.",
+			"done": "La salud de la pradera acaba de subir."
 		},
 		"proximity": {
 			"title": "Crea pequeños vecindarios",
-			"text": "Un secreto: los animales regresan a vecindarios, no a piezas dispersas. Coloca comida, agua y refugio cerca unos de otros — un parche junto a un estanque junto a un arbusto — y volverá mucha más fauna que si todo está separado.",
-			"touch": "Un secreto: los animales regresan a vecindarios, no a piezas dispersas. Coloca comida, agua y refugio cerca unos de otros — un parche junto a un estanque junto a un arbusto — y volverá mucha más fauna que si todo está separado."
+			"text": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas.",
+			"touch": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas."
 		},
 		"grasshopper": {
-			"title": "Da la bienvenida a tu primer vecino",
-			"text": "Un saltamontes vuelve al 8 % de salud con una mata colocada. Haz clic en él para anotarlo en tu diario: ¡ese es todo el ciclo! Además ganas tu primer logro, ★ Primer Amigo.",
-			"touch": "Un saltamontes vuelve al 8 % de salud con una mata colocada. Tócalo para anotarlo en tu diario: ¡ese es todo el ciclo! Además ganas tu primer logro, ★ Primer Amigo."
+			"title": "Tu primera visita",
+			"text": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y haz clic en él para anotarlo en tu diario.",
+			"touch": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y tócalo para anotarlo en tu diario.",
+			"pad": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y pulsa {a} para anotarlo en tu diario.",
+			"done": "¡Anotado! Es el primer animal que vuelve."
 		},
 		"star": {
 			"title": "Tu primera estrella",
 			"text": "Ese es todo el ciclo — y darle la bienvenida al saltamontes acaba de ganarte tu primer logro, ★ Primer Amigo. Hay 50 estrellas por descubrir en la reserva: por restaurar cada bioma, traer de vuelta a los grandes depredadores, dominar tus herramientas y recibir fauna por toda la reserva. No llegan fácil. Encuéntralas todas en el nuevo menú de Logros (presiona K) — los desbloqueos recientes suben al principio. Ahora, un recorrido rápido por tus otros menús →",
-			"touch": "Ese es todo el ciclo — y darle la bienvenida al saltamontes acaba de ganarte tu primer logro, ★ Primer Amigo. Hay 50 estrellas por descubrir en la reserva: por restaurar cada bioma, traer de vuelta a los grandes depredadores, dominar tus herramientas y recibir fauna por toda la reserva. No llegan fácil. Encuéntralas todas en el nuevo menú de Logros (el botón de la estrella) — los desbloqueos recientes suben al principio. Ahora, un recorrido rápido por tus otros menús →"
+			"touch": "Ese es todo el ciclo — y darle la bienvenida al saltamontes acaba de ganarte tu primer logro, ★ Primer Amigo. Hay 50 estrellas por descubrir en la reserva: por restaurar cada bioma, traer de vuelta a los grandes depredadores, dominar tus herramientas y recibir fauna por toda la reserva. No llegan fácil. Encuéntralas todas en el nuevo menú de Logros (el botón de la estrella) — los desbloqueos recientes suben al principio. Ahora, un recorrido rápido por tus otros menús →",
+			"pad": "Eso te dio tu primera estrella, ★ Primer Amigo. Hay 50 por encontrar, en Logros, junto a tu diario."
 		},
 		"goals": {
 			"title": "Tus objetivos",
-			"text": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera.",
-			"touch": "El tablero de la izquierda, debajo de la salud del prado, es tu lista de objetivos. Hay diez objetivos iniciales que completar, tres en el tablero a la vez: completa uno para reclamar su recompensa y el siguiente ocupa su lugar. Cuando termines los diez, fijas tus propios objetivos y juegas la reserva a tu manera."
+			"text": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, pulsa {claim} o haz clic en Reclamar para recoger su recompensa, y otro ocupará su lugar.",
+			"touch": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, toca Reclamar para recoger su recompensa, y otro ocupará su lugar.",
+			"pad": "Tus objetivos están a la izquierda, debajo de la tarjeta de la pradera. Cuando completes uno, pulsa el stick izquierdo ({ls}) para recoger su recompensa, y otro ocupará su lugar."
 		},
 		"home": {
 			"title": "Siéntete como en casa",
 			"text": "Lo último — vuelve a tu tienda del campamento y presiona E para entrar. El letrero junto a la tienda primero convierte tu tienda en una casa de verdad (cada estilo tiene su propia ventaja), y luego la mejora por cuatro vías: Espacio (un hogar más grande que te deja cargar más), Comodidad (fortalece la ventaja de tu casa), Decoración y Luz. Las mejoras más altas se abren a medida que tus biomas mejoran de salud, y dentro puedes colocar comodidades del campamento que fabriques. Entra ahora — la reserva es toda tuya. ¡Feliz restauración!",
-			"touch": "Lo último — vuelve a tu tienda del campamento y tócala para entrar. El letrero junto a la tienda primero convierte tu tienda en una casa de verdad (cada estilo tiene su propia ventaja), y luego la mejora por cuatro vías: Espacio (un hogar más grande que te deja cargar más), Comodidad (fortalece la ventaja de tu casa), Decoración y Luz. Las mejoras más altas se abren a medida que tus biomas mejoran de salud, y dentro puedes colocar comodidades del campamento que fabriques. Entra ahora — la reserva es toda tuya. ¡Feliz restauración!"
+			"touch": "Lo último — vuelve a tu tienda del campamento y tócala para entrar. El letrero junto a la tienda primero convierte tu tienda en una casa de verdad (cada estilo tiene su propia ventaja), y luego la mejora por cuatro vías: Espacio (un hogar más grande que te deja cargar más), Comodidad (fortalece la ventaja de tu casa), Decoración y Luz. Las mejoras más altas se abren a medida que tus biomas mejoran de salud, y dentro puedes colocar comodidades del campamento que fabriques. Entra ahora — la reserva es toda tuya. ¡Feliz restauración!",
+			"pad": "Lo último: pulsa {a} junto a tu tienda para entrar. El letrero de al lado construye y mejora tu hogar. ¡Feliz restauración!"
 		},
 		"demoNote": "Esta es la demo gratuita: restaura el prado para desbloquear el bosque y luego explóralo. La demo termina 15 minutos después de que se abra el bosque.",
 		"menus": {
 			"title": "Tus menús, arriba",
 			"text": "Arriba a la derecha están tus menús, agrupados por función: Aprender (diario de campo, logros, novedades), Construir (cesta, fabricación, herramientas, objetivos), Mundo (mapa, clima) y Sistema (Ajustes, Ayuda). Cada uno se explica solo la primera vez que lo abres.",
-			"touch": "Arriba a la derecha están tus menús, agrupados por función: Aprender (diario, logros, novedades), Construir (cesta, fabricación, herramientas, objetivos), Mundo (mapa, clima) y Sistema (Ajustes, Ayuda). Cada uno se explica solo la primera vez que lo abres."
+			"touch": "Arriba a la derecha están tus menús, agrupados por función: Aprender (diario, logros, novedades), Construir (cesta, fabricación, herramientas, objetivos), Mundo (mapa, clima) y Sistema (Ajustes, Ayuda). Cada uno se explica solo la primera vez que lo abres.",
+			"pad": "Tus menús están arriba. Pulsa {y} para el diario y luego {lb} y {rb} para pasar a los demás."
 		},
 		"toolbelt": {
 			"title": "Tu cinturón de herramientas",
 			"text": "Tu cinturón está abajo: 1 cesta para recolectar, 2 pala para moldear la tierra, 3 regadera para el agua. Pulsa T para abrir Herramientas y mejoras — invierte materiales para subir de nivel cada una y para redactar la guía de campo del área donde estés. Algunas mejoras se desbloquean cuando un bioma mejora su salud, así que vuelve de vez en cuando.",
-			"touch": "Tu cinturón está abajo: cesta para recolectar, pala para moldear la tierra, regadera para el agua. Toca el botón de herramientas para abrir Herramientas y mejoras — invierte materiales para subir de nivel cada una y para redactar la guía de campo del área donde estés. Algunas mejoras se desbloquean cuando un bioma mejora su salud, así que vuelve de vez en cuando."
+			"touch": "Tu cinturón está abajo: cesta para recolectar, pala para moldear la tierra, regadera para el agua. Toca el botón de herramientas para abrir Herramientas y mejoras — invierte materiales para subir de nivel cada una y para redactar la guía de campo del área donde estés. Algunas mejoras se desbloquean cuando un bioma mejora su salud, así que vuelve de vez en cuando.",
+			"pad": "Tus herramientas están abajo. {lb} y {rb} cambian entre ellas."
 		},
 		"navigate": {
-			"title": "Orientarte en la pantalla",
-			"text": "Ubícate. Arriba a la izquierda ves la salud, el equilibrio y los animales de la pradera, además del clima y la estación actuales. Pulsa H para ayuda.",
-			"touch": "Ubícate. Arriba a la izquierda ves la salud, el equilibrio y los animales de la pradera, además del clima y la estación actuales. Toca el botón ? para ayuda."
+			"title": "Mira cómo está la pradera",
+			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por una barra para saber más y luego haz clic en Siguiente.",
+			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube.",
+			"pad": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pulsa {down} cuando estés lista."
 		},
 		"moreAnimals": {
-			"title": "Devuelve la vida a la pradera",
-			"text": "Comida, agua y refugio juntos traen más animales. Consulta tu diario (J) para saber qué necesita cada uno. ¡La pradera está en buenas manos!",
-			"touch": "Comida, agua y refugio juntos traen más animales. Consulta tu diario para saber qué necesita cada uno. ¡La pradera está en buenas manos!"
-		}
+			"title": "Explora a tu ritmo",
+			"text": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({journal}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa ({map}) muestra lo que hace falta.",
+			"touch": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa muestra lo que hace falta.",
+			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa."
+		},
+		"keyOr": "{a} o {b}"
 	},
 	"help": {
 		"title": "Cómo jugar",
@@ -605,7 +649,8 @@
 			},
 			"craft": {
 				"title": "Fabrica",
-				"text": "Pulsa C para convertir materiales en hábitat. Se desbloquean recetas al recuperarse un bioma."
+				"text": "Pulsa C para convertir materiales en hábitat. Se desbloquean recetas al recuperarse un bioma.",
+				"pad": "Pulsa {x} para convertir materiales en hábitat. Se desbloquean recetas nuevas a medida que un bioma se recupera."
 			},
 			"rebuild": {
 				"title": "Reconstruye",
@@ -613,7 +658,8 @@
 			},
 			"welcome": {
 				"title": "Dales la bienvenida",
-				"text": "Cuando el hábitat encaja, el animal vuelve solo. Haz clic para observarlo."
+				"text": "Cuando el hábitat encaja, el animal vuelve solo. Haz clic para observarlo.",
+				"pad": "Cuando el hábitat encaja, el animal vuelve por sí solo. Acércate y pulsa {a} para observarlo."
 			},
 			"record": {
 				"title": "Registra y crece",
@@ -649,14 +695,16 @@
 			"settings": "Abrir los ajustes",
 			"help": "Abrir esta guía de Cómo jugar",
 			"zoom": "Acercar / alejar la cámara",
-			"esc": "Cerrar menús · cancelar la colocación"
+			"esc": "Cerrar menús · cancelar la colocación",
+			"claim": "Reclamar una meta completada"
 		},
 		"demoNote": "Estás jugando la demo gratuita: restaura el prado para abrir el bosque y luego explóralo. La demo termina 15 minutos después de que se abra el bosque, y tu partida se puede llevar al juego completo.",
 		"moreLabel": "Ir más allá",
 		"more": {
 			"animals": {
 				"title": "Traer más animales",
-				"text": "Cada uno necesita comida, agua y refugio juntos. El diario (J) indica qué necesita cada animal."
+				"text": "Cada uno necesita comida, agua y refugio juntos. El diario (J) indica qué necesita cada animal.",
+				"pad": "Cada uno necesita comida, agua y refugio colocados cerca. El diario ({y}) indica lo que necesita cada animal."
 			},
 			"home": {
 				"title": "Tu hogar",
@@ -664,12 +712,45 @@
 			},
 			"tools": {
 				"title": "Herramientas y mejoras",
-				"text": "Pulsa T para gastar materiales en una cesta más grande, herramientas más fuertes y nuevas guías de campo."
+				"text": "Pulsa T para gastar materiales en una cesta más grande, herramientas más fuertes y nuevas guías de campo.",
+				"pad": "Pulsa {menu} para invertir materiales en una cesta más grande, mejores herramientas y nuevas guías de campo."
 			},
 			"land": {
 				"title": "Sana la tierra",
-				"text": "Cava un lecho (2), riégalo (3) y planta; o riégalo otra vez para inundar un estanque, río o lago."
+				"text": "Cava un lecho (2), riégalo (3) y planta; o riégalo otra vez para inundar un estanque, río o lago.",
+				"pad": "Cava un lecho con la pala, riégalo con la regadera y planta. O riégalo otra vez para inundarlo y hacer un estanque, río o lago."
 			}
+		},
+		"padLabel": "Mando",
+		"pad": {
+			"inMenus": "En menús y paneles",
+			"cap": {
+				"leftStick": "Stick izquierdo",
+				"rightStick": "Stick derecho",
+				"dpad": "Cruceta"
+			},
+			"move": "Caminar",
+			"interact": "Usar lo que tienes al lado, o trabajar la casilla marcada con la herramienta en mano: cavar, regar, pintar, colocar. Sobre un objeto colocado, abre su menú (mover, recoger)",
+			"back": "Cerrar, o dejar de colocar",
+			"pointer": "Mover la casilla marcada a tu alrededor",
+			"tools": "Herramienta anterior / siguiente",
+			"adjust": "Girar lo que colocas, o cambiar el tamaño del pincel o el color",
+			"zoom": "Alejar / acercar",
+			"crafting": "Fabricación",
+			"navigate": "Moverse entre botones",
+			"select": "Seleccionar",
+			"close": "Atrás / cerrar",
+			"tabs": "Cambiar de pestaña dentro de un menú",
+			"scroll": "Desplazar",
+			"slider": "Cambiar un control deslizante",
+			"menuCycle": "Menú anterior / siguiente",
+			"journal": "Diario de campo",
+			"toolsMenu": "Herramientas y mejoras",
+			"mouseMode": "Modo ratón: cualquier stick mueve un puntero, A hace clic y la cruceta desplaza. Pulsa R3 otra vez para caminar.",
+			"claim": "Reclamar la recompensa de una meta completada",
+			"map": "Mapa de la reserva",
+			"goalBoard": "Mostrar u ocultar el tablero de metas",
+			"toMenus": "Ir a la barra de menús y al tablero de metas"
 		}
 	},
 	"tasks": {
@@ -843,7 +924,8 @@
 		"lidOn": "Y esta noche las nubes tapan todo esto.",
 		"seasonsAny": "no sigue calendario; míralo cuando esté arriba.",
 		"or": " o ",
-		"zodiacLine": "Zodiaco: {when}."
+		"zodiacLine": "Zodiaco: {when}.",
+		"aimHintPad": "No hay nada en la mira. Barre el cielo con el {stick}."
 	},
 	"tarot": {
 		"title": "Tarot",

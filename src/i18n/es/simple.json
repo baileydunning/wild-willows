@@ -14,9 +14,6 @@
 				"text": "Ve al cofre junto a tu tienda. Pulsa E o Espacio para abrirlo. Guarda ahí lo que te sobre. Puedes usarlo para crear desde cualquier lugar, así que no hace falta cargarlo.",
 				"touch": "Ve al cofre junto a tu tienda y tócalo. Guarda ahí lo que te sobre. Puedes usarlo para crear desde cualquier lugar, así que no hace falta cargarlo."
 			},
-			"crafting": {
-				"touch": "Toca el botón del martillo para crear. Usa tu cesta desde cualquier lugar. Vamos a construir la casa del saltamontes."
-			},
 			"toolbelt": {
 				"text": "Tus herramientas están abajo. La 1 es la cesta para recoger. La 2 es la pala para cavar. La 3 es la regadera. Pulsa T para abrir Herramientas. Ahí gastas materiales para mejorarlas. Las mejores recogen y cavan más. La guía de esta zona está en la misma página.",
 				"touch": "Tus herramientas están abajo. La cesta recoge. La pala cava. La regadera riega. Toca el botón de herramientas para mejorarlas. Las mejores recogen y cavan más."
@@ -25,10 +22,6 @@
 				"text": "Pulsa T para abrir Herramientas. Gasta materiales para mejorar tu cesta, tu pala, tu regadera o tu diario. Las mejores recogen y cavan más. Algunas mejoras se abren cuando la tierra sana.",
 				"touch": "Toca el botón de herramientas. Gasta materiales para mejorar tu cesta, tu pala, tu regadera o tu diario. Algunas mejoras se abren cuando la tierra sana."
 			},
-			"journal": {
-				"text": "Pulsa J para abrir tu diario. Muestra cada animal que puede volver a cada zona. También muestra quién ya volvió. Cada zona tiene una guía. Redáctala una vez para abrir la ficha completa de cada animal. Redáctala otra vez para ver qué espera cada animal. Eso se hace en Herramientas.",
-				"touch": "Toca el botón del diario. Muestra cada animal que puede volver a cada zona y quién ya volvió. Cada zona tiene una guía. Redáctala una vez para abrir la ficha completa. Redáctala otra vez para ver qué espera cada animal. Eso se hace en Herramientas."
-			},
 			"map": {
 				"text": "Pulsa M para abrir la Reserva. Muestra la salud de cada zona y sus animales. Muestra qué necesitas para abrir la siguiente. También puedes viajar a zonas que ya visitaste. Toca el icono de caminar en su fila.",
 				"touch": "Toca el botón del mapa para abrir la Reserva. Muestra la salud de cada zona y sus animales. Muestra qué necesitas para abrir la siguiente. También puedes viajar a zonas que ya visitaste."
@@ -36,10 +29,6 @@
 			"menus": {
 				"text": "Tus menús están arriba a la derecha. Aprender tiene el diario y las estrellas. Construir tiene la cesta, la creación, las herramientas y las metas. Mundo tiene el mapa y el clima. Cada uno se explica la primera vez que lo abres.",
 				"touch": "Tus menús están arriba a la derecha. Aprender tiene el diario y las estrellas. Construir tiene la cesta, la creación, las herramientas y las metas. Mundo tiene el mapa y el clima."
-			},
-			"proximity": {
-				"text": "Un secreto. Los animales vuelven a barrios, no a piezas sueltas. Pon comida, agua y refugio cerca. Un parche junto a un charco junto a un arbusto funciona muy bien. Así vuelven muchos más.",
-				"touch": "Un secreto. Los animales vuelven a barrios, no a piezas sueltas. Pon comida, agua y refugio cerca. Un parche junto a un charco junto a un arbusto funciona muy bien. Así vuelven muchos más."
 			},
 			"star": {
 				"text": "Ese es todo el ciclo. El saltamontes te dio tu primera estrella, Primer Amigo. Hay 50 estrellas. Se ganan al sanar la tierra, traer animales grandes y dominar las herramientas. No son fáciles. Pulsa K para verlas. Ahora, un paseo por tus otros menús.",

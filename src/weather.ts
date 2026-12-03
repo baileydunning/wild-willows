@@ -155,12 +155,13 @@ let _anchorBase = NaN;
 let _hiddenAt = 0;
 
 /**
- * Beyond this much disagreement, the snapshot is not a lagging report of THIS
- * world — it is a different one (another save loaded, a world reset), so it wins
- * outright. Inside it, a snapshot that reads behind our estimate just means play
- * time is still being counted in ~30s heartbeat steps.
+ * How far behind our estimate a snapshot may read and still count as ordinary
+ * heartbeat lag (beats are ~30s apart). Further behind than this, the estimate
+ * has run ahead of the real play time (heartbeats stopped crediting, a beat was
+ * capped) and the snapshot is right. Ignoring it left the sky on one clock and
+ * the HUD's dial on another: wake up at dawn and the meadow stayed dark.
  */
-const RESET_GAP_MS = 60 * 60 * 1000;
+const LAG_TOLERANCE_MS = 90 * 1000;
 
 /**
  * Wall time, but only the part the player was actually here for.
@@ -208,10 +209,10 @@ export function liveTime(snap: WeatherSnapshot | null | undefined): number {
 		// back to afternoon and darkening again, which is exactly what players see
 		// when this is got wrong. Take the snapshot only when it has moved ahead of
 		// us (the heartbeat caught up, or time passed while the preserve lived on
-		// without us), or when it disagrees so wildly that it must be another world.
+		// without us), or when it is too far behind to be lag (see LAG_TOLERANCE_MS).
 		const estimate = _anchorServerT + (playedNow() - _anchorWallT);
 		_anchorBase = base;
-		if (base > estimate || estimate - base > RESET_GAP_MS) {
+		if (base > estimate || estimate - base > LAG_TOLERANCE_MS) {
 			_anchorServerT = base;
 			_anchorWallT = playedNow();
 		}
@@ -226,6 +227,12 @@ export function liveDayProgress(snap: WeatherSnapshot | null | undefined): numbe
 	const dayMs = snap.dayMs || DAY_MS;
 	const t = liveTime(snap);
 	return (((t % dayMs) + dayMs) % dayMs) / dayMs;
+}
+
+/** Take the next snapshot as-is, whatever it says. For a deliberate jump in
+ *  the clock, like sleeping through to dawn. */
+export function resyncLiveClock(): void {
+	_haveAnchor = false;
 }
 
 /** Test hook: forget the anchor so each case starts from a known clock. */

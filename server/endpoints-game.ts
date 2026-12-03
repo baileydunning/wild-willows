@@ -3053,6 +3053,9 @@ export class Terraform extends PublicEndpoint {
 			let tile: any = null;
 			let removedId: string | undefined;
 			let dug: { resourceId: string; amount: number } | null = null;
+			// Something was turned up but the basket had no room for it. Said out
+			// loud, because a full basket used to make digging quietly find nothing.
+			let dugNoRoom: string | null = null;
 			// Extra tiles a late-tier run/flow shaped in the same pass. Everything
 			// downstream (the recalc's addTerrain, the response, the metrics) folds
 			// these in beside `tile`, so a tier-4 tool still writes exactly one.
@@ -3120,7 +3123,7 @@ export class Terraform extends PublicEndpoint {
 						inventory = { ...inventory, [resId]: (inventory[resId] || 0) + amount };
 						await patchPlayer(playerId, { inventory });
 						dug = { resourceId: resId, amount };
-					}
+					} else dugNoRoom = resId;
 				}
 			} else if (action === 'water') {
 				if ((player.tools?.['watering-can'] || 0) < 1)
@@ -3250,7 +3253,7 @@ export class Terraform extends PublicEndpoint {
 			});
 			// `tiles` carries the whole run; `tile` stays for older clients, which read
 			// only the square they clicked (see applyTerraformResult).
-			return { ok: true, tile, tiles, removedId, dug, inventory, ...recalc };
+			return { ok: true, tile, tiles, removedId, dug, dugNoRoom, inventory, ...recalc };
 		});
 	}
 }

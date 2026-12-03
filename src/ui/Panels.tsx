@@ -25,6 +25,7 @@ import { content } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Meter } from './HUD';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
+import { confirmAsync } from './ConfirmDialog';
 import { BIOME_LORE, loreStage } from './lore';
 import { stories, story, type StoryId } from './stories';
 import { StoryCover, StoryPlate } from './storyArt';
@@ -158,7 +159,9 @@ export function InventoryPanel() {
 	);
 
 	const toss = (kind: 'material' | 'crafted', id: string, qty: number, name: string) => {
-		if (window.confirm(t('panels.inventory.confirmDiscard', { qty, name }))) discard(kind, id, qty, name);
+		void confirmAsync(t('panels.inventory.confirmDiscard', { qty, name })).then((ok) => {
+			if (ok) discard(kind, id, qty, name);
+		});
 	};
 
 	return (
@@ -628,7 +631,7 @@ export function CraftingPanel() {
 								);
 							}
 							return (
-								<button key={id} onClick={() => startPlacement(id)}>
+								<button key={id} onClick={() => startPlacement(id)} data-tut={`place-${id}`}>
 									<ObjectIcon shape={def?.shape} color={def?.color} size={18} /> {defName} ×{qty}
 								</button>
 							);
@@ -663,7 +666,7 @@ export function CraftingPanel() {
 								(g) => g.kind === 'craft' && g.itemId === r.output.itemId,
 							);
 							return (
-								<div className={`recipe ${ok || made ? '' : 'recipe-off'}`} key={r.id}>
+								<div className={`recipe ${ok || made ? '' : 'recipe-off'}`} key={r.id} data-tut={`recipe-${r.id}`}>
 									{/* the same sprite the world will draw once it's placed */}
 									<ObjectIcon shape={def?.shape} color={def?.color} size={34} />
 									<div className="grow">
@@ -728,7 +731,7 @@ export function CraftingPanel() {
 												<Icon name="target" size={13} />
 											</button>
 										)}
-										<button disabled={!ok} onClick={() => craft(r.id)}>
+										<button disabled={!ok} onClick={() => craft(r.id)} data-tut="craft">
 											{made ? t('panels.crafting.crafted') : t('panels.crafting.craft')}
 										</button>
 									</div>

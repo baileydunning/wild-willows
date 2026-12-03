@@ -19,9 +19,12 @@ import {
 import { Icon } from './icons';
 import { BIND_ACTIONS, getBindings, keyLabel } from '../keybindings';
 import { usePrefs } from '../prefs';
+import { padVars, usePadState } from '../gamepad/glyphs';
+import { padHint } from '../gamepad/padHints';
 import { TasksWidget } from './TasksWidget';
+import { PadCap } from './PadCap';
 import { TUTORIAL_MENUS_STEP, tutorialReached } from './Tutorial';
-import { liveTime } from '../weather';
+import { liveDayProgress, liveTime } from '../weather';
 
 export function Meter({
 	label,
@@ -99,21 +102,11 @@ function DayTimer() {
 		return () => window.clearInterval(id);
 	}, []);
 	const snap = state?.weather;
-	const dayMs = snap?.dayMs || 24 * 60 * 1000;
-	// Free-running wall-clock anchor. The shared liveTime() yanks back to the
-	// snapshot every few seconds, which (in solo, where the snapshot rarely
-	// refreshes) leaves the clock stuck — so we keep our own anchor here and
-	// re-sync it only when the server's day actually moves.
-	const anchor = useRef<{ base: number; wall: number } | null>(null);
-	const dayIndex = snap?.dayIndex,
-		dayProgress = snap?.dayProgress;
-	useEffect(() => {
-		if (dayIndex == null || dayProgress == null) return;
-		anchor.current = { base: (dayIndex + dayProgress) * dayMs, wall: Date.now() };
-	}, [dayIndex, dayProgress, dayMs]);
-	if (!snap || !anchor.current) return null;
-	const now = anchor.current.base + (Date.now() - anchor.current.wall);
-	const progress = (((now % dayMs) + dayMs) % dayMs) / dayMs;
+	// The same clock the world's lighting runs on (weather.ts), so the dial and
+	// the sky can never disagree. It used to keep its own anchor, which after a
+	// night's sleep read morning while the meadow was still lit for night.
+	const progress = liveDayProgress(snap);
+	if (progress == null) return null;
 	const hour = Math.floor(progress * 24) % 24; // whole in-game hour, 0–23
 	// Star vs sun follows the real night band (data/weather.json), keyed off the
 	// displayed hour so the knob icon matches both the clock and the weather chip.
@@ -138,6 +131,7 @@ export function HUD() {
 	const { t, content } = useI18n();
 	usePrefs(); // re-render nav key caps when bindings change
 	const [prompt, setPrompt] = useState('');
+	const onPad = usePadState().mode === 'pad';
 	// The top-right menu can be tucked away so it's out of the scene — and it
 	// STARTS that way for a new caretaker, unfolding when the tutorial reaches the
 	// step that explains it. Six buttons appearing before anything has said what
@@ -221,14 +215,17 @@ export function HUD() {
 	// mouse announces "J" — the thing under the pointer — instead of the button's
 	// name. aria-hidden takes it out of the tree without hiding it from sight.
 	// (Reported by an NVDA player: hovering the menu read only the letter.)
+	// No key badges at all on a controller: the menus are reached with Y, X,
+	// Menu and then L1/R1, and the tab bar over an open menu shows where you are.
 	const navBtn = (id: any, icon: string, label: string, keyHint?: string) => {
-		const shownKey = keyForPanel(id) ?? keyHint;
+		const shownKey = onPad ? undefined : (keyForPanel(id) ?? keyHint);
 		return (
 			<button
 				className={`icon-btn ${panel === id ? 'on' : ''}`}
 				onClick={() => toggle(id)}
 				title={label}
 				aria-label={label}
+				data-tut={`nav-${id}`}
 				// These toggle a panel open and shut, so the state has to be spoken too —
 				// otherwise there's no way to tell what's already open.
 				aria-pressed={panel === id}
@@ -249,7 +246,7 @@ export function HUD() {
 			<div className="hud-left-col">
 				{/* Indoors the card carries no goal line, so it stops at its own width
 				    rather than filling the column — see .hud-card-home. */}
-				<div className={`hud-top-left ${isHome || tentBiome ? 'hud-card-home' : ''}`}>
+				<div className={`hud-top-left ${isHome || tentBiome ? 'hud-card-home' : ''}`} data-tut="meadow-card">
 					{isHome ? (
 						<>
 							<div className="hud-area-name">
@@ -418,6 +415,14 @@ export function HUD() {
 			</div>
 
 			<div className={`hud-top-right ${navOpen ? '' : 'nav-collapsed'}`}>
+				{/* On a controller the View button jumps up to this menu bar (and
+				    unfolds it if it's tucked away), so its glyph sits beside it the
+				    way a key letter sits on each button for the keyboard. */}
+				{onPad && (
+					<span className="hud-menu-pad-hint">
+						<PadCap btn="VIEW" className="hud-menu-pad-cap" />
+					</span>
+				)}
 				{/* Collapse toggle so the whole menu can tuck out of the way. */}
 				<button
 					className="icon-btn nav-toggle"
@@ -474,9 +479,11 @@ export function HUD() {
 									aria-keyshortcuts="O"
 								>
 									<Icon name="gear" />
-									<span className="nav-key" aria-hidden="true">
-										O
-									</span>
+									{!onPad && (
+										<span className="nav-key" aria-hidden="true">
+											O
+										</span>
+									)}
 								</button>
 								<button
 									className={`icon-btn ${helpOpen ? 'on' : ''}`}
@@ -487,9 +494,11 @@ export function HUD() {
 									aria-keyshortcuts="H"
 								>
 									<Icon name="help" />
-									<span className="nav-key" aria-hidden="true">
-										H
-									</span>
+									{!onPad && (
+										<span className="nav-key" aria-hidden="true">
+											H
+										</span>
+									)}
 								</button>
 								<button
 									className="icon-btn subtle"
@@ -519,7 +528,7 @@ export function HUD() {
 									data.habitatObjects.find((o) => o.id === placementObjectId)?.name || '',
 								)}
 							</b>{' '}
-							{t('app.hud.placingHint')}
+							{onPad ? t('app.hud.placingHintPad', padVars(t)) : t('app.hud.placingHint')}
 							<button className="link" onClick={cancelPlacement}>
 								{t('app.hud.stopPlacing')}
 							</button>
@@ -676,7 +685,7 @@ export function Toasts() {
 			{toasts.map((toast) => (
 				<div key={toast.id} className={`toast toast-${toast.kind}`}>
 					<Icon name={iconFor[toast.kind] || 'leaf'} size={17} />
-					<span>{toast.text}</span>
+					<span>{padHint(toast.text, t)}</span>
 					<button
 						className="toast-close"
 						onClick={() => dismissToast(toast.id)}

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../state';
 import { useI18n } from '../i18n/react';
 import { Icon } from './icons';
+import { tutorialOwnsPanel } from './Tutorial';
+import { bridge } from '../game/bridge';
 
 // ── Contextual hints ──────────────────────────────────────────────────────────
 // The first time a player opens each menu (or steps into their home), a short
@@ -89,6 +91,9 @@ export function CoachTips() {
 
 	// First time each menu opens → raise its banner.
 	useEffect(() => {
+		// The tutorial is walking the player through this very menu and has its own
+		// line above it; this tip waits for a later visit rather than talking over it.
+		if (tutorialOwnsPanel(bridge.shared.state, panel)) return;
 		if (panel && PANEL_HINTS[panel]) {
 			const h = PANEL_HINTS[panel];
 			fireRef.current({ id: `panel:${panel}`, icon: h.icon, key: h.key, panelTie: panel, areaTie: null });

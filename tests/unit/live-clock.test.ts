@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { liveTime, liveDayProgress, resetLiveClock } from '../../src/weather';
+import { liveTime, liveDayProgress, resetLiveClock, resyncLiveClock } from '../../src/weather';
 
 // The world's day runs on PLAY time, which reaches the client in ~30s heartbeat
 // steps, while the on-screen clock ticks every frame. So a freshly fetched
@@ -62,6 +62,22 @@ describe('the day never runs backwards', () => {
 		vi.advanceTimersByTime(10_000);
 		const after = liveDayProgress(snap(690_000))!;
 		expect(after).toBeGreaterThan(before);
+	});
+
+	it('adopts a snapshot too far behind to be heartbeat lag', () => {
+		// Play time stopped being credited while the estimate kept running, then
+		// the caretaker slept to dawn: the server's clock is right, and the sky
+		// has to follow it rather than stay dark on the estimate's.
+		liveTime(snap(600_000));
+		vi.advanceTimersByTime(5 * 60_000);
+		expect(liveTime(snap(700_000))).toBe(700_000);
+	});
+
+	it('takes the next snapshot as-is after a resync', () => {
+		liveTime(snap(600_000));
+		vi.advanceTimersByTime(40_000);
+		resyncLiveClock();
+		expect(liveTime(snap(610_000))).toBe(610_000);
 	});
 
 	it('still adopts a wildly different world, which is a new save and not lag', () => {
