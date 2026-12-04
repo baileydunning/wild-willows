@@ -218,6 +218,18 @@ describe('the starter chain', () => {
 		expect(starters(await board())[0].progress).toBe(2);
 		await home('ladybug');
 		expect(starters(await board())[0].progress).toBe(3);
+		// The goal's checklist names every meadow bug, the ones back first, so a
+		// player can see which count and which are still missing.
+		const steps = starters(await board())[0].steps;
+		expect(steps).toHaveLength(8);
+		expect(steps.slice(0, 3).every((s: any) => s.done)).toBe(true);
+		expect(
+			steps
+				.filter((s: any) => s.done)
+				.map((s: any) => s.animalId)
+				.sort(),
+		).toEqual(['grasshopper', 'ladybug', 'snail']);
+		expect(steps.some((s: any) => s.animalId === 'prairie-vole')).toBe(false);
 	});
 
 	it('counts a harvest from the plant it was taken from', async () => {

@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../state';
 import { useI18n } from '../i18n/react';
 import { Icon } from './icons';
-import { tutorialOwnsPanel } from './Tutorial';
+import { keyVars, tutorialActive, tutorialOwnsPanel } from './Tutorial';
 import { bridge } from '../game/bridge';
+import { hasKey } from '../i18n';
+import { padVars, usePadState } from '../gamepad/glyphs';
+import { isTouchDevice } from './MobileControls';
+import { usePrefs } from '../prefs';
 
 // ── Contextual hints ──────────────────────────────────────────────────────────
 // The first time a player opens each menu (or steps into their home), a short
@@ -71,11 +75,46 @@ interface Active {
 	 *  place it describes — it used to sit there until dismissed, which meant a
 	 *  note about your home followed you around the whole preserve. */
 	areaTie: string | null;
+	/** Set on a moment tip: its text, already worded for the input in hand. */
+	text?: string;
 }
 
+// ── Moment tips ───────────────────────────────────────────────────────────────
+// One line each, raised at the moment it is useful rather than up front. A Quick
+// Start save has no tutorial, so these do its teaching: how to gather the first
+// time the world loads, how to craft once there is enough to, how to place once
+// something is crafted. The last three catch the spots playtesters got stuck on
+// (habitat placed but no animal coming, a planting that looks like it vanished,
+// a pond nobody could figure out) and are raised for every save once the
+// tutorial is out of the way. Copy lives in panels.coach.moment.<id>, with
+// `.pad` and `.touch` versions where the wording names an input.
+const MOMENT_ICONS: Record<string, string> = {
+	start: 'walk',
+	craft: 'hammer',
+	place: 'pin',
+	needs: 'journal',
+	seedling: 'leaf',
+	pond: 'drop',
+};
+// Habitat pieces placed without a new animal turning up before the journal tip.
+const STUCK_PLACEMENTS = 3;
+// What a Grass Patch takes; the craft tip waits until the basket holds both.
+const FIRST_RECIPE_MATS = ['seeds', 'fiber'];
+const sum = (o: Record<string, number> | undefined) => Object.values(o || {}).reduce((a, b) => a + (b || 0), 0);
+
 export function CoachTips() {
-	const { state, panel, pushLog } = useGame();
+	const { state, data, panel, pushLog } = useGame();
 	const { t } = useI18n();
+	const onPad = usePadState().mode === 'pad';
+	usePrefs(); // key names follow the player's bindings
+	const touch = isTouchDevice();
+	// A moment tip's copy for the input in hand, the same way the tutorial does it.
+	const momentText = (id: string): string => {
+		const base = `panels.coach.moment.${id}`;
+		if (onPad && hasKey(`${base}.pad`)) return t(`${base}.pad`, padVars(t));
+		if (touch && hasKey(`${base}.touch`)) return t(`${base}.touch`);
+		return t(`${base}.text`, keyVars(t));
+	};
 	const seenRef = useRef<Set<string>>(loadSeen());
 	const [active, setActive] = useState<Active | null>(null);
 
@@ -85,7 +124,7 @@ export function CoachTips() {
 		if (seenRef.current.has(a.id)) return;
 		seenRef.current.add(a.id);
 		persistSeen(seenRef.current);
-		pushLog(a.icon, `${t('panels.coach.label')} · ${t(`panels.coach.${a.key}`)}`, true);
+		pushLog(a.icon, `${t('panels.coach.label')} · ${a.text ?? t(`panels.coach.${a.key}`)}`, true);
 		setActive(a);
 	};
 
@@ -117,6 +156,112 @@ export function CoachTips() {
 		setActive((a) => (a && a.areaTie && a.areaTie !== area ? null : a));
 	}, [area]);
 
+	// ── Moment tips (see MOMENT_ICONS above) ──
+	const moment = (id: string, ties: { panelTie?: string | null; areaTie?: string | null } = {}) =>
+		fireRef.current({
+			id: `moment:${id}`,
+			icon: MOMENT_ICONS[id],
+			key: `moment.${id}`,
+			panelTie: ties.panelTie ?? null,
+			areaTie: ties.areaTie ?? null,
+			text: momentText(id),
+		});
+	const player = state?.player;
+	const quick = player?.onboarding === 'quick';
+	const tutorialRunning = tutorialActive(state);
+	// Tips that some action should take down when it happens (the gather line
+	// once something is gathered, the craft line once crafting opens, and so on).
+	const clearMoment = (id: string) => setActive((a) => (a?.id === `moment:${id}` ? null : a));
+
+	// Quick Start: how to gather, shortly after the world first appears.
+	useEffect(() => {
+		if (!quick || tutorialRunning || player?.area !== 'meadow') return;
+		// A new save starts with a little water and a flower in the basket, so the
+		// question is whether they've gathered from the land yet, not whether the
+		// basket is empty.
+		const gathered = FIRST_RECIPE_MATS.some((m) => (player?.inventory?.[m] || 0) > 0);
+		if (gathered || sum(player?.craftedEver) > 0) return;
+		const id = window.setTimeout(() => moment('start'), 1200);
+		return () => window.clearTimeout(id);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [quick, tutorialRunning, !!player]);
+	useEffect(() => bridge.on('collected', () => clearMoment('start')), []);
+
+	// Quick Start: enough for a first craft, and nothing crafted yet.
+	const inv = player?.inventory;
+	const canFirstCraft = FIRST_RECIPE_MATS.every((m) => (inv?.[m] || 0) > 0);
+	const craftedAny = sum(player?.craftedEver) > 0;
+	useEffect(() => {
+		if (quick && !tutorialRunning && canFirstCraft && !craftedAny && !panel) moment('craft');
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [quick, tutorialRunning, canFirstCraft, craftedAny, panel]);
+	useEffect(() => {
+		if (panel === 'crafting') clearMoment('craft');
+	}, [panel]);
+
+	// Quick Start: something is crafted, crafting is closed, and nothing has been
+	// put down yet. Tied to the crafting menu NOT being open, so it waits for the
+	// player to come out of it and clears when they go back in to place.
+	const objects = data?.habitatObjects;
+	const isHabitat = (id: string) => {
+		const def = objects?.find((o) => o.id === id);
+		return !!def && def.healthValue > 0 && !def.isChest && def.placement !== 'indoor';
+	};
+	const holdingHabitat = Object.entries(player?.craftedItems || {}).some(([id, n]) => (n || 0) > 0 && isHabitat(id));
+	const placedHabitat = Object.entries(player?.standing?.placed || {}).some(([id, n]) => (n || 0) > 0 && isHabitat(id));
+	useEffect(() => {
+		if (quick && !tutorialRunning && holdingHabitat && !placedHabitat && !panel && player?.area !== 'home')
+			moment('place');
+		if (placedHabitat || panel === 'crafting') clearMoment('place');
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [quick, tutorialRunning, holdingHabitat, placedHabitat, panel]);
+
+	// Everyone, once the tutorial is done: habitat keeps going down and no new
+	// animal comes. That means a need is unmet, and the journal says which.
+	const returned = state?.discoveries?.length ?? 0;
+	const sinceReturn = useRef(0);
+	useEffect(() => {
+		sinceReturn.current = 0;
+	}, [returned]);
+	useEffect(
+		() =>
+			bridge.on('place-at', (p: any) => {
+				if (tutorialActive(bridge.shared.state) || !isHabitat(p?.objectId)) return;
+				sinceReturn.current += 1;
+				if (sinceReturn.current >= STUCK_PLACEMENTS) moment('needs');
+			}),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[objects, onPad, touch],
+	);
+	useEffect(() => {
+		if (panel === 'journal') clearMoment('needs');
+	}, [panel]);
+
+	// Everyone, once the tutorial is done: the first planting. A fresh seedling is
+	// small enough that playtesters thought it had disappeared.
+	const planted = sum(player?.standing?.planted);
+	const plantedSeen = useRef<number | null>(null);
+	useEffect(() => {
+		if (!player) return;
+		if (plantedSeen.current === null) {
+			plantedSeen.current = planted; // what the save loaded with is not news
+			return;
+		}
+		if (planted > plantedSeen.current && !tutorialRunning) moment('seedling');
+		plantedSeen.current = planted;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [planted, !!player]);
+
+	// Everyone, once the tutorial is done: several watered beds and no water yet.
+	const terrain = state?.terrain;
+	const watered = terrain?.filter((tt: any) => tt.type === 'watered').length || 0;
+	const flooded = terrain?.some((tt: any) => tt.type === 'water') || false;
+	useEffect(() => {
+		if (!tutorialRunning && watered >= 3 && !flooded) moment('pond');
+		if (flooded) clearMoment('pond');
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tutorialRunning, watered, flooded]);
+
 	// Esc is handled by App's close chain rather than a listener of our own. It
 	// used to be one here, which meant a single press ran BOTH: the banner went
 	// away and the menu underneath closed with it — so there was no way to dismiss
@@ -137,12 +282,14 @@ export function CoachTips() {
 	if (!active) return null;
 
 	return (
-		<div className="coach-banner" role="status">
+		// A moment tip is about the world, so it sits low, just above the toolbelt
+		// near the caretaker; a menu tip stays up top, over the menu it explains.
+		<div className={`coach-banner${active.text ? ' coach-banner-moment' : ''}`} role="status">
 			<div className="coach-banner-icon">
 				<Icon name={active.icon} size={18} />
 			</div>
 			<div className="coach-banner-text">
-				<b>{t('panels.coach.label')}</b> {t(`panels.coach.${active.key}`)}
+				<b>{t('panels.coach.label')}</b> {active.text ?? t(`panels.coach.${active.key}`)}
 			</div>
 			<button className="coach-banner-close" onClick={() => setActive(null)} aria-label={t('panels.common.close')}>
 				<Icon name="close" size={14} />

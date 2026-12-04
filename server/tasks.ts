@@ -954,6 +954,11 @@ function starterTasks(ctx: TaskCtx): any[] {
 			hint: tr('server.starter.bugsHint'),
 			target: STARTER_BUGS,
 			progress: Math.min(STARTER_BUGS, bugs),
+			// Which meadow bugs are back and which aren't. A playtester saw insects
+			// around camp and a goal stuck at 1/3 with no way to tell what counted;
+			// the list says it plainly. Back ones first. `animalId` lets the client
+			// show the name in the player's language (this bundle has no animal text).
+			steps: meadowBugSteps(ctx),
 		},
 		{
 			id: 'start-journal-upgrade',
@@ -1022,6 +1027,16 @@ function starterTasks(ctx: TaskCtx): any[] {
 
 /** The definition `kind`s a player would call a bug. */
 const BUG_KINDS = new Set(['invertebrate', 'insect']);
+
+/** The meadow's bugs, for the "Welcome 3 bugs home" checklist: returned first. */
+function meadowBugSteps(ctx: TaskCtx): { text: string; done: boolean; animalId: string }[] {
+	const back = new Set(ctx.discoveries.map((x: any) => x.animalId));
+	const all: any[] = ctx.d?.animal ? [...ctx.d.animal.values()] : [];
+	return all
+		.filter((a) => a.biome === 'meadow' && BUG_KINDS.has(a.kind))
+		.map((a) => ({ text: a.name, done: back.has(a.id), animalId: a.id }))
+		.sort((a, b) => Number(b.done) - Number(a.done));
+}
 
 /** How many links of the chain are on the board at once. */
 const STARTER_VISIBLE = 3;

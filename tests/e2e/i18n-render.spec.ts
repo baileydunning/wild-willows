@@ -40,11 +40,17 @@ interface Mode {
 	 *  overridden in simple.json, so one set covers both wordings of a language. */
 	newGame: string;
 	begin: string;
+	guided: string;
 	namePlaceholder: string;
 }
 
-const EN = { newGame: 'New Game', begin: 'Begin restoring', namePlaceholder: 'Caretaker name' };
-const ES = { newGame: 'Nueva partida', begin: 'Comenzar a restaurar', namePlaceholder: 'Nombre de cuidador' };
+const EN = { newGame: 'New Game', begin: 'Begin restoring', guided: 'Guided', namePlaceholder: 'Caretaker name' };
+const ES = {
+	newGame: 'Nueva partida',
+	begin: 'Comenzar a restaurar',
+	guided: 'Guiado',
+	namePlaceholder: 'Nombre de cuidador',
+};
 
 const MODES: Mode[] = [
 	{ id: 'English', locale: 'en', simple: false, ...EN },
@@ -94,6 +100,7 @@ async function newSaveIn(page: Page, mode: Mode, name: string) {
 	await page.getByRole('button', { name: mode.newGame }).click();
 	await page.getByPlaceholder(mode.namePlaceholder).fill(name);
 	await page.getByRole('button', { name: mode.begin }).click();
+	await page.getByRole('button', { name: new RegExp(`^${mode.guided}`) }).click();
 	await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
 }
 

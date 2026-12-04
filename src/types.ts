@@ -2,6 +2,9 @@
 
 import type { PlanRoom } from './homePlan';
 
+/** Guided = the step-by-step tutorial; quick = no tutorial, contextual tips only. */
+export type Onboarding = 'guided' | 'quick';
+
 export interface BiomeDef {
 	id: string;
 	name: string;
@@ -485,6 +488,9 @@ export interface Player {
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
 	tutorialStep?: number;
+	/** Which onboarding the player chose at New Game. Absent on saves made before
+	 *  the choice existed, which all had the guided tutorial. */
+	onboarding?: Onboarding;
 	/** Furthest tutorial step ever reached. Progressive UI keys off this so
 	 *  replaying the tutorial (which rewinds tutorialStep) never re-hides menu. */
 	tutorialMaxStep?: number;
@@ -693,7 +699,8 @@ export interface DailyTask {
 	claimed: boolean;
 	/** Sub-requirement checklist (unlock-next-biome shows these inline; attract /
 	 *  craft goals show them in a hover info box). */
-	steps?: { text: string; done: boolean }[];
+	/** `animalId` marks a step that names an animal, shown in the player's language. */
+	steps?: { text: string; done: boolean; animalId?: string }[];
 	/** Guidance goal — always on the board, tracks progress, isn't claimed. */
 	pinned?: boolean;
 	/** Set on goals whose progress is simply "how much of this are you holding"

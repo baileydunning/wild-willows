@@ -197,7 +197,19 @@
 		"importing": "Importando…",
 		"importDone": "Se importó {name}; elígela abajo para jugar.",
 		"errImport": "Ese archivo de partida falta, fue editado o está dañado — no se pudo importar.",
-		"quit": "Salir"
+		"quit": "Salir",
+		"onboarding": {
+			"title": "¿Cómo quieres empezar?",
+			"guided": {
+				"title": "Guiado",
+				"text": "Aprende lo básico paso a paso, con una flecha que te indica el camino."
+			},
+			"quick": {
+				"title": "Inicio rápido",
+				"text": "Empieza a explorar enseguida. Aparecen consejos breves cuando los necesitas."
+			},
+			"note": "Puedes empezar el tutorial guiado cuando quieras desde Cómo jugar."
+		}
 	},
 	"hud": {
 		"yourHome": "Tu hogar",

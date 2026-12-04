@@ -579,6 +579,13 @@
 			"text": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas.",
 			"touch": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas."
 		},
+		"secondAnimal": {
+			"title": "Trae de vuelta a otro animal",
+			"text": "El saltamontes volvió solo. Otros animales necesitan más. Abre tu diario ({journal}), elige un animal y construye lo que pide, todo cerca.",
+			"touch": "El saltamontes volvió solo. Otros animales necesitan más. Toca el libro del menú, elige un animal y construye lo que pide, todo cerca.",
+			"pad": "El saltamontes volvió solo. Otros animales necesitan más. Pulsa {y} para abrir tu diario, elige un animal y construye lo que pide, todo cerca.",
+			"done": "Ha vuelto otro animal. Así es como sana toda la reserva."
+		},
 		"grasshopper": {
 			"title": "Tu primera visita",
 			"text": "Con hierba para comer y esconderse, ha vuelto un saltamontes. Los animales regresan solos cuando un lugar tiene lo que necesitan. Acércate y haz clic en él para anotarlo en tu diario.",
@@ -619,8 +626,8 @@
 		},
 		"navigate": {
 			"title": "Mira cómo está la pradera",
-			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por una barra para saber más y luego haz clic en Siguiente.",
-			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube.",
+			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por el ? junto a una barra para saber más.",
+			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Toca el ? junto a una barra para saber más.",
 			"pad": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pulsa {down} cuando estés lista."
 		},
 		"moreAnimals": {
@@ -633,8 +640,8 @@
 	},
 	"help": {
 		"title": "Cómo jugar",
-		"replayTitle": "Reiniciar el tutorial interactivo",
-		"replay": "Repetir tutorial",
+		"replayTitle": "Recorre lo básico paso a paso",
+		"replay": "Tutorial guiado",
 		"intro": "Un ciclo tranquilo: reúne materiales, conviértelos en hábitat, colócalo en la tierra y da la bienvenida a la fauna.",
 		"loopLabel": "El ciclo",
 		"keysLabel": "Teclado y ratón",
@@ -887,7 +894,35 @@
 		"biomes": "La Reserva: el progreso de cada zona, lo que hace falta para abrir la siguiente y viaje rápido a lugares visitados.",
 		"weather": "Clima y estaciones: cómo cambian las condiciones por la reserva y moldean la tierra; algunos materiales y animales solo aparecen con el clima adecuado.",
 		"settings": "Ajustes: sonido, accesibilidad, tu personaje y opciones de partida.",
-		"demoNear": "Un animal más y completarás la demo: ¡ya casi estás!"
+		"demoNear": "Un animal más y completarás la demo: ¡ya casi estás!",
+		"moment": {
+			"start": {
+				"text": "Camina con {move}. Acércate a un punto que brilla y pulsa {interact} para recogerlo.",
+				"pad": "Camina con el {stick}. Acércate a un punto que brilla y pulsa {a} para recogerlo.",
+				"touch": "Camina con el joystick. Acércate a un punto que brilla y tócalo para recogerlo."
+			},
+			"craft": {
+				"text": "Ya tienes suficiente para una Mata de Hierba. Pulsa {crafting} para abrir la fabricación.",
+				"pad": "Ya tienes suficiente para una Mata de Hierba. Pulsa {x} para abrir la fabricación.",
+				"touch": "Ya tienes suficiente para una Mata de Hierba. Toca el martillo del menú para abrir la fabricación."
+			},
+			"place": {
+				"text": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar» y luego haz clic en suelo despejado cerca de ti.",
+				"pad": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar», camina hasta suelo despejado y pulsa {a}.",
+				"touch": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar» y luego toca suelo despejado cerca de ti."
+			},
+			"needs": {
+				"text": "Los animales solo vuelven cuando tienen todo lo que necesitan. Tu diario ({journal}) muestra lo que busca cada uno.",
+				"pad": "Los animales solo vuelven cuando tienen todo lo que necesitan. Tu diario ({y}) muestra lo que busca cada uno.",
+				"touch": "Los animales solo vuelven cuando tienen todo lo que necesitan. Toca el libro del menú para ver lo que busca cada uno."
+			},
+			"seedling": {
+				"text": "Plantado. Las plántulas empiezan pequeñas y crecen con el tiempo."
+			},
+			"pond": {
+				"text": "Riega otra vez un lecho regado para inundarlo. Tres casillas inundadas juntas forman un estanque."
+			}
+		}
 	},
 	"telescope": {
 		"_readme": "El Telescopio de Observación (ui/Telescope.tsx). Nubes de día, constelaciones de noche — lo que es cada cosa vive en narrative.sky.*; esto es la interfaz del panel.",

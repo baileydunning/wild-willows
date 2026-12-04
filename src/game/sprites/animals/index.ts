@@ -8,6 +8,7 @@ import { tex, hexOf } from '../canvas';
 import type { G, SpriteSet } from '../canvas';
 import { SvgGraphics } from '../svg';
 import { composeAnimalDraw, animalTint } from './compose';
+import { hasLook } from './looks';
 import { MAMMALS } from './mammals';
 import { BIRDS } from './birds';
 import { INSECTS } from './insects';
@@ -38,7 +39,7 @@ export function makeAnimalTextures(scene: Phaser.Scene) {
 	// A bespoke trait-built sprite for every animal that isn't a hand-drawn
 	// featured one, so no two species share a silhouette.
 	for (const an of bridge.shared.data?.animals || []) {
-		if (FEATURED_TEXTURE[an.id] || /snake/.test(an.id)) continue;
+		if (FEATURED_TEXTURE[an.id] || (/snake/.test(an.id) && !hasLook(an.id))) continue;
 		const c = composeAnimalDraw(an.id, an.kind);
 		tex(scene, `ani-gen-${an.id}`, c.w, c.h, c.draw);
 	}
@@ -47,7 +48,7 @@ export function makeAnimalTextures(scene: Phaser.Scene) {
 /** Make sure one animal's trait sprite exists (covers the fresh-login race where
  * definitions arrive after the scene first booted). */
 export function ensureAnimalTexture(scene: Phaser.Scene, id: string, kind: string) {
-	if (FEATURED_TEXTURE[id] || /snake/.test(id)) return; // those are always registered
+	if (FEATURED_TEXTURE[id] || (/snake/.test(id) && !hasLook(id))) return; // those are always registered
 	const key = `ani-gen-${id}`;
 	if (scene.textures.exists(key)) return;
 	const c = composeAnimalDraw(id, kind);
@@ -64,7 +65,7 @@ export const FEATURED_TEXTURE: Record<string, string> = {
 	lynx: 'ani-lynx',
 	'tree-squirrel': 'ani-squirrel',
 	woodpecker: 'ani-woodpecker',
-	'forest-salamander': 'ani-salamander',
+	'forest-salamander': 'ani-redbacksalamander',
 	'tiger-salamander': 'ani-salamander',
 	'great-horned-owl': 'ani-owl',
 	'barn-owl': 'ani-barnowl',
@@ -118,6 +119,8 @@ export function animalTexture(animalId: string, kind: string): { key: string; ti
 	if (FEATURED_TEXTURE[animalId]) return { key: FEATURED_TEXTURE[animalId], tint: null };
 	let hash = 0;
 	for (const ch of animalId) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+	// species with a colour scheme in looks.ts are painted in it, never tinted
+	if (hasLook(animalId)) return { key: `ani-gen-${animalId}`, tint: null };
 	// snakes are legless — use the dedicated serpent sprite, not the generic lizard
 	if (/snake/.test(animalId)) return { key: 'ani-snake', tint: animalTint(hash) };
 	// every other animal gets its own trait-built sprite (registered at boot)
@@ -195,8 +198,8 @@ export function animalSpriteDataUri(animalId: string, kind: string, opts: { silh
 	}
 	let hash = 0;
 	for (const ch of animalId) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-	const tintHex = hexOf(animalTint(hash));
-	if (/snake/.test(animalId)) {
+	const tintHex = hasLook(animalId) ? null : hexOf(animalTint(hash));
+	if (/snake/.test(animalId) && !hasLook(animalId)) {
 		const shape = ANIMAL_SPRITES['snake'];
 		const g = new SvgGraphics(tintHex, override);
 		shape.draw(g as unknown as G);

@@ -331,9 +331,22 @@ export function makeNodeTextures(scene: Phaser.Scene) {
 		g.fillStyle(0xffffff, 1).fillCircle(13, 14, 10);
 		g.fillStyle(0xffffff, 0.5).fillCircle(9, 9, 4);
 	});
+	// The small mark on a gathering spot that has been picked and is regrowing
+	// (water and stone included, so it stays faint and generic).
 	tex(scene, 'sprout', 20, 20, (g) => {
 		g.fillStyle(C('#7fa05a'), 0.8);
 		g.fillEllipse(10, 13, 4, 10).fillEllipse(6, 14, 6, 4).fillEllipse(14, 14, 6, 4);
+	});
+	// A fresh planting, its own texture rather than the regrowth mark above. That
+	// mark was three faint green dabs that vanished on a dark watered bed, and
+	// playtesters thought what they planted had disappeared. This is a little
+	// mound of turned soil with an opaque, outlined pair of leaves.
+	tex(scene, 'seedling', 22, 22, (g) => {
+		g.fillStyle(C('#5c4128'), 1).fillEllipse(11, 18, 16, 6);
+		g.fillStyle(C('#7a5a3a'), 1).fillEllipse(11, 17, 12, 4);
+		g.fillStyle(C('#3d6b2a'), 1).fillRect(10, 8, 2, 10);
+		g.fillStyle(C('#3d6b2a'), 1).fillEllipse(6, 9, 9, 6).fillEllipse(16, 8, 9, 6);
+		g.fillStyle(C('#9ad15f'), 1).fillEllipse(6, 9, 7, 4).fillEllipse(16, 8, 7, 4);
 	});
 	tex(scene, 'ghost-ok', 36, 36, (g) => {
 		g.fillStyle(0x7fd87f, 0.35).fillRect(0, 0, 36, 36);

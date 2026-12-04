@@ -42,7 +42,7 @@ import {
 import { coalesceAfter, cancelCoalesced } from './perf';
 import { narrativeBeats, nextFeedFact, healthMilestoneLine, HEALTH_THRESHOLDS } from './ui/narrative';
 import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar, resyncLiveClock } from './weather';
-import type { Appearance, GameData, GameState, PanelId } from './types';
+import type { Appearance, GameData, GameState, Onboarding, PanelId } from './types';
 import { notePanelOpen, resetPanelOpens, settlePanelOpens, snapshotPanelOpens } from './menuMetrics';
 import { getInputMode, subscribePadActivity } from './gamepad/pad';
 import { padVars } from './gamepad/glyphs';
@@ -110,11 +110,17 @@ interface Ctx {
 	) => Promise<void>;
 	plant: (area: string, x: number, y: number, plantId: string) => Promise<void>;
 	setTutorialStep: (step: number) => void;
-	startNew: (name: string, passcode: string, appearance: Appearance, creationMs?: number) => Promise<void>;
+	startNew: (
+		name: string,
+		passcode: string,
+		appearance: Appearance,
+		creationMs?: number,
+		onboarding?: Onboarding,
+	) => Promise<void>;
 	startLogin: (name: string, passcode: string) => Promise<void>;
 	continueLast: (mode?: SaveMode) => Promise<void>;
 	// Desktop solo: no passcode, local save slots.
-	startNewSolo: (name: string, appearance: Appearance, creationMs?: number) => Promise<void>;
+	startNewSolo: (name: string, appearance: Appearance, creationMs?: number, onboarding?: Onboarding) => Promise<void>;
 	loadSoloSlot: (slotId: string) => Promise<void>;
 	logout: () => void;
 	refresh: () => Promise<void>;
@@ -842,8 +848,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	useEffect(() => () => void (reconcileTimer.current && window.clearTimeout(reconcileTimer.current)), []);
 
 	const startNew = useCallback(
-		async (name: string, passcode: string, appearance: Appearance, creationMs = 0) => {
-			const r = await api.createPlayer(name, passcode, appearance, creationMs);
+		async (
+			name: string,
+			passcode: string,
+			appearance: Appearance,
+			creationMs = 0,
+			onboarding: Onboarding = 'guided',
+		) => {
+			const r = await api.createPlayer(name, passcode, appearance, creationMs, onboarding);
 			setPlayerId(r.playerId);
 			rememberSave(r.playerId, r.state.player.name, 'solo');
 			// This demo save lives on the hosted Harper. Remember that, so a later
@@ -859,8 +871,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	// Desktop solo: no passcode, no server. Start a fresh save in the in-app
 	// backend (writes a local slot), or load an existing slot back into play.
 	const startNewSolo = useCallback(
-		async (name: string, appearance: Appearance, creationMs = 0) => {
-			const { playerId, state } = await startSoloGame(name, appearance, creationMs);
+		async (name: string, appearance: Appearance, creationMs = 0, onboarding: Onboarding = 'guided') => {
+			const { playerId, state } = await startSoloGame(name, appearance, creationMs, onboarding);
 			reportCharacterCreated(creationMs); // acquisition funnel: opens → character created
 			feedSeeded.current = false;
 			adoptState(state);

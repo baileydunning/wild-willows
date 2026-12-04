@@ -197,7 +197,19 @@
 		"importing": "Importing…",
 		"importDone": "Imported {name} — pick it below to play.",
 		"errImport": "That save file is missing, edited, or damaged — it couldn’t be imported.",
-		"quit": "Quit"
+		"quit": "Quit",
+		"onboarding": {
+			"title": "How would you like to start?",
+			"guided": {
+				"title": "Guided",
+				"text": "Learn the basics one step at a time, with an arrow pointing the way."
+			},
+			"quick": {
+				"title": "Quick Start",
+				"text": "Start exploring right away. Short tips show up when you need them."
+			},
+			"note": "You can start the guided tutorial any time from How to Play."
+		}
 	},
 	"hud": {
 		"yourHome": "Your Home",

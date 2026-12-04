@@ -868,10 +868,11 @@ input {
 .tasks-hint-tip {
 	position: absolute;
 	z-index: 50;
-	/* the goal board sits at the top-left, so open the tooltip rightward (anchored
-	   to the ? icon) — anchoring right pushed it off the left screen edge. */
-	top: calc(100% + 6px);
-	left: 0;
+	/* the goal board sits at the top-left, so open the tooltip rightward —
+	   anchoring right pushed it off the left screen edge. It sits beside the ?
+	   rather than under it, where the mouse pointer covered its first line. */
+	top: -6px;
+	left: calc(100% + 10px);
 	width: max-content;
 	max-width: min(240px, 60vw);
 	padding: 7px 10px;
@@ -1691,8 +1692,10 @@ input {
 .meter-hint-tip {
 	position: absolute;
 	z-index: 60;
-	top: calc(100% + 6px);
-	left: 0;
+	/* Beside the ? rather than under it: below, the mouse pointer sat on the
+	   tip's first line while you read it (playtest report). */
+	top: -6px;
+	left: calc(100% + 10px);
 	width: max-content;
 	max-width: 240px;
 	padding: 7px 10px;
@@ -4329,6 +4332,72 @@ input {
 .welcome-intro-reassure svg {
 	flex-shrink: 0;
 	color: var(--green);
+}
+.onboarding-choice {
+	text-align: center;
+}
+.onboarding-choice .onboarding-choice-title {
+	text-align: center;
+	margin: 2px 0 16px;
+	font-size: calc(22px * var(--ui-scale));
+	color: var(--green-deep);
+}
+.onboarding-cards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+	margin-bottom: 14px;
+}
+.onboarding-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 20px 18px 18px;
+	background: linear-gradient(180deg, var(--cream-lift), var(--cream));
+	border: 2px solid var(--line);
+	border-radius: 18px;
+	color: var(--ink);
+	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		transform 0.15s,
+		box-shadow 0.15s;
+}
+.onboarding-card:hover:not(:disabled),
+.onboarding-card:focus-visible {
+	border-color: var(--green);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 0 var(--green-deep);
+}
+.onboarding-card:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.onboarding-card b {
+	font-size: calc(18px * var(--ui-scale));
+	color: var(--green-deep);
+}
+.onboarding-card-text {
+	font-size: calc(14px * var(--ui-scale));
+	color: var(--ink-soft);
+	line-height: 1.45;
+}
+.onboarding-card-icon {
+	width: 54px;
+	height: 54px;
+	border-radius: 16px;
+	background: radial-gradient(circle at 30% 25%, var(--disc-1), var(--disc-2));
+	color: var(--green-deep);
+	border: 1.5px solid var(--disc-line);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+@media (max-width: 560px) {
+	.onboarding-cards {
+		grid-template-columns: 1fr;
+	}
 }
 .welcome-credits-footer {
 	margin: -14px 0 0;
@@ -6995,6 +7064,23 @@ a.demo-nudge-store.primary:hover {
 	backdrop-filter: blur(3px);
 	animation: coach-banner-in 0.28s ease-out;
 }
+/* Moment tips (CoachTips): bottom center, clear of the toolbelt and the
+   interaction prompt under it, instead of over the menu bar at the top. */
+.coach-banner-moment {
+	top: auto;
+	bottom: calc(132px * var(--ui-scale));
+	animation-name: coach-banner-up;
+}
+@keyframes coach-banner-up {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 8px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
 @keyframes coach-banner-in {
 	from {
 		opacity: 0;
@@ -7112,8 +7198,8 @@ a.demo-nudge-store.primary:hover {
 	position: fixed;
 	left: 0;
 	top: 0;
-	width: 44px;
-	height: 44px;
+	width: 56px;
+	height: 56px;
 	z-index: 85;
 	pointer-events: none;
 	opacity: 0;
@@ -7151,6 +7237,44 @@ a.demo-nudge-store.primary:hover {
 	}
 }
 [data-reduce-motion='1'] .tutorial-arrow-bob {
+	animation: none;
+}
+/* Next, on a tutorial card that only moves on when Next is clicked. */
+.tutorial-btn-cue {
+	animation: tutorial-btn-cue 1.6s ease-in-out infinite;
+}
+@keyframes tutorial-btn-cue {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(201, 145, 63, 0);
+	}
+	50% {
+		box-shadow: 0 0 0 5px rgba(201, 145, 63, 0.45);
+	}
+}
+[data-reduce-motion='1'] .tutorial-btn-cue {
+	animation: none;
+	box-shadow: 0 0 0 3px rgba(201, 145, 63, 0.45);
+}
+/* The button the tutorial arrow is pointing at: a pulsing gold ring with a soft
+   glow, on the paper menus and in the dark theme alike. */
+.tut-target {
+	outline: 3px solid var(--gold) !important;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 7px rgba(201, 145, 63, 0.28) !important;
+	border-radius: 8px;
+	animation: tut-target-pulse 1.4s ease-in-out infinite;
+}
+@keyframes tut-target-pulse {
+	0%,
+	100% {
+		outline-color: var(--gold);
+	}
+	50% {
+		outline-color: #ffe08a;
+	}
+}
+[data-reduce-motion='1'] .tut-target {
 	animation: none;
 }
 @media (prefers-reduced-motion: reduce) {

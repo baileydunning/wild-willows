@@ -130,7 +130,11 @@ export function TasksWidget() {
 			</div>
 			{open.map((task) => {
 				const done = task.progress >= task.target;
-				const steps = task.steps || [];
+				// A step naming an animal carries its id; show that name in the player's
+				// language (the server sends the English one).
+				const steps = (task.steps || []).map((s) =>
+					s.animalId ? { ...s, text: content('animal', s.animalId, 'name', s.text) } : s,
+				);
 				// Pinned guidance (unlock-next-biome) shows its checklist inline; other
 				// step-bearing goals (attract / craft) tuck it into the hover info box.
 				const inlineSteps = task.pinned && steps.length > 0;

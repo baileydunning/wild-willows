@@ -589,8 +589,11 @@ export class GameData extends PublicEndpoint {
 export class CreatePlayer extends PublicEndpoint {
 	static rateTier = 'auth'; // scrypt runs on this path
 	async post(data: any) {
-		const { name, passcode, appearance, tzOffsetMinutes, creationMs, edition } = await bodyOf(data, this);
+		const { name, passcode, appearance, tzOffsetMinutes, creationMs, edition, onboarding } = await bodyOf(data, this);
 		const ed: 'demo' | 'full' = edition === 'demo' ? 'demo' : 'full';
+		// Anything but an explicit Quick Start gets the guided tutorial, which is
+		// also what an older client that never sends this field gets.
+		const path: 'guided' | 'quick' = onboarding === 'quick' ? 'quick' : 'guided';
 		const cleanName = String(name || '').trim();
 		if (cleanName.length < 2 || cleanName.length > 24)
 			throw new GameError(tr('server.err.nameLength'), 400, 'server.err.nameLength');
@@ -631,6 +634,7 @@ export class CreatePlayer extends PublicEndpoint {
 			sanitizeTzOffset(tzOffsetMinutes),
 			cms,
 			ed,
+			path,
 		);
 		await indexPlayerName(cleanName, playerId);
 		// Per-save setup must never block starting a save — if it throws, the save

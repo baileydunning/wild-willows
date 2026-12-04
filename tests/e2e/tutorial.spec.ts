@@ -34,6 +34,8 @@ async function newSave(page: Page, pad = false) {
 	await page.getByRole('button', { name: 'New Game' }).click();
 	await page.getByPlaceholder('Caretaker name').fill('Tess');
 	await page.getByRole('button', { name: 'Begin restoring' }).click();
+	// Onboarding choice: the guided tutorial, which these tests were written against.
+	await page.getByRole('button', { name: /^Guided/ }).click();
 	await expect(page.locator('.tutorial-card')).toBeVisible({ timeout: 30_000 });
 }
 
@@ -193,7 +195,11 @@ test('keyboard and mouse: the whole tutorial', async ({ page }) => {
 	await page.getByRole('button', { name: 'Next step' }).click();
 	await expect(title(page)).toHaveText('Build little neighborhoods', { timeout: 20_000 });
 	await page.getByRole('button', { name: 'Next step' }).click();
-	await expect(title(page)).toHaveText('Your goals');
+	// Finished on its own if the pond already brought a second animal back.
+	await expect(title(page)).toHaveText(/Bring back another animal|Your goals/, { timeout: 20_000 });
+	if ((await title(page).textContent()) === 'Bring back another animal')
+		await page.getByRole('button', { name: 'Next step' }).click();
+	await expect(title(page)).toHaveText('Your goals', { timeout: 20_000 });
 	await expect(page.locator('.tasks-board')).toBeVisible();
 	await expect(arrow(page)).toHaveAttribute('data-on', '1');
 	await expect(page.locator('.tutorial-text')).toContainText('press R');
@@ -383,7 +389,9 @@ test('controller only: the whole tutorial', async ({ page }) => {
 	await press(page, DOWN);
 	await expect(title(page)).toHaveText('Build little neighborhoods', { timeout: 20_000 });
 	await press(page, DOWN);
-	await expect(title(page)).toHaveText('Your goals');
+	await expect(title(page)).toHaveText(/Bring back another animal|Your goals/, { timeout: 20_000 });
+	if ((await title(page).textContent()) === 'Bring back another animal') await press(page, DOWN);
+	await expect(title(page)).toHaveText('Your goals', { timeout: 20_000 });
 	await expect(page.locator('.tutorial-text')).toContainText('left stick');
 	await press(page, DOWN);
 	await expect(title(page)).toHaveText('Explore at your own pace');
@@ -403,10 +411,10 @@ test('the card follows the input in hand without losing its place', async ({ pag
 		window.dispatchEvent(e);
 	});
 	await expect(page.locator('.tutorial-text')).toContainText('left stick');
-	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 14');
+	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 15');
 	// Back to the keyboard: keyboard wording again, still step 1.
 	await page.mouse.move(200, 400);
 	await page.mouse.move(260, 420);
 	await expect(page.locator('.tutorial-text')).toContainText('WASD');
-	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 14');
+	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 15');
 });

@@ -20,7 +20,12 @@ import { bridge } from '../game/bridge';
 
 export type ArrowTarget = { dom: string; side?: 'right' } | { world: string };
 
-const SIZE = 44; // arrow box, CSS px
+// Arrow box, CSS px. Was 44, which a playtester on a 1440p monitor read past
+// without noticing; the ring on the target (TARGET_CLASS) is the other half.
+const SIZE = 56;
+// Put on a DOM target while the arrow points at it: a pulsing ring around the
+// button itself, so the thing to press stands out, not just the arrow.
+const TARGET_CLASS = 'tut-target';
 const GAP = 6; // between the arrow's tip and what it points at
 const EDGE = 30; // how far in from the screen edge an off-screen arrow sits
 
@@ -65,7 +70,15 @@ export function TutorialArrow({ targets, overUi = false }: { targets: ArrowTarge
 		const el = ref.current;
 		if (!el) return;
 		const list: ArrowTarget[] = key ? JSON.parse(key) : [];
+		let ringed: Element | null = null;
+		const ring = (node: Element | null) => {
+			if (node === ringed) return;
+			ringed?.classList.remove(TARGET_CLASS);
+			node?.classList.add(TARGET_CLASS);
+			ringed = node;
+		};
 		const hide = () => {
+			ring(null);
 			if (el.dataset.on) {
 				delete el.dataset.on;
 				for (const a of ['data-dx', 'data-dy', 'data-tx', 'data-ty']) el.removeAttribute(a);
@@ -87,12 +100,14 @@ export function TutorialArrow({ targets, overUi = false }: { targets: ArrowTarge
 			let worldWanted: string | null = null;
 			let rel: { dx: number; dy: number } | null = null;
 			let target: { x: number; y: number } | null = null;
+			let ringNode: Element | null = null;
 			for (const tgt of list) {
 				if ('dom' in tgt) {
 					const node = document.querySelector(tgt.dom);
 					const r = node && visibleRect(node);
 					if (r) {
 						spot = besideBox(r, tgt.side);
+						ringNode = node;
 						break;
 					}
 					continue;
@@ -130,6 +145,7 @@ export function TutorialArrow({ targets, overUi = false }: { targets: ArrowTarge
 				hide();
 				return;
 			}
+			ring(ringNode);
 			el.style.transform = `translate(${spot.x - SIZE / 2}px, ${spot.y - SIZE / 2}px)`;
 			el.style.setProperty('--tut-arrow-angle', `${spot.angle}deg`);
 			if (rel && target) {

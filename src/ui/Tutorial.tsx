@@ -47,6 +47,8 @@ const CHAPTERS = [
 
 interface Flags {
 	moved: boolean;
+	/** Hovered (or focused) one of the meadow card's ? hints. */
+	readMeter: boolean;
 	gathered: boolean;
 	openedBasket: boolean;
 	openedCrafting: boolean;
@@ -57,6 +59,10 @@ interface Flags {
 	openedTools: boolean;
 	openedWeather: boolean;
 }
+
+// A card that only explains, and moves on when the player clicks Next. The Next
+// button pulses on these, so nobody waits for the game to notice something.
+const NEXT_ONLY = () => false;
 
 // Did the player craft a Grass Patch specifically? (the tutorial's first goal)
 const hasGrassPatch = (state: any) =>
@@ -131,8 +137,11 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.navigate',
 		hasTouch: true,
 		chapter: 1,
-		done: () => false,
-		arrow: () => [{ dom: '[data-tut="meadow-card"]' }],
+		// The card asks them to hover a bar, so hovering one finishes it. It used to
+		// wait for Next only, and with the arrow on the card a playtester kept
+		// trying the card and decided the tutorial had stopped responding.
+		done: ({ flags }) => flags.readMeter,
+		arrow: () => [{ dom: '[data-tut="meadow-card"] .meter-hint' }, { dom: '[data-tut="meadow-card"]' }],
 	},
 	{
 		icon: 'hammer',
@@ -218,7 +227,20 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.proximity',
 		hasTouch: true,
 		chapter: 4,
-		done: () => false,
+		done: NEXT_ONLY,
+	},
+	// The grasshopper comes back on its own; the next animal is where playtesters
+	// stalled ("I put up homes for them but they didn't come"). This step has
+	// them bring one back on purpose, from its journal clues, while the tutorial
+	// is still there. Finished by a second animal returning (a pond from the step
+	// before often does it), and Next is there for anyone who'd rather explore.
+	{
+		icon: 'paw',
+		key: 'panels.tutorial.secondAnimal',
+		hasTouch: true,
+		chapter: 4,
+		// No arrow: it would sit on the journal button the whole time they build.
+		done: ({ state }) => (state?.discoveries?.length || 0) >= 2,
 	},
 	// The hand-off: reveal the goal board (see TUTORIAL_GOALS_STEP below) and say
 	// what's on it. Second-to-last on purpose — the tutorial's closing word should
@@ -228,7 +250,7 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.goals',
 		hasTouch: true,
 		chapter: 4,
-		done: () => false,
+		done: NEXT_ONLY,
 		// Beside it rather than above, where the meadow card sits.
 		arrow: () => [{ dom: '.tasks-board', side: 'right' }],
 	},
@@ -237,7 +259,7 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.moreAnimals',
 		hasTouch: true,
 		chapter: 4,
-		done: () => false,
+		done: NEXT_ONLY,
 	},
 ];
 
@@ -346,7 +368,7 @@ const readMs = (text: string, step: number) => {
  * (Settings can change every one of them), so a card never says "press E" to
  * someone who moved interact to F.
  */
-function keyVars(t: (key: string, vars?: Record<string, string>) => string): Record<string, string> {
+export function keyVars(t: (key: string, vars?: Record<string, string>) => string): Record<string, string> {
 	const b = getBindings();
 	const first = (id: string) => keyLabel((b[id] || [])[0] || '');
 	// Every key bound to it ("E or Space"), for the one action with two by default.
@@ -370,6 +392,13 @@ function keyVars(t: (key: string, vars?: Record<string, string>) => string): Rec
 	};
 }
 
+/** Is the step-by-step tutorial running on this save right now? False on a
+ *  Quick Start save, a finished or skipped tutorial, and a save from before it. */
+export function tutorialActive(state: any): boolean {
+	if (!state?.player) return false;
+	return (state.player.tutorialStep ?? DONE_STEP) < BASE_STEPS.length;
+}
+
 /** Is the tutorial in the middle of a step carried out in this menu? The menu's
  *  own first-time tip (CoachTips) holds off then, so the two don't talk over
  *  each other. */
@@ -384,6 +413,7 @@ export function Tutorial() {
 	const { t } = useI18n();
 	const [flags, setFlags] = useState<Flags>({
 		moved: false,
+		readMeter: false,
 		gathered: false,
 		openedBasket: false,
 		openedCrafting: false,
@@ -443,13 +473,26 @@ export function Tutorial() {
 	//  • `frontier` is the furthest step reached on this playthrough. Auto-advance
 	//    only fires when you're sitting at the frontier — so stepping Back to
 	//    reread an earlier card doesn't immediately bounce you forward again.
-	//  • `replaying` is set when the tutorial is reopened from the Help menu after
-	//    it was already finished. On a replay every action is already "done", so
-	//    we disable auto-advance entirely and let the player click through.
+	//  • `replaying` is set when the tutorial is opened from the Help menu on a
+	//    save that isn't running it (finished, skipped, or Quick Start). A card
+	//    whose goal is already met waits for Next; one that isn't still advances
+	//    when the player does it (see satisfiedAt below).
 	const [frontier, setFrontier] = useState(step);
 	const finishedRef = useRef(false);
 	const prevStepRef = useRef(step);
 	const [replaying, setReplaying] = useState(false);
+	// On a replay, was this card's goal already met when it came up? Those cards
+	// wait for Next (the player did it long ago). The rest still notice when the
+	// player does the thing and move on, the way a first run does, because a
+	// Quick Start save opening the tutorial from Help has done few of them.
+	const satisfiedAt = useRef<{ step: number; met: boolean } | null>(null);
+	const metOnArrival = (): boolean => {
+		if (satisfiedAt.current?.step !== step) {
+			const d = STEPS[step];
+			satisfiedAt.current = { step, met: !!d && d.done({ state, flags }) };
+		}
+		return satisfiedAt.current.met;
+	};
 
 	useEffect(() => {
 		const prev = prevStepRef.current;
@@ -497,6 +540,12 @@ export function Tutorial() {
 			}
 		};
 		window.addEventListener('keydown', onKey);
+		const onHint = (e: Event) => {
+			if ((e.target as Element | null)?.closest?.('.meter-hint'))
+				setFlags((f) => (f.readMeter ? f : { ...f, readMeter: true }));
+		};
+		document.addEventListener('pointerover', onHint);
+		document.addEventListener('focusin', onHint);
 		const joyPoll = window.setInterval(() => {
 			const { joy, pad } = bridge.shared;
 			if (Math.abs(joy.x) > 0.3 || Math.abs(joy.y) > 0.3 || Math.abs(pad.x) > 0.3 || Math.abs(pad.y) > 0.3) {
@@ -506,6 +555,8 @@ export function Tutorial() {
 		return () => {
 			subs.forEach((u) => u());
 			window.removeEventListener('keydown', onKey);
+			document.removeEventListener('pointerover', onHint);
+			document.removeEventListener('focusin', onHint);
 			window.clearInterval(joyPoll);
 		};
 	}, []);
@@ -530,7 +581,8 @@ export function Tutorial() {
 	// player is at the live frontier and not reviewing a finished tutorial.
 	useEffect(() => {
 		if (step >= STEPS.length || step < 0) return;
-		if (replaying || step !== frontier) return;
+		if (step !== frontier) return;
+		if (replaying && metOnArrival()) return;
 		// …and never while a menu is open. Half these steps are finished BY opening a
 		// menu, so without this the next card appears underneath the panel that
 		// completed the last one, spends its reading time hidden, and the player
@@ -598,7 +650,9 @@ export function Tutorial() {
 	// The arrow is for the live step only: not while reviewing an earlier card or
 	// a finished tutorial, not once the step is done, and not behind a menu.
 	const arrowTargets =
-		!covered && !celebrating && !replaying && step === frontier && def.arrow ? def.arrow({ state, panel }) : null;
+		!covered && !celebrating && (!replaying || !metOnArrival()) && step === frontier && def.arrow
+			? def.arrow({ state, panel })
+			: null;
 	const done = celebrating ? doneText(def) : null;
 
 	if (covered) return null;
@@ -712,7 +766,7 @@ export function Tutorial() {
 									</button>
 								) : (
 									<button
-										className="tutorial-btn"
+										className={`tutorial-btn${def.done === NEXT_ONLY && !replaying ? ' tutorial-btn-cue' : ''}`}
 										data-pad-next=""
 										onClick={() => goTo(step + 1)}
 										title={t('panels.tutorial.nextStep')}

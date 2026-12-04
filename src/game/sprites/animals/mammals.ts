@@ -55,10 +55,16 @@ export const MAMMALS: SpriteSet = {
 		g.fillStyle(0x2e2018, 1).fillCircle(27, 9, 1.3).fillCircle(30, 11, 1.4);
 	}),
 	squirrel: def(26, 26, (g) => {
-		g.fillStyle(C('#9a7448'), 1).fillRect(11, 22, 3.4, 4).fillRect(17, 22, 3.4, 4); // feet
-		g.fillEllipse(14, 18, 14, 11).fillCircle(20, 12, 5);
-		g.fillStyle(C('#7c5a3c'), 1).fillEllipse(6, 12, 9, 16); // big tail
-		g.fillCircle(19, 7, 2); // ear
+		// eastern grey squirrel: silver-grey with a brownish wash, white belly,
+		// and a big frosted tail
+		g.fillStyle(C('#8e8a82'), 1).fillRect(11, 22, 3.4, 4).fillRect(17, 22, 3.4, 4); // feet
+		g.fillStyle(C('#9c9890'), 1).fillEllipse(14, 18, 14, 11).fillCircle(20, 12, 5);
+		g.fillStyle(C('#a08a6a'), 0.45).fillEllipse(13, 15, 10, 4); // brownish wash along the back
+		g.fillStyle(C('#f2eee6'), 1).fillEllipse(16, 20, 7, 6); // white belly
+		g.fillStyle(C('#8a8680'), 1).fillEllipse(6, 12, 9, 16); // big tail
+		g.fillStyle(C('#d8d4cc'), 0.6).fillEllipse(5, 11, 5, 12); // frosted tail fringe
+		g.fillStyle(C('#8a8680'), 1).fillCircle(19, 7, 2); // ear
+		g.fillStyle(C('#f2eee6'), 1).fillEllipse(21, 14, 4, 2.4); // pale chin
 		g.fillStyle(0x2e2018, 1).fillCircle(21, 11, 1.2);
 	}),
 	bear: def(40, 32, (g) => {
@@ -66,12 +72,12 @@ export const MAMMALS: SpriteSet = {
 		// and a single small light eye-dot each — like the bat — since the fur
 		// is dark. No eye whites/pupils/catchlights; those read too detailed.
 		g.fillStyle(0x2a2118, 1).fillRoundedRect(11, 22, 8, 9, 3).fillRoundedRect(25, 22, 8, 9, 3); // legs
-		g.fillStyle(C('#6e4d34'), 1).fillEllipse(20, 18, 32, 18); // body (warm brown, light enough for dark eyes)
+		g.fillStyle(C('#23201c'), 1).fillEllipse(20, 18, 32, 18); // body: black bears are mostly black
 		g.fillCircle(29, 12, 9); // head
 		g.fillCircle(23, 5, 4).fillCircle(35, 5, 4); // ears
 		g.fillStyle(C('#9a7a54'), 1).fillEllipse(31, 15, 9, 6); // muzzle
 		g.fillStyle(0x1a1410, 1).fillCircle(34, 14, 1.4); // nose
-		g.fillStyle(0x2e2018, 1).fillCircle(26, 10, 1.3).fillCircle(31, 10, 1.3); // eyes (dark, like fox/deer)
+		g.fillStyle(C('#c9b49a'), 1).fillCircle(26, 10, 1).fillCircle(31, 10, 1); // small light eye-dots, like the bat, so they read on black fur
 	}),
 	raccoon: def(38, 30, (g) => {
 		// Matches the house style: body, head, ears, ringed tail, pale muzzle,

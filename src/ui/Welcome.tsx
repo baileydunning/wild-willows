@@ -35,7 +35,8 @@ import { randomName } from './names';
 // The desktop app's quit (electron/preload.js); undefined in a browser.
 const desktopQuit: (() => void) | undefined = (globalThis as any).wildWillowsDesktop?.quit;
 
-type Mode = 'menu' | 'new' | 'load';
+// 'path' is the step after the character creator: choose Guided or Quick Start.
+type Mode = 'menu' | 'new' | 'path' | 'load';
 
 const genToken = () => {
 	try {
@@ -354,8 +355,14 @@ export function WelcomeScreen() {
 	// creator opens to when they submit, and reported with the new save so the
 	// metrics dashboard can show average time-in-creation and the choices made.
 	const creationStartRef = useRef<number>(0);
+	// Fixed when the creator is submitted, so time spent on the onboarding choice
+	// that follows isn't counted as time in the creator.
+	const creationMsRef = useRef<number>(0);
+	const prevModeRef = useRef<Mode>(mode);
 	useEffect(() => {
-		if (mode === 'new') creationStartRef.current = Date.now();
+		// Coming back from the onboarding choice is the same visit to the creator.
+		if (mode === 'new' && prevModeRef.current !== 'path') creationStartRef.current = Date.now();
+		prevModeRef.current = mode;
 	}, [mode]);
 
 	// Roll a fresh starting look each time the creator opens, so New Game doesn't
@@ -364,10 +371,11 @@ export function WelcomeScreen() {
 	// render, and re-rolling after the player has started tweaking would be rude.
 	const rolledRef = useRef(false);
 	useEffect(() => {
-		if (mode !== 'new') {
+		if (mode !== 'new' && mode !== 'path') {
 			rolledRef.current = false;
 			return;
 		}
+		if (mode === 'path') return;
 		if (rolledRef.current || !data?.appearanceOptions) return;
 		rolledRef.current = true;
 		setAppearance((a) => randomStartingAppearance(data.appearanceOptions, a));
@@ -521,10 +529,9 @@ export function WelcomeScreen() {
 							className="creator"
 							onSubmit={(e) => {
 								e.preventDefault();
-								const creationMs = creatorMs();
-								if (soloLocal) run(() => startNewSolo(name, appearance, creationMs));
-								else if (demoHarper) run(() => startNew(name, genDemoPasscode(), appearance, creationMs));
-								else run(() => startNew(name, passcode, appearance, creationMs));
+								creationMsRef.current = creatorMs();
+								setError(null);
+								setMode('path');
 							}}
 						>
 							<div className="creator-cols">
@@ -589,6 +596,43 @@ export function WelcomeScreen() {
 								</button>
 							</div>
 						</form>
+					)}
+
+					{mode === 'path' && (
+						<div className="creator onboarding-choice">
+							<h2 className="onboarding-choice-title">{t('app.welcome.onboarding.title')}</h2>
+							<div className="onboarding-cards">
+								{(['guided', 'quick'] as const).map((path) => (
+									<button
+										key={path}
+										type="button"
+										className="onboarding-card"
+										disabled={busy}
+										data-pad-default={path === 'guided' ? '' : undefined}
+										onClick={() => {
+											const ms = creationMsRef.current;
+											if (soloLocal) void run(() => startNewSolo(name, appearance, ms, path));
+											else if (demoHarper) void run(() => startNew(name, genDemoPasscode(), appearance, ms, path));
+											else void run(() => startNew(name, passcode, appearance, ms, path));
+										}}
+									>
+										<span className="onboarding-card-icon">
+											<Icon name={path === 'guided' ? 'map' : 'walk'} size={26} />
+										</span>
+										<b>{t(`app.welcome.onboarding.${path}.title`)}</b>
+										<span className="onboarding-card-text">{t(`app.welcome.onboarding.${path}.text`)}</span>
+									</button>
+								))}
+							</div>
+							<p className="muted small">{t('app.welcome.onboarding.note')}</p>
+							{error && <p className="form-error">{error}</p>}
+							{busy && <p className="muted small">{t('app.welcome.settlingIn')}</p>}
+							<div className="form-actions">
+								<button type="button" className="big-btn subtle" disabled={busy} onClick={() => setMode('new')}>
+									<Icon name="back" /> <span>{t('app.common.back')}</span>
+								</button>
+							</div>
+						</div>
 					)}
 
 					{mode === 'load' && soloLocal && (

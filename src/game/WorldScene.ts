@@ -494,6 +494,9 @@ export class WorldScene extends Phaser.Scene {
 	private lastGateInfo: string | null = null;
 	private dynamicSig = '';
 	private isTouch = false;
+	/** Draw scale of the camp building (tent, then a house that grows with
+	 *  Space). Its collision footprint is sized from this. */
+	private campScale = 0.85;
 	private alive = false; // true between create() and shutdown (scene.isActive() is false DURING create)
 	/** Unique per scene instance, so queued flushes are namespaced to the scene
 	 *  that queued them and can't fire against a restarted one. */
@@ -1035,7 +1038,16 @@ export class WorldScene extends Phaser.Scene {
 			// exactly what it was before this window was ever split.
 			if (!this.isDesktopBuild && this.alive) this.flushPosition();
 		};
+		// The browser's right-click menu does the same without blurring the window:
+		// the keyup lands on the menu, so a key held through a right-click stayed
+		// down and the caretaker walked on alone until a refresh (playtest, twice).
+		// Only when the menu really opens; a handler that suppressed it lets the
+		// keyup through as normal.
+		const onContextMenu = (e: MouseEvent) => {
+			if (!e.defaultPrevented) this.input.keyboard?.resetKeys();
+		};
 		window.addEventListener('blur', onWindowBlur);
+		window.addEventListener('contextmenu', onContextMenu);
 		document.addEventListener('visibilitychange', onHidden);
 		// A text box may already hold focus when this scene (re)starts — e.g.
 		// changing areas or reloading while a panel's field is active.
@@ -1052,6 +1064,7 @@ export class WorldScene extends Phaser.Scene {
 			document.removeEventListener('focusin', onFocusIn);
 			document.removeEventListener('focusout', onFocusOut);
 			window.removeEventListener('blur', onWindowBlur);
+			window.removeEventListener('contextmenu', onContextMenu);
 			document.removeEventListener('visibilitychange', onHidden);
 		});
 	}
@@ -3531,6 +3544,7 @@ export class WorldScene extends Phaser.Scene {
 		const homeKey = this.textures.exists(wantKey) ? wantKey : 'tent';
 		// the camp building grows gradually: a small tent, then each Space level a bit bigger
 		const homeScale = built ? 1 + Math.max(0, (homeC.space || 2) - 2) * 0.1 : 0.85;
+		this.campScale = homeScale;
 		this.addDyn(
 			this.img(tx2, ty2 + 22, 'shadow')
 				.setDepth(3)
@@ -3541,10 +3555,13 @@ export class WorldScene extends Phaser.Scene {
 				.setDepth(ty2)
 				.setScale(homeScale * INV_TEX_SCALE),
 		);
-		// step inside your home to decorate it
+		// step inside your home to decorate it. Anchored at the door, the bottom of
+		// the building: it used to sit at its middle, which the solid footprint
+		// keeps you a good 40px from, so the signpost beside the door or the chest
+		// nearby usually won the "nearest" test and E did something else.
 		this.registerInteractable({
 			x: tx2,
-			y: ty2 + 8,
+			y: ty2 + 26 * homeScale,
 			label: t('game.label.stepInside'),
 			action: () => bridge.emit('request-area', { area: 'home' }),
 		});
@@ -5012,7 +5029,7 @@ export class WorldScene extends Phaser.Scene {
 		// they must never sort in front of the caretaker walking along them the way
 		// a y-sorted object does.
 		const img = own(
-			this.img(x, y, stillGrowing ? 'sprout' : stripped ? pickedKey : objKey).setDepth(
+			this.img(x, y, stillGrowing ? 'seedling' : stripped ? pickedKey : objKey).setDepth(
 				flat ? 1.7 : carriedBy ? p.y * TILE + 16 + 4 : y,
 			),
 		);
@@ -6731,17 +6748,17 @@ export class WorldScene extends Phaser.Scene {
 				return !isWalkable(r, tx, ty);
 			}
 			if (this.area === 'coastal' && Math.floor(px / TILE) >= this.landRight) return true;
-			// the camp building (tent/house) is solid — walk around it, not through it
+			// the camp building (tent/house) is solid — walk around it, not through it.
+			// The footprint is the building's base as drawn, in pixels, sized by its
+			// scale. It was a 4x3 tile box that ran a tile past the right wall and a
+			// row behind the back wall, so the strip behind the tent couldn't be walked
+			// (playtest). Behind it now, you pass behind the roof like any tree.
 			if (this.area === 'meadow') {
-				const hx = Math.floor(px / TILE),
-					hy = Math.floor((py + 8) / TILE);
-				if (
-					hx >= CAMP.tent.x - 1.5 &&
-					hx <= CAMP.tent.x + 1.5 &&
-					hy >= Math.floor(CAMP.tent.y) - 1 &&
-					hy <= Math.floor(CAMP.tent.y) + 1
-				)
-					return true;
+				const s = this.campScale;
+				const cx = CAMP.tent.x * TILE,
+					cy = CAMP.tent.y * TILE;
+				const feet = py + 8;
+				if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
 			}
 			const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
 			return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
