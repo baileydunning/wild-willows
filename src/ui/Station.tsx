@@ -56,7 +56,7 @@ function Shell({
 }
 
 /** Tier shown as filled and open pips — shape and count, never color alone. */
-function TierPips({ tier }: { tier: number }) {
+export function TierPips({ tier }: { tier: number }) {
 	const { t } = useI18n();
 	return (
 		<span className="station-pips" role="img" aria-label={t('panels.station.tierOf', { tier, max: MAX_STATION_TIER })}>

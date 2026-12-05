@@ -354,6 +354,15 @@
 		"guessTally": {
 			"one": "{correct} de {count} acertados hasta ahora.",
 			"other": "{correct} de {count} acertados hasta ahora."
+		},
+		"sectionsLabel": "Secciones del diario",
+		"sections": {
+			"animals": "Animales",
+			"stations": "Estaciones",
+			"dogs": "Perros",
+			"flora": "Flora",
+			"lessons": "Lecciones",
+			"notebook": "Cuaderno"
 		}
 	},
 	"finds": {
@@ -1274,5 +1283,21 @@
 			"brant-goose": "Anida en el Ártico e inverna en la costa, parando donde crece la zostera.",
 			"sea-turtle": "Cruza océanos enteros entre sus zonas de alimentación y las playas donde anida."
 		}
+	},
+	"journalStations": {
+		"intro": "Tu casa y la estación de cada bioma. Las estaciones se mejoran en el letrero junto a su puerta.",
+		"tent": "Tu tienda",
+		"track": "{name} {level}/{max}",
+		"homeOpens": "Abrir el menú de la casa",
+		"opensWith": "Se abre cuando se abra {biome}",
+		"all": "Todas las estaciones",
+		"built": "Nivel {tier} construido el {date}",
+		"buildAtSign": "El siguiente nivel se construye en el letrero junto a la puerta de la estación."
+	},
+	"journalNotebook": {
+		"intro": "Lo que has dibujado en el extremo de cada bioma. Acércate a algo y míralo de cerca para añadirlo.",
+		"all": "Cuaderno",
+		"locked": "Abre {biome} para empezar a buscar aquí.",
+		"notYet": "Aún sin dibujar"
 	}
 }

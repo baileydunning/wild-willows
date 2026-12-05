@@ -9358,3 +9358,58 @@ kbd.pad-cap.pad-cap-dpad {
 .observation-board h3 {
 	margin-top: 12px;
 }
+
+/* ---- journal sections (src/ui/journalSections.ts) ---- */
+.journal-sections {
+	display: flex;
+	gap: 6px;
+	padding: 10px 14px 4px;
+	flex-wrap: wrap;
+}
+.journal-sections button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 12px;
+	font-size: calc(12.5px * var(--ui-scale));
+	border-radius: 10px;
+	border: 1.5px solid var(--line);
+	background: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.journal-sections button.on {
+	background: var(--green-2);
+	border-color: var(--green-2);
+	color: #fff;
+}
+.journal-card {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 8px 10px;
+	text-align: left;
+	margin-bottom: 8px;
+	border-radius: 14px;
+	border: 1.5px solid var(--line);
+	background: var(--cream);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+button.journal-card:hover,
+button.journal-card:focus-visible {
+	border-color: var(--green-2);
+}
+.journal-card-locked {
+	cursor: default;
+	opacity: 0.6;
+}
+.journal-card-art {
+	width: 56px;
+	height: auto;
+	flex: none;
+}

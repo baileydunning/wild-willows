@@ -354,6 +354,15 @@
 		"guessTally": {
 			"one": "{correct} of {count} read right so far.",
 			"other": "{correct} of {count} read right so far."
+		},
+		"sectionsLabel": "Journal sections",
+		"sections": {
+			"animals": "Animals",
+			"stations": "Stations",
+			"dogs": "Dogs",
+			"flora": "Flora",
+			"lessons": "Lessons",
+			"notebook": "Notebook"
 		}
 	},
 	"finds": {
@@ -1276,5 +1285,21 @@
 			"brant-goose": "Nests in the Arctic and winters along the coast, stopping where eelgrass grows.",
 			"sea-turtle": "Crosses whole oceans between feeding grounds and the beaches where it nests."
 		}
+	},
+	"journalStations": {
+		"intro": "Your home and the station in each biome. Stations are upgraded at the sign beside their door.",
+		"tent": "Your tent",
+		"track": "{name} {level}/{max}",
+		"homeOpens": "Open the home menu",
+		"opensWith": "Opens when {biome} does",
+		"all": "All stations",
+		"built": "Tier {tier} built {date}",
+		"buildAtSign": "The next tier is built at the sign beside the station door."
+	},
+	"journalNotebook": {
+		"intro": "Things you sketched in the far end of each biome. Walk up to one and look closely to add it.",
+		"all": "Notebook",
+		"locked": "Open {biome} to start looking here.",
+		"notYet": "Not sketched yet"
 	}
 }

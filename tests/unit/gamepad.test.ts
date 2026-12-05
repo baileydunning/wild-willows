@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BTN, familyFromId, getInputMode, pollPads, setInputMode } from '../../src/gamepad/pad';
-import { adjustControl, cycleTabs, moveRing, ringed, setRing } from '../../src/gamepad/nav';
+import { adjustControl, cycleTabs, moveRing, ringed, setRing, stepSections } from '../../src/gamepad/nav';
 import { PAD_SHORTCUTS } from '../../src/shortcuts';
 
 // Controller support (src/gamepad). The pad layer reads the W3C standard
@@ -143,6 +143,33 @@ describe('focus ring navigation', () => {
 		expect(cycleTabs(root, -1)).toBe(true);
 		expect(clicked).toBe('C'); // wraps from the selected first tab
 	});
+
+	it("steps through a menu's own sections, and lets go at either end", () => {
+		// The journal marks its section row; L1/R1 walk it before the next menu.
+		root.innerHTML =
+			'<div data-pad-sections><button>Animals</button><button class="on">Stations</button><button>Notebook</button></div>';
+		const buttons = Array.from(root.querySelectorAll('button'));
+		buttons.forEach((b, i) => place(b, i * 90, 10));
+		let clicked = '';
+		buttons.forEach((b) =>
+			b.addEventListener('click', () => {
+				clicked = b.textContent || '';
+				buttons.forEach((o) => o.classList.toggle('on', o === b));
+			}),
+		);
+		expect(stepSections(root, 1)).toBe(true);
+		expect(clicked).toBe('Notebook');
+		expect(stepSections(root, 1)).toBe(false); // the last section: R1 moves on to the next menu
+		expect(stepSections(root, -1)).toBe(true);
+		expect(stepSections(root, -1)).toBe(true);
+		expect(clicked).toBe('Animals');
+		expect(stepSections(root, -1)).toBe(false); // the first: L1 goes back to the previous menu
+	});
+
+	it('leaves a surface with no sections to the menu cycle', () => {
+		root.innerHTML = '<div class="tabs"><button class="on">A</button><button>B</button></div>';
+		expect(stepSections(root, 1)).toBe(false);
+	});
 });
 
 describe('controller map', () => {
@@ -191,6 +218,21 @@ describe('L1/R1 menu cycle', () => {
 		stepMenu(g, 1);
 		expect(g.helpOpen).toBe(false);
 		expect(g.panel).toBe('journal');
+	});
+
+	it('tells the menu it is stepping into which side it came from', async () => {
+		const { stepMenu } = await import('../../src/gamepad/menus');
+		const seen: [string, number][] = [];
+		const enter = (id: string, sign: number) => seen.push([id, sign]);
+		const g = game('achievements');
+		stepMenu(g, -1, enter);
+		expect(g.panel).toBe('journal');
+		const h = game(null, true); // How to Play wraps forward to the journal
+		stepMenu(h, 1, enter);
+		expect(seen).toEqual([
+			['journal', -1],
+			['journal', 1],
+		]);
 	});
 
 	it('leaves popups that are not menus alone', async () => {

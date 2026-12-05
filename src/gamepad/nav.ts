@@ -404,6 +404,25 @@ function surfaceScroller(surface: HTMLElement): HTMLElement | null {
 	return sp;
 }
 
+/**
+ * L1/R1 inside a menu that has sections of its own (the journal marks its
+ * section row `data-pad-sections`): step to the previous or next section. At
+ * either end it returns false, so the caller moves on to the neighbouring menu
+ * instead and the bumpers never get stuck inside one menu.
+ */
+export function stepSections(surface: HTMLElement, sign: number): boolean {
+	const row = surface.querySelector<HTMLElement>('[data-pad-sections]');
+	if (!row) return false;
+	const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>('button')).filter(
+		(b) => visible(b) && !b.disabled,
+	);
+	const i = buttons.findIndex((b) => b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true');
+	const next = buttons[(i < 0 ? 0 : i) + sign];
+	if (i < 0 || !next) return false;
+	next.click();
+	return true;
+}
+
 /** LB/RB: step through the surface's tab row, if it has one. */
 export function cycleTabs(surface: HTMLElement, sign: number): boolean {
 	const group =

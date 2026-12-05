@@ -7,12 +7,23 @@
  * crafting menu's memory.
  */
 
-export type JournalLoc = { kind: 'view'; tab: string; view: 'list' | 'web' | 'roles' } | { kind: 'animal'; id: string };
+/**
+ * A stop on the trail. `view` and `animal` are the Animals section (a biome's
+ * list, food web or roles, and one animal's card). `section` is any other
+ * section of the journal (src/ui/journalSections.ts), with the entry open in it
+ * if there is one, so Back can step from an open station or specimen to the
+ * section's list and on to wherever you were before.
+ */
+export type JournalLoc =
+	| { kind: 'view'; tab: string; view: 'list' | 'web' | 'roles' }
+	| { kind: 'animal'; id: string }
+	| { kind: 'section'; section: string; item?: string };
 
 const same = (a: JournalLoc | undefined, b: JournalLoc): boolean => {
 	if (!a || a.kind !== b.kind) return false;
 	if (a.kind === 'animal' && b.kind === 'animal') return a.id === b.id;
 	if (a.kind === 'view' && b.kind === 'view') return a.tab === b.tab && a.view === b.view;
+	if (a.kind === 'section' && b.kind === 'section') return a.section === b.section && a.item === b.item;
 	return false;
 };
 
@@ -47,9 +58,32 @@ export const journalNav = {
 	 * quietly staying on its old tab.
 	 */
 	openAt(tab: string) {
+		// Keep whichever view you were last reading (list or food web): the last
+		// Animals stop on the trail, which need not be the current one.
+		let view: 'list' | 'web' | 'roles' = 'list';
+		for (let i = idx; i >= 0; i--) {
+			const h = hist[i];
+			if (h.kind === 'view') {
+				view = h.view;
+				break;
+			}
+			if (h.kind === 'animal') break;
+		}
+		this.visit({ kind: 'view', tab, view });
+	},
+	/** Open another section of the journal, optionally on one of its entries. */
+	openSection(section: string, item?: string) {
+		this.visit(item ? { kind: 'section', section, item } : { kind: 'section', section });
+	},
+	/**
+	 * Which section the journal should show when it opens: the section of the
+	 * current stop, so closing the journal on the Notebook and opening it again
+	 * finds the Notebook. Everything else (an animal card, a biome list, nothing
+	 * yet) is Animals.
+	 */
+	currentSection(): string {
 		const cur = hist[idx];
-		// Keep whichever view you were last reading (list or food web).
-		this.visit({ kind: 'view', tab, view: cur?.kind === 'view' ? cur.view : 'list' });
+		return cur?.kind === 'section' ? cur.section : 'animals';
 	},
 	canBack(): boolean {
 		return idx > 0;

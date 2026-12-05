@@ -60,12 +60,19 @@ export function openMenu(g: MenuGame, id: MenuId) {
 }
 
 /** L1/R1: the previous or next menu, wrapping. Returns false when no cycle
- *  menu is open (a chest, an animal card, the telescope…). */
-export function stepMenu(g: MenuGame, sign: number): boolean {
+ *  menu is open (a chest, an animal card, the telescope…).
+ *
+ *  `enter`, if given, hears which menu is about to open and from which side
+ *  before it opens, so a menu with sections can start on the one nearest the
+ *  menu you came from: the journal's first section going forward, its last
+ *  going back. */
+export function stepMenu(g: MenuGame, sign: number, enter?: (id: MenuId, sign: number) => void): boolean {
 	const cur = currentMenu(g);
 	if (!cur) return false;
 	const i = MENU_CYCLE.findIndex((m) => m.id === cur);
-	openMenu(g, MENU_CYCLE[(i + sign + MENU_CYCLE.length) % MENU_CYCLE.length].id);
+	const next = MENU_CYCLE[(i + sign + MENU_CYCLE.length) % MENU_CYCLE.length].id;
+	enter?.(next, sign);
+	openMenu(g, next);
 	return true;
 }
 
