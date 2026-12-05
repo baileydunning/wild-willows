@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { makeWorld, appearance, type Db } from './harness';
 import { SCENERY_WATER } from '../../src/structures';
 
-// The places and specimens of the expanded east zones, and the scenery water laid
+// The specimens of the expanded east zones, and the scenery water laid
 // down with them (src/structures.ts).
 //
 // Imports the TS SOURCE directly, like bed-doorway.test.ts, so this is covered
@@ -39,7 +39,7 @@ let m: NonNullable<typeof mods>;
 const post = (cls: string, body: any) => new m.endpoints[cls]().post(body);
 let pid: string;
 
-const find = (kind: string, id: string) => post('RecordFind', { playerId: pid, kind, id });
+const find = (id: string) => post('RecordFind', { playerId: pid, id });
 
 beforeEach(async () => {
 	m = await loadTsServer();
@@ -48,35 +48,24 @@ beforeEach(async () => {
 });
 
 describe('RecordFind', () => {
-	it('refuses a find in an area that is not open yet', async () => {
-		await expect(find('place', 'nurse-log')).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
+	it('refuses a specimen in an area that is not open yet', async () => {
+		await expect(find('owl-pellet')).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
 	});
 
-	it('refuses an id or a kind it does not know', async () => {
+	it('refuses an id it does not know', async () => {
 		await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest'] });
-		await expect(find('place', 'no-such-place')).rejects.toMatchObject({ code: 'server.err.unknownFind' });
-		await expect(find('treasure', 'nurse-log')).rejects.toMatchObject({ code: 'server.err.unknownFind' });
-		// a specimen id asked for as a place is not a place
-		await expect(find('place', 'owl-pellet')).rejects.toMatchObject({ code: 'server.err.unknownFind' });
+		await expect(find('no-such-thing')).rejects.toMatchObject({ code: 'server.err.unknownFind' });
 	});
 
-	it('records a place once, and a second look changes nothing', async () => {
+	it('sketches a specimen once, and a second look changes nothing', async () => {
 		await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest'] });
-		const first = await find('place', 'nurse-log');
+		const first = await find('owl-pellet');
 		expect(first.first).toBe(true);
-		expect(first.found.places).toEqual(['nurse-log']);
-		const again = await find('place', 'nurse-log');
+		expect(first.found.specimens).toEqual(['owl-pellet']);
+		const again = await find('owl-pellet');
 		expect(again.first).toBe(false);
-		expect(again.found.places).toEqual(['nurse-log']);
-		const row = await holder.db.Player.get(pid);
-		expect(row.found).toEqual({ places: ['nurse-log'], specimens: [] });
-	});
-
-	it('keeps places and specimens in their own lists', async () => {
-		await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest'] });
-		await find('place', 'nurse-log');
-		const r = await find('specimen', 'owl-pellet');
-		expect(r.found).toEqual({ places: ['nurse-log'], specimens: ['owl-pellet'] });
+		expect(again.found.specimens).toEqual(['owl-pellet']);
+		expect((await holder.db.Player.get(pid)).found).toEqual({ specimens: ['owl-pellet'] });
 	});
 });
 

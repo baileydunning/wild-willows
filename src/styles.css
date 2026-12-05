@@ -9312,3 +9312,49 @@ kbd.pad-cap.pad-cap-dpad {
 		inset 0 -2px 0 rgba(0, 0, 0, 0.35),
 		0 1px 3px rgba(0, 0, 0, 0.3);
 }
+
+/* ---- stations: the menu behind each station's sign ---- */
+.station-head {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+.station-art {
+	width: 112px;
+	height: auto;
+	flex: none;
+}
+.station-tier {
+	margin: 0 0 2px;
+	font-weight: 700;
+}
+.station-pips {
+	display: inline-flex;
+	gap: 2px;
+	margin-right: 4px;
+	color: var(--gold);
+	letter-spacing: 1px;
+}
+.station-pips .pip {
+	color: var(--ink-soft);
+}
+.station-pips .pip-on {
+	color: var(--gold);
+}
+.station-fixtures {
+	list-style: none;
+	margin: 4px 0 10px;
+	padding: 0;
+	display: grid;
+	gap: 6px;
+}
+.station-fixtures li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.observation-board h3 {
+	margin-top: 12px;
+}

@@ -143,6 +143,8 @@ export type ArrivalKind =
 	| 'camp-door'
 	/** Stepped out of a trail tent — right in front of where it's pitched. */
 	| 'tent-door'
+	/** Stepped out of a station — onto its doorstep. */
+	| 'station-door'
 	/** Walked in from the neighbour to the west — appear on the west edge. */
 	| 'west-edge'
 	/** Walked in from the neighbour to the east — appear on the east edge. */
@@ -176,6 +178,8 @@ export function arrivalKind(
 	if (area === from) return 'in-place';
 	if (area === 'meadow' && from === 'home') return 'camp-door';
 	if (from === `tent-${area}` && hasTent) return 'tent-door';
+	// out of a station: onto its doorstep (src/structures.ts)
+	if (from === `station-${area}`) return 'station-door';
 	const ai = order.indexOf(area);
 	const fi = order.indexOf(from);
 	if (ai < 0 || fi < 0) return 'default';

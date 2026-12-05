@@ -663,4 +663,17 @@ export const FOREST: SpriteSet = {
 		g.fillStyle(C('#f2e8d0'), 1); // the pale growing margin
 		fans.forEach(([x, y, w]) => g.fillEllipse(x + w * 0.72, y + 0.6, w * 0.36, 1.6));
 	}),
+	// The Observatory's Tier 3 reward: a low screen of woven branches with a plank
+	// bench behind it. A seat (SEATS in WorldScene), so sitting here draws the
+	// forest's animals over like any bench does.
+	observationblind: def(40, 34, (g) => {
+		g.fillStyle(C('#1a2012'), 0.15).fillEllipse(20, 31, 36, 5);
+		g.fillStyle(C('#7a5a3a'), 1).fillRect(6, 18, 28, 4).fillRect(8, 22, 3, 9).fillRect(29, 22, 3, 9); // bench
+		g.fillStyle(C('#6b5a3a'), 1).fillRect(2, 6, 36, 14); // screen
+		g.lineStyle(1.4, C('#8a7448'), 1);
+		for (let x = 4; x < 38; x += 4) g.lineBetween(x, 6, x + 2, 20);
+		g.lineStyle(1.2, C('#4e3f28'), 1).lineBetween(2, 11, 38, 11).lineBetween(2, 16, 38, 16);
+		g.fillStyle(C('#5f8a46'), 1).fillEllipse(6, 6, 9, 5).fillEllipse(20, 5, 11, 5).fillEllipse(33, 6, 9, 5); // leaves
+		g.fillStyle(C('#1e2416'), 1).fillRect(15, 10, 10, 3); // viewing slot
+	}),
 };

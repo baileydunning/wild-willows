@@ -6,6 +6,8 @@ import {
 	gameplayMusicFor,
 	isIndoorArea,
 	musicPlaceForArea,
+	setMusicRoom,
+	stationInteriorBiome,
 	primeAudio,
 	setAmbienceActive,
 	setMusicActive,
@@ -142,6 +144,8 @@ const JournalPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.Journa
 const AnimalCard = lazyPanel(() => import('./ui/Journal').then((m) => m.AnimalCard));
 const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.FindsBoardPanel));
 const DiscoveryPanel = lazyPanel(() => import('./ui/Discovery').then((m) => m.DiscoveryPanel));
+const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
+const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
 const AchievementsPanel = lazyPanel(() => import('./ui/Achievements').then((m) => m.AchievementsPanel));
@@ -179,6 +183,7 @@ const WARM_PANELS = [
 	AnimalCard,
 	FindsBoardPanel,
 	DiscoveryPanel,
+	StationPanel,
 	TelescopePanel,
 	TarotPanel,
 	AchievementsPanel,
@@ -459,8 +464,11 @@ function GameScreen() {
 			bridge.on('open-mirror', () => setPanel('mirror')),
 			// the pin board on the wall of the house: who has come back so far
 			bridge.on('open-finds', () => setPanel('finds')),
-			// a landmark or specimen out in an expanded zone: its note, and the find
-			bridge.on('open-discovery', (p: any) => game.openDiscovery(p.kind, p.id)),
+			// a specimen out in an expanded zone: its note, and the sketch
+			bridge.on('open-discovery', (p: any) => game.openDiscovery(p.id)),
+			// a station's sign (its menu) and the things inside it
+			bridge.on('open-station', (p: any) => game.openStation(p.biome)),
+			bridge.on('open-station-fixture', (p: any) => game.openStationFixture(p.biome, p.id)),
 			bridge.on('open-stories', () => setPanel('stories')),
 			bridge.on('open-telescope', () => setPanel('telescope')),
 			bridge.on('open-tarot', () => setPanel('tarot')),
@@ -670,6 +678,8 @@ function GameScreen() {
 				{panel === 'mirror' && <MirrorPanel />}
 				{panel === 'finds' && <FindsBoardPanel />}
 				{panel === 'discovery' && <DiscoveryPanel />}
+				{panel === 'station' && <StationPanel />}
+				{panel === 'stationFixture' && <StationFixturePanel />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}
 				{panel === 'weather' && <WeatherPanel />}
@@ -930,7 +940,9 @@ function Root() {
 		const inOpeningFlow = !state || !data;
 		// A trail tent is an interior too, and follows home rules here as it does
 		// everywhere else in the game (crafting space, the HUD header).
-		const indoors = !!state && !!data && isIndoorArea(state.player.area);
+		// A station has walls too: no weather and no ambience inside it, though its
+		// biome's music carries on, softer (setMusicRoom).
+		const indoors = !!state && !!data && (isIndoorArea(state.player.area) || !!stationInteriorBiome(state.player.area));
 		const outdoors = !!state && !!data && !indoors;
 		const worldId = state?.worldId || state?.player?.id || null;
 		const area = state?.player.area;
@@ -942,6 +954,7 @@ function Root() {
 		// Indoors the biome stops carrying the room. The cabin has its own piece,
 		// and it plays at every biome and every health level — what you hear in
 		// there is the house, not the land outside it. A tent is a smaller house.
+		setMusicRoom(area);
 		const gameplayTrack = gameplayMusicFor(area, biomeHealth);
 		/* The kind of place every request below is being made FOR. audio.ts refuses a
 		 * piece that does not belong to it, so a request that outlives the room it was

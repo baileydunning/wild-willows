@@ -7899,6 +7899,28 @@
 				"sea-glass": 3,
 				"clay": 4
 			}
+		},
+		{
+			"id": "observation-blind",
+			"name": "Observation Blind",
+			"category": "structure",
+			"unlockBiome": "forest",
+			"unlock": {
+				"requiresStation": {
+					"biome": "forest",
+					"tier": 3
+				},
+				"label": "Build the Wildlife Observatory to Tier 3"
+			},
+			"output": {
+				"itemId": "observation-blind",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 8,
+				"fiber": 6,
+				"bark": 4
+			}
 		}
 	]
 }

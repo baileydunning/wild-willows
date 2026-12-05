@@ -7,7 +7,8 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
-import { onReservedTile, placeById, specimenById } from '../src/structures';
+import { onReservedTile, specimenById } from '../src/structures';
+import { gateMet, isLiveStation, stationAreaBiome, stationTier, tierDef } from '../src/stations';
 import { buildStamp } from './pages';
 import {
 	DAY_MS,
@@ -2798,25 +2799,85 @@ export class ObserveAnimal extends PublicEndpoint {
 }
 
 /**
- * POST /RecordFind/ {playerId, kind, id} — note a place or a specimen in the
- * caretaker's notebook (src/structures.ts).
+ * POST /UpgradeStation/ {playerId, biome} — build the next tier of a biome's
+ * station (src/stations.ts).
  *
- * `kind` is 'place' or 'specimen'. Finding is one-way and idempotent: the first
- * call adds the id to `player.found` and counts it, every later call answers
- * the same and changes nothing, so walking back up to a landmark to read it
- * again costs a read and no write.
+ * The same shape as UpgradeHome: the next tier's gate is read against the
+ * station's own biome (health, and from Tier 3 how many of its animals are back),
+ * its materials come out of the basket and then the linked chests, atomically,
+ * and the new tier is written to `player.stations`. Tier 1 is never written —
+ * it is what an open biome has with no entry at all — so the first purchase
+ * writes 2.
+ */
+export class UpgradeStation extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const t = db();
+			const d = await defs();
+			if (!isLiveStation(String(biome)))
+				throw new GameError(tr('server.err.unknownStation'), 400, 'server.err.unknownStation');
+			const { player } = await requirePlayer(playerId);
+			const wid = worldOf(player);
+			const biomeDef = d.biome.get(biome);
+			const tier = stationTier(player, biome);
+			if (tier < 1)
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: biomeDef?.name || biome }),
+					403,
+					'server.err.biomeLocked',
+				);
+			if (tier >= 3) throw new GameError(tr('server.err.stationMaxed'), 400, 'server.err.stationMaxed');
+
+			const next = tierDef(biome, tier + 1);
+			const bs = await findBiomeState(t.BiomeState, wid, biome);
+			if (!gateMet(next.gate, bs)) {
+				const key = next.gate?.animals ? 'server.err.stationGateAnimals' : 'server.err.stationGateHealth';
+				throw new GameError(
+					tr(key, {
+						biome: biomeDef?.name || biome,
+						health: next.gate?.minHealth ?? 0,
+						animals: next.gate?.animals ?? 0,
+					}),
+					403,
+					key,
+				);
+			}
+
+			const { usedFrom, inventory } = await consumeMaterials(player, next.materials || {}, wid);
+			const stations = { ...(player.stations || {}), [biome]: tier + 1 };
+			const stationHistory = {
+				...(player.stationHistory || {}),
+				[biome]: { ...(player.stationHistory?.[biome] || {}), [tier + 1]: Date.now() },
+			};
+			await patchPlayer(playerId, { stations, stationHistory });
+			const chests = await byWorld(t.Chest, wid);
+			await awardAchievements(playerId);
+			await bumpMetrics(player, { stationUpgrades: 1 });
+			return { ok: true, stations, stationHistory, inventory, chests, usedFrom, upgraded: { biome, tier: tier + 1 } };
+		});
+	}
+}
+
+/**
+ * POST /RecordFind/ {playerId, id} — sketch a specimen into the caretaker's
+ * notebook (src/structures.ts).
+ *
+ * Finding is one-way and idempotent: the first call adds the id to
+ * `player.found.specimens` and counts it, every later call answers the same and
+ * changes nothing, so walking back to look at a sketch costs a read and no write.
  *
  * Like ObserveAnimal, this does not check where the caretaker is standing. The
- * client only offers it beside the thing itself, and the worst a forged call
+ * client only offers it beside the specimen itself, and the worst a forged call
  * can do is tick a notebook entry early: it grants no material, opens no gate
  * and moves no number anything else depends on. The area must be open, which
- * is the check that keeps a fresh save from reading the coast on day one.
+ * is the check that keeps a fresh save from sketching the coast on day one.
  */
 export class RecordFind extends PublicEndpoint {
 	async post(data: any) {
-		const { playerId, kind, id } = await bodyOf(data, this);
+		const { playerId, id } = await bodyOf(data, this);
 		return withPlayerLock(playerId, async () => {
-			const def = kind === 'place' ? placeById(String(id)) : kind === 'specimen' ? specimenById(String(id)) : undefined;
+			const def = specimenById(String(id));
 			if (!def) throw new GameError(tr('server.err.unknownFind'), 400, 'server.err.unknownFind');
 			const { player } = await requirePlayer(playerId);
 			if (!(player.unlockedBiomes || []).includes(def.area)) {
@@ -2828,15 +2889,14 @@ export class RecordFind extends PublicEndpoint {
 					'server.err.biomeLocked',
 				);
 			}
-			const list = kind === 'place' ? 'places' : 'specimens';
-			const found = { places: [], specimens: [], ...(player.found || {}) } as { places: string[]; specimens: string[] };
-			const first = !found[list].includes(def.id);
+			const found = { specimens: [] as string[], ...(player.found || {}) };
+			const first = !found.specimens.includes(def.id);
 			if (first) {
-				found[list] = [...found[list], def.id];
+				found.specimens = [...found.specimens, def.id];
 				await patchPlayer(playerId, { found });
-				await bumpMetrics(player, kind === 'place' ? { placesFound: 1 } : { specimensFound: 1 });
+				await bumpMetrics(player, { specimensFound: 1 });
 			}
-			return { ok: true, kind, id: def.id, first, found };
+			return { ok: true, id: def.id, first, found };
 		});
 	}
 }
@@ -3430,9 +3490,20 @@ export class SyncPlayer extends PublicEndpoint {
 		// the step IN — a sync from inside the room you are already standing in has
 		// nothing new to settle, and this reads the world's placements.
 		const enteringInterior = (area === 'home' || !!tentBiomeOf(area)) && player.area !== area;
+		const stationBiome = stationAreaBiome(area);
 		if (area === 'home') {
 			// the home interior is always reachable from your camp — no gates
 			patch.area = 'home';
+		} else if (stationBiome) {
+			// stepping inside a station: it stands from the moment its biome opens,
+			// so the only gates are that the biome is open and the station is built
+			const biome = d.biome.get(stationBiome);
+			if (!biome || !isLiveStation(stationBiome))
+				throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
+			if (!(player.unlockedBiomes || []).includes(stationBiome)) {
+				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+			}
+			patch.area = area;
 		} else if (tentBiomeOf(area)) {
 			// stepping inside a trail tent: its biome must be open and a tent
 			// actually pitched there (the interior belongs to the placement)

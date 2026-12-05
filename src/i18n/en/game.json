@@ -52,10 +52,10 @@
 			"windchime": "Set the chimes ringing (E)"
 		},
 		"readTarot": "Read the tarot cards",
-		"lookCloser": "Take a closer look",
-		"lookAgain": "Look at the {name}",
 		"sketch": "Sketch what you found",
-		"viewSketch": "Your sketch: {name}"
+		"viewSketch": "Your sketch: {name}",
+		"enterStation": "Step inside the {name}",
+		"readStationSign": "Read the {name} sign"
 	},
 	"gate": {
 		"locked": "{name} isn't open yet.",
@@ -83,7 +83,8 @@
 		"oceanView": "The open Pacific stretches east as far as you can see. Sea glass, kelp, driftwood, and the rare pearl wash up along the tideline.",
 		"stillRegrowing": "Still regrowing — let it rest a little longer.",
 		"goodnight": "Goodnight… 💤",
-		"quietBreath": "You take a quiet breath. The preserve is in good hands."
+		"quietBreath": "You take a quiet breath. The preserve is in good hands.",
+		"noPlacingInStation": "The station is furnished already. Place things outside or at home."
 	},
 	"confirm": {
 		"clearWateredBed": "Clear this watered soil bed? The water used on it is lost."

@@ -3733,6 +3733,10 @@
 			"home-tarotdeck": {
 				"description": "Setenta y ocho cartas sobre corteza prensada, en un estuche tejido de mimbre. Ponlo en una mesa y lee sobre él, o siéntate a una tirada.",
 				"name": "Baraja de Tarot"
+			},
+			"observation-blind": {
+				"name": "Escondite de Observación",
+				"description": "Una pantalla baja de ramas tejidas con un banco detrás. Siéntate quieto aquí y el bosque se olvida de que estás."
 			}
 		},
 		"recipe": {
@@ -4845,6 +4849,9 @@
 			},
 			"home-tarotdeck": {
 				"name": "Baraja de Tarot"
+			},
+			"observation-blind": {
+				"name": "Escondite de Observación"
 			}
 		},
 		"resource": {

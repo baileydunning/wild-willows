@@ -7610,6 +7610,19 @@
 			"homeMin": 2,
 			"cozyKind": "light",
 			"light": true
+		},
+		{
+			"id": "observation-blind",
+			"name": "Observation Blind",
+			"placement": "outdoor",
+			"biomes": [
+				"forest"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "observationblind",
+			"color": "#7a6a45",
+			"description": "A low screen of woven branches with a bench behind it. Sit still here and the forest forgets you are there."
 		}
 	]
 }

@@ -3018,6 +3018,10 @@
 				"description": "A clay pot of meadow flowers to brighten your camp.",
 				"name": "Potted Flowers"
 			},
+			"fog-net": {
+				"description": "A fine mesh net strung between two poles, facing the wind. Fog drifts through it, tiny droplets cling to the threads and run together, and clean water drips into the trough below. Villages in Chile, Peru and Morocco collect drinking water from fog this way. It only fills on foggy days.",
+				"name": "Fog Net"
+			},
 			"forest-reading-bench": {
 				"description": "A plank bench gone soft green along its north edge. The moss is not neglect; it is the only thing here that will not give you splinters.",
 				"name": "Forest Reading Bench"
@@ -3530,6 +3534,10 @@
 				"description": "A line of cairns for the stretch above the last trees. Built tall on purpose: the ones that matter are the ones still showing after snow.",
 				"name": "Lichen Cairn Trail"
 			},
+			"lightning-rod": {
+				"description": "A tall pole with a quartz tip, set on open ground with a trench of sand at its foot. When lightning strikes sand, the heat melts it into glassy tubes called fulgurites. Check the trench during a storm for stormglass.",
+				"name": "Lightning Rod"
+			},
 			"lily-pool": {
 				"description": "Still, clean water blanketed edge to edge with lily pads, with cool shaded water underneath them.",
 				"name": "Lily Pool"
@@ -3602,6 +3610,10 @@
 				"description": "A springy cushion of moss campion and alpine avens, tight as upholstery and noticeably warm and damp inside.",
 				"name": "Moss Cushion"
 			},
+			"mossy-log": {
+				"description": "A fallen log rolled into the shade and kept damp, its bark furred over with thick green moss. Peel off a strip now and then, never the whole cover, and the moss creeps back over the bare patch from the edges.",
+				"name": "Mossy Log"
+			},
 			"mossy-path": {
 				"description": "Old stones wearing soft green moss — they keep boots off the wet ground without compacting it.",
 				"name": "Mossy Path"
@@ -3669,6 +3681,10 @@
 			"oak-tree": {
 				"description": "An acorn-grown oak. Slow at first, and then for decades the most productive single tree you can put in the ground — nothing else in North America supports as much.",
 				"name": "Oak Tree"
+			},
+			"observation-blind": {
+				"description": "A low screen of woven branches with a bench behind it. Sit still here and the forest forgets you are there.",
+				"name": "Observation Blind"
 			},
 			"obsidian-totem": {
 				"description": "A polished column of volcanic glass that catches the high light like dark, still water.",
@@ -3770,6 +3786,10 @@
 				"description": "Field poppies, an old European farm weed. Lovely in a garden bed; they are not part of a native prairie planting.",
 				"name": "Poppy Patch"
 			},
+			"prairie-flax": {
+				"description": "Lewis flax (Linum lewisii), the native blue flax of western meadows and mountain slopes. Its stems are full of long, strong fibers that people across the West twisted into cordage, nets and snares. It grows back from the root each year, so you can cut the stems for plant fiber and it will send up more.",
+				"name": "Prairie Flax"
+			},
 			"prickly-pear": {
 				"description": "Pad cactus with sweet fruit and bright blooms.",
 				"name": "Prickly Pear"
@@ -3793,30 +3813,6 @@
 			"rain-basin": {
 				"description": "A carved stone bowl that catches rainwater and holds it. Precious out here, and rarely full for long.",
 				"name": "Rain Basin"
-			},
-			"sifting-screen": {
-				"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
-				"name": "Sifting Screen"
-			},
-			"silt-trap": {
-				"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
-				"name": "Silt Trap"
-			},
-			"mossy-log": {
-				"description": "A fallen log rolled into the shade and kept damp, its bark furred over with thick green moss. Peel off a strip now and then, never the whole cover, and the moss creeps back over the bare patch from the edges.",
-				"name": "Mossy Log"
-			},
-			"tideline-crate": {
-				"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
-				"name": "Tideline Crate"
-			},
-			"fog-net": {
-				"description": "A fine mesh net strung between two poles, facing the wind. Fog drifts through it, tiny droplets cling to the threads and run together, and clean water drips into the trough below. Villages in Chile, Peru and Morocco collect drinking water from fog this way. It only fills on foggy days.",
-				"name": "Fog Net"
-			},
-			"lightning-rod": {
-				"description": "A tall pole with a quartz tip, set on open ground with a trench of sand at its foot. When lightning strikes sand, the heat melts it into glassy tubes called fulgurites. Check the trench during a storm for stormglass.",
-				"name": "Lightning Rod"
 			},
 			"redstone-waymarker": {
 				"description": "A stacked marker on the ridge line, sited to be visible from the wash below — where the walls are high, the sun is overhead, and every bend looks like the last.",
@@ -3974,6 +3970,14 @@
 				"description": "Wind-drifted leaves, stems and seed husks caught and heaped under a shrub. Dry and crackling on top, damp and dark underneath after any rain.",
 				"name": "Shrub Litter Mound"
 			},
+			"sifting-screen": {
+				"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
+				"name": "Sifting Screen"
+			},
+			"silt-trap": {
+				"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
+				"name": "Silt Trap"
+			},
 			"simple-path": {
 				"description": "Flat stepping stones that keep your boots off the new growth.",
 				"name": "Stepping-Stone Path"
@@ -4102,10 +4106,6 @@
 				"description": "Tall common sunflowers (Helianthus annuus), a true North American native, left standing through the autumn instead of cut back — the seed heads dry hard on the stalk and stay put.",
 				"name": "Sunflower Patch"
 			},
-			"prairie-flax": {
-				"description": "Lewis flax (Linum lewisii), the native blue flax of western meadows and mountain slopes. Its stems are full of long, strong fibers that people across the West twisted into cordage, nets and snares. It grows back from the root each year, so you can cut the stems for plant fiber and it will send up more.",
-				"name": "Prairie Flax"
-			},
 			"sunlit-mudflat": {
 				"description": "A bare shelf of wet, sun-warmed mud at the water's edge. Cattail seed is tiny and needs light and open ground to germinate — it will not sprout in shade or under standing water.",
 				"name": "Sunlit Mudflat"
@@ -4157,6 +4157,10 @@
 			"tide-chime": {
 				"description": "Shells and sea glass strung on driftwood that ring softly in the onshore breeze.",
 				"name": "Tide Chime"
+			},
+			"tideline-crate": {
+				"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
+				"name": "Tideline Crate"
 			},
 			"tidepool": {
 				"description": "A restored rocky pool that keeps a pocket of the sea behind when the tide drops. Only ever a pocket — it warms, it goes salty, and it waits.",
@@ -4649,6 +4653,9 @@
 			"flower-vase": {
 				"name": "Potted Flowers"
 			},
+			"fog-net": {
+				"name": "Fog Net"
+			},
 			"forest-reading-bench": {
 				"name": "Forest Reading Bench"
 			},
@@ -5027,6 +5034,9 @@
 			"lichen-cairn-trail": {
 				"name": "Lichen Cairn Trail"
 			},
+			"lightning-rod": {
+				"name": "Lightning Rod"
+			},
 			"lily-pool": {
 				"name": "Lily Pool"
 			},
@@ -5065,6 +5075,9 @@
 			},
 			"milkweed-rhizome-bed": {
 				"name": "Milkweed Bed"
+			},
+			"mossy-log": {
+				"name": "Mossy Log"
 			},
 			"mossy-path": {
 				"name": "Mossy Path"
@@ -5110,6 +5123,9 @@
 			},
 			"nutrient-upwelling-current": {
 				"name": "Upwelling Current"
+			},
+			"observation-blind": {
+				"name": "Observation Blind"
 			},
 			"obsidian-totem": {
 				"name": "Obsidian Totem"
@@ -5188,24 +5204,6 @@
 			},
 			"rain-basin": {
 				"name": "Rain Basin"
-			},
-			"sifting-screen": {
-				"name": "Sifting Screen"
-			},
-			"silt-trap": {
-				"name": "Silt Trap"
-			},
-			"mossy-log": {
-				"name": "Mossy Log"
-			},
-			"tideline-crate": {
-				"name": "Tideline Crate"
-			},
-			"fog-net": {
-				"name": "Fog Net"
-			},
-			"lightning-rod": {
-				"name": "Lightning Rod"
 			},
 			"redstone-waymarker": {
 				"name": "Redstone Waymarker"
@@ -5317,6 +5315,12 @@
 			},
 			"shrub-litter-mound": {
 				"name": "Shrub Litter Mound"
+			},
+			"sifting-screen": {
+				"name": "Sifting Screen"
+			},
+			"silt-trap": {
+				"name": "Silt Trap"
 			},
 			"simple-path": {
 				"name": "Stepping-Stone Path"
@@ -5446,6 +5450,9 @@
 			},
 			"tide-chime": {
 				"name": "Tide Chime"
+			},
+			"tideline-crate": {
+				"name": "Tideline Crate"
 			},
 			"tidepool": {
 				"name": "Tidepool"

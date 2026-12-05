@@ -24,7 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
-import { onReservedTile } from '../structures';
+import { onReservedTile, stationSiteOf } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -196,8 +196,14 @@ export function tentBiomeOf(area: string): string | null {
 	return m ? m[1] : null;
 }
 
-/** Inside any interior — the home or a trail tent. */
-export const isIndoorArea = (area: string): boolean => area === 'home' || !!tentBiomeOf(area);
+/** The station biome a station interior belongs to (null outside stations). */
+export function stationBiomeOf(area: string): string | null {
+	const m = /^station-([a-z]+)$/.exec(area);
+	return m ? m[1] : null;
+}
+
+/** Inside any interior — the home, a trail tent, or a station. */
+export const isIndoorArea = (area: string): boolean => area === 'home' || !!tentBiomeOf(area) || !!stationBiomeOf(area);
 
 // ------------------------------------------------------------- camp & gates
 
@@ -527,6 +533,8 @@ export function spawnFor(
 	dims: AreaDims,
 	currentTile: { x: number; y: number },
 	tent?: { x: number; y: number } | null,
+	/** The area being arrived in, for 'station-door' (whose site it is). */
+	station?: string,
 ): { x: number; y: number } {
 	switch (kind) {
 		case 'in-place':
@@ -535,6 +543,11 @@ export function spawnFor(
 			return { ...CAMP_TENT_FRONT };
 		case 'tent-door':
 			return tent ? { x: tent.x + 0.5, y: tent.y + 1.4 } : { ...SPAWN_DEFAULT };
+		case 'station-door': {
+			// on the doorstep, a little below the door so you do not walk straight back in
+			const site = station ? stationSiteOf(station) : null;
+			return site ? { x: site.door.x + 0.5, y: site.door.y + 0.9 } : { ...SPAWN_DEFAULT };
+		}
 		case 'west-edge':
 			return { x: 1.8, y: dims.gateY };
 		case 'east-edge':

@@ -38,6 +38,7 @@ import {
 	snapshotObjectIcons,
 	INV_TEX_SCALE,
 	TEX_SCALE,
+	makeStationTexture,
 } from './sprites';
 import type { Conn } from './sprites';
 import {
@@ -62,7 +63,8 @@ import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
 import { restedSpeed } from '../../server/cozy';
 import type { BiomeDef, HabitatObjectDef, Placement } from '../types';
-import { placesIn, specimensIn } from '../structures';
+import { STATION_SITES, specimensIn, stationBlocksAt, type StationBiome } from '../structures';
+import { STATIONS, isLiveStation, stationArea, stationAreaBiome, stationTier, tierDef } from '../stations';
 import {
 	type HomeLayout,
 	type PlanDef,
@@ -571,9 +573,14 @@ export class WorldScene extends Phaser.Scene {
 		return m ? m[1] : null;
 	}
 
-	/** Inside any interior — the home or a trail tent. */
+	/** The biome whose station interior this is (null outside stations). */
+	private get stationBiome(): StationBiome | null {
+		return stationAreaBiome(this.area);
+	}
+
+	/** Inside any interior — the home, a trail tent, or a station. */
 	private get isIndoors() {
-		return this.isHome || !!this.tentBiome;
+		return this.isHome || !!this.tentBiome || !!this.stationBiome;
 	}
 
 	/** The interior room for wherever we are: the home's configured room, or the
@@ -602,8 +609,28 @@ export class WorldScene extends Phaser.Scene {
 		this.roomCacheArea = this.area;
 		this.roomCacheHome = home;
 		this.roomCacheData = data;
-		this.roomCache = this.tentBiome ? this.tentRoom() : this.homeRoom();
+		this.roomCache = this.stationBiome
+			? this.stationRoom(this.stationBiome)
+			: this.tentBiome
+				? this.tentRoom()
+				: this.homeRoom();
 		return this.roomCache;
+	}
+
+	/** A station's interior at its current tier: the tier's floor plan from
+	 *  src/stations.ts, in the station's own plank colors. Decor and light are
+	 *  pinned to 1 so drawHomeRoom skips the house-only flourishes. */
+	private stationRoom(biome: StationBiome): RoomSpec {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		const layout = layoutOf(tierDef(biome, tier).plan, OUT_W, OUT_H);
+		const paint: RoomPaint = STATIONS[biome].paint;
+		return {
+			...layout,
+			...paint,
+			paint: Object.fromEntries(layout.rooms.map((r) => [r.id, paint])),
+			decor: 1,
+			light: 1,
+		};
 	}
 
 	/** Trail-tent interior: the starter-tent footprint with canvas-y colors —
@@ -1299,6 +1326,7 @@ export class WorldScene extends Phaser.Scene {
 		// the upgraded building right under the lifting tarp — a smooth transition, no
 		// restart. (Indoors always rebuilds, so the decorated room updates too.)
 		this.unsubs.push(bridge.on('home-upgraded', () => this.playBuild()));
+		this.unsubs.push(bridge.on('station-upgraded', () => this.playBuild()));
 		this.unsubs.push(bridge.on('tool-selected', (toolId: string) => (this.activeTool = toolId)));
 		this.unsubs.push(bridge.on('collected', (p: any) => this.playPickup(p)));
 		this.unsubs.push(bridge.on('terraformed', (p: any) => this.playTerraformFx(p)));
@@ -1585,6 +1613,7 @@ export class WorldScene extends Phaser.Scene {
 			areaDimsOf(area, bridge.shared.data?.biomes),
 			{ x: this.player.x / TILE, y: this.player.y / TILE },
 			tent,
+			area,
 		);
 	}
 
@@ -2040,8 +2069,9 @@ export class WorldScene extends Phaser.Scene {
 		this.drawHomeRoom(); // repaint floor/walls/rug so live recolors show immediately
 		this.drawPlacements();
 		const r = this.roomSpec();
-		// the door back out, bottom-center: home → meadow, tent → its biome
-		const outside = this.tentBiome || 'meadow';
+		if (this.stationBiome) this.drawStationFixtures(this.stationBiome, r);
+		// the door back out, bottom-center: home → meadow, tent or station → its biome
+		const outside = this.tentBiome || this.stationBiome || 'meadow';
 		this.registerInteractable({
 			x: r.doorX * TILE + 16,
 			y: r.doorY * TILE + 16,
@@ -2910,12 +2940,13 @@ export class WorldScene extends Phaser.Scene {
 		const unlocked = (st.player?.unlockedBiomes || []).slice().sort().join(',');
 		const h: any = st.player?.home || {};
 		const home = `${h.style || ''}:${h.styleLocked ? 1 : 0}:${h.space || 0}:${h.comfort || 0}:${h.decor || 0}:${h.light || 0}`;
-		// Finds change how a place or specimen is drawn (the shimmer goes, the
-		// marker dims), so they are part of the signature too. Counts are enough:
-		// the lists only ever grow.
-		const f = st.player?.found;
-		const finds = `${f?.places?.length || 0}.${f?.specimens?.length || 0}`;
-		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#f${finds}`;
+		// Finds change how a specimen is drawn (the shimmer goes, the marker dims),
+		// so they are part of the signature too. A count is enough: the list only
+		// ever grows.
+		const finds = `${st.player?.found?.specimens?.length || 0}`;
+		// The station's tier decides which building stands here.
+		const station = isLiveStation(this.area) ? this.stationTierHere() : 0;
+		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#f${finds}#s${station}`;
 	}
 
 	/** Flush keys are per-scene-instance so a restarted scene never inherits the
@@ -3570,6 +3601,7 @@ export class WorldScene extends Phaser.Scene {
 	private drawStaticFeatures() {
 		const state = bridge.shared.state;
 		this.drawDiscoveries();
+		this.drawStation();
 		switch (this.area) {
 			case 'meadow':
 				return this.drawMeadowFeatures(state);
@@ -3587,47 +3619,18 @@ export class WorldScene extends Phaser.Scene {
 	}
 
 	/**
-	 * The places and specimens of this area's expanded east zone (src/structures.ts).
+	 * The specimens of this area's expanded east zone (src/structures.ts): small
+	 * markers on the ground, examined with interact, which opens the note
+	 * (DiscoveryPanel) and, the first time, sketches it into the notebook.
 	 *
-	 * A place is drawn with an existing habitat-object sprite, half again the size
-	 * of a placed one so it reads as part of the land rather than something the
-	 * caretaker put down; the solid ones join solidProps and are walked around. A
-	 * specimen is a small marker on the ground. Both are examined with interact,
-	 * which opens the note (DiscoveryPanel) and, the first time, records the find.
-	 *
-	 * Until something is found it carries a slow shimmer, the same star the world
-	 * uses wherever it says "something here for you". A found specimen stays
-	 * (specimens are sketched, never taken) with its marker dimmed.
+	 * Until a specimen is found it carries a slow shimmer, the same star the world
+	 * uses wherever it says "something here for you". A found one stays (specimens
+	 * are sketched, never taken) with its marker dimmed.
 	 */
 	private drawDiscoveries() {
 		const st = bridge.shared.state;
 		if (!st) return;
 		const found = st.player.found || {};
-		for (const p of placesIn(this.area)) {
-			const key = `obj-${p.shape}`;
-			if (!this.textures.exists(key)) continue;
-			const ax = (p.x + 0.5) * TILE;
-			const ay = (p.y + 0.5) * TILE;
-			const dx = (p.drawDx || 0) * TILE;
-			if (!dx)
-				this.addDyn(
-					this.img(ax, ay + 16, 'shadow')
-						.setDepth(3)
-						.setScale(1.5 * INV_TEX_SCALE, 0.9 * INV_TEX_SCALE),
-				);
-			const img = this.addDyn(this.img(ax + dx, ay, key).setDepth(ay)) as Phaser.GameObjects.Image;
-			img.setScale(1.5 * INV_TEX_SCALE);
-			if (p.solid) this.solidProps.add(img);
-			const isFound = !!found.places?.includes(p.id);
-			if (!isFound) this.discoveryShimmer(ax, ay - 10);
-			const name = t(`narrative.places.${p.id}.name`);
-			this.registerInteractable({
-				x: ax,
-				y: ay,
-				label: isFound ? t('game.label.lookAgain', { name }) : t('game.label.lookCloser'),
-				action: () => bridge.emit('open-discovery', { kind: 'place', id: p.id }),
-			});
-		}
 		const specimens = specimensIn(this.area);
 		if (specimens.length) this.ensureSpecimenTexture();
 		for (const sp of specimens) {
@@ -3645,7 +3648,7 @@ export class WorldScene extends Phaser.Scene {
 				x,
 				y,
 				label: isFound ? t('game.label.viewSketch', { name }) : t('game.label.sketch'),
-				action: () => bridge.emit('open-discovery', { kind: 'specimen', id: sp.id }),
+				action: () => bridge.emit('open-discovery', { id: sp.id }),
 			});
 		}
 	}
@@ -3687,6 +3690,85 @@ export class WorldScene extends Phaser.Scene {
 			repeatDelay: 1400,
 			ease: 'Sine.easeInOut',
 		});
+	}
+
+	/** This area's station tier for the current save (0 when it has none). */
+	private stationTierHere(): number {
+		return stationTier(bridge.shared.state?.player, this.area);
+	}
+
+	/**
+	 * The station standing in this biome (src/stations.ts, src/structures.ts): the
+	 * building for its current tier, anchored on the south edge of that tier's
+	 * footprint, a door to step inside, and a sign beside it with the tier shown
+	 * as pips and the station menu behind it.
+	 *
+	 * Drawn only for stations that are live; the others keep their reserved
+	 * grounds empty until their phase of the update builds them.
+	 */
+	private drawStation() {
+		if (!isLiveStation(this.area)) return;
+		const biome = this.area as StationBiome;
+		const tier = this.stationTierHere();
+		if (tier < 1) return;
+		const site = STATION_SITES[biome];
+		const fp = site.footprint[tier as 1 | 2 | 3];
+		const key = `station-${biome}-${tier}`;
+		if (!makeStationTexture(this, key)) return;
+		const cx = ((fp.x0 + fp.x1 + 1) / 2) * TILE;
+		const base = (fp.y1 + 1) * TILE;
+		this.addDyn(this.img(cx, base, key).setOrigin(0.5, 1).setDepth(base));
+
+		const door = { x: (site.door.x + 0.5) * TILE, y: (site.door.y + 0.3) * TILE };
+		this.registerInteractable({
+			x: door.x,
+			y: door.y,
+			label: t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) }),
+			action: () => bridge.emit('request-area', { area: stationArea(biome) }),
+		});
+
+		// The sign: tier as filled and open pips (shape as well as color), and the
+		// station menu on interact.
+		const sx = (site.door.x - 1.6) * TILE;
+		const sy = (site.door.y + 0.4) * TILE;
+		this.addDyn(
+			this.img(sx, sy + 16, 'shadow')
+				.setDepth(3)
+				.setScale(0.9 * INV_TEX_SCALE, 0.7 * INV_TEX_SCALE),
+		);
+		this.solidProps.add(this.addDyn(this.img(sx, sy, 'sign').setDepth(sy)) as Phaser.GameObjects.Image);
+		for (let i = 0; i < 3; i++) {
+			const pip = this.add
+				.circle(sx - 8 + i * 8, sy - 22, 3, i < tier ? C('#f3d27a') : C('#2f2a22'), i < tier ? 1 : 0.35)
+				.setStrokeStyle(1, C('#2f2a22'), 0.9)
+				.setDepth(sy + 1);
+			this.addDyn(pip);
+		}
+		this.registerInteractable({
+			x: sx,
+			y: sy,
+			label: t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) }),
+			action: () => bridge.emit('open-station', { biome }),
+		});
+	}
+
+	/** The things inside a station to walk up to and use, for its current tier. */
+	private drawStationFixtures(biome: StationBiome, r: RoomSpec) {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		for (const f of tierDef(biome, tier).fixtures) {
+			const room = r.rooms.find((rm) => rm.id === f.room);
+			if (!room) continue;
+			const x = (room.x0 + f.dx + 0.5) * TILE;
+			const y = (room.y0 + f.dy + 0.5) * TILE;
+			const key = this.textures.exists(`obj-${f.shape}`) ? `obj-${f.shape}` : 'obj-kit';
+			this.addDyn(this.img(x, y, key).setDepth(y));
+			this.registerInteractable({
+				x,
+				y,
+				label: t(`panels.stations.fixtures.${f.id}.name`),
+				action: () => bridge.emit('open-station-fixture', { biome, id: f.id }),
+			});
+		}
 	}
 
 	private drawMeadowFeatures(state: typeof bridge.shared.state) {
@@ -4480,6 +4562,7 @@ export class WorldScene extends Phaser.Scene {
 		lilystool: { dy: -12 },
 		mosspouf: { dy: -12 },
 		driftbench: { dy: -12 },
+		observationblind: { dy: -9 },
 		// The hammock is a seat now rather than a bed (see SLEEPABLE_OBJECTS in
 		// interactions.ts). It sits lower than anything else here because the sling
 		// dips: the caretaker settles INTO it rather than on top of it.
@@ -6488,6 +6571,11 @@ export class WorldScene extends Phaser.Scene {
 		// restart (its display list is gone then) — building the ghost via this.add
 		// would throw "Cannot read properties of null (reading 'add')".
 		if (!this.alive || !this.scene.isActive()) return;
+		// A station is furnished by the station; nothing of the caretaker's goes in it.
+		if (this.stationBiome) {
+			bridge.emit('toast', { text: t('game.toast.noPlacingInStation'), kind: 'info' });
+			return;
+		}
 		this.exitPlacement();
 		this.placementObjectId = objectId;
 		this.placeRotation = 0;
@@ -6959,6 +7047,8 @@ export class WorldScene extends Phaser.Scene {
 				if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
 			}
 			if (this.hitsSolidProp(px, py + 8)) return true;
+			// the station, at whatever tier is standing (src/structures.ts)
+			if (isLiveStation(this.area) && stationBlocksAt(this.area, this.stationTierHere(), px, py + 8)) return true;
 			const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
 			return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
 		};

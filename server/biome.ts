@@ -7,6 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { SCENERY_WATER, isStationBiome } from '../src/structures';
+import { stationTier } from '../src/stations';
 import { t as tr } from '../src/i18n/server';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
 
@@ -1309,6 +1310,8 @@ interface RecipeUnlockCtx {
 	tools: Record<string, number>;
 	home: Record<string, any>;
 	homeBuilt: boolean;
+	/** The player row's own fields the station gate reads (src/stations.ts). */
+	stationsOf: { stations?: Record<string, number>; unlockedBiomes?: string[] };
 	biomeHealth: Record<string, number>;
 	achievements: Set<string>;
 	biomesOpen: number;
@@ -1338,6 +1341,7 @@ export function recipeUnlockMet(recipe: any, ctx: RecipeUnlockCtx): boolean {
 	// your own kit
 	if (u.requiresTool && (ctx.tools[u.requiresTool.id] || 1) < u.requiresTool.tier) return false;
 	if (u.requiresHome && (ctx.home[u.requiresHome.track] || 1) < u.requiresHome.level) return false;
+	if (u.requiresStation && stationTier(ctx.stationsOf, u.requiresStation.biome) < u.requiresStation.tier) return false;
 	if (u.homeBuilt && !ctx.homeBuilt) return false; // a real house, not the starting tent
 	// a time of day you've been through once (the headlamp arrives at nightfall
 	// and stays — see phasesSeen() in server/weather.ts)
@@ -1419,6 +1423,7 @@ export async function recipeUnlockContext(
 		tools: (player.tools || {}) as Record<string, number>,
 		home: homeOf(player),
 		homeBuilt: !!homeOf(player).styleLocked,
+		stationsOf: { stations: player.stations, unlockedBiomes: player.unlockedBiomes },
 		biomeHealth,
 		achievements,
 		biomesOpen: (player.unlockedBiomes || []).length,

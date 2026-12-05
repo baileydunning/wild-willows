@@ -134,50 +134,29 @@ export function stationBlocksAt(area: string, tier: number, px: number, py: numb
 	return inRect(fp, Math.floor(px / tile), Math.floor(py / tile));
 }
 
-// ------------------------------------------------------- places and specimens
+// ------------------------------------------------------------------ specimens
 //
-// The things to find in the new east zones. Both are fixed points, the same in
-// every save, and both are found once and kept (player.found, see the RecordFind
-// endpoint on the server).
+// Small things to find on the ground in the new east zones: an owl pellet, a
+// shed antler, a crab molt. Fixed points, the same in every save, found once and
+// kept (player.found.specimens, see the RecordFind endpoint on the server).
 //
-// A PLACE is a landmark worth stopping at: a nurse log, a beaver lodge, a
-// tidepool. It is drawn with an existing habitat-object sprite (`shape`, under
-// the `obj-` texture prefix), larger than a placed one, and the bigger ones are
-// solid: the caretaker walks around them and nothing can be built on them.
-//
-// A SPECIMEN is something small on the ground: an owl pellet, a shed antler, a
-// crab molt. Specimens are SKETCHED, never picked up. The caretaker draws it
-// into the notebook and leaves it where it lay, which is what Leave No Trace
-// asks of anyone in a preserve and, for most wild bird feathers in the United
-// States, what the law asks too. So a specimen stays in the world after it is
-// found; only its marker dims.
+// Specimens are SKETCHED, never picked up. The caretaker draws it into the
+// notebook and leaves it where it lay, which is what Leave No Trace asks of
+// anyone in a preserve and, for most wild bird feathers in the United States,
+// what the law asks too. So a specimen stays in the world after it is found;
+// only its marker dims.
 //
 // Every tile here is east of column 30, off the station grounds and clear of the
 // trail gates (tests/unit/structures.test.ts checks all of it, including that
 // every one can be walked up to from the west gate).
 //
-// The words live in the catalogs (narrative.places.<id>.*, narrative.specimens.<id>.*)
-// so they translate like every other line of prose; the source behind each one
-// rides here beside its position.
+// The words live in the catalogs (narrative.specimens.<id>.*) so they translate
+// like every other line of prose; the source behind each one rides here beside
+// its position.
 
 export interface Source {
 	name: string;
 	url: string;
-}
-
-export interface PlaceDef {
-	id: string;
-	area: StationBiome;
-	x: number;
-	y: number;
-	/** The habitat-object sprite it is drawn with. */
-	shape: string;
-	/** True if the caretaker walks around it and nothing may be built on its tile. */
-	solid: boolean;
-	/** Draw the sprite this many tiles east of the tile it is examined from. Only the
-	 *  sea stack uses it: the rock stands offshore, the caretaker reads it from the beach. */
-	drawDx?: number;
-	source: Source;
 }
 
 export interface SpecimenDef {
@@ -194,46 +173,6 @@ const FWS: Source = { name: 'U.S. Fish & Wildlife Service', url: 'https://www.fw
 const CORNELL: Source = { name: 'Cornell Lab of Ornithology, All About Birds', url: 'https://www.allaboutbirds.org/' };
 const NOAA: Source = { name: 'NOAA Ocean Service', url: 'https://oceanservice.noaa.gov/' };
 const BLM: Source = { name: 'Bureau of Land Management', url: 'https://www.blm.gov/' };
-const LNT: Source = { name: 'Leave No Trace Center for Outdoor Ethics', url: 'https://lnt.org/' };
-const USGS: Source = { name: 'U.S. Geological Survey', url: 'https://www.usgs.gov/' };
-
-export const PLACES: PlaceDef[] = [
-	// Old Hollow Forest
-	{ id: 'old-hemlocks', area: 'forest', x: 31, y: 8, shape: 'hemlockstand', solid: true, source: USFS },
-	{ id: 'nurse-log', area: 'forest', x: 31, y: 16, shape: 'nurselog', solid: true, source: NPS },
-	{ id: 'pileated-snag', area: 'forest', x: 38, y: 18, shape: 'pileatedsnag', solid: true, source: CORNELL },
-	{ id: 'mushroom-stump', area: 'forest', x: 33, y: 21, shape: 'mushroomlog', solid: true, source: USFS },
-	{ id: 'browse-line', area: 'forest', x: 36, y: 23, shape: 'browsethicket', solid: false, source: NPS },
-	{ id: 'fern-seep', area: 'forest', x: 40, y: 22, shape: 'springseep', solid: false, source: USGS },
-	// Rushwater Wetland
-	{ id: 'beaver-lodge', area: 'wetland', x: 34, y: 18, shape: 'beaverpond', solid: true, source: NPS },
-	{ id: 'heron-rookery', area: 'wetland', x: 42, y: 16, shape: 'heronrookery', solid: true, source: CORNELL },
-	{ id: 'muskrat-pushup', area: 'wetland', x: 38, y: 22, shape: 'muskratden', solid: true, source: FWS },
-	{ id: 'willow-carr', area: 'wetland', x: 31, y: 20, shape: 'overwaterthicket', solid: true, source: USFS },
-	{ id: 'sedge-meadow', area: 'wetland', x: 31, y: 14, shape: 'sedgetussock', solid: false, source: FWS },
-	{ id: 'flooded-snag', area: 'wetland', x: 42, y: 20, shape: 'floodedsnag', solid: true, source: CORNELL },
-	// Redstone Scrubland
-	{ id: 'balanced-rock', area: 'desert', x: 31, y: 6, shape: 'roostrock', solid: true, source: NPS },
-	{ id: 'packrat-midden', area: 'desert', x: 33, y: 16, shape: 'brushpile', solid: true, source: USGS },
-	{ id: 'harvester-mound', area: 'desert', x: 37, y: 14, shape: 'antmound', solid: true, source: NPS },
-	{ id: 'creosote-ring', area: 'desert', x: 40, y: 19, shape: 'creosotemound', solid: true, source: BLM },
-	{ id: 'dry-wash', area: 'desert', x: 34, y: 21, shape: 'gravelflat', solid: false, source: NPS },
-	{ id: 'soil-crust', area: 'desert', x: 41, y: 23, shape: 'soilcrust', solid: false, source: NPS },
-	// Graywind Heights (playable rows start at 8, below the mountain band)
-	{ id: 'cairn', area: 'alpine', x: 31, y: 11, shape: 'cairnstack', solid: true, source: LNT },
-	{ id: 'pika-haypile', area: 'alpine', x: 38, y: 25, shape: 'haypile', solid: true, source: NPS },
-	{ id: 'talus-field', area: 'alpine', x: 41, y: 28, shape: 'talus', solid: false, source: NPS },
-	{ id: 'krummholz', area: 'alpine', x: 31, y: 26, shape: 'krummholz', solid: true, source: USFS },
-	{ id: 'tarn-shore', area: 'alpine', x: 36, y: 29, shape: 'lichenrock', solid: true, source: USGS },
-	{ id: 'whitebark-pine', area: 'alpine', x: 42, y: 31, shape: 'whitebarkpine', solid: true, source: USFS },
-	// Pelican Shore (land ends at column 43, the ocean beyond)
-	{ id: 'tidepool', area: 'coastal', x: 42, y: 22, shape: 'barnaclerock', solid: true, source: NOAA },
-	{ id: 'sea-stack', area: 'coastal', x: 42, y: 17, shape: 'offshoreislet', solid: false, drawDx: 5, source: USGS },
-	{ id: 'plover-nesting', area: 'coastal', x: 36, y: 15, shape: 'ploverscrape', solid: false, source: FWS },
-	{ id: 'wreck-timber', area: 'coastal', x: 33, y: 20, shape: 'driftwood', solid: true, source: NOAA },
-	{ id: 'dune-crest', area: 'coastal', x: 31, y: 6, shape: 'dunemanzanita', solid: true, source: NPS },
-	{ id: 'wrack-line', area: 'coastal', x: 39, y: 11, shape: 'debrisline', solid: false, source: NOAA },
-];
 
 export const SPECIMENS: SpecimenDef[] = [
 	// Old Hollow Forest
@@ -268,12 +207,9 @@ export const SPECIMENS: SpecimenDef[] = [
 	{ id: 'skate-egg-case', area: 'coastal', x: 30, y: 24, source: NOAA },
 ];
 
-const PLACE_BY_ID = new Map(PLACES.map((p) => [p.id, p]));
 const SPECIMEN_BY_ID = new Map(SPECIMENS.map((s) => [s.id, s]));
 
-export const placeById = (id: string): PlaceDef | undefined => PLACE_BY_ID.get(id);
 export const specimenById = (id: string): SpecimenDef | undefined => SPECIMEN_BY_ID.get(id);
-export const placesIn = (area: string): PlaceDef[] => PLACES.filter((p) => p.area === area);
 export const specimensIn = (area: string): SpecimenDef[] => SPECIMENS.filter((s) => s.area === area);
 
 // ------------------------------------------------------------ scenery terrain
@@ -296,7 +232,7 @@ export const SCENERY_WATER: Partial<Record<StationBiome, { x: number; y: number 
 	wetland: rows({ 16: [36, 40], 17: [35, 41], 18: [35, 41], 19: [35, 41], 20: [36, 40], 21: [37, 39] }),
 	// A small tarn in a hollow on the lower slope.
 	alpine: rows({ 28: [33, 35], 29: [33, 35], 30: [34, 34] }),
-	// Water held in the rocks beside the tidepool place.
+	// Water held in the rocks above the tideline.
 	coastal: rows({ 22: [40, 41], 23: [40, 41] }),
 };
 
@@ -308,8 +244,8 @@ export function isSceneryWater(area: string, tx: number, ty: number): boolean {
 
 /**
  * True if nothing may be placed, planted, dug or flooded at (tx, ty) in `area`
- * because the world itself already has something there: station grounds, a
- * solid place, or a specimen lying on the ground.
+ * because the world itself already has something there: station grounds or a
+ * specimen lying on the ground.
  *
  * The one question the server's PlaceObject, MoveObject and Terraform ask, and
  * the client's placement ghost and node scatter ask too. Scenery water is not
@@ -319,7 +255,6 @@ export function isSceneryWater(area: string, tx: number, ty: number): boolean {
 export function onReservedTile(area: string, tx: number, ty: number): boolean {
 	if (onStationGrounds(area, tx, ty)) return true;
 	if (!isStationBiome(area)) return false;
-	for (const p of PLACES) if (p.area === area && p.solid && p.x === tx && p.y === ty) return true;
 	for (const s of SPECIMENS) if (s.area === area && s.x === tx && s.y === ty) return true;
 	return false;
 }

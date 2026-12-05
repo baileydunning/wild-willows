@@ -1004,12 +1004,120 @@
 		"wholeCard": "What that means"
 	},
 	"discovery": {
-		"placeTag": "Place",
 		"specimenTag": "Specimen",
-		"noted": "Added to your notebook.",
 		"sketched": "Sketched into your notebook. It stays where you found it.",
 		"source": "Source",
-		"tally": "{found} of {total} places and specimens found in {area}",
+		"tally": "{found} of {total} specimens sketched in {area}",
 		"close": "Close"
+	},
+	"stations": {
+		"forest": {
+			"name": "Wildlife Observatory",
+			"tiers": {
+				"1": "A plank lookout on four log posts, with a ladder and a lean-to roof.",
+				"2": "A two-storey timber tower: a room below with a records room beside it, and a roofed deck above with a spotting scope.",
+				"3": "A full observatory: a taller tower joined to a research wing with its own rooftop deck and nest boxes on the walls."
+			}
+		},
+		"wetland": {
+			"name": "Wetland Research Station",
+			"tiers": {
+				"1": "A stilted canvas shelter on a short boardwalk over the reeds.",
+				"2": "A cabin on pilings with a covered porch and a boardwalk out to a blind.",
+				"3": "A research center: two wings around a boardwalk court, with a floating wetland out front."
+			}
+		},
+		"desert": {
+			"name": "Desert Field Station",
+			"tiers": {
+				"1": "A ramada: posts and a brush-and-pole roof throwing shade over a stone bench.",
+				"2": "A rammed-earth room added behind the ramada, with a deep shade porch.",
+				"3": "A field station with vents to let the heat out, a solar panel, and a garden of native succulents."
+			}
+		},
+		"alpine": {
+			"name": "Mountain Refuge",
+			"tiers": {
+				"1": "A low dry-stone hut with a sod roof and a woodpile by the door.",
+				"2": "A timber room and porch added, with a weather vane and a windbreak wall.",
+				"3": "A lodge-sized refuge: a stone base, a timber upper floor, and a wide porch."
+			}
+		},
+		"coastal": {
+			"name": "Coastal Discovery Center",
+			"tiers": {
+				"1": "A weathered boathouse with a small porch facing the water.",
+				"2": "A second storey with a covered observation deck and a boardwalk down to the rocks.",
+				"3": "A discovery center: two wings, a glass-fronted marine room and a long deck."
+			}
+		},
+		"fixtures": {
+			"track-plate": {
+				"name": "Track Plate",
+				"blurb": "A tray of fine mud for reading footprints and other signs."
+			},
+			"forest-layers": {
+				"name": "Forest Layers Poster",
+				"blurb": "The forest from canopy to soil, and who lives on each layer."
+			},
+			"food-web-table": {
+				"name": "Food Web Table",
+				"blurb": "Cards for every forest animal, to link who eats whom."
+			},
+			"decomposition-shelf": {
+				"name": "Decomposition Shelf",
+				"blurb": "A fallen log at every stage of rotting back into soil."
+			},
+			"observation-board": {
+				"name": "Observation Board",
+				"blurb": "Notes on every forest animal that has come back."
+			},
+			"clue-cards": {
+				"name": "Clue Cards",
+				"blurb": "Identify an animal from a few clues at a time."
+			},
+			"research-desk": {
+				"name": "Research Desk",
+				"blurb": "Compare two animals side by side."
+			},
+			"night-scope": {
+				"name": "Night Scope",
+				"blurb": "A scope for watching the forest after dark."
+			},
+			"caching-diorama": {
+				"name": "Caching Diorama",
+				"blurb": "How jays and squirrels plant the forest by hiding seeds."
+			}
+		}
+	},
+	"station": {
+		"tierOf": "Tier {tier} of {max}",
+		"tierLine": "Tier {tier}: {name}",
+		"tierName": {
+			"0": "Not open yet",
+			"1": "Established",
+			"2": "Expanded",
+			"3": "Fully Developed"
+		},
+		"reached": "Reached {date}",
+		"insideNow": "Inside now",
+		"nextTier": "Next: Tier {tier}, {name}",
+		"needs": "Needs",
+		"gateHealth": "{biome} at {health}% health (now {currentHealth}%)",
+		"gateAnimals": "{biome} at {health}% health with {animals} of its animals back (now {currentHealth}%, {currentAnimals} back)",
+		"adds": "Tier {tier} adds",
+		"build": "Build Tier {tier}",
+		"confirm": "Build Tier {tier} of the {name}? This uses the materials shown, from your basket first and then your chests.",
+		"maxed": "The {name} is fully developed.",
+		"lessonSoon": "You'll be able to use this soon."
+	},
+	"observationBoard": {
+		"locked": "The board goes up when the Observatory reaches Tier 2.",
+		"intro": "Every forest animal that has come back, least settled first.",
+		"empty": "No forest animals have come back yet.",
+		"comfort": "Comfort {comfort}",
+		"raise": "More of these nearby would help: {items}",
+		"almostTitle": "Almost here",
+		"almost": "{met} of {total} needs met"
 	}
 }

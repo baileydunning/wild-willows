@@ -151,7 +151,11 @@
 		"brushNotAvailable": "Ese tamaño de pincel necesita una herramienta mejor: elige uno más pequeño por ahora",
 		"needDippingPail": "Necesitas un Cubo de Inmersión para llenar desde el agua abierta",
 		"noOpenWaterHere": "Aquí no hay agua abierta de la que llenar",
-		"notALight": "Eso no es algo que puedas encender."
+		"notALight": "Eso no es algo que puedas encender.",
+		"unknownStation": "Aquí no hay una estación así",
+		"stationMaxed": "Esta estación ya está completa",
+		"stationGateHealth": "Primero restaura {biome} al {health}% de salud",
+		"stationGateAnimals": "Primero restaura {biome} al {health}% de salud con {animals} de sus animales de vuelta"
 	},
 	"starter": {
 		"seeds": "Recoge {count} semillas",

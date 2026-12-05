@@ -98,10 +98,15 @@ interface Ctx {
 	openChest: (id: string) => void;
 	animalCardId: string | null;
 	setAnimalCardId: (id: string | null) => void;
-	/** The place or specimen whose note is open (src/structures.ts), if any. */
-	discovery: { kind: 'place' | 'specimen'; id: string } | null;
-	/** Open a place's or specimen's note, recording the find the first time. */
-	openDiscovery: (kind: 'place' | 'specimen', id: string) => Promise<void>;
+	/** The specimen whose note is open (src/structures.ts), if any. */
+	discovery: string | null;
+	/** Open a specimen's note, sketching it into the notebook the first time. */
+	openDiscovery: (id: string) => Promise<void>;
+	/** The station whose menu (or one of whose fixtures) is open, if any. */
+	stationView: { biome: string; fixture: string | null } | null;
+	openStation: (biome: string) => void;
+	openStationFixture: (biome: string, fixture: string) => void;
+	upgradeStation: (biome: string) => Promise<void>;
 	placementObjectId: string | null;
 	startPlacement: (objectId: string) => void;
 	cancelPlacement: () => void;
@@ -281,7 +286,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 	const [activeChestId, setActiveChestId] = useState<string | null>(null);
 	const [animalCardId, setAnimalCardId] = useState<string | null>(null);
-	const [discovery, setDiscovery] = useState<{ kind: 'place' | 'specimen'; id: string } | null>(null);
+	const [discovery, setDiscovery] = useState<string | null>(null);
+	const [stationView, setStationView] = useState<{ biome: string; fixture: string | null } | null>(null);
 	const [placementObjectId, setPlacementObjectId] = useState<string | null>(null);
 	const [toasts, setToasts] = useState<Toast[]>([]);
 	// `log` = the live corner feed (everything, including mundane gathering/crafting).
@@ -1780,22 +1786,53 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		[refresh, markSaved],
 	);
 
-	// Walking up to a landmark or a specimen and looking IS the find: the note
-	// opens at once, and the first time it is also written into the notebook
-	// (RecordFind). Patched in place: the reply carries the whole `found` list,
-	// which is all that changed.
+	// Walking up to a specimen and looking IS the find: the note opens at once,
+	// and the first time it is also sketched into the notebook (RecordFind).
+	// Patched in place: the reply carries the whole `found` list, which is all
+	// that changed.
 	const openDiscovery = useCallback(
-		async (kind: 'place' | 'specimen', id: string) => {
-			setDiscovery({ kind, id });
+		async (id: string) => {
+			setDiscovery(id);
 			setPanel('discovery');
-			const found = bridge.shared.state?.player.found;
-			const list = kind === 'place' ? found?.places : found?.specimens;
-			if (list?.includes(id)) return;
-			await act(() => api.recordFind(kind, id), undefined, {
+			if (bridge.shared.state?.player.found?.specimens?.includes(id)) return;
+			await act(() => api.recordFind(id), undefined, {
 				apply: (r, prev) => (r?.found ? { ...prev, player: { ...prev.player, found: r.found } } : null),
 			});
 		},
 		[act, setPanel],
+	);
+
+	const openStation = useCallback(
+		(biome: string) => {
+			setStationView({ biome, fixture: null });
+			setPanel('station');
+		},
+		[setPanel],
+	);
+	const openStationFixture = useCallback(
+		(biome: string, fixture: string) => {
+			setStationView({ biome, fixture });
+			setPanel('stationFixture');
+		},
+		[setPanel],
+	);
+	const upgradeStation = useCallback(
+		(biome: string) =>
+			act(
+				() => api.upgradeStation(biome),
+				(r) => {
+					toast(
+						t('app.toast.stationUpgraded', {
+							name: t(`panels.stations.${biome}.name`),
+							tier: r?.upgraded?.tier || '',
+						}),
+						'unlock',
+					);
+					bridge.emit('audio-sfx', { id: 'upgrade' });
+					bridge.emit('station-upgraded', { biome });
+				},
+			),
+		[act, toast],
 	);
 
 	const claimTask = useCallback(
@@ -1983,11 +2020,20 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		setPanel('chest');
 	}, []);
 
-	const startPlacement = useCallback((objectId: string) => {
-		setPanel(null);
-		setPlacementObjectId(objectId);
-		bridge.emit('enter-placement', { objectId });
-	}, []);
+	const startPlacement = useCallback(
+		(objectId: string) => {
+			setPanel(null);
+			// A station is furnished by the station: nothing of the caretaker's goes in
+			// it, so placement never starts there (the server refuses it too).
+			if (/^station-/.test(bridge.shared.state?.player.area || '')) {
+				toast(t('game.toast.noPlacingInStation'), 'info');
+				return;
+			}
+			setPlacementObjectId(objectId);
+			bridge.emit('enter-placement', { objectId });
+		},
+		[toast],
+	);
 
 	const cancelPlacement = useCallback(() => {
 		setPlacementObjectId(null);
@@ -2017,6 +2063,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			setAnimalCardId,
 			discovery,
 			openDiscovery,
+			stationView,
+			openStation,
+			openStationFixture,
+			upgradeStation,
 			placementObjectId,
 			startPlacement,
 			cancelPlacement,
@@ -2079,6 +2129,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			animalCardId,
 			discovery,
 			openDiscovery,
+			stationView,
+			openStation,
+			openStationFixture,
+			upgradeStation,
 			placementObjectId,
 			toast,
 			pushLog,

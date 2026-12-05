@@ -1002,12 +1002,120 @@
 		"wholeCard": "Qué quiere decir eso"
 	},
 	"discovery": {
-		"placeTag": "Lugar",
 		"specimenTag": "Hallazgo",
-		"noted": "Añadido a tu cuaderno.",
 		"sketched": "Dibujado en tu cuaderno. Se queda donde lo encontraste.",
 		"source": "Fuente",
-		"tally": "{found} de {total} lugares y hallazgos encontrados en {area}",
+		"tally": "{found} de {total} hallazgos dibujados en {area}",
 		"close": "Cerrar"
+	},
+	"stations": {
+		"forest": {
+			"name": "Observatorio de Fauna",
+			"tiers": {
+				"1": "Un mirador de tablones sobre cuatro postes de tronco, con escalera y un tejadillo.",
+				"2": "Una torre de madera de dos pisos: una sala abajo con un archivo al lado, y arriba una terraza techada con un catalejo.",
+				"3": "Un observatorio completo: una torre más alta unida a un ala de investigación con su propia terraza y cajas nido en las paredes."
+			}
+		},
+		"wetland": {
+			"name": "Estación de Investigación del Humedal",
+			"tiers": {
+				"1": "Un refugio de lona sobre pilotes en una pasarela corta sobre los juncos.",
+				"2": "Una cabaña sobre pilotes con porche techado y una pasarela hasta un escondite.",
+				"3": "Un centro de investigación: dos alas alrededor de un patio de pasarelas, con un humedal flotante delante."
+			}
+		},
+		"desert": {
+			"name": "Estación de Campo del Desierto",
+			"tiers": {
+				"1": "Una ramada: postes y un techo de ramas que da sombra a un banco de piedra.",
+				"2": "Una sala de tierra apisonada detrás de la ramada, con un porche de sombra profunda.",
+				"3": "Una estación de campo con respiraderos para sacar el calor, un panel solar y un jardín de suculentas nativas."
+			}
+		},
+		"alpine": {
+			"name": "Refugio de Montaña",
+			"tiers": {
+				"1": "Una cabaña baja de piedra seca con techo de tepe y leña junto a la puerta.",
+				"2": "Se añaden una sala de madera y un porche, con veleta y un muro cortavientos.",
+				"3": "Un refugio del tamaño de un albergue: base de piedra, piso superior de madera y un porche amplio."
+			}
+		},
+		"coastal": {
+			"name": "Centro de Descubrimiento Costero",
+			"tiers": {
+				"1": "Un cobertizo de botes curtido con un porche pequeño frente al agua.",
+				"2": "Un segundo piso con terraza de observación techada y una pasarela hasta las rocas.",
+				"3": "Un centro de descubrimiento: dos alas, una sala marina con frente de vidrio y una terraza larga."
+			}
+		},
+		"fixtures": {
+			"track-plate": {
+				"name": "Bandeja de Huellas",
+				"blurb": "Una bandeja de barro fino para leer huellas y otras señales."
+			},
+			"forest-layers": {
+				"name": "Cartel de los Estratos del Bosque",
+				"blurb": "El bosque desde las copas hasta el suelo, y quién vive en cada estrato."
+			},
+			"food-web-table": {
+				"name": "Mesa de la Red Trófica",
+				"blurb": "Tarjetas de cada animal del bosque para unir quién come a quién."
+			},
+			"decomposition-shelf": {
+				"name": "Estante de Descomposición",
+				"blurb": "Un tronco caído en cada etapa de su vuelta al suelo."
+			},
+			"observation-board": {
+				"name": "Tablero de Observación",
+				"blurb": "Notas sobre cada animal del bosque que ha vuelto."
+			},
+			"clue-cards": {
+				"name": "Tarjetas de Pistas",
+				"blurb": "Identifica un animal con unas pocas pistas cada vez."
+			},
+			"research-desk": {
+				"name": "Escritorio de Investigación",
+				"blurb": "Compara dos animales lado a lado."
+			},
+			"night-scope": {
+				"name": "Telescopio Nocturno",
+				"blurb": "Un telescopio para observar el bosque de noche."
+			},
+			"caching-diorama": {
+				"name": "Diorama de Escondites",
+				"blurb": "Cómo los arrendajos y las ardillas plantan el bosque al esconder semillas."
+			}
+		}
+	},
+	"station": {
+		"tierOf": "Nivel {tier} de {max}",
+		"tierLine": "Nivel {tier}: {name}",
+		"tierName": {
+			"0": "Aún no disponible",
+			"1": "Establecida",
+			"2": "Ampliada",
+			"3": "Completa"
+		},
+		"reached": "Alcanzado el {date}",
+		"insideNow": "Dentro ahora",
+		"nextTier": "Siguiente: Nivel {tier}, {name}",
+		"needs": "Necesita",
+		"gateHealth": "{biome} con {health}% de salud (ahora {currentHealth}%)",
+		"gateAnimals": "{biome} con {health}% de salud y {animals} de sus animales de vuelta (ahora {currentHealth}%, {currentAnimals} de vuelta)",
+		"adds": "El nivel {tier} añade",
+		"build": "Construir nivel {tier}",
+		"confirm": "¿Construir el nivel {tier} de {name}? Usa los materiales indicados, primero de tu cesta y luego de tus cofres.",
+		"maxed": "{name} está completa.",
+		"lessonSoon": "Pronto podrás usar esto."
+	},
+	"observationBoard": {
+		"locked": "El tablero se coloca cuando el Observatorio llega al nivel 2.",
+		"intro": "Cada animal del bosque que ha vuelto, empezando por los menos asentados.",
+		"empty": "Todavía no ha vuelto ningún animal del bosque.",
+		"comfort": "Comodidad {comfort}",
+		"raise": "Ayudaría tener más de esto cerca: {items}",
+		"almostTitle": "Casi aquí",
+		"almost": "{met} de {total} necesidades cubiertas"
 	}
 }

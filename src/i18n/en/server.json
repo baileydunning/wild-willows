@@ -151,7 +151,11 @@
 		"brushNotAvailable": "That brush size needs a better tool — pick a smaller one for now",
 		"needDippingPail": "You need a Dipping Pail to fill from open water",
 		"noOpenWaterHere": "There is no open water here to fill from",
-		"notALight": "That isn’t something you can light."
+		"notALight": "That isn’t something you can light.",
+		"unknownStation": "There is no station like that here",
+		"stationMaxed": "This station is already fully developed",
+		"stationGateHealth": "Restore {biome} to {health}% health first",
+		"stationGateAnimals": "Restore {biome} to {health}% health with {animals} of its animals back first"
 	},
 	"starter": {
 		"seeds": "Gather {count} seeds",

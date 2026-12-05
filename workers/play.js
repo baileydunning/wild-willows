@@ -70,6 +70,7 @@ const PROXIED = new Set([
 	'Rest',
 	'UpgradeTool',
 	'UpgradeHome',
+	'UpgradeStation',
 	'SetHomeColors',
 	'SetHomeStyle',
 	'SetPlacementColor',

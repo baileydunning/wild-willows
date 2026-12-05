@@ -77,6 +77,7 @@ export {
 	Terraform,
 	UpdateAppearance,
 	UpgradeHome,
+	UpgradeStation,
 	UpgradeTool,
 	Version,
 } from './endpoints-game';

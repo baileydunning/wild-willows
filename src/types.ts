@@ -155,6 +155,8 @@ export interface RecipeUnlock {
 	requiresTool?: { id: string; tier: number };
 	/** A home upgrade track raised to at least this level. */
 	requiresHome?: { track: 'space' | 'comfort' | 'decor' | 'light'; level: number };
+	/** A biome's station built to at least this tier (src/stations.ts). */
+	requiresStation?: { biome: string; tier: number };
 	/** You've traded the starting tent for an actual house (any style). */
 	homeBuilt?: boolean;
 	/** Once your clock has been through this time of day — 'dawn' | 'day' | 'dusk'
@@ -498,9 +500,14 @@ export interface Player {
 	unlockedBiomes: string[];
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
-	/** Places and specimens noted in the notebook (src/structures.ts, RecordFind).
+	/** Specimens sketched into the notebook (src/structures.ts, RecordFind).
 	 *  Absent on a save that has found nothing yet. */
-	found?: { places?: string[]; specimens?: string[] };
+	found?: { specimens?: string[] };
+	/** Station tiers bought, by biome (src/stations.ts). Tier 1 is never written:
+	 *  an open biome with no entry has its station at Tier 1. */
+	stations?: Partial<Record<string, number>>;
+	/** When each station tier was reached, by biome then tier (epoch ms). */
+	stationHistory?: Partial<Record<string, Record<string, number>>>;
 	tutorialStep?: number;
 	/** Which onboarding the player chose at New Game. Absent on saves made before
 	 *  the choice existed, which all had the guided tutorial. */
@@ -848,6 +855,8 @@ export interface CustomGoal {
 
 export type PanelId =
 	| 'discovery'
+	| 'station'
+	| 'stationFixture'
 	| 'inventory'
 	| 'crafting'
 	| 'chest'

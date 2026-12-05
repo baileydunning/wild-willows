@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import {
-	PLACES,
 	SCENERY_WATER,
 	SPECIMENS,
 	STATION_BIOMES,
@@ -9,7 +8,6 @@ import {
 	isSceneryWater,
 	onReservedTile,
 	onStationGrounds,
-	placeById,
 	specimenById,
 	stationBlocksAt,
 	stationSiteOf,
@@ -174,20 +172,18 @@ describe('the rules that read the grounds', () => {
 	});
 });
 
-// ---------------------------------------------------------- places, specimens
+// ------------------------------------------------------------------ specimens
 
 type Spot = { id: string; area: string; x: number; y: number };
-const spots: Spot[] = [...PLACES, ...SPECIMENS];
+const spots: Spot[] = [...SPECIMENS];
 
-describe('places and specimens', () => {
-	it('have unique ids, and every station area has some of each', () => {
+describe('specimens', () => {
+	it('have unique ids, and every station area has five', () => {
 		const ids = spots.map((s) => s.id);
 		expect(new Set(ids).size).toBe(ids.length);
 		for (const area of STATION_BIOMES) {
-			expect(PLACES.filter((p) => p.area === area).length, area).toBeGreaterThanOrEqual(6);
 			expect(SPECIMENS.filter((s) => s.area === area).length, area).toBe(5);
 		}
-		expect(placeById('nurse-log')?.area).toBe('forest');
 		expect(specimenById('owl-pellet')?.area).toBe('forest');
 	});
 
@@ -210,12 +206,6 @@ describe('places and specimens', () => {
 	it('every one has a name and a note in English and Spanish', () => {
 		const en = narrativeEn as any;
 		const es = narrativeEs as any;
-		for (const p of PLACES) {
-			for (const cat of [en, es]) {
-				expect(cat.places?.[p.id]?.name, p.id).toBeTruthy();
-				expect(cat.places?.[p.id]?.text, p.id).toBeTruthy();
-			}
-		}
 		for (const s of SPECIMENS) {
 			for (const cat of [en, es]) {
 				expect(cat.specimens?.[s.id]?.name, s.id).toBeTruthy();
@@ -223,19 +213,17 @@ describe('places and specimens', () => {
 			}
 		}
 		// and nothing in the catalogs that the data no longer has
-		expect(Object.keys(en.places).sort()).toEqual(PLACES.map((p) => p.id).sort());
 		expect(Object.keys(en.specimens).sort()).toEqual(SPECIMENS.map((s) => s.id).sort());
 	});
 
 	it('every one names a source with a link', () => {
-		for (const s of [...PLACES, ...SPECIMENS]) {
+		for (const s of SPECIMENS) {
 			expect(s.source.name, s.id).toBeTruthy();
 			expect(s.source.url, s.id).toMatch(/^https:\/\//);
 		}
 	});
 
-	it('solid places and specimens are reserved; walk-on places are not', () => {
-		for (const p of PLACES) expect(onReservedTile(p.area, p.x, p.y), p.id).toBe(p.solid);
+	it('specimens are reserved ground', () => {
 		for (const s of SPECIMENS) expect(onReservedTile(s.area, s.x, s.y), s.id).toBe(true);
 	});
 
@@ -253,7 +241,7 @@ describe('places and specimens', () => {
 
 describe('everything can be walked up to from the west gate', () => {
 	// A breadth-first walk over the tiles a caretaker can stand on: inside the
-	// land, not scenery water, not a solid place, not a Tier 3 station footprint
+	// land, not scenery water, not a Tier 3 station footprint
 	// (the largest it will ever be). Anything to find has to be standing-distance
 	// from one of those tiles, and every station door has to be one.
 	it.each(STATION_BIOMES)('%s', (area) => {
@@ -265,7 +253,6 @@ describe('everything can be walked up to from the west gate', () => {
 			y < d.playTop + 1 ||
 			y > d.rows - 2 ||
 			isSceneryWater(area, x, y) ||
-			PLACES.some((p) => p.area === area && p.solid && p.x === x && p.y === y) ||
 			(x >= t3.x0 && x <= t3.x1 && y >= t3.y0 && y <= t3.y1);
 		const start = { x: 2, y: Math.round(d.gateY) };
 		const seen = new Set([`${start.x},${start.y}`]);

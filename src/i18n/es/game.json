@@ -52,10 +52,10 @@
 			"windchime": "Hacer sonar el carillón (E)"
 		},
 		"readTarot": "Leer las cartas del tarot",
-		"lookCloser": "Mirar de cerca",
-		"lookAgain": "Mirar: {name}",
 		"sketch": "Dibujar lo que encontraste",
-		"viewSketch": "Tu dibujo: {name}"
+		"viewSketch": "Tu dibujo: {name}",
+		"enterStation": "Entrar en {name}",
+		"readStationSign": "Leer el letrero de {name}"
 	},
 	"gate": {
 		"locked": "{name} aún no está abierto.",
@@ -83,7 +83,8 @@
 		"oceanView": "El Pacífico abierto se extiende hacia el este hasta donde alcanza la vista. Vidrio de mar, algas, madera de deriva y, muy de vez en cuando, una perla llegan con la marea.",
 		"stillRegrowing": "Todavía está rebrotando — déjalo descansar un poco más.",
 		"goodnight": "Buenas noches… 💤",
-		"quietBreath": "Respiras con calma. La reserva está en buenas manos."
+		"quietBreath": "Respiras con calma. La reserva está en buenas manos.",
+		"noPlacingInStation": "La estación ya está amueblada. Coloca cosas fuera o en casa."
 	},
 	"confirm": {
 		"clearWateredBed": "¿Despejar este bancal regado? El agua que usaste en él se perderá."

@@ -92,6 +92,7 @@ const PUBLIC = [
 	'Terraform',
 	'UpdateAppearance',
 	'UpgradeHome',
+	'UpgradeStation',
 	'UpgradeTool',
 	'Heartbeat',
 

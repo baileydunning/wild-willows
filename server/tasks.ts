@@ -13,6 +13,7 @@ import { FEED_CAP, FIRST_ANIMAL_ID, NODE_REGEN_SECONDS, db, hash32, readFeed, se
 import { byPlayer } from './keys';
 import { byArea, byWorld, defs, worldOf } from './worlds';
 import { HOME_STYLES, SHOVEL_SURVEY_TIER, tentBiomeOf } from './home';
+import { isLiveStation, stationAreaBiome } from '../src/stations';
 import { getPlayer, hasExpandedGuide, hasGuide, sanitizePlayer } from './player';
 import {
 	DAY_MS,
@@ -1333,7 +1334,10 @@ export async function snapshot(playerId: string, opts: { worldId?: string } = {}
 	const areaBiome = d.biome.get(player?.area);
 	const tentB = tentBiomeOf(player?.area);
 	const validTent = tentB ? !!d.biome.get(tentB)?.explorable : false;
-	if (player && player.area !== 'home' && !validTent && (!areaBiome || !areaBiome.explorable)) {
+	// a station interior stays valid while its station is live and its biome explorable
+	const stationB = stationAreaBiome(player?.area);
+	const validStation = stationB ? isLiveStation(stationB) && !!d.biome.get(stationB)?.explorable : false;
+	if (player && player.area !== 'home' && !validTent && !validStation && (!areaBiome || !areaBiome.explorable)) {
 		player = { ...player, area: 'meadow', x: 24.5, y: 6.5 };
 	}
 	// World-owned state is read by the active world id; achievements stay personal.
