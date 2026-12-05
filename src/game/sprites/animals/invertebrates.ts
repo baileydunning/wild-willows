@@ -15,10 +15,12 @@ export const INVERTEBRATES: SpriteSet = {
 		g.fillStyle(C('#5e5b56'), 1);
 		g.lineStyle(1.4, C('#5e5b56'), 1).lineBetween(26, 14, 29, 6).lineBetween(24, 14, 22, 6); // eye stalks
 		g.fillStyle(C('#2e2018'), 1).fillCircle(29, 5, 1.5).fillCircle(22, 5, 1.5); // eyes on stalk tips
-		g.fillStyle(C('#3f6fa8'), 1).fillCircle(12, 12, 11); // big blue shell
-		g.fillStyle(C('#5b8fc9'), 1).fillCircle(12, 12, 8);
-		g.fillStyle(C('#2c5183'), 1).fillCircle(12, 12, 5);
-		g.fillStyle(C('#7fb0e0'), 1).fillCircle(12, 12, 2.4); // spiral centre
+		// grove snail: a yellow shell wound with dark brown spiral bands
+		g.fillStyle(C('#e3c454'), 1).fillCircle(12, 12, 11); // big yellow shell
+		g.lineStyle(1.4, C('#5a3a22'), 1).strokeCircle(12, 12, 9).strokeCircle(12, 12, 6.2);
+		g.lineStyle(1, C('#5a3a22'), 1).strokeCircle(12, 12, 3.6);
+		g.fillStyle(C('#c9a840'), 1).fillCircle(12, 12, 1.6); // spiral centre
+		g.lineStyle(1.6, C('#3e2618'), 1).strokeCircle(12, 12, 10.6); // the dark brown lip
 		g.fillStyle(0xffffff, 0.3).fillEllipse(16, 7, 7, 3.5); // shine
 	}),
 	batstar: def(24, 24, (g) => {

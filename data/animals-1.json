@@ -11,14 +11,14 @@
       "rarity": "common",
       "diet": "fallen leaves, mushrooms, animal droppings and other decaying matter; occasionally live seedlings",
       "shelter": "Under logs and loose bark; seals itself into a mucus cocoon and waits out dry spells",
-      "preferredHabitat": "Cool, shaded forest floor that stays damp — deep leaf litter, mossy logs and seeps",
-      "fact": "Banana slug slime is a numbing agent — one lick and most animals spit the slug straight back out, tongue tingling.",
+      "preferredHabitat": "Cool, shaded forest floor that stays damp, with deep leaf litter, mossy logs and seeps",
+      "fact": "Banana slug slime is a numbing agent. One lick and most animals spit the slug straight back out, tongue tingling.",
       "fieldSign": "A drying silver ribbon of slime across a log or trail marks its route. Look also for rasped feeding scars on mushrooms and leaf edges, scraped by a radula bearing up to 27,000 microscopic teeth.",
       "fieldSignSource": {
         "name": "National Park Service, Olympic",
         "url": "https://home.nps.gov/olym/learn/nature/slugs.htm"
       },
-      "role": "The banana slug is the forest floor's shredder. Fungi and bacteria do the fine chemistry; the slug does the chewing, grinding fallen leaves into wet crumbs that rot far faster and turning a whole autumn of leaves into soft duff. It grazes mushrooms too, and spores ride safely through its gut, so every silver trail plants fungi somewhere new. Gartersnakes and raccoons are two of the very few animals willing to put up with the slime.",
+      "role": "The banana slug is the forest floor's shredder. Fungi and bacteria do the fine chemistry; the slug does the chewing, grinding fallen leaves into wet crumbs that rot far faster and turning a whole autumn of leaves into soft duff. It grazes mushrooms too, and spores ride safely through its gut, so every silver trail plants fungi somewhere new. Garter snakes and raccoons are two of the very few animals willing to put up with the slime.",
       "eats": [],
       "eatsOther": [
         "dead leaves",
@@ -120,7 +120,7 @@
       "diet": "seeds, acorns, hickory nuts, berries and underground fungi, plus some insects and bird eggs",
       "shelter": "Underground burrows up to 10 m long with a nest chamber and a seed-storage larder",
       "preferredHabitat": "Mature deciduous forest with logs, stumps and diggable soil",
-      "fact": "A chipmunk can cram so many acorns into its cheek pouches that its head looks twice as wide, then unload them into an underground pantry holding more than a litre of seeds. It wakes up all winter to snack — chipmunks never truly hibernate.",
+      "fact": "A chipmunk can cram so many acorns into its cheek pouches that its head looks twice as wide, then unload them into an underground pantry holding more than a quart of seeds. It wakes up all winter to snack.",
       "fieldSign": "The burrow entrance is a clean hole about two inches across with no mound of dirt beside it; the chipmunk carries the soil away. A repeated chipping alarm can run half an hour.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
@@ -173,7 +173,7 @@
       "diet": "almost entirely herbivorous — inner bark in winter, buds, twigs and leaves in summer — but gnaws shed antlers and bones for minerals",
       "shelter": "Rock dens and hollow logs, reused season after season; also rests high in tree canopies",
       "preferredHabitat": "Mixed and coniferous forest with thick-barked trees, especially hemlock, and rock or log dens below",
-      "fact": "A porcupine cannot throw its quills — they simply stick to whatever bumps them. The barbed tips are coated in a natural antibiotic, so a porcupine that falls out of a tree and lands on itself usually heals up fine.",
+      "fact": "A porcupine cannot throw its quills. They simply stick to whatever bumps them. The tips are coated in a natural antibiotic, so a porcupine that falls out of a tree and lands on itself usually heals up fine.",
       "fieldSign": "Droppings accumulate in and around den entrances in hollow trees, stumps, and rocky crevices. Overhead, look for bark stripped from trunks and large branches, with nipped twigs and bark flakes littering the ground below.",
       "fieldSignSource": {
         "name": "SUNY ESF Adirondack Ecological Center",
@@ -226,7 +226,7 @@
       "diet": "mostly insects — beetle larvae, ants, caterpillars — with some berries and sap",
       "shelter": "Excavates its own cavity in a small dead stub, usually in wood already softened by fungus; roosts in cavities year-round",
       "preferredHabitat": "Open deciduous and mixed woodland with small dead stubs and dead limbs on living trees",
-      "fact": "A downy woodpecker weighs about as much as four sheets of paper — light enough to hang off a dead weed stem and drill into it, which no bigger woodpecker can manage.",
+      "fact": "A downy woodpecker weighs about as much as four sheets of paper, light enough to hang off a dead weed stem and drill into it, which no bigger woodpecker can manage.",
       "fieldSign": "The nest hole is a round opening 1 to 1.5 inches across, cut into the underside of a leaning dead stub about 7 inches thick. Listen for a rapid, even drum roll and a two-second descending whinny.",
       "fieldSignSource": {
         "name": "Cornell Lab, All About Birds",
@@ -344,8 +344,8 @@
       "rarity": "uncommon",
       "diet": "small invertebrates: mites, springtails, spiders, beetles, ants and earthworms",
       "shelter": "Under logs, bark and damp leaf litter; lays its eggs in a cavity inside rotting wood and stays coiled around them",
-      "preferredHabitat": "Cool, damp deciduous forest floor with abundant rotting wood — and no pond required anywhere in its life",
-      "fact": "Add up all the red-backed salamanders in a patch of forest and they can outweigh every bird in it. They have no lungs at all — the whole animal breathes through its skin.",
+      "preferredHabitat": "Cool, damp deciduous forest floor with plenty of rotting wood, and no pond needed at any point in its life",
+      "fact": "Add up all the red-backed salamanders in a patch of forest and they can outweigh every bird in it. They have no lungs at all. The whole animal breathes through its skin.",
       "fieldSign": "Turn a rotting log and you may find a female coiled around a cluster of three to fourteen eggs. Some adults carry a stub, or a regrown tail paler than the original.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
@@ -479,7 +479,7 @@
       "diet": "berries, acorns and nuts above all; also grasses and forbs, insects and grubs, carrion, and fawns in spring",
       "shelter": "Winter dens under upturned root masses, in hollow trees and rock cavities, or dug into a bank",
       "preferredHabitat": "Dense forest with a thick understory and reliable berry and acorn crops",
-      "fact": "Black bear cubs are born in the middle of hibernation, blind and smaller than a soup can, and their mother barely wakes up for it.",
+      "fact": "Black bear cubs are born in the middle of winter, blind and weighing less than a pound, and their mother barely wakes up for it.",
       "fieldSign": "Rub trees look mangled, with clumps of coarse hair caught in the bark along the trails bears mark. Their scat often holds whole seeds, berry skins, grass, or hair from the last meal.",
       "fieldSignSource": {
         "name": "National Park Service, Glacier Bay",
@@ -550,8 +550,8 @@
       "diet": "mice, voles, rabbits, squirrels, birds and eggs — and in late summer an astonishing amount of fruit",
       "shelter": "Hollow logs, rock crevices and old earth dens; it will also curl up on a branch well off the ground",
       "preferredHabitat": "Brushy woodland edges and old clearings growing back, with tangled climbable cover",
-      "fact": "It is the only dog in the world that climbs trees. A gray fox hooks its curved claws into the bark, shins up the trunk like a cat, and naps ten metres up where nothing that hunts it can follow.",
-      "fieldSign": "Dens turn up in hollow trunks, rock crevices, and hollow logs, lined with shredded bark and leaves, and sometimes 30 feet up in a hollow limb, since this is the one canid that climbs trees.",
+      "fact": "It is one of only two dogs in the world that climb trees. A gray fox hooks its curved claws into the bark, shins up the trunk like a cat, and naps 30 feet up.",
+      "fieldSign": "Dens turn up in hollow trunks, rock crevices, and hollow logs, lined with shredded bark and leaves, and sometimes 30 feet up in a hollow limb, since this is one of the few canids that climb trees.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
         "url": "https://animaldiversity.org/accounts/Urocyon_cinereoargenteus/"
@@ -837,7 +837,7 @@
       "diet": "grasses, sedges and broadleaf forbs",
       "shelter": "Shelters down in grass and low vegetation; lays eggs in firm bare soil",
       "preferredHabitat": "Sunny grasslands and meadows rich in grasses and forbs",
-      "fact": "A grasshopper's ears are on its belly — a pair of eardrums on the first segment of the abdomen, nowhere near its head.",
+      "fact": "A grasshopper's ears are on its belly: a pair of eardrums on the first segment of the abdomen, nowhere near its head.",
       "fieldSign": "Grasshoppers leave egg pods in the soil: curved capsules about an inch long and an eighth of an inch wide, the top half dried froth, set among grass roots with the eggs three-quarters of an inch down.",
       "fieldSignSource": {
         "name": "USDA Agricultural Research Service",
@@ -890,7 +890,7 @@
       "diet": "grasses, sedges, seeds and roots, plus bark in winter",
       "shelter": "Shallow burrows and woven grass nests linked by clipped surface runways",
       "preferredHabitat": "Dense grassy prairie and meadow with thick ground cover left standing",
-      "fact": "Prairie voles pair up and stay together, and both parents raise the pups — which is why scientists who study bonding and loyalty end up studying this small brown rodent.",
+      "fact": "Prairie voles pair up and stay together, and both parents raise the pups. That is why scientists who study bonding and loyalty end up studying this small brown rodent.",
       "fieldSign": "Prairie voles wear runways through the grass, above ground and below, with tunnel entrance holes opening along them. Where they have fed, stems are clipped close to the ground and left in small piles beside the runway.",
       "fieldSignSource": {
         "name": "Missouri Dept. of Conservation",
@@ -992,13 +992,13 @@
       "diet": "nectar for fuel and pollen for protein, from a wide range of flowers",
       "shelter": "Nests in abandoned rodent burrows, grass tussocks and ground cavities",
       "preferredHabitat": "Flower-rich meadows with something in bloom from spring to frost",
-      "fact": "Some flowers refuse to let go of their pollen unless they are shaken. A bumblebee grabs on and buzzes its flight muscles until the pollen falls out — tomatoes and blueberries depend on it.",
-      "fieldSign": "Bumble bees nest in cavities they did not dig, usually an old rodent burrow or the base of a bunch grass. Entrance tunnels can run several feet, and the sign is light traffic at a small hole.",
+      "fact": "Some flowers will not let go of their pollen unless they are shaken. A bumblebee grabs on and buzzes its flight muscles until the pollen falls out. Tomatoes and blueberries depend on it.",
+      "fieldSign": "Bumblebees nest in cavities they did not dig, usually an old rodent burrow or the base of a bunch grass. Entrance tunnels can run several feet, and the sign is light traffic at a small hole.",
       "fieldSignSource": {
         "name": "Xerces Society",
         "url": "https://xerces.org/bumblebeenests"
       },
-      "role": "Big, furry and warm enough to fly on cold grey mornings when other bees are still grounded, the bumblebee is the meadow's heavy-duty pollinator. A whole colony starts with one queen in spring hunting for an old vole hole to move into, so nest holes matter every bit as much as flowers. Orb weavers and crab spiders take her at the flowers, and badgers dig entire nests out of the ground.",
+      "role": "Big, furry and warm enough to fly on cold gray mornings when other bees are still grounded, the bumblebee is the meadow's heavy-duty pollinator. A whole colony starts with one queen in spring hunting for an old vole hole to move into, so nest holes matter every bit as much as flowers. Orb weavers and crab spiders take her at the flowers, and badgers dig entire nests out of the ground.",
       "eats": [],
       "eatsOther": [
         "flower nectar",
@@ -1042,12 +1042,12 @@
       "shelter": "Rests in shallow grass 'forms'; bolts into brush piles and old burrows",
       "preferredHabitat": "Meadows and field edges with brushy cover close enough to run to",
       "fact": "A cottontail doesn't dig a burrow. It presses a shallow bowl into the grass called a form and sits so still in it that you can walk straight past.",
-      "fieldSign": "Rabbit browse ends in a clean knifelike slant, as if cut at 45 degrees, with no toothmarks, and it stays within about 2.5 feet of the ground or the top of the snow. Round droppings lie nearby.",
+      "fieldSign": "Rabbit browse ends in a clean knifelike slant, as if cut at 45 degrees, with no tooth marks, and it stays within about 2.5 feet of the ground or the top of the snow. Round droppings lie nearby.",
       "fieldSignSource": {
         "name": "Penn State Extension",
         "url": "https://extension.psu.edu/cottontail-rabbits"
       },
-      "role": "Cottontails eat grass and clover all summer and switch to twigs and bark in winter, and they breed fast enough to keep up with everything that hunts them — fox, coyote, badger, hawk and owl all count on them. Their droppings feed the soil life underfoot, which is a polite way of saying rabbits fertilise the meadow they eat.",
+      "role": "Cottontails eat grass and clover all summer and switch to twigs and bark in winter, and they breed fast enough to keep up with everything that hunts them — fox, coyote, badger, hawk and owl all count on them. Their droppings feed the soil life underfoot, which is a polite way of saying rabbits fertilize the meadow they eat.",
       "eats": [],
       "eatsOther": [
         "bark",
@@ -1095,7 +1095,7 @@
       "diet": "shrubs, forbs, twigs and buds, plus grasses in spring",
       "shelter": "Beds down in brushy cover or tall grass; no permanent den",
       "preferredHabitat": "Open meadows and shrubby edges with browse and daily water",
-      "fact": "A bounding mule deer lands on all four hooves at once like a pogo stick, and puffs out scent from a gland on its hind leg as it goes — a warning the other deer can smell.",
+      "fact": "A bounding mule deer lands on all four hooves at once like a pogo stick, and puffs out scent from a gland on its hind leg as it goes, a warning the other deer can smell.",
       "fieldSign": "Deer have no upper incisors, so browsed twig ends look torn and ragged where a rabbit's would be cleanly clipped. Browsing seldom reaches higher than 4 feet. Beds show as flattened vegetation 3 to 4 feet long.",
       "fieldSignSource": {
         "name": "Washington Dept. of Fish and Wildlife",
@@ -1199,7 +1199,7 @@
       "diet": "mostly seeds, grasses, flowers and fungi, plus insects like grasshoppers",
       "shelter": "Big multi-entrance burrow systems dug into deep open ground",
       "preferredHabitat": "Open grassy meadow and slopes with a stone wall or bank to keep watch from",
-      "fact": "Facing a rattlesnake, this squirrel kicks sand and waves its tail — and pumps hot blood into the tail first, so the snake's heat-sensing pits see a far bigger animal than is really standing there.",
+      "fact": "Facing a rattlesnake, this squirrel kicks sand and waves its tail, and it pumps warm blood into the tail first, so the snake's heat-sensing pits see a far bigger animal than is really there.",
       "fieldSign": "Burrow openings are about 4 inches across, sometimes wider where they are old. The tunnels behind them run 5 to 30 feet and usually stay within 2 to 3 feet of the surface.",
       "fieldSignSource": {
         "name": "UC Integrated Pest Management",
@@ -1256,13 +1256,13 @@
       "diet": "mostly insects in summer — beetles, grasshoppers, crickets — and seeds in winter",
       "shelter": "A domed grass nest woven on the ground, usually with a covered runway leading in",
       "preferredHabitat": "Wide native grassland with song perches and no shrubs moving in",
-      "fact": "A meadowlark weaves a roof over its nest and a covered tunnel leading in, so from above there is nothing to see at all — just grass.",
+      "fact": "A meadowlark weaves a roof over its nest and a covered tunnel leading in, so from above there is nothing to see at all but grass.",
       "fieldSign": "The nest sits on the ground in a dip or a cow footprint, seven to eight inches across, with a woven grass dome over it and short runways worn out through the surrounding grass.",
       "fieldSignSource": {
         "name": "Cornell Lab, All About Birds",
         "url": "https://www.allaboutbirds.org/guide/Western_Meadowlark/lifehistory"
       },
-      "role": "A grassland bird through and through. It eats grasshoppers, crickets and beetles by the hundred all summer and switches to seed in winter, and it needs real open space — as shrubs and trees creep in, meadowlarks quietly vanish. A plump bird that nests on the ground is a favourite of hawks, foxes, badgers and coyotes.",
+      "role": "A grassland bird through and through. It eats grasshoppers, crickets and beetles by the hundred all summer and switches to seed in winter, and it needs real open space — as shrubs and trees creep in, meadowlarks quietly vanish. A plump bird that nests on the ground is a favorite of hawks, foxes, badgers and coyotes.",
       "eats": [
         "grasshopper",
         {
@@ -1323,7 +1323,7 @@
       "shelter": "Shelters under stone walls and logs; winters below the frost line in a communal den",
       "preferredHabitat": "Moist meadow and grassland near sunny stones and water",
       "fact": "Garter snakes spend the whole winter piled together by the dozen in one frost-free hole underground, and come pouring back out of it in a knot in spring.",
-      "fieldSign": "Look under boards, flat rocks, and other objects lying in the grass. A gartersnake handled there smears a foul-smelling musk from glands at the base of its tail, and the smell stays on your hands.",
+      "fieldSign": "Look under boards, flat rocks, and other objects lying in the grass. A garter snake handled there smears a foul-smelling musk from glands at the base of its tail, and the smell stays on your hands.",
       "fieldSignSource": {
         "name": "Missouri Dept. of Conservation",
         "url": "https://mdc.mo.gov/discover-nature/field-guide/eastern-gartersnake-red-sided-gartersnake"
@@ -1369,7 +1369,7 @@
           "url": "https://animaldiversity.org/accounts/Thamnophis_sirtalis/"
         },
         {
-          "name": "USFWS — Common Gartersnake",
+          "name": "USFWS — Common Garter snake",
           "url": "https://www.fws.gov/species/common-garter-snake-thamnophis-sirtalis"
         }
       ],
@@ -1385,7 +1385,7 @@
       "diet": "voles, rabbits, squirrels, birds and insects, rounded out with berries and carrion",
       "shelter": "Enlarges a burrow another animal dug into a natal den; also uses brush and hollows",
       "preferredHabitat": "Meadows, field edges and hedgerows across open country",
-      "fact": "A fox listening for a vole under deep grass or snow lines itself up facing magnetic north before it leaps — and the trick only seems to help when it cannot see the prey at all.",
+      "fact": "Before pouncing on a mouse hidden under snow, a red fox usually turns to face north-east. Scientists think it may use Earth's magnetic field to judge the jump.",
       "fieldSign": "A red fox walks in a nearly single line, hind feet landing in the front tracks. Each print is about two inches long, and the ridges between the pads leave an X shape in the negative space.",
       "fieldSignSource": {
         "name": "National Park Service, Mount Rainier",
@@ -1511,12 +1511,12 @@
       "name": "Minnow",
       "scientificName": "Pimephales promelas",
       "kind": "fish",
-      "trophic": "herbivore",
+      "trophic": "omnivore",
       "rarity": "common",
       "diet": "algae, diatoms and plankton sifted off mud, stems and stones, plus detritus and small insect larvae.",
       "shelter": "Reed roots, submerged plant beds, and the shaded underside of sunken wood.",
-      "preferredHabitat": "Connected, clean, weedy pools.",
-      "fact": "The male minnow scrubs the underside of a sunken slab spotless using a spongy pad on his own back, then guards the eggs the females glue to that ceiling — fanning them day and night until they hatch.",
+      "preferredHabitat": "Connected, clean, weedy pools",
+      "fact": "Fathead minnows can smell danger. When one is hurt, its skin releases a chemical that sends every minnow nearby diving for cover.",
       "fieldSign": "From May through September a male clears a nest under a submerged log or rock, and the eggs go on the ceiling in a single layer. He stays to fan them and scrub each one with a spongy pad on his back.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
@@ -1588,7 +1588,7 @@
       "diet": "bark and cambium of willow and aspen, plus cattail rhizomes and submerged plants",
       "shelter": "Stick-and-mud lodges with underwater entrances",
       "preferredHabitat": "Slow channels with mud banks and woody plants to fell",
-      "fact": "A beaver's front teeth never stop growing and are orange because they are reinforced with iron — living chisels that gnawing keeps sharp. Its lips shut behind those teeth, so it can carry and cut branches underwater without swallowing the pond.",
+      "fact": "A beaver's front teeth are orange because they are reinforced with iron, and they never stop growing. Gnawing wood keeps them sharp.",
       "fieldSign": "Wood chips and cut stumps along the shoreline mark a feeding area. The lodge is a dome five to six feet tall and twenty to thirty feet wide, with two or more entrances underwater.",
       "fieldSignSource": {
         "name": "New York State DEC",
@@ -1694,7 +1694,7 @@
       "diet": "mostly seeds and submerged plants, though hens switch to insect larvae, snails and freshwater shrimp while laying, and ducklings eat almost nothing else at first",
       "shelter": "Ground nests hidden in dense sedge and grass tussocks near water",
       "preferredHabitat": "Calm, plant-rich shallows with tussock cover on the bank",
-      "fact": "Mallards sleep with one eye open and half the brain awake. On a raft of sleeping ducks it is the ones on the outside doing the watching — and they swap places so everyone gets a proper nap.",
+      "fact": "Mallards can sleep with one eye open and half the brain awake. In a row of sleeping ducks, the ones at each end keep their outward eye open to watch for danger.",
       "fieldSign": "Only the hen quacks, giving a series of 2 to 10 quacks that begins loud and trails off softer. The drake never quacks; he answers with a quieter, rasping call of one or two notes.",
       "fieldSignSource": {
         "name": "Cornell Lab, All About Birds",
@@ -1752,7 +1752,7 @@
       "diet": "mostly aquatic plants and algae as an adult; hatchlings and young turtles eat far more insects and carrion",
       "shelter": "Muddy pond bottoms; hauls out onto logs to bask",
       "preferredHabitat": "Still water with basking logs",
-      "fact": "A painted turtle spends the entire winter under the ice without taking a breath. It absorbs what oxygen it can through its back end, and when that runs short it dissolves minerals out of its own shell to stay alive until spring.",
+      "fact": "A painted turtle spends the whole winter under the ice without coming up for air. It slows its body down so much that it barely needs any oxygen until spring.",
       "fieldSign": "In May and June the female digs a flask-shaped hole in bare sandy ground well back from water and lays 5 to 8 white elliptical eggs. Torn shell scattered around an open pit means a raccoon or fox found it first.",
       "fieldSignSource": {
         "name": "Massachusetts Division of Fisheries and Wildlife",
@@ -1878,7 +1878,7 @@
       "diet": "grains, tubers, insects, crayfish and small animals",
       "shelter": "Large ground mounds of piled marsh plants standing in shallow water",
       "preferredHabitat": "Broad, quiet, restored marshland",
-      "fact": "Cranes dance to choose a partner — leaping, bowing and flinging sticks in the air — and once they pair up they usually stay together for life. Their bugling carries more than two kilometres because the windpipe is coiled up inside the breastbone like a trumpet.",
+      "fact": "Cranes dance to choose a partner, leaping, bowing and tossing sticks in the air, and pairs usually stay together for life. Their call carries so far because the windpipe coils inside the breastbone like a trumpet.",
       "fieldSign": "The rattling bugle carries up to 2.5 miles, each call lasting a couple of seconds and usually strung together. Flocks often call from so high overhead that you hear them without ever seeing them.",
       "fieldSignSource": {
         "name": "Cornell Lab, All About Birds",
@@ -1941,7 +1941,7 @@
       "diet": "small insects and other tiny invertebrates",
       "shelter": "Damp litter and loose bark under fallen wood in winter; wet vegetation in summer",
       "preferredHabitat": "Shallow pools ringed with reeds and wet meadow",
-      "fact": "A chorus frog freezes solid every winter. Ice fills the spaces around its organs, its heart stops for weeks — and in spring it thaws out and starts singing as though nothing happened. The call sounds exactly like running your thumb along a comb.",
+      "fact": "A chorus frog is only about an inch long, but it is one of the first frogs to sing each spring, sometimes calling from pools still edged with ice.",
       "fieldSign": "From March into May, males give a vibrating crrreeeek that rises at the end and lasts about a second, the sound of a fingernail run along a pocket comb. Eggs come in clusters of 15 to 190 stuck to submerged stems.",
       "fieldSignSource": {
         "name": "Missouri Dept. of Conservation",
@@ -2004,7 +2004,7 @@
       "diet": "worms, insects, freshwater shrimp and other small invertebrates; larvae take tadpoles",
       "shelter": "Damp burrows in soft ground near fishless breeding pools",
       "preferredHabitat": "Fishless seasonal pools with soft banks",
-      "fact": "Tiger salamanders spend most of their lives alone underground, then walk back on the first warm rainy night of spring to the exact pool they hatched in — and if that pool starts drying too fast, some larvae grow oversized heads and start eating their own brothers and sisters.",
+      "fact": "Tiger salamanders spend most of their lives alone underground, then walk back on the first warm, rainy night of spring to the same pool where they hatched.",
       "fieldSign": "After spring rains, search the pond bottom for loose jelly masses of up to 100 eggs fastened to sunken twigs, grass stems, and decayed leaves. The clumps are flimsier than a spotted salamander's firm globes.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
@@ -2067,7 +2067,7 @@
       "diet": "flying insects as an adult; the underwater nymph takes midge larvae, freshwater shrimp, tadpoles and fish fry",
       "shelter": "Emergent reed stems for the adults; the nymphs live in the water below",
       "preferredHabitat": "Clean open water with emergent stems to climb out on",
-      "fact": "Dragonflies catch about 95 out of every 100 things they chase — a better strike rate than a lion, a shark or a falcon. They also see the world in something close to slow motion, which is why swatting one never works.",
+      "fact": "Dragonflies catch about 95 out of every 100 things they chase, a better strike rate than a lion, a shark or a falcon. They also see the world in something close to slow motion, which is why swatting one never works.",
       "fieldSign": "The cast nymphal skin is the find: a hollow husk one and a half to two inches long, split down the back and still gripping a plant stem above the waterline.",
       "fieldSignSource": {
         "name": "Animal Diversity Web",
@@ -2147,7 +2147,7 @@
       "diet": "fish, frogs, crayfish, muskrats, and the eggs and young of marsh birds",
       "shelter": "Bank burrows, usually taken over from muskrats rather than dug",
       "preferredHabitat": "Brushy banks beside busy water",
-      "fact": "A mink will chase a fish thirty metres underwater, and it hunts on land, in the water and up trees. What it almost never does is dig — it simply moves into a burrow a muskrat made and does not ask.",
+      "fact": "A mink can swim about 100 feet underwater and climb trees too. Instead of digging a den, it often moves into an old muskrat burrow.",
       "fieldSign": "Look along muddy banks for five-toed tracks 1 to 2 inches long, set in loping clusters 10 to 24 inches apart. Mink musk is rank enough that many rate it worse than a skunk's.",
       "fieldSignSource": {
         "name": "Missouri Dept. of Conservation",
@@ -2220,13 +2220,13 @@
       "diet": "fish, frogs, salamanders, crayfish and large insects",
       "shelter": "Colonial stick nests built high in tall trees and snags near water",
       "preferredHabitat": "Still shallows for slow, patient hunting, with tall nest trees within reach",
-      "fact": "A heron's neck has one specially kinked bone in it that works like a loaded spring — the strike is over faster than you can blink, and the fish is caught crosswise in the bill rather than speared.",
+      "fact": "A heron's neck has one specially kinked bone in it that works like a loaded spring. The strike is over faster than you can blink, and the fish is caught crosswise in the bill rather than speared.",
       "fieldSign": "A flushed heron announces itself with clucking go-go-gos building into a harsh frawnk squawk that can run twenty seconds. At the nest, pairs clapper, snapping their bill tips together.",
       "fieldSignSource": {
         "name": "Cornell Lab, All About Birds",
         "url": "https://www.allaboutbirds.org/guide/Great_Blue_Heron/sounds"
       },
-      "role": "The tall grey statue of the shallows. It hunts alone but flatly refuses to nest alone, packing dozens of stick nests into one stand of tall trees — and it spends a good part of its life being chased and robbed of its catch by eagles.",
+      "role": "The tall gray statue of the shallows. It hunts alone but flatly refuses to nest alone, packing dozens of stick nests into one stand of tall trees — and it spends a good part of its life being chased and robbed of its catch by eagles.",
       "eats": [
         "minnow",
         "chorus-frog",
@@ -2278,7 +2278,7 @@
       "diet": "fish, crayfish, mussels, frogs and other aquatic animals",
       "shelter": "Bank dens with underwater entrances — usually a beaver's old lodge or burrow",
       "preferredHabitat": "Clean, connected water rich in fish and slow prey",
-      "fact": "An otter has around 350,000 hairs packed into every square centimetre of its fur — more than most animals have on their entire body. It is the air trapped in all that fur, not fat, that keeps an otter warm in freezing water.",
+      "fact": "An otter's fur packs about 370,000 hairs into every square inch. Air trapped in all that fur, not a layer of fat, keeps it warm in icy water.",
       "fieldSign": "Otters keep latrines on raised banks: flattened vegetation, vegetation raked into small piles, and scat full of fish scales and crayfish parts. In snow their trail alternates slide and footprints in a dot-dash line.",
       "fieldSignSource": {
         "name": "Minnesota Dept. of Natural Resources",

@@ -52,6 +52,10 @@
 		"storageNote": "Crafting can use materials straight from any of your chests — store freely."
 	},
 	"crafting": {
+		"comingUpLink": "How to unlock more recipes",
+		"wantedBy": "Wanted by",
+		"wantedReady": "everything it needs is here",
+		"wantedBack": "already back, this makes it more comfortable",
 		"title": "Crafting",
 		"thisArea": "this area",
 		"intro": {
@@ -211,7 +215,7 @@
 		"unknownFirst": "Unknown first",
 		"searchPlaceholder": "Search by name, kind, or role…",
 		"searchAria": "Search the field guide",
-		"upsell": "Write up the {biome} Field Guide to read the full page for every animal here — their role, what they eat and are eaten by, when they're about, and the habitat they keep. See the Tools menu.",
+		"upsell": "Write up the {biome} Field Guide to read the full page for every animal here: their role, what they eat and are eaten by, when they're about, and the habitat they keep. It's an upgrade in Tool upgrades (T).",
 		"noMatch": "No animals match your search.",
 		"overviewEmpty": "No animals have returned yet. Restore habitat and they'll start arriving — check back here to see everyone who's home.",
 		"comfort": {
@@ -317,7 +321,9 @@
 		"historyForward": "Forward along your journal trail",
 		"addGoal": "Add 'attract this animal' to your goals",
 		"animalReqUnknown": "Another {kind} needs to return first",
-		"lockedCard": "Write up the {biome} Field Guide to read this animal's full entry — its ecological role, diet, and food-web links.",
+		"openUpgrades": "Open Tool upgrades",
+		"waterHow": "To make open water, dig a bed with the shovel, then water it twice. Beds next to each other join into one pond or stream.",
+		"lockedCard": "This page opens when you write up the {biome} Field Guide, an upgrade in Tool upgrades (T). It adds this animal's ecological role, diet, and food-web links.",
 		"stage": {
 			"eggs": "(eggs)",
 			"young": "(young)",
@@ -336,7 +342,7 @@
 			"apex-predator": "It hunts at the top, and nothing here hunts it back. Its return is usually the last piece of a restored area, because it needs everything underneath it to be abundant first. Once it settles it leans on the mid predators, which takes the pressure off the small animals and, further down, off the plants.",
 			"wildlife": "A role the guide has not classified yet. It still counts as an animal living here, but it has not been slotted into the web."
 		},
-		"upsellExpanded": "Write up the Expanded {biome} Guide to see exactly what each animal here is waiting for — in this journal and on the goals you set. See the Tools menu.",
+		"upsellExpanded": "Write up the Expanded {biome} Guide to see exactly what each animal here is waiting for, in this journal and on the goals you set. It's an upgrade in Tool upgrades (T).",
 		"sourcesTitle": {
 			"one": "Source",
 			"other": "Sources ({count})"
@@ -552,7 +558,7 @@
 			"title": "Open crafting",
 			"text": "Crafting turns materials into habitat for animals. Press {crafting}, or click the hammer in the menu at the top right.",
 			"touch": "Crafting turns materials into habitat for animals. Tap the hammer in the menu at the top right.",
-			"pad": "Crafting turns materials into habitat for animals. Press {x} to open it.",
+			"pad": "Crafting turns materials into habitat for animals. Press {x} to open it. Every menu, Settings and Save and quit are in the bar at the top right: press {view} to go up there.",
 			"done": "This is where habitat gets made."
 		},
 		"craftGrass": {
@@ -579,6 +585,13 @@
 			"title": "Build little neighborhoods",
 			"text": "Animals settle where food, water, and shelter are close together. Grass by your pond with a shrub nearby will bring more visitors than pieces spread far apart.",
 			"touch": "Animals settle where food, water, and shelter are close together. Grass by your pond with a shrub nearby will bring more visitors than pieces spread far apart."
+		},
+		"secondAnimal": {
+			"title": "Bring back another animal",
+			"text": "The grasshopper came back on its own. Other animals need more. Open your journal ({journal}), pick an animal, and build what it asks for, close together.",
+			"touch": "The grasshopper came back on its own. Other animals need more. Tap the book in the menu, pick an animal, and build what it asks for, close together.",
+			"pad": "The grasshopper came back on its own. Other animals need more. Press {y} for your journal, pick an animal, and build what it asks for, close together.",
+			"done": "Another animal is back. That is how the whole preserve heals."
 		},
 		"grasshopper": {
 			"title": "Your first visitor",
@@ -620,22 +633,22 @@
 		},
 		"navigate": {
 			"title": "Read the meadow",
-			"text": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Hover over a bar to learn more, then click Next.",
-			"touch": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it.",
+			"text": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Hover over the ? beside a bar to learn more.",
+			"touch": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Tap the ? beside a bar to learn more.",
 			"pad": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Press {down} when you're ready."
 		},
 		"moreAnimals": {
 			"title": "Explore at your own pace",
 			"text": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({journal}) shows what animals still need. As the meadow heals, the trail to the next area opens. The map ({map}) shows what it takes.",
 			"touch": "You know the loop now: gather, build habitat, and see who comes back. Your journal shows what animals still need. As the meadow heals, the trail to the next area opens. The map shows what it takes.",
-			"pad": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({y}) shows what animals still need. As the meadow heals, the trail to the next area opens. After this, {up} on the d-pad opens the map."
+			"pad": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({y}) shows what animals still need. As the meadow heals, the trail to the next area opens. After this, {up} on the d-pad opens the map. {view} takes you up to every menu, Settings and Save and quit, and once a menu is open {lb} and {rb} switch between them."
 		},
 		"keyOr": "{a} or {b}"
 	},
 	"help": {
 		"title": "How to Play",
-		"replayTitle": "Restart the interactive tutorial",
-		"replay": "Replay tutorial",
+		"replayTitle": "Walk through the basics step by step",
+		"replay": "Guided tutorial",
 		"intro": "A gentle loop: gather materials, craft them into habitat, place it on the land, and welcome wildlife home.",
 		"loopLabel": "The loop",
 		"keysLabel": "Keyboard & mouse",
@@ -888,7 +901,35 @@
 		"biomes": "The Preserve — each area's progress, what's needed to open the next, and fast-travel to places you've visited.",
 		"weather": "Weather & seasons — how conditions shift across the preserve and shape the land; some materials and animals only appear in the right weather.",
 		"settings": "Settings — sound, accessibility, your character, and save options.",
-		"demoNear": "One more animal and you'll complete the demo — you're nearly there!"
+		"demoNear": "One more animal and you'll complete the demo — you're nearly there!",
+		"moment": {
+			"start": {
+				"text": "Move with {move}. Walk up to a glowing spot and press {interact} to gather it.",
+				"pad": "Move with the {stick}. Walk up to a glowing spot and press {a} to gather it.",
+				"touch": "Move with the joystick. Walk up to a glowing spot and tap it to gather it."
+			},
+			"craft": {
+				"text": "You have enough for a Grass Patch. Press {crafting} to open crafting.",
+				"pad": "You have enough for a Grass Patch. Press {x} to open crafting.",
+				"touch": "You have enough for a Grass Patch. Tap the hammer in the menu to open crafting."
+			},
+			"place": {
+				"text": "Your habitat is ready. Open crafting, choose it under Ready to place, then click open ground near you.",
+				"pad": "Your habitat is ready. Open crafting, choose it under Ready to place, then walk to open ground and press {a}.",
+				"touch": "Your habitat is ready. Open crafting, choose it under Ready to place, then tap open ground near you."
+			},
+			"needs": {
+				"text": "Animals come back only when they have everything they need. Your journal ({journal}) shows what each one is looking for.",
+				"pad": "Animals come back only when they have everything they need. Your journal ({y}) shows what each one is looking for.",
+				"touch": "Animals come back only when they have everything they need. Tap the book in the menu to see what each one is looking for."
+			},
+			"seedling": {
+				"text": "Planted. Seedlings start small and grow over time."
+			},
+			"pond": {
+				"text": "Water a watered bed again to flood it. Three flooded tiles side by side make a pond."
+			}
+		}
 	},
 	"telescope": {
 		"_readme": "The Stargazing Telescope (ui/Telescope.tsx). Clouds by day, constellations by night — what each one IS lives under narrative.sky.*; these are the panel's own chrome.",

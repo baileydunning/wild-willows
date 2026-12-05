@@ -88,25 +88,45 @@ export const BIRDS: SpriteSet = {
 	}),
 	// --- Custom sprites for species that were falling through to generics ----
 	barnowl: def(26, 30, (g) => {
-		g.fillStyle(C('#7c6248'), 1).fillEllipse(13, 17, 20, 22);
-		g.fillTriangle(5, 6, 9, 12, 3, 12).fillTriangle(21, 6, 23, 12, 17, 12); // small tufts
-		g.fillStyle(C('#d8c8a8'), 1).fillEllipse(13, 20, 12, 14);
-		g.fillStyle(0xf4e3b1, 1).fillCircle(9, 12, 3.4).fillCircle(17, 12, 3.4);
-		g.fillStyle(0x2e2018, 1).fillCircle(9, 12, 1.6).fillCircle(17, 12, 1.6);
-		g.fillStyle(C('#e3c75f'), 1).fillTriangle(13, 14, 11, 17, 15, 17);
+		// golden-buff back, white underparts, no ear tufts, and the white
+		// heart-shaped face with small dark eyes
+		g.fillStyle(C('#c9a46a'), 1).fillEllipse(13, 18, 20, 22); // buff back and wings
+		g.fillStyle(C('#9a9088'), 0.5).fillEllipse(13, 15, 16, 10); // grey veiling on the wings
+		g.fillStyle(C('#f6f0e2'), 1).fillEllipse(13, 21, 13, 15); // white breast
+		g.fillStyle(C('#8a6a4a'), 1);
+		for (const [x, y] of [
+			[10, 19],
+			[16, 20],
+			[13, 24],
+		] as const)
+			g.fillCircle(x, y, 0.6); // fine dark flecks
+		g.fillStyle(C('#c9a46a'), 1).fillCircle(13, 10, 8); // round head
+		g.fillStyle(C('#b8865a'), 1)
+			.fillCircle(9.2, 9.6, 4.4)
+			.fillCircle(16.8, 9.6, 4.4)
+			.fillTriangle(5, 11, 21, 11, 13, 19); // heart-shaped rim
+		g.fillStyle(C('#fbf8f0'), 1)
+			.fillCircle(9.4, 9.8, 3.7)
+			.fillCircle(16.6, 9.8, 3.7)
+			.fillTriangle(6, 11, 20, 11, 13, 18); // white heart face
+		g.fillStyle(0x1e1814, 1).fillEllipse(10, 11, 2.2, 2.6).fillEllipse(16, 11, 2.2, 2.6); // small dark eyes
+		g.fillStyle(C('#e8d8c0'), 1).fillTriangle(13, 12.6, 12, 15.6, 14, 15.6); // pale bill
 	}),
 	puffin: def(26, 30, (g) => {
 		g.fillStyle(C('#e0812f'), 1).fillEllipse(9, 28, 7, 3.5).fillEllipse(17, 28, 7, 3.5); // orange webbed feet
-		g.fillStyle(C('#22201f'), 1).fillEllipse(13, 16, 18, 24); // black back and crown
-		g.fillStyle(0xffffff, 1).fillEllipse(14, 20, 14, 18); // white breast
-		g.fillStyle(C('#d8d5cf'), 1).fillCircle(13, 9, 7); // pale grey face patch
-		g.fillStyle(C('#22201f'), 1).fillEllipse(13, 3, 15, 6); // black cap over the top
+		// tufted puffin: all-black body, a white face mask, and the long golden
+		// plumes that sweep back behind the eye
+		g.fillStyle(C('#22201f'), 1).fillEllipse(13, 16, 18, 24); // black body, front and back
+		g.fillStyle(C('#33302e'), 1).fillEllipse(14, 20, 12, 14); // a touch lighter on the breast
+		g.fillStyle(C('#22201f'), 1).fillCircle(13, 9, 7.4); // black head
+		g.fillStyle(C('#f4f1ea'), 1).fillEllipse(14.6, 9.4, 9, 6.4); // white face mask
+		g.fillStyle(C('#e8c24a'), 1).fillTriangle(12, 6.4, 13.6, 8, 1, 11).fillTriangle(12, 7.4, 13, 9, 2.4, 14); // golden tufts
 		g.fillStyle(C('#e8e5df'), 1).fillTriangle(19, 6, 26, 11, 19, 15); // the big beak, pale outer half
 		g.fillStyle(C('#e0812f'), 1).fillTriangle(19, 7, 24, 11, 19, 14); // orange inner half
 		g.fillStyle(C('#c23b2e'), 1).fillTriangle(19, 8, 21.5, 11, 19, 13); // red base
 		g.lineStyle(0.9, C('#8a7f70'), 1).lineBetween(21, 8.4, 21, 13.4); // the groove across it
-		g.fillStyle(C('#2e2018'), 1).fillEllipse(13, 8, 3.4, 3.8); // the sad-looking eye
-		g.fillStyle(0xffffff, 1).fillCircle(12.3, 7.2, 0.9);
+		g.fillStyle(C('#e8d8a0'), 1).fillCircle(14.6, 8, 1.6); // pale iris
+		g.fillStyle(C('#2e2018'), 1).fillCircle(14.6, 8, 0.9);
 	}),
 	crow: def(30, 24, (g) => {
 		g.fillStyle(C('#1a1a1e'), 1).fillRect(12, 18, 2, 5).fillRect(17, 18, 2, 5); // legs

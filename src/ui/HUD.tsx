@@ -421,6 +421,9 @@ export function HUD() {
 				{onPad && (
 					<span className="hud-menu-pad-hint">
 						<PadCap btn="VIEW" className="hud-menu-pad-cap" />
+						{/* The glyph alone didn't read as a prompt: a Steam Deck tester
+						    couldn't find a way up here and used the touchscreen to quit. */}
+						<span className="hud-menu-pad-label">{t('app.hud.padMenus')}</span>
 					</span>
 				)}
 				{/* Collapse toggle so the whole menu can tuck out of the way. */}
@@ -514,7 +517,10 @@ export function HUD() {
 				)}
 			</div>
 
-			{(placementObjectId || prompt) && (
+			{/* An open panel hides the world's "press E to…" line: it sat over the
+			    bottom of the Crafting, Field Guide and Progress windows (playtest),
+			    and nothing it offers can be done until the panel closes anyway. */}
+			{(placementObjectId || (prompt && !panel)) && (
 				<div className={`hud-bottom ${placementObjectId ? 'placing' : ''}`}>
 					{placementObjectId ? (
 						<span className="prompt-line">
@@ -529,6 +535,9 @@ export function HUD() {
 								)}
 							</b>{' '}
 							{onPad ? t('app.hud.placingHintPad', padVars(t)) : t('app.hud.placingHint')}
+							{data.habitatObjects.find((o) => o.id === placementObjectId)?.nearWater && (
+								<> {t('app.hud.placingNearWater')}</>
+							)}
 							<button className="link" onClick={cancelPlacement}>
 								{t('app.hud.stopPlacing')}
 							</button>

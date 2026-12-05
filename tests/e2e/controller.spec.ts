@@ -112,6 +112,10 @@ async function enterWithPad(page: Page) {
 	}
 	await expect(begin).toHaveAttribute('data-pad-focus', '');
 	await press(page, A);
+	// The onboarding choice opens with the ring on Guided.
+	const guided = page.getByRole('button', { name: /^Guided/ });
+	await expect(guided).toHaveAttribute('data-pad-focus', '');
+	await press(page, A);
 	await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
 }
 
@@ -267,6 +271,8 @@ test.describe('keyboard and mouse', () => {
 		await page.getByPlaceholder('Caretaker name').fill('Keyboard Kit');
 		await expect(page.locator('.osk')).toHaveCount(0);
 		await page.getByRole('button', { name: 'Begin restoring' }).click();
+		// Onboarding choice: the guided tutorial, which these tests were written against.
+		await page.getByRole('button', { name: /^Guided/ }).click();
 		await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
 		await page.getByRole('button', { name: 'Skip tutorial' }).click();
 		await expect(ring(page)).toHaveCount(0);

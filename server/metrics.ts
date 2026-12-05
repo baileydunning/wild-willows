@@ -395,6 +395,9 @@ export function metricsView(player: any) {
 		actionsPerMinute: playSeconds > 0 ? round1(totalActions / (playSeconds / 60)) : 0,
 		// where they are in the game
 		tutorialStep: player.tutorialStep || 0,
+		// Which onboarding the save chose at New Game. Saves from before the choice
+		// existed all had the guided tutorial.
+		onboarding: player.onboarding || m.onboarding || 'guided',
 		currentArea: player.area || null,
 		unlockedBiomes: (player.unlockedBiomes || []).length,
 		// time-per-area

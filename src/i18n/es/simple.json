@@ -386,7 +386,7 @@
 				"role": "Come pasto en laderas abiertas, siempre al borde del acantilado. Nunca se aleja de la roca rota más de lo que puede correr. Los pumas cazan adultos y corderos, y las águilas se llevan de las repisas a los corderos recién nacidos."
 			},
 			"black-bear": {
-				"fact": "Los oseznos nacen en pleno sueño invernal. Son ciegos y más pequeños que una lata, y su madre casi ni se despierta.",
+				"fact": "Los oseznos nacen en pleno sueño invernal. Son ciegos y pesan menos de medio kilo, y su madre casi ni se despierta.",
 				"hint": "Una despensa llena y una cama de invierno: muchas bayas, robles con bellotas, agua y una guarida bajo las raíces levantadas de un árbol caído.",
 				"preferredHabitat": "Bosque espeso con mucha maleza y buenas cosechas de bayas y bellotas",
 				"role": "Un oso negro junta el bosque entero en un solo animal: bayas, bellotas, larvas sacadas de troncos podridos y una cría de alce en primavera. Lleva las semillas de las bayas durante kilómetros antes de soltarlas, y cada tronco que rompe se pudre más rápido. El año del oso es en realidad el año de las bellotas. Cuando falla la cosecha, los osos recorren distancias enormes, y un bosque sin robles no los retiene. Aquí nada caza a un oso adulto.",
@@ -454,7 +454,7 @@
 				"shelter": "Duerme de día en sitios cálidos y oscuros: graneros, áticos y bajo la corteza suelta. Invierna en grietas frías"
 			},
 			"brown-pelican": {
-				"fact": "El pelícano pardo se lanza desde veinte metros y golpea el agua con fuerza suficiente para aturdir a los peces. Justo antes del impacto gira el cuerpo a la izquierda para que el golpe no le rompa el cuello.",
+				"fact": "El pelícano pardo se lanza desde veinte metros y golpea el agua con fuerza suficiente para aturdir a los peces. Justo antes del impacto gira el cuerpo a la izquierda para proteger la tráquea y la garganta.",
 				"role": "Un cazador que se lanza en picada a por anchoas. Casi desapareció por el envenenamiento con pesticidas y luego volvió: es uno de los grandes rescates de la naturaleza. Anida solo en islas mar adentro, nunca en la playa del continente. En los años en que no llegan los cardúmenes de anchoa, sus colonias fracasan. Así que un pelícano anidando habla de los peces, no de la arena."
 			},
 			"bumblebee": {
@@ -516,7 +516,7 @@
 			},
 			"desert-hawk": {
 				"diet": "Liebres, ardillas de tierra, codornices, ratas cambalacheras y lagartijas",
-				"fact": "Son las únicas rapaces del mundo que cazan en grupo. Una familia de cinco o seis se reparte. Unas se lanzan contra un arbusto espinoso para espantar a un conejo y las otras esperan del otro lado. Y cuando no hay dónde posarse, se paran unas sobre las espaldas de otras, hasta tres de altura.",
+				"fact": "Casi ninguna otra rapaz caza en grupo como ellas. Una familia de cinco o seis se reparte. Unas se lanzan contra un arbusto espinoso para espantar a un conejo y las otras esperan del otro lado. Y cuando no hay dónde posarse, se paran unas sobre las espaldas de otras, hasta tres de altura.",
 				"hint": "Una sola nunca es toda la historia. La familia necesita un cactus alto y firme que aguante el nido, miradores altos alrededor y terreno abierto con conejos cruzándolo.",
 				"preferredHabitat": "Matorral abierto con cactus y árboles altos para anidar y vigilar",
 				"role": "El mayor cazador del día. Trabaja el mismo desierto que el puma trabaja de noche. Dos o tres generaciones viven juntas todo el año. Comparten cada presa, ayudan a alimentar a los pollos de las demás y se turnan para vigilar. Ese trabajo en equipo les permite derribar liebres mucho más pesadas de lo que podría una sola. Necesitan miradores altos sobre terreno abierto y un cactus grande y firme que aguante el nido de la familia.",
@@ -555,7 +555,7 @@
 				"shelter": "Tallos de caña sobre el agua para las adultas. Las crías viven abajo, en el agua"
 			},
 			"elf-owl": {
-				"fact": "El búho más pequeño del mundo pesa más o menos lo que una pelota de golf. Le quita el aguijón al alacrán y lleva el resto a casa para sus pollos.",
+				"fact": "Uno de los búhos más pequeños del mundo pesa más o menos lo que una pelota de golf. Le quita el aguijón al alacrán y lleva el resto a casa para sus pollos.",
 				"hint": "Con cactus no basta. Primero un carpintero tiene que hacer el hueco y dejar que la planta lo endurezca como una bota.",
 				"role": "Un cazador de noche que come polillas y alacranes, y que se va en invierno. No sabe hacerse un hueco. Todos sus nidos los abrió antes un carpintero, y el cactus los endurece como una bota impermeable. Puedes plantar un bosque entero de cactus: no habrá tecolotes elfos hasta que el carpintero haga su trabajo."
 			},
@@ -657,7 +657,7 @@
 			},
 			"gray-fox": {
 				"diet": "Ratones, ratones de campo, conejos, ardillas, aves y huevos. A finales de verano, muchísima fruta",
-				"fact": "Es el único perro del mundo que trepa a los árboles. Clava sus garras curvas en la corteza, sube por el tronco como un gato y duerme a diez metros de altura, donde no lo alcanza nada de lo que lo caza.",
+				"fact": "Es uno de los dos únicos perros del mundo que trepan a los árboles. Clava sus garras curvas en la corteza, sube por el tronco como un gato y duerme a diez metros de altura, donde no lo alcanza nada de lo que lo caza.",
 				"preferredHabitat": "Bordes de bosque con matorral y claros viejos que rebrotan, con maraña por la que trepar",
 				"role": "El zorro trepador del bosque. Caza por los bordes con matorral ratones, conejos y aves que anidan en el suelo. Luego sube derecho por un tronco tras ardillas, nidos y uvas. A finales de verano come tanta fruta que sus excrementos son medio semillas, y así siembra los próximos zarzales de bayas del borde. Los linces rojos lo matan a campo abierto y los búhos cornudos se llevan a sus crías, así que siempre tiene cerca un árbol al que trepar.",
 				"shelter": "Troncos huecos, grietas de roca y viejas madrigueras. También se enrosca en una rama alta"
@@ -693,7 +693,7 @@
 			},
 			"groundhog": {
 				"diet": "Hierba, trébol, dientes de león y casi cualquier cosa verde y tierna a su alcance",
-				"fact": "Una marmota cava una madriguera con puerta delantera, puerta trasera, dormitorio y un cuarto aparte para el baño. Mueve casi una tonelada de tierra al hacerlo. En invierno su corazón baja a unos cinco latidos por minuto.",
+				"fact": "Una marmota cava una madriguera con puerta delantera, puerta trasera, dormitorio y un cuarto aparte para el baño. Mueve unos 320 kilos de tierra al hacerlo. En invierno su corazón baja a unos cinco latidos por minuto.",
 				"hint": "Tierra honda y bien drenada al borde del pasto, con un refugio de escape cerca. Quiere más un sitio donde cavar que un sitio donde esconderse.",
 				"preferredHabitat": "Bordes de prado con tierra honda y bien drenada para cavar",
 				"role": "La excavadora del prado. Sus madrigueras viejas se vuelven casa de zorros, culebras, conejos y la mitad de los animales pequeños de aquí. Lo que cava una marmota sigue sirviendo años después de que ella se fue.",
@@ -744,7 +744,7 @@
 				"shelter": "Pasa el invierno en las hojas caídas, en grupos. Descansa en las hojas"
 			},
 			"leopard-frog": {
-				"fact": "La rana leopardo asustada salta en zigzag para alejarse del agua, no hacia ella. En cuanto cae en la hierba alta, sus manchas oscuras rompen su silueta y desaparece.",
+				"fact": "La rana leopardo asustada corre hacia el agua dando saltos en zigzag, así que es difícil seguirla. En la hierba alta, sus manchas oscuras rompen su silueta y parece desaparecer.",
 				"hint": "Una charca con nenúfares donde criar y una franja ancha de prado húmedo al lado para cazar todo el verano.",
 				"role": "Es la rana que se va de la charca. Pasa todo el verano cazando insectos en el prado húmedo y solo vuelve al agua en otoño. Por eso un humedal segado hasta la misma orilla es el primero en quedarse sin ranas leopardo."
 			},
@@ -977,7 +977,7 @@
 			},
 			"red-fox": {
 				"diet": "Ratones de campo, conejos, ardillas, aves y bichos. También bayas",
-				"fact": "Un zorro que escucha a un ratón de campo bajo la hierba o la nieve se coloca mirando al norte antes de saltar. El truco solo parece servir cuando no ve a la presa.",
+				"fact": "Un zorro que escucha a un ratón de campo bajo la hierba o la nieve se coloca mirando al noreste antes de saltar. El truco solo parece servir cuando no ve a la presa.",
 				"hint": "Vuelve cuando vuelven los animales pequeños. Necesita una madriguera vieja que pueda agrandar para criar.",
 				"preferredHabitat": "Prados, bordes de campo y setos en terreno abierto",
 				"role": "Un cazador que acecha agachado y salta, y frena a los ratones de campo y conejos. Completa la dieta con bichos, bayas y animales ya muertos. Casi nunca cava su madriguera: agranda la vieja de una ardilla de tierra o un tejón. Los búhos cornudos se llevan a sus cachorros y, ahora que los coyotes han vuelto, el zorro debe ceder terreno."
@@ -1002,17 +1002,11 @@
 				"shelter": "Duerme encajada bajo troncos hundidos y raíces. Pasa el invierno enterrada en el lodo del fondo"
 			},
 			"river-otter": {
-				"fact": "Una nutria tiene unos 350.000 pelos en cada centímetro cuadrado de piel. Son más de los que casi cualquier animal tiene en todo el cuerpo. El aire atrapado en ese pelo, y no la grasa, la mantiene caliente en agua helada.",
+				"fact": "Una nutria tiene unos 58.000 pelos en cada centímetro cuadrado de piel. El aire atrapado en ese pelo, y no la grasa, la mantiene caliente en agua helada.",
 				"role": "La mejor nadadora del pantano y la mayor cazadora bajo el agua. Las nutrias necesitan mucha agua limpia y unida, y una guarida que no cavaron ellas. Por eso una nutria aquí quiere decir que el castor volvió antes. Y que las águilas por fin tienen a quién robarle."
 			},
 			"roadrunner": {
 				"role": "El terror diurno de todo lo pequeño y rápido: lagartijas, tarántulas, alacranes, milpiés y otras aves. Es una de las poquísimas aves que se atreve con una serpiente de cascabel. Necesita las dos mitades de su casa: terreno abierto para correr y un matorral espinoso lo bastante alto para que sus polluelos queden fuera del alcance del puma."
-			},
-			"rock-squirrel": {
-				"fact": "La llaman ardilla listada gigante, pero no tiene rayas en las mejillas. En invierno se enfría hasta quedar apenas sobre el punto de congelación y su corazón late unas pocas veces por minuto.",
-				"hint": "Solo sale medio año, así que búscala en los meses cálidos. Ponle flores con muchas semillas, roca donde meterse y tierra blanda bajo un peñasco para su largo sueño.",
-				"preferredHabitat": "Laderas rocosas soleadas, bordes de piedra suelta y pino enano abierto, en el límite del bosque y más arriba",
-				"role": "Una comedora de semillas con rayas en la espalda. Pasa el corto verano comiendo hasta engordar y luego desaparece bajo tierra medio año. Entierra semillas por toda la ladera y olvida bastantes, así que la replanta. También come hongos de bajo tierra, y sus esporas acaban plantadas en otro sitio. Armiños, martas, linces y águilas la cazan."
 			},
 			"sand-dollar": {
 				"diet": "Algas, plancton y restos de comida que saca de la arena, grano a grano",
@@ -1056,7 +1050,7 @@
 			},
 			"skunk": {
 				"diet": "Larvas de escarabajo y bichos que saca del suelo, más huevos, bayas y ratones",
-				"fact": "Un zorrillo prefiere no rociarte. Primero patea con las patas delanteras. Luego bufa. Luego hace el pino. Solo si ignoras las tres cosas se da la vuelta y dispara.",
+				"fact": "Un zorrillo prefiere no rociarte. Primero patea con las patas delanteras. Luego bufa. Luego levanta la cola. Solo si sigues acercándote se da la vuelta y dispara.",
 				"preferredHabitat": "Bordes de bosque y claros con tierra blanda para cavar y mucho refugio",
 				"role": "El jardinero nocturno del bosque. De noche cava hoyitos en forma de cono para buscar larvas de escarabajo, y así remueve la tierra. Casi nada se atreve a cazarlo, salvo el búho cornudo, que casi no huele.",
 				"shelter": "Una madriguera prestada o un hueco bajo un tronco. En las semanas más frías lo tapa con hojas"
@@ -1102,7 +1096,7 @@
 			},
 			"song-sparrow": {
 				"diet": "Bichos y arañas en verano. Semillas, bayas y espigas el resto del año",
-				"fact": "Cada gorrión cantor se inventa sus propias melodías. El macho joven escucha a los vecinos y luego inventa ocho o diez suyas, y las canta toda la vida.",
+				"fact": "El gorrión cantor joven aprende canciones de sus vecinos y les da su toque propio. Termina con ocho o diez que canta toda la vida.",
 				"role": "De las primeras aves que encuentran un prado que sana y de las últimas en irse. Trabaja el terreno de en medio, el más desaliñado. Come bichos todo el verano y pasa a las semillas en invierno."
 			},
 			"tiger-salamander": {
@@ -1179,6 +1173,12 @@
 				"fact": "Una marmota de vientre amarillo duerme unos ocho meses al año. Despierta pesando la mitad de lo que pesaba al dormirse.",
 				"preferredHabitat": "Pradera alpina abierta con peñascos y suelo donde cavar",
 				"role": "Un roedor gordo al que le encanta el sol. Come plantas del prado sin parar durante un verano corto y silba desde un peñasco en cuanto pasa una sombra. Sus madrigueras viejas se vuelven guaridas de zorro, nidos de abejorro y escondites de sapo, así que gran parte de la montaña depende de lo que cava. Águilas, zorros, martas, glotones y pumas la cazan."
+			},
+			"snowy-owl": {
+				"fact": "El búho nival es el búho más pesado de Norteamérica. Donde anida, muy al norte, el sol de verano nunca se pone, así que caza de día.",
+				"hint": "Viene en invierno desde muy al norte. Necesita terreno abierto sin nada alto que estorbe, un sitio alto para vigilar y muchas picas y lagópodos viviendo ya aquí.",
+				"preferredHabitat": "Terreno abierto, sin árboles y con viento, con una roca alta o un banco de nieve para vigilar",
+				"role": "El cazador blanco de las cumbres abiertas. Se queda quieto mucho rato en una roca alta o en la nieve, mirando y escuchando. Luego planea sobre campañoles, picas, liebres y lagópodos. Los búhos nivales siguen a su comida. Si ves uno en la cresta, a los animales de abajo les va bien."
 			}
 		},
 		"biome": {
@@ -1328,6 +1328,9 @@
 			},
 			"sunflower-patch": {
 				"description": "Girasoles altos que dan semillas a las aves toda la temporada."
+			},
+			"prairie-flax": {
+				"description": "Un lino azul silvestre de las praderas y colinas del oeste. Sus tallos tienen hilos fuertes que la gente retorcía para hacer cuerdas y redes. Corta los tallos para sacar fibra vegetal y crecerán más."
 			},
 			"willow-tree": {
 				"description": "El árbol que da nombre a este sitio, crecido de un bancal regado."
@@ -1535,6 +1538,24 @@
 			},
 			"rain-basin": {
 				"description": "Un cuenco de piedra tallada que junta lluvia. Un bebedero para los animales."
+			},
+			"sifting-screen": {
+				"description": "Un marco de madera con una malla de fibra. La tierra cae y las piedras se quedan arriba. Vuelve de vez en cuando a recoger las piedras."
+			},
+			"silt-trap": {
+				"description": "Un pequeño muro de piedras y un tronco al borde del agua. El agua se frena detrás y la arcilla se hunde al fondo. Vuelve de vez en cuando a sacar la arcilla."
+			},
+			"mossy-log": {
+				"description": "Un tronco caído a la sombra, cubierto de musgo. Arranca un poco cada vez y el musgo vuelve a crecer."
+			},
+			"tideline-crate": {
+				"description": "Una caja vieja junto a la orilla. Las olas dejan conchas, madera de deriva y a veces vidrio de mar. Las algas se quedan en la playa porque los animales de la playa se las comen."
+			},
+			"fog-net": {
+				"description": "Una red entre dos postes. Los días de niebla, las gotitas se pegan a ella y caen como agua limpia en un abrevadero."
+			},
+			"lightning-rod": {
+				"description": "Un poste alto en un trozo de arena. Cuando un rayo cae en la arena, se funde en vidrio. Revísalo en las tormentas."
 			},
 			"sunstone-cairn": {
 				"description": "Un montón de piedras al sol que guardan el calor del día hasta la tarde."

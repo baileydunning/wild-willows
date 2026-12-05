@@ -164,6 +164,7 @@ export async function createPlayerRecords(
 	tzOffsetMinutes = 0,
 	creationMs = 0,
 	edition: 'demo' | 'full' = 'full',
+	onboarding: 'guided' | 'quick' = 'guided',
 ): Promise<any> {
 	const t = db();
 	const d = await defs();
@@ -221,11 +222,20 @@ export async function createPlayerRecords(
 		tools: { ...START_TOOLS },
 		unlockedBiomes: ['meadow'],
 		visitedBiomes: ['meadow'], // areas walked into at least once (enables fast-travel)
-		tutorialStep: 0,
+		// Guided starts the step-by-step tutorial at its first card. Quick Start
+		// begins past it (99 is the tutorial's "done" step), so every menu is open
+		// from the first frame and the contextual tips (CoachTips) do the teaching.
+		tutorialStep: onboarding === 'quick' ? 99 : 0,
+		onboarding,
 		home: { ...DEFAULT_HOME }, // your camp tent — upgrade it along four tracks, in two styles
 		// Stamp how long character creation took (reported by the client), so the
 		// dashboard can report average time-in-creator alongside the choices made.
-		metrics: encodeMetrics({ ...freshMetrics(now), creationMs: creationMs > 0 ? Math.round(creationMs) : 0, edition }),
+		metrics: encodeMetrics({
+			...freshMetrics(now),
+			creationMs: creationMs > 0 ? Math.round(creationMs) : 0,
+			edition,
+			onboarding,
+		}),
 		// The board always shows a live "Unlock the next biome" guidance goal, so a
 		// new player starts with no custom goals of their own yet.
 		customGoals: [],

@@ -2,6 +2,9 @@
 
 import type { PlanRoom } from './homePlan';
 
+/** Guided = the step-by-step tutorial; quick = no tutorial, contextual tips only. */
+export type Onboarding = 'guided' | 'quick';
+
 export interface BiomeDef {
 	id: string;
 	name: string;
@@ -210,7 +213,15 @@ export interface HabitatObjectDef {
 	 * regrows it after `regrowSeconds` (it stays planted). A crafted structure can
 	 * carry one too — the rain basin fills with water — in which case it is ready
 	 * from the moment it is placed rather than from the moment it finishes growing. */
-	yield?: { resourceId: string; qty: number; regrowSeconds: number };
+	yield?: {
+		resourceId: string;
+		qty: number;
+		regrowSeconds: number;
+		/** Mixed finds instead of one thing: each of the `qty` items is drawn from
+		 *  these weights (the tideline crate: shells, driftwood, the odd sea glass).
+		 *  `resourceId` is still set, as the most common find. */
+		pool?: Record<string, number>;
+	};
 	/** Weather types this object's yield can be taken in. A rain basin only gives
 	 * up its water while rain is actually falling; absent means any weather. */
 	harvestWeather?: string[];
@@ -227,6 +238,9 @@ export interface HabitatObjectDef {
 	 * be miscategorised indoors to be lightable. */
 	light?: boolean;
 	bridge?: boolean;
+	/** Must be placed beside open water (a water tile on one of its four sides),
+	 *  e.g. the silt trap, which catches clay settling out of still water. */
+	nearWater?: boolean;
 	/** Indoor items: minimum home size (Space track level) needed to place — a tent
 	 * fits the basics; a fireplace needs a proper house. */
 	homeMin?: number;
@@ -485,6 +499,9 @@ export interface Player {
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
 	tutorialStep?: number;
+	/** Which onboarding the player chose at New Game. Absent on saves made before
+	 *  the choice existed, which all had the guided tutorial. */
+	onboarding?: Onboarding;
 	/** Furthest tutorial step ever reached. Progressive UI keys off this so
 	 *  replaying the tutorial (which rewinds tutorialStep) never re-hides menu. */
 	tutorialMaxStep?: number;
@@ -693,7 +710,8 @@ export interface DailyTask {
 	claimed: boolean;
 	/** Sub-requirement checklist (unlock-next-biome shows these inline; attract /
 	 *  craft goals show them in a hover info box). */
-	steps?: { text: string; done: boolean }[];
+	/** `animalId` marks a step that names an animal, shown in the player's language. */
+	steps?: { text: string; done: boolean; animalId?: string }[];
 	/** Guidance goal — always on the board, tracks progress, isn't claimed. */
 	pinned?: boolean;
 	/** Set on goals whose progress is simply "how much of this are you holding"

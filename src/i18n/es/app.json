@@ -10,7 +10,37 @@
 		"dismiss": "Descartar",
 		"dismissMessage": "Descartar mensaje"
 	},
+	"graphics": {
+		"canvas": {
+			"title": "Tu navegador tiene la aceleración gráfica desactivada.",
+			"body": "Así el mundo no puede mostrar sus colores reales y se verá pálido. Activa la aceleración por hardware en la configuración del navegador, o reinícialo, y vuelve a cargar."
+		},
+		"lost": {
+			"title": "Los gráficos dejaron de responder.",
+			"body": "Tu progreso está guardado. Vuelve a cargar para seguir jugando. Si después los colores se ven mal, reinicia el navegador."
+		},
+		"reload": "Volver a cargar"
+	},
+	"habitat": {
+		"title": "{name} ayuda a:",
+		"unknown": "{kind} desconocido",
+		"needs": "{met} de {total} necesidades cubiertas",
+		"ready": "Ya tiene todo lo que necesita. Volverá pronto.",
+		"readySky": "Ya tiene todo lo que necesita. Solo sale con cierto clima o a ciertas horas.",
+		"afterFirst": "Ya tiene todo lo que necesita. Llegará después del saltamontes.",
+		"growing": "Cuenta cuando haya crecido.",
+		"more": {
+			"one": "Y 1 animal más.",
+			"other": "Y {count} animales más."
+		},
+		"comforts": {
+			"one": "También hace que 1 animal que ya volvió esté más cómodo.",
+			"other": "También hace que {count} animales que ya volvieron estén más cómodos."
+		},
+		"openGuide": "Ver lo que necesitan en la guía de campo"
+	},
 	"list": {
+		"or": " o ",
 		"and": " y "
 	},
 	"format": {
@@ -48,6 +78,12 @@
 		"animalReturned": "¡{name} ha regresado a la reserva!",
 		"biomeUnlocked": "¡Nuevo bioma desbloqueado: {name}!",
 		"dugUp": "¡Desenterraste {qty}× {name}!",
+		"noWater": "No llevas agua en la cesta. Cambia a la cesta y recoge agua en un charco o en el arroyo.",
+		"noWaterInChest": {
+			"one": "No llevas agua en la cesta. Tienes 1 de agua en un cofre: sácala o recoge más en un charco.",
+			"other": "No llevas agua en la cesta. Tienes {count} de agua en tus cofres: saca un poco o recoge más en un charco."
+		},
+		"harvestWeather": "{name} solo se llena con {weather}. Vuelve cuando cambie el tiempo.",
 		"bedReady": "Bancal listo — acércate y presiona E (o tócalo) para plantar.",
 		"crafted": "Fabricaste {name}",
 		"craftedFromChests": "Fabricaste {name} (usando materiales de cofres vinculados)",
@@ -197,7 +233,19 @@
 		"importing": "Importando…",
 		"importDone": "Se importó {name}; elígela abajo para jugar.",
 		"errImport": "Ese archivo de partida falta, fue editado o está dañado — no se pudo importar.",
-		"quit": "Salir"
+		"quit": "Salir",
+		"onboarding": {
+			"title": "¿Cómo quieres empezar?",
+			"guided": {
+				"title": "Guiado",
+				"text": "Aprende lo básico paso a paso, con una flecha que te indica el camino."
+			},
+			"quick": {
+				"title": "Inicio rápido",
+				"text": "Empieza a explorar enseguida. Aparecen consejos breves cuando los necesitas."
+			},
+			"note": "Puedes empezar el tutorial guiado cuando quieras desde Cómo jugar."
+		}
 	},
 	"hud": {
 		"yourHome": "Tu hogar",
@@ -255,6 +303,7 @@
 		"navFeed": "Registro de actividad (F)",
 		"navInventory": "Contenido de la cesta (B)",
 		"navCrafting": "Fabricación (C)",
+		"padMenus": "Menús",
 		"navTools": "Mejoras de herramientas (T)",
 		"navGoals": "Tus objetivos (G)",
 		"navBiomes": "Mapa de la reserva (M)",
@@ -267,6 +316,7 @@
 		"saveQuit": "Guardar y salir",
 		"placing": "Colocando",
 		"placingHint": "— haz clic en una casilla",
+		"placingNearWater": "Tiene que ir justo al lado del agua abierta.",
 		"stopPlacing": "dejar de colocar",
 		"dayTimerTitle": "El reloj de la reserva — un día completo pasa en unos 24 minutos.",
 		"demoGoal": "Demo · {returned}/{total} animales en casa",

@@ -127,6 +127,37 @@
 			}
 		},
 		{
+			"id": "prairie-flax",
+			"name": "Prairie Flax",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"alpine"
+			],
+			"healthValue": 5,
+			"needs": [
+				"plant"
+			],
+			"shape": "flax",
+			"color": "#7f9fd9",
+			"plantable": true,
+			"plantCost": {
+				"seeds": 4,
+				"wildflowers": 3,
+				"water": 1
+			},
+			"growSeconds": 120,
+			"description": "Lewis flax (Linum lewisii), the native blue flax of western meadows and mountain slopes. Its stems are full of long, strong fibers that people across the West twisted into cordage, nets and snares. It grows back from the root each year, so you can cut the stems for plant fiber and it will send up more.",
+			"matureHours": 3,
+			"matureBonus": 1,
+			"yield": {
+				"resourceId": "fiber",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
+		},
+		{
 			"id": "lupine-patch",
 			"name": "Lupine Patch",
 			"placement": "outdoor",
@@ -346,7 +377,12 @@
 			],
 			"shape": "pond",
 			"color": "#5d96c8",
-			"description": "A clay-lined pond. Clean drinking water changes everything."
+			"description": "A clay-lined pond. Clean drinking water changes everything.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "woodland-pool",
@@ -362,7 +398,12 @@
 			],
 			"shape": "woodlandpool",
 			"color": "#4f86a8",
-			"description": "A shaded forest pool fed by a cold spring. Deep shade, cold clean water, and a soft muddy edge you can walk right down to."
+			"description": "A shaded forest pool fed by a cold spring. Deep shade, cold clean water, and a soft muddy edge you can walk right down to.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "fern-spring",
@@ -378,7 +419,12 @@
 			],
 			"shape": "springseep",
 			"color": "#6aa884",
-			"description": "A mossy seep ringed with ferns — damp ground that wakes the whole understory."
+			"description": "A mossy seep ringed with ferns — damp ground that wakes the whole understory.",
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 1,
+				"regrowSeconds": 120
+			}
 		},
 		{
 			"id": "shallow-water-pool",
@@ -395,7 +441,12 @@
 			],
 			"shape": "shallowpool",
 			"color": "#7fb4d8",
-			"description": "A gently sloped pool with a long sunlit shallow edge you could wade across without wetting your knees. Shallow and warm rather than deep — no substitute for real depth."
+			"description": "A gently sloped pool with a long sunlit shallow edge you could wade across without wetting your knees. Shallow and warm rather than deep — no substitute for real depth.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "log-shelter",
@@ -790,7 +841,12 @@
 			],
 			"shape": "lilypool",
 			"color": "#6fae86",
-			"description": "Still, clean water blanketed edge to edge with lily pads, with cool shaded water underneath them."
+			"description": "Still, clean water blanketed edge to edge with lily pads, with cool shaded water underneath them.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "burrow-mound",
@@ -919,7 +975,12 @@
 			],
 			"shape": "snowmeltpool",
 			"color": "#8fd0e8",
-			"description": "A stone-lined pool that catches cold, clean snowmelt and holds it clear. Leave it unstocked — high alpine water was naturally barren, and what gets put into it does not come out again."
+			"description": "A stone-lined pool that catches cold, clean snowmelt and holds it clear. Leave it unstocked — high alpine water was naturally barren, and what gets put into it does not come out again.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "tidepool",
@@ -2716,7 +2777,12 @@
 			],
 			"shape": "crystalspring",
 			"color": "#9fdff0",
-			"description": "An ice-cold spring welling up through quartz — the purest, coldest water in the heights."
+			"description": "An ice-cold spring welling up through quartz — the purest, coldest water in the heights.",
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 1,
+				"regrowSeconds": 120
+			}
 		},
 		{
 			"id": "summit-prayer-flags",
@@ -3119,6 +3185,140 @@
 			}
 		},
 		{
+			"id": "sifting-screen",
+			"name": "Sifting Screen",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"desert",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "siftingscreen",
+			"color": "#a3814f",
+			"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
+			"yield": {
+				"resourceId": "stones",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
+			"id": "silt-trap",
+			"name": "Silt Trap",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "silttrap",
+			"color": "#9a7f62",
+			"nearWater": true,
+			"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
+			"yield": {
+				"resourceId": "clay",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
+			"id": "mossy-log",
+			"name": "Mossy Log",
+			"placement": "outdoor",
+			"biomes": [
+				"forest",
+				"wetland",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "mossylog",
+			"color": "#5f8f3e",
+			"description": "A fallen log rolled into the shade and kept damp, its bark furred over with thick green moss. Peel off a strip now and then, never the whole cover, and the moss creeps back over the bare patch from the edges.",
+			"yield": {
+				"resourceId": "moss",
+				"qty": 2,
+				"regrowSeconds": 150
+			}
+		},
+		{
+			"id": "tideline-crate",
+			"name": "Tideline Crate",
+			"placement": "outdoor",
+			"biomes": [
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "tidelinecrate",
+			"color": "#b9a688",
+			"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
+			"yield": {
+				"resourceId": "shells",
+				"qty": 2,
+				"regrowSeconds": 150,
+				"pool": {
+					"shells": 5,
+					"driftwood": 4,
+					"sea-glass": 1
+				}
+			}
+		},
+		{
+			"id": "fog-net",
+			"name": "Fog Net",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"alpine",
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "fognet",
+			"color": "#cfd8d6",
+			"description": "A fine mesh net strung between two poles, facing the wind. Fog drifts through it, tiny droplets cling to the threads and run together, and clean water drips into the trough below. Villages in Chile, Peru and Morocco collect drinking water from fog this way. It only fills on foggy days.",
+			"harvestWeather": [
+				"fog"
+			],
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
+			"id": "lightning-rod",
+			"name": "Lightning Rod",
+			"placement": "outdoor",
+			"biomes": [
+				"desert",
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "lightningrod",
+			"color": "#5566a3",
+			"description": "A tall pole with a quartz tip, set on open ground with a trench of sand at its foot. When lightning strikes sand, the heat melts it into glassy tubes called fulgurites. Check the trench during a storm for stormglass.",
+			"harvestWeather": [
+				"storm"
+			],
+			"yield": {
+				"resourceId": "stormglass",
+				"qty": 1,
+				"regrowSeconds": 360
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"placement": "both",
@@ -3256,7 +3456,12 @@
 			],
 			"shape": "dragonflypond",
 			"color": "#5aa6cf",
-			"description": "A clear pool ringed with reeds — open sunlit water in the middle, and stems running from the bottom right up past the surface."
+			"description": "A clear pool ringed with reeds — open sunlit water in the middle, and stems running from the bottom right up past the surface.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "trail-tent",
@@ -5440,7 +5645,12 @@
 			],
 			"shape": "vernalpool",
 			"color": "#7fb2a8",
-			"description": "A shallow, separate pool that fills with snowmelt and dries out completely by late summer. Drying is the point: nothing that needs water year-round can ever establish in it."
+			"description": "A shallow, separate pool that fills with snowmelt and dries out completely by late summer. Drying is the point: nothing that needs water year-round can ever establish in it.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "wet-meadow-margin",
@@ -5584,7 +5794,12 @@
 			"color": "#4f7d93",
 			"description": "Deep, permanent water held back behind a stick-and-mud dam, with drowned trees still standing in it. Quite different from open cattail marsh — deeper, more open, and it does not appear on its own.",
 			"matureHours": 12,
-			"matureBonus": 3
+			"matureBonus": 3,
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "beaver-canal",

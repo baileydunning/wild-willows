@@ -257,18 +257,9 @@
 				"role": "Una resistente mariposa alpina cuyas orugas se alimentan solo de crasas mientras los adultos liban néctar por las flores de la pradera. Sus alas aposemáticas anuncian un sabor repugnante. Aves y arañas que ignoran la advertencia aún atrapan a algunas.",
 				"shelter": "Sin nido; las larvas se refugian en la hojarasca y las rocas, invernando como huevos"
 			},
-			"rock-squirrel": {
-				"name": "Ardilla de las rocas",
-				"diet": "semillas, bayas y brotes verdes, además de hongos subterráneos, insectos y algún huevo ocasional",
-				"shelter": "Una madriguera excavada bajo un canto rodado o un tronco caído, con una cámara de dormir forrada de hierba al fondo",
-				"preferredHabitat": "Laderas rocosas soleadas, bordes de talud y terreno abierto de pino enano en el límite arbóreo y por encima",
-				"fact": "Todo el mundo la llama ardilla listada gigante, pero mírale la cara: no tiene rayas en las mejillas. Y no solo dormita durante el invierno: se enfría hasta quedar apenas por encima del punto de congelación y su corazón baja a unos pocos latidos por minuto.",
-				"role": "Una máquina de semillas de lomo rayado que se pasa el corto verano comiendo hasta redondearse y luego desaparece bajo tierra medio año. Entierra semillas por toda la ladera y olvida las suficientes como para replantarla, y desentierra y come hongos subterráneos, así que las esporas viajan por su intestino y acaban plantadas en otro sitio. Armiños, martas, linces y águilas la cazan, y los túneles que abandona se convierten en refugio para sapos y escarabajos.",
-				"hint": "Solo está sobre el suelo medio año, así que búscala en los meses cálidos. Flores cargadas de semillas para engordar, roca donde meterse y terreno escarbable bajo un canto rodado para el sueño largo."
-			},
 			"american-badger": {
 				"diet": "Desentierra ardillas terrestres, tuzas, campañoles y ratones; también insectos",
-				"fact": "Los tejones a veces se asocian con coyotes: el tejón desentierra presas por abajo mientras el mountain lion captura a las que huyen por arriba.",
+				"fact": "Los tejones a veces se asocian con coyotes: el tejón desentierra presas por abajo mientras el coyote captura a las que huyen por arriba.",
 				"hint": "Suelo profundo y sin piedras que pueda desgarrar, pasto amplio encima y una colonia de ardillas terrestres que cazar. Los montones de rocas son justo lo contrario de lo que quiere.",
 				"name": "Tejón americano",
 				"preferredHabitat": "Praderas y pastizales abiertos con suelo excavable y roedores como presa",
@@ -556,7 +547,7 @@
 			},
 			"elf-owl": {
 				"diet": "Insectos y escorpiones",
-				"fact": "El búho más pequeño del mundo le arranca el aguijón a los escorpiones antes de comérselos.",
+				"fact": "Uno de los búhos más pequeños del mundo le arranca el aguijón a los escorpiones antes de comérselos.",
 				"hint": "Con el cactus no basta. Primero un carpintero tiene que perforar el hueco y dejar que la planta lo selle hasta formar una bota.",
 				"name": "Tecolote elfo",
 				"preferredHabitat": "Desierto de mezquite y saguaro",
@@ -784,7 +775,7 @@
 				"diet": "larvas de escarabajo e insectos escarbados del suelo, además de huevos, bayas y ratones",
 				"shelter": "Una madriguera prestada o un hueco bajo un tronco, tapado con hojas en las semanas más frías",
 				"preferredHabitat": "Bordes de bosque y claros con tierra blanda y fácil de escarbar y cobertura abundante",
-				"fact": "Preferiría no rociarte. Primero patea con las patas delanteras, luego bufa, luego hace el pino; y solo si ignoras las tres cosas se da la vuelta y dispara, con puntería, desde unos tres metros.",
+				"fact": "Preferiría no rociarte. Primero patea con las patas delanteras, luego bufa, luego levanta la cola; y solo si sigues acercándote se da la vuelta y dispara, con puntería, desde unos tres metros.",
 				"role": "La jardinera nocturna del bosque. Pasa las horas oscuras cavando pequeños hoyos cónicos por todo el suelo en busca de larvas de escarabajo, removiendo la tierra a su paso, y casi nada se atreve a cazarla, salvo el búho cornudo, que apenas tiene olfato.",
 				"hint": "Tierra blanda y fácil de escarbar, llena de larvas, y un tronco hueco donde pasar el día durmiendo. Quiere más un sitio donde cavar que un sitio donde esconderse."
 			},
@@ -892,7 +883,7 @@
 				"diet": "raíces y bayas escarbadas en la ladera, ardillas terrestres y marmotas, carroña de los muertos del invierno, y polillas, por cientos de miles",
 				"shelter": "Excava una madriguera en una ladera alta en otoño y duerme en ella hasta que la nieve se ablanda",
 				"preferredHabitat": "Tierras altas abiertas con suelo escarbable, laderas de bayas y sin gente",
-				"fact": "A finales del verano los osos grizzly suben por encima del límite arbóreo para comer polillas: voltean piedras para llegar a ellas y llegan a tragar hasta 40.000 en un día, casi toda la grasa del año en unas pocas semanas.",
+				"fact": "A finales del verano los osos grizzly suben por encima del límite arbóreo para comer polillas: voltean piedras para llegar a ellas y llegan a tragar hasta 40.000 en un día, hasta la mitad de la energía que necesitan en todo el año.",
 				"role": "Lo más grande de la montaña y la razón por la que todo lo demás está alerta. Destroza laderas enteras escarbando raíces y ardillas terrestres, lo que remueve el suelo, y a finales del verano sube por encima de los árboles a comer polillas de los pedregales. Echa a un glotón de una carroña sin siquiera aminorar el paso.",
 				"hint": "Una ladera alta y abierta, lo bastante blanda para escarbar, piedras que voltear en busca de polillas, y una montaña ya lo bastante llena como para alimentar algo así de grande."
 			},
@@ -1045,7 +1036,7 @@
 				"diet": "ratones, campañoles, conejos, ardillas, aves y huevos; y a finales del verano una cantidad asombrosa de fruta",
 				"shelter": "Troncos huecos, grietas de roca y viejas madrigueras de tierra; también se enrosca en una rama bien alta",
 				"preferredHabitat": "Bordes de bosque con matorral y viejos claros en regeneración, con cobertura enmarañada y trepable",
-				"fact": "Es el único cánido del mundo que trepa a los árboles. Clava sus garras curvas en la corteza, sube por el tronco como un gato y duerme la siesta a diez metros de altura, donde nada que lo cace puede seguirlo.",
+				"fact": "Es uno de los dos únicos cánidos del mundo que trepan a los árboles. Clava sus garras curvas en la corteza, sube por el tronco como un gato y duerme la siesta a diez metros de altura, donde nada que lo cace puede seguirlo.",
 				"role": "El zorro trepador del bosque. Recorre los bordes de matorral en busca de ratones, conejos y aves que anidan en el suelo, y luego sube derecho por un tronco tras ardillas, nidos y uvas. A finales del verano come tanta fruta que sus excrementos son medio semillas, lo que planta la siguiente generación de zarzales a lo largo de todo el borde. Los linces rojos lo matan si lo pillan a descubierto y los búhos cornudos se llevan a sus crías, así que siempre mantiene un árbol trepable a un sprint de distancia.",
 				"hint": "Un borde de matorral por donde cazar, un talud seco donde hacer la madriguera y algo leñoso donde trepar: subir derecho por un tronco es como este escapa de lo que sea más grande. Aquí la fruta importa tanto como los ratones."
 			},
@@ -1441,7 +1432,7 @@
 				"diet": "Liebres, ardillas terrestres, codornices, ratas cambalacheras y lagartijas",
 				"shelter": "Un voluminoso nido de ramas encajado entre los brazos de un cactus alto o de un árbol espinoso, construido y vigilado por toda la familia",
 				"preferredHabitat": "Matorral abierto con cactus y árboles altos donde anidar y vigilar",
-				"fact": "Son las únicas rapaces del mundo que cazan en grupo: una familia de cinco o seis se despliega, y algunas se lanzan contra un arbusto espinoso para asustar a un conejo mientras las otras esperan del otro lado. Y cuando no hay dónde posarse, se paran unas sobre las espaldas de otras, hasta tres de altura.",
+				"fact": "Casi ninguna otra rapaz caza en grupo como ellas: una familia de cinco o seis se despliega, y algunas se lanzan contra un arbusto espinoso para asustar a un conejo mientras las otras esperan del otro lado. Y cuando no hay dónde posarse, se paran unas sobre las espaldas de otras, hasta tres de altura.",
 				"role": "El depredador supremo del día, que trabaja el mismo desierto que el mountain lion trabaja de noche. Dos o tres generaciones viven juntas todo el año, comparten cada presa, ayudan a alimentar a los pollitos de las demás y se turnan la vigilancia: un trabajo en equipo que les permite derribar liebres mucho más pesadas de lo que podría cualquiera por su cuenta. Necesitan miradores altos sobre terreno abierto y un cactus grande, lo bastante firme para sostener el nido familiar.",
 				"hint": "Uno solo nunca es la historia completa. Una familia necesita un cactus alto lo bastante fuerte para sostener el nido, atalayas altas alrededor y terreno abierto con conejos cruzándolo."
 			},
@@ -1576,7 +1567,7 @@
 				"diet": "Pasto, trébol, dientes de león y casi cualquier cosa verde y tierna a su alcance",
 				"shelter": "Una madriguera con varias entradas, una cámara para dormir forrada de pasto y un cuarto aparte que usa de baño",
 				"preferredHabitat": "Bordes de pradera con suelo profundo y bien drenado por donde pueda excavar",
-				"fact": "Una marmota excava una madriguera con puerta de entrada, puerta de atrás, dormitorio y un cuarto aparte para ir al baño, y mueve cerca de una tonelada de tierra al hacerlo. En invierno su corazón baja a unos cinco latidos por minuto.",
+				"fact": "Una marmota excava una madriguera con puerta de entrada, puerta de atrás, dormitorio y un cuarto aparte para ir al baño, y mueve unos 320 kilos de tierra al hacerlo. En invierno su corazón baja a unos cinco latidos por minuto.",
 				"role": "La excavadora de la pradera. Sus madrigueras abandonadas se vuelven casas para zorros, serpientes, conejos y la mitad de los animales pequeños de aquí, así que lo que excava una sola sigue sirviendo años después de que se fue.",
 				"hint": "Suelo profundo y bien drenado al borde del pasto, con un refugio de escape cerca. Aquí importa más dónde excavar que dónde esconderse."
 			},
@@ -1597,6 +1588,15 @@
 				"fact": "Tres coyotes pueden sonar como una docena. Cada uno desliza el tono mientras aúlla, así que una familia pequeña levanta un muro de voces: los biólogos lo llaman el efecto 'beau geste'.",
 				"role": "El animal en la cima de esta pradera y el carnívoro más adaptable de aquí. Caza solo ratones de campo y conejos, en pareja los cervatillos, y entremedio come fruta, insectos y carroña. Su regreso es lo que por fin presiona a los zorros, los tejones y los venados que nada más aquí podía tocar; y con gusto seguirá a un tejón que excava para atrapar lo que salga huyendo por el otro lado.",
 				"hint": "Un talud con matorral para la guarida, pasto amplio lleno de conejos y ratones de campo, y agua cerca. Solo se instala donde ya hay mucho que comer."
+			},
+			"snowy-owl": {
+				"name": "Búho nival",
+				"diet": "campañoles, ratones, liebres y lagópodos, además de pájaros pequeños que puede atrapar en pleno vuelo",
+				"shelter": "No construye nido: la hembra raspa un hueco poco profundo en una loma seca y azotada por el viento y le da forma apretándolo con el cuerpo",
+				"preferredHabitat": "Terreno amplio, abierto, sin árboles y azotado por el viento, con una roca alta o un banco de nieve desde donde vigilar",
+				"fact": "El búho nival es el búho más pesado de Norteamérica. Donde anida, en el extremo norte, el sol de verano nunca se pone, así que caza a plena luz del día.",
+				"role": "El cazador blanco de las cumbres abiertas. Se queda quieto mucho rato en una roca alta o un ventisquero, mirando y escuchando, y luego planea sobre campañoles, picas, liebres y lagópodos. Los búhos nivales siguen a su comida: donde a los animales pequeños les va bien aparecen, y donde escasean se marchan, así que un búho en la cresta indica que la red trófica de abajo está en buena forma.",
+				"hint": "Un visitante de invierno del extremo norte. Necesita terreno amplio y abierto sin nada alto que estorbe, un punto alto desde donde vigilar y muchas picas y lagópodos viviendo ya aquí."
 			}
 		},
 		"biome": {
@@ -2578,6 +2578,30 @@
 				"description": "Un cuenco de piedra tallado que atrapa el agua de lluvia: un bebedero para la fauna que visita.",
 				"name": "Pileta de Lluvia"
 			},
+			"sifting-screen": {
+				"description": "Un marco de madera con una malla de fibra tejida, apoyado en ángulo sobre tierra suelta. La tierra cae y las piedras se quedan arriba, como los jardineros limpian sus bancales desde hace siglos. Vuelve de vez en cuando a recoger lo que ha atrapado.",
+				"name": "Criba de Piedras"
+			},
+			"silt-trap": {
+				"description": "Una pequeña presa de piedras y un tronco al borde del agua abierta. La corriente se frena detrás y la arcilla fina que arrastraba se asienta en el fondo, la misma idea que los estanques de sedimentación que mantienen limpios los arroyos. Saca la arcilla de vez en cuando.",
+				"name": "Trampa de Limo"
+			},
+			"mossy-log": {
+				"description": "Un tronco caído llevado a la sombra y mantenido húmedo, con la corteza cubierta de musgo espeso. Arranca una tira de vez en cuando, nunca toda la capa, y el musgo vuelve a cubrir la parte desnuda desde los bordes.",
+				"name": "Tronco Musgoso"
+			},
+			"tideline-crate": {
+				"description": "Una caja gastada clavada justo por encima de la línea de la marea alta. Cada marea deja conchas, madera de deriva y, de vez en cuando, un trozo de vidrio de mar atrapado contra sus tablas. El kelp se deja donde cae: el kelp varado que se pudre alimenta a las pulgas de playa y a las aves costeras que se las comen.",
+				"name": "Caja de la Marea"
+			},
+			"fog-net": {
+				"description": "Una malla fina tendida entre dos postes, de cara al viento. La niebla la atraviesa, las gotitas se quedan en los hilos y se juntan, y el agua limpia gotea en el abrevadero de abajo. Pueblos de Chile, Perú y Marruecos recogen agua potable de la niebla así. Solo se llena los días de niebla.",
+				"name": "Atrapanieblas"
+			},
+			"lightning-rod": {
+				"description": "Un poste alto con punta de cuarzo, clavado en terreno abierto con una zanja de arena al pie. Cuando un rayo cae en la arena, el calor la funde en tubos de vidrio llamados fulguritas. Revisa la zanja durante una tormenta para encontrar vidrio de tormenta.",
+				"name": "Pararrayos"
+			},
 			"reed-bed": {
 				"description": "Densos juncos replantados: guardería para ranas, libélulas y tordos.",
 				"name": "Cañaveral"
@@ -2693,6 +2717,10 @@
 			"sunflower-patch": {
 				"description": "Altos girasoles que alimentan a las aves granívoras toda la temporada.",
 				"name": "Parche de Girasoles"
+			},
+			"prairie-flax": {
+				"description": "Lino de Lewis (Linum lewisii), el lino azul nativo de las praderas y laderas de montaña del oeste. Sus tallos están llenos de fibras largas y resistentes que los pueblos del oeste retorcían para hacer cuerdas, redes y trampas. Rebrota de la raíz cada año, así que puedes cortar los tallos para sacar fibra vegetal y volverá a echar más.",
+				"name": "Lino de la Pradera"
 			},
 			"sunstone-cairn": {
 				"description": "Una pila de piedras horneadas por el sol que conservan el calor del día hasta la fresca tarde.",
@@ -4034,6 +4062,24 @@
 			},
 			"rain-basin": {
 				"name": "Pileta de Lluvia"
+			},
+			"sifting-screen": {
+				"name": "Criba de Piedras"
+			},
+			"silt-trap": {
+				"name": "Trampa de Limo"
+			},
+			"mossy-log": {
+				"name": "Tronco Musgoso"
+			},
+			"tideline-crate": {
+				"name": "Caja de la Marea"
+			},
+			"fog-net": {
+				"name": "Atrapanieblas"
+			},
+			"lightning-rod": {
+				"name": "Pararrayos"
 			},
 			"reed-bed": {
 				"name": "Cañaveral"

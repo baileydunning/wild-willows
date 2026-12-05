@@ -327,9 +327,16 @@ export function ActivityLog() {
 
 	// Keep the feed pinned to the newest entry — unless the player is hovering and
 	// has scrolled up to read older messages, in which case we leave it alone.
+	// Whether older bubbles are scrolled off the top: the top edge fades then.
+	const [clippedTop, setClippedTop] = useState(false);
+	const syncClip = () => {
+		const el = scrollRef.current;
+		setClippedTop(!!el && el.scrollTop > 1);
+	};
 	useEffect(() => {
 		const el = scrollRef.current;
 		if (el && !hovering.current) el.scrollTop = el.scrollHeight;
+		syncClip();
 	}, [log, open]);
 
 	// Never let the feed grow up into the column above it (meadow card + goal
@@ -377,8 +384,9 @@ export function ActivityLog() {
 		<div className="activity-log" aria-live="polite" ref={rootRef}>
 			{open && fits && (
 				<div
-					className="activity-scroll"
+					className={`activity-scroll${clippedTop ? ' clipped-top' : ''}`}
 					ref={scrollRef}
+					onScroll={syncClip}
 					style={room == null ? undefined : { maxHeight: Math.min(FEED_MAX, room) }}
 					onMouseEnter={() => {
 						hovering.current = true;

@@ -41,8 +41,15 @@ import {
 } from './actionPatch';
 import { coalesceAfter, cancelCoalesced } from './perf';
 import { narrativeBeats, nextFeedFact, healthMilestoneLine, HEALTH_THRESHOLDS } from './ui/narrative';
-import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar, resyncLiveClock } from './weather';
-import type { Appearance, GameData, GameState, PanelId } from './types';
+import {
+	weatherForArea,
+	weatherFeedLine,
+	seasonFeedLine,
+	liveCalendar,
+	resyncLiveClock,
+	liveWeatherType,
+} from './weather';
+import type { Appearance, GameData, GameState, Onboarding, PanelId } from './types';
 import { notePanelOpen, resetPanelOpens, settlePanelOpens, snapshotPanelOpens } from './menuMetrics';
 import { getInputMode, subscribePadActivity } from './gamepad/pad';
 import { padVars } from './gamepad/glyphs';
@@ -110,11 +117,17 @@ interface Ctx {
 	) => Promise<void>;
 	plant: (area: string, x: number, y: number, plantId: string) => Promise<void>;
 	setTutorialStep: (step: number) => void;
-	startNew: (name: string, passcode: string, appearance: Appearance, creationMs?: number) => Promise<void>;
+	startNew: (
+		name: string,
+		passcode: string,
+		appearance: Appearance,
+		creationMs?: number,
+		onboarding?: Onboarding,
+	) => Promise<void>;
 	startLogin: (name: string, passcode: string) => Promise<void>;
 	continueLast: (mode?: SaveMode) => Promise<void>;
 	// Desktop solo: no passcode, local save slots.
-	startNewSolo: (name: string, appearance: Appearance, creationMs?: number) => Promise<void>;
+	startNewSolo: (name: string, appearance: Appearance, creationMs?: number, onboarding?: Onboarding) => Promise<void>;
 	loadSoloSlot: (slotId: string) => Promise<void>;
 	logout: () => void;
 	refresh: () => Promise<void>;
@@ -842,8 +855,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	useEffect(() => () => void (reconcileTimer.current && window.clearTimeout(reconcileTimer.current)), []);
 
 	const startNew = useCallback(
-		async (name: string, passcode: string, appearance: Appearance, creationMs = 0) => {
-			const r = await api.createPlayer(name, passcode, appearance, creationMs);
+		async (
+			name: string,
+			passcode: string,
+			appearance: Appearance,
+			creationMs = 0,
+			onboarding: Onboarding = 'guided',
+		) => {
+			const r = await api.createPlayer(name, passcode, appearance, creationMs, onboarding);
 			setPlayerId(r.playerId);
 			rememberSave(r.playerId, r.state.player.name, 'solo');
 			// This demo save lives on the hosted Harper. Remember that, so a later
@@ -859,8 +878,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	// Desktop solo: no passcode, no server. Start a fresh save in the in-app
 	// backend (writes a local slot), or load an existing slot back into play.
 	const startNewSolo = useCallback(
-		async (name: string, appearance: Appearance, creationMs = 0) => {
-			const { playerId, state } = await startSoloGame(name, appearance, creationMs);
+		async (name: string, appearance: Appearance, creationMs = 0, onboarding: Onboarding = 'guided') => {
+			const { playerId, state } = await startSoloGame(name, appearance, creationMs, onboarding);
 			reportCharacterCreated(creationMs); // acquisition funnel: opens → character created
 			feedSeeded.current = false;
 			adoptState(state);
@@ -1363,8 +1382,24 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	);
 
 	const terraform = useCallback(
-		(area: string, x: number, y: number, action: 'dig' | 'water' | 'clear', expect?: string | null) =>
-			act(
+		(area: string, x: number, y: number, action: 'dig' | 'water' | 'clear', expect?: string | null) => {
+			// Out of water: say so here, and say where it went. A Deck tester had put
+			// all of theirs in the camp chest and spent minutes not knowing why the
+			// can did nothing (playtest). The server would refuse anyway; this just
+			// gives the reason that helps.
+			const snap = bridge.shared.state;
+			if (action === 'water' && snap) {
+				const inv = snap.player.inventory || {};
+				if ((inv.water || 0) + (inv['clean-water'] || 0) < 1) {
+					const stored = (snap.chests || []).reduce(
+						(n: number, c: any) => n + (c.contents?.water || 0) + (c.contents?.['clean-water'] || 0),
+						0,
+					);
+					toast(stored > 0 ? t('app.toast.noWaterInChest', { count: stored }) : t('app.toast.noWater'), 'error');
+					return Promise.resolve();
+				}
+			}
+			return act(
 				// Clearing is never brushed — taking nine squares back at once is not
 				// something to do by accident.
 				() => api.terraform(area, x, y, action, expect, action === 'clear' ? 1 : brushSize),
@@ -1404,7 +1439,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					// dig. The trailing reconcile picks up anything not in the response.
 					apply: (r, prev) => applyTerraformResult(r, prev, area, x, y),
 				},
-			),
+			);
+		},
 		[act, pushLog, toast, data, brushSize],
 	);
 
@@ -1434,8 +1470,30 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
 	// Gather a mature plant's yield without uprooting it — it regrows for next time.
 	const harvest = useCallback(
-		(placementId: string) =>
-			act(
+		(placementId: string) => {
+			// Weather-only collectors (rain basin, fog net, lightning rod): say which
+			// weather fills it, in the player's language. The server refuses too, but
+			// its message can't name the weather.
+			const snap = bridge.shared.state;
+			const pl = snap?.placements.find((p) => p.id === placementId);
+			const def = pl ? data?.habitatObjects.find((o) => o.id === pl.objectId) : undefined;
+			if (snap && pl && def?.harvestWeather?.length) {
+				const now = liveWeatherType((snap as any).worldId || snap.player.id, pl.area, snap.weather);
+				if (!def.harvestWeather.includes(now)) {
+					const weather = def.harvestWeather
+						.map((w) => content('weather', w, 'name', w).toLowerCase())
+						.join(t('app.list.or'));
+					toast(
+						t('app.toast.harvestWeather', {
+							name: content('habitatObject', def.id, 'name', def.name),
+							weather,
+						}),
+						'info',
+					);
+					return Promise.resolve();
+				}
+			}
+			return act(
 				() => api.harvest(placementId),
 				(r) => {
 					const gained = Object.entries(r?.gained || {})
@@ -1454,7 +1512,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					}
 				},
 				{ apply: applyHarvestResult },
-			),
+			);
+		},
 		[act, data, toast, pushLog],
 	);
 
@@ -1538,6 +1597,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 						typeof h === 'number' ? t('app.log.placedWithHealth', { name, health: h }) : t('app.log.placed', { name }),
 					);
 					bridge.emit('audio-sfx', { id: 'place' });
+					// Tell the player what that patch does for the area's animals (see
+					// src/ui/HabitatProgress.tsx). Read after the result is applied.
+					bridge.emit('habitat-placed', { objectId, area });
 				},
 				{ apply: applyPlaceResult },
 			),

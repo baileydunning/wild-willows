@@ -534,6 +534,197 @@ export const SHARED: SpriteSet = {
 		g.lineStyle(1, C('#bfe0f4'), 0.5).strokeEllipse(17, 12, 13, 4); // ripple
 		g.fillStyle(C('#cdecff'), 0.9).fillCircle(21, 6, 1).fillCircle(15, 4, 1); // falling drops
 	}),
+	// Sifting Screen: a wooden frame with a woven fiber mesh, propped at a slant
+	// on a stick over a mound of sifted earth. Ready, a few stones sit on the
+	// mesh; picked, the mesh is bare.
+	...pickable('siftingscreen', 36, 32, (g, picked) => {
+		g.fillStyle(C('#6b4f36'), 1).fillEllipse(18, 27, 30, 8); // the sifted earth below
+		g.fillStyle(C('#7f5f40'), 1).fillEllipse(17, 26, 20, 5);
+		g.lineStyle(2, C('#7c5a3c'), 1).lineBetween(27, 27, 28, 11); // the prop stick
+		// the frame, leaning: low at the left, raised at the right
+		const frame = [
+			{ x: 3, y: 23 },
+			{ x: 22, y: 25 },
+			{ x: 33, y: 13 },
+			{ x: 14, y: 11 },
+		];
+		g.fillStyle(C('#d8c79a'), 0.55).fillPoints(frame); // the mesh, see-through
+		// mesh threads, both ways
+		g.lineStyle(0.6, C('#b8a06a'), 0.9);
+		for (let k = 1; k < 5; k++) {
+			const f = k / 5;
+			g.lineBetween(3 + 11 * f, 23 - 12 * f, 22 + 11 * f, 25 - 12 * f);
+			g.lineBetween(3 + 19 * f, 23 + 2 * f, 14 + 19 * f, 11 + 2 * f);
+		}
+		// the wooden rails
+		g.lineStyle(2.2, C('#9a7448'), 1);
+		g.lineBetween(3, 23, 22, 25).lineBetween(22, 25, 33, 13).lineBetween(33, 13, 14, 11).lineBetween(14, 11, 3, 23);
+		if (picked) return;
+		// stones caught on the mesh
+		const stones: [number, number, number, string][] = [
+			[14, 18, 2.6, '#9a948a'],
+			[19, 20, 2.2, '#8e8e8a'],
+			[22, 16, 2.4, '#a8a39a'],
+			[17, 14.5, 1.8, '#8a857c'],
+		];
+		for (const [x, y, r, c] of stones) {
+			g.fillStyle(C(c), 1).fillEllipse(x, y, r * 2, r * 1.6);
+			g.fillStyle(0xffffff, 0.35).fillEllipse(x - r * 0.3, y - r * 0.3, r * 0.8, r * 0.5);
+		}
+	}),
+	// Silt Trap: a low curve of stones with a log laid along it, holding a still
+	// pool on the water side. Ready, a bank of pale grey clay has settled in the
+	// pool; scooped out, the pool is clear brown water again.
+	...pickable('silttrap', 36, 30, (g, picked) => {
+		g.fillStyle(C('#5e7f9a'), 1).fillEllipse(18, 12, 30, 14); // the still pool behind
+		if (picked) {
+			g.fillStyle(C('#6f8a8f'), 1).fillEllipse(18, 12, 22, 9);
+		} else {
+			g.fillStyle(C('#a69a88'), 1).fillEllipse(17, 13, 22, 9); // settled clay
+			g.fillStyle(C('#bdb2a0'), 1).fillEllipse(15, 12, 13, 5);
+			g.fillStyle(0xffffff, 0.25).fillEllipse(13, 11, 6, 2); // wet sheen
+		}
+		g.fillStyle(C('#bfe0f4'), 0.35).fillEllipse(26, 8, 6, 2); // light on the water
+		// the stones, in a low curve along the front
+		const stones: [number, number, number][] = [
+			[4, 19, 3.2],
+			[9, 21.5, 3.6],
+			[15, 22.6, 3.8],
+			[21, 22.6, 3.6],
+			[27, 21.4, 3.6],
+			[32, 19, 3.2],
+		];
+		for (const [x, y, r] of stones) {
+			g.fillStyle(C('#86817a'), 1).fillEllipse(x, y + 1, r * 2.1, r * 1.5);
+			g.fillStyle(C('#a39d93'), 1).fillEllipse(x, y, r * 2, r * 1.4);
+			g.fillStyle(0xffffff, 0.3).fillEllipse(x - r * 0.4, y - r * 0.35, r * 0.8, r * 0.45);
+		}
+		// the log laid along the top of the stones
+		g.fillStyle(C('#7a5a34'), 1).fillRoundedRect(5, 15.5, 26, 4.6, 2.3);
+		g.fillStyle(C('#9a7448'), 1).fillRoundedRect(6, 15.8, 24, 2, 1);
+		g.fillStyle(C('#c19a63'), 1).fillEllipse(31, 17.8, 3.4, 4.4); // sawn end
+		g.lineStyle(0.7, C('#a3814f'), 1).strokeEllipse(31, 17.8, 1.6, 2.2);
+	}),
+	// Mossy Log: a fallen log lying in the shade, furred over with moss. Ready,
+	// the moss is a thick cushion along the top; peeled, a strip of bare bark
+	// shows through with just the edges still green.
+	...pickable('mossylog', 40, 26, (g, picked) => {
+		g.fillStyle(C('#4a5a34'), 0.5).fillEllipse(20, 22, 38, 7); // shade beneath
+		g.fillStyle(C('#6b4f36'), 1).fillRoundedRect(3, 9, 33, 12, 6); // the log
+		g.fillStyle(C('#5a4230'), 1).fillRoundedRect(3, 15, 33, 6, 3); // its shaded underside
+		g.lineStyle(0.8, C('#4f3a28'), 0.8).lineBetween(8, 13, 30, 13).lineBetween(10, 17, 28, 17); // bark grain
+		g.fillStyle(C('#a3814f'), 1).fillEllipse(36, 15, 6, 11); // the broken end
+		g.lineStyle(0.8, C('#7c5a3c'), 1).strokeEllipse(36, 15, 3.4, 6.4).strokeEllipse(36, 15, 1.4, 2.8);
+		if (picked) {
+			// a bare stripe down the middle, moss left at the edges
+			g.fillStyle(C('#5f8f3e'), 1).fillEllipse(7, 10, 8, 4).fillEllipse(30, 10, 8, 4);
+			g.fillStyle(C('#7fae52'), 1).fillCircle(6, 9, 1.4).fillCircle(31, 9, 1.4);
+			return;
+		}
+		g.fillStyle(C('#4f7f34'), 1).fillEllipse(19, 10, 32, 7); // the moss cushion
+		g.fillStyle(C('#5f8f3e'), 1).fillEllipse(19, 9, 28, 5);
+		g.fillStyle(C('#7fae52'), 1);
+		for (const [x, y] of [
+			[8, 8],
+			[13, 7],
+			[19, 6.6],
+			[25, 7],
+			[30, 8],
+			[16, 9],
+			[23, 9],
+		])
+			g.fillCircle(x, y, 1.6);
+		// a few moss tufts trailing down the side
+		g.fillStyle(C('#5f8f3e'), 1).fillEllipse(10, 14, 4, 3).fillEllipse(27, 15, 4, 3);
+	}),
+	// Tideline Crate: a weathered, open-topped slatted crate half sunk in damp
+	// sand. Ready, the tide has left shells, a stick of driftwood and a glint of
+	// sea glass inside it and against its front; emptied, it is just the crate.
+	...pickable('tidelinecrate', 36, 32, (g, picked) => {
+		g.fillStyle(C('#d9c79a'), 0.8).fillEllipse(18, 27, 34, 8); // damp sand
+		g.lineStyle(1, C('#a8987a'), 0.7).lineBetween(1, 26, 35, 25); // the tide's last line
+		// the crate: dark open top, then the front face of slats
+		g.fillStyle(C('#a8987a'), 1).fillRoundedRect(6, 7, 24, 6, 1.5); // back rim
+		g.fillStyle(C('#5f5446'), 1).fillRect(7.5, 8.5, 21, 4); // shadowed inside
+		if (!picked) {
+			// finds heaped inside, poking over the rim
+			g.fillStyle(C('#b9a688'), 1).fillRoundedRect(9, 6, 15, 3, 1.5); // driftwood
+			g.fillStyle(C('#d8ccb4'), 1).fillRoundedRect(10, 6.2, 13, 1.2, 0.6);
+			g.fillStyle(C('#f2e6d6'), 1).fillEllipse(24, 8, 6, 4.4); // a fan shell
+			g.lineStyle(0.6, C('#d4b9a0'), 1)
+				.lineBetween(24, 10, 22, 6.4)
+				.lineBetween(24, 10, 24, 6)
+				.lineBetween(24, 10, 26, 6.4);
+		}
+		for (const [y, c] of [
+			[12, '#c9b897'],
+			[16.5, '#bba98a'],
+			[21, '#c9b897'],
+		] as [number, string][])
+			g.fillStyle(C(c), 1).fillRect(6, y, 24, 4);
+		g.fillStyle(C('#8a7a62'), 1).fillRect(6, 11, 2.2, 15).fillRect(27.8, 11, 2.2, 15); // corner posts
+		g.lineStyle(0.6, C('#9a8a6e'), 0.8).lineBetween(8, 16.2, 28, 16.2).lineBetween(8, 20.7, 28, 20.7);
+		if (picked) return;
+		// against the front, where the last wave dropped them
+		g.fillStyle(C('#e8c9b8'), 1).fillCircle(11, 26.5, 2.4); // a whorl shell
+		g.fillStyle(C('#c9a08c'), 1).fillCircle(11.5, 26.2, 1.1);
+		g.fillStyle(C('#f2e6d6'), 1).fillEllipse(18, 27, 4.6, 3.2);
+		g.fillStyle(C('#7fcfb8'), 0.95).fillRoundedRect(23.5, 25.4, 4, 3, 1.2); // sea glass
+		g.fillStyle(0xffffff, 0.7).fillCircle(24.6, 26.2, 0.7);
+	}),
+	// Fog Net: a fine mesh strung between two poles over a wooden trough. Ready,
+	// beads of water cling to the mesh and the trough is full; emptied, the
+	// trough is dry and the mesh is bare.
+	...pickable('fognet', 36, 40, (g, picked) => {
+		g.fillStyle(C('#4a5a34'), 0.35).fillEllipse(18, 37, 32, 5); // shadow
+		g.fillStyle(C('#7c5a3c'), 1).fillRect(4, 4, 2.4, 32).fillRect(29.6, 4, 2.4, 32); // poles
+		g.fillStyle(C('#e6ece9'), 0.5).fillRect(6.4, 6, 23.2, 18); // the mesh
+		g.lineStyle(0.5, C('#b9c6c2'), 0.9);
+		for (let x = 8; x < 30; x += 2.4) g.lineBetween(x, 6, x, 24);
+		for (let y = 7.5; y < 24; y += 2.4) g.lineBetween(6.4, y, 29.6, y);
+		g.lineStyle(1, C('#9aa8a4'), 1).strokeRect(6.4, 6, 23.2, 18); // its edge cord
+		// the trough
+		g.fillStyle(C('#8a6a48'), 1).fillRoundedRect(6, 26, 24, 6, 2);
+		g.fillStyle(C('#6b4f36'), 1).fillRect(7.5, 27, 21, 2.6);
+		if (picked) return;
+		g.fillStyle(C('#9fd3ea'), 1).fillRect(7.5, 27, 21, 2.2); // water in it
+		g.fillStyle(0xffffff, 0.6).fillRect(9, 27.2, 6, 0.8);
+		g.fillStyle(C('#cfeefa'), 0.95);
+		for (const [x, y] of [
+			[10, 10],
+			[15, 14],
+			[21, 9],
+			[25, 17],
+			[12, 20],
+			[19, 21],
+			[27, 12],
+		])
+			g.fillCircle(x, y, 0.9);
+		g.fillCircle(18, 25, 0.8); // a drop on its way down
+	}),
+	// Lightning Rod: a tall pole with a quartz tip, standing in a trench of sand.
+	// Ready, glassy blue fulgurite tubes poke out of the sand where the strike
+	// went in; dug out, just the sand.
+	...pickable('lightningrod', 30, 48, (g, picked) => {
+		g.fillStyle(C('#d9c79a'), 1).fillEllipse(15, 43, 26, 8); // the sand trench
+		g.fillStyle(C('#c4b083'), 1).fillEllipse(15, 43, 18, 4.6);
+		g.fillStyle(C('#7c5a3c'), 1).fillRect(13.6, 8, 2.8, 36); // the pole
+		g.fillStyle(C('#9a7448'), 1).fillRect(13.6, 8, 1.1, 36);
+		g.lineStyle(1, C('#5f4630'), 1).lineBetween(12.5, 18, 17.5, 18).lineBetween(12.5, 30, 17.5, 30); // lashings
+		g.fillStyle(C('#e8eef6'), 1).fillTriangle(12.6, 9, 15, 0.5, 17.4, 9); // quartz tip
+		g.fillStyle(C('#bfcbe0'), 1).fillTriangle(15, 0.5, 17.4, 9, 15.4, 9);
+		if (picked) return;
+		// fulgurite tubes, glassy and branching
+		const tube = (x: number, y: number, h: number) => {
+			g.fillStyle(C('#5566a3'), 1).fillRoundedRect(x, y - h, 2.4, h, 1.1);
+			g.fillStyle(C('#9aa9dd'), 0.9).fillRect(x + 0.4, y - h + 0.6, 0.7, h - 1.2);
+		};
+		tube(8, 44, 5);
+		tube(10.5, 45, 3.4);
+		tube(19, 44.5, 4.4);
+		tube(21.6, 43.5, 2.8);
+		g.fillStyle(0xffffff, 0.8).fillCircle(9, 39.6, 0.6).fillCircle(20, 40.6, 0.6); // glints
+	}),
 	// Dewlit Lantern — a glass globe of glowing morning dew on a slim post.
 	...lightable('dewlantern', 24, 38, (g, lit) => {
 		g.fillStyle(C('#6e5a3a'), 1).fillRect(11, 20, 2, 16); // post

@@ -36,6 +36,11 @@ class Bridge {
 		// and planting menus can show a picture of what you're making. Keyed by the
 		// object's `shape` (several items can share one sprite).
 		objectIcons: Record<string, string>;
+		// Where the browser won't let a canvas be read back (Tor, Firefox's
+		// resist-fingerprinting), the data URLs above come out blank, so the
+		// sprites' own canvases are kept here instead and the UI draws them
+		// directly. Keyed 'res:<id>' and 'obj:<shape>'. Empty everywhere else.
+		iconSources: Record<string, HTMLCanvasElement | HTMLImageElement>;
 		// What the tutorial's guide arrow wants pointed at in the world, set by
 		// src/ui/TutorialArrow.tsx: 'gather:<resource,...>', 'animal:<id>' or
 		// 'terrain:<type>'. Null when the arrow has nothing in the world to show.
@@ -53,6 +58,7 @@ class Bridge {
 		uiBlocking: false,
 		resourceIcons: {},
 		objectIcons: {},
+		iconSources: {},
 		tutorialWorld: null,
 		tutorialPoint: null,
 	};

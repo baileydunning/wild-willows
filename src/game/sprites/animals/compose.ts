@@ -7,6 +7,7 @@
 import Phaser from 'phaser';
 import { C, hexOf } from '../canvas';
 import type { G } from '../canvas';
+import { LOOKS } from './looks';
 
 export const GENERIC_KINDS = ['mammal', 'bird', 'insect', 'reptile', 'amphibian', 'fish'];
 
@@ -29,8 +30,29 @@ export function animalTint(hash: number): number {
  * clean silhouette when drawn in silhouette mode.
  */
 export function composeAnimalDraw(id: string, kind: string): { w: number; h: number; draw: (g: G) => void } {
+	const base = composeBody(id, kind);
+	const marks = LOOKS[id]?.marks;
+	if (!marks) return base;
+	return {
+		w: base.w,
+		h: base.h,
+		draw: (g) => {
+			base.draw(g);
+			marks(g);
+		},
+	};
+}
+
+/** The body plan for an animal, painted in its species colours (see looks.ts). */
+function composeBody(id: string, kind: string): { w: number; h: number; draw: (g: G) => void } {
 	const t = (re: RegExp) => re.test(id);
-	const BODY = 0xffffff; // tintable body colour
+	const look = LOOKS[id];
+	// Species with a look are painted in their real colours; anything without one
+	// (plants, future animals) stays white so the per-id tint still applies.
+	const BODY = look ? C(look.body) : 0xffffff;
+	const HEAD = look?.head ? C(look.head) : BODY;
+	const BILL = look?.bill ? C(look.bill) : C('#e0a93f');
+	const LEGS = look?.legs ? C(look.legs) : C('#c9a35c');
 	const DK = 0x2e2018; // eyes / dark detail
 	const draw = (fn: (g: G) => void) => fn;
 
@@ -361,35 +383,74 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					if (t(/ermine|stoat|weasel/)) {
 						g.fillStyle(0x111111, 1).fillEllipse(4, 15, 6, 5);
 					} // black tail tip
-					if (arch) {
+					if (t(/marten/)) {
 						g.fillStyle(C('#e0a24a'), 1).fillEllipse(30, 15, 7, 4);
-					} // throat bib
+					} // marten's orange throat bib (the fisher has none)
 					g.fillStyle(NOSE, 1).fillCircle(35, 11, 1);
 					g.fillStyle(DK, 1).fillCircle(32, 10, 1.2);
 				}),
 			};
 		}
-		// --- Deer / elk / moose: long legs, raised neck, big ears, antlers ---
-		if (t(/deer|elk|moose|caribou|pronghorn/)) {
-			const big = t(/elk|moose/);
+		// --- Moose: dark, humped shoulders, long drooping muzzle, the dewlap
+		//     "bell", and broad palmate antlers. No pale rump. ---
+		if (t(/moose/)) {
+			return {
+				w: 42,
+				h: 36,
+				draw: draw((g) => {
+					const LEG = C('#8a7a66'); // pale grey-brown stockings
+					g.fillStyle(LEG, 1);
+					// legs start well up inside the body (drawn first, so it covers their
+					// tops); the outer pair sits in from the curved edge so none float free
+					g.fillRect(12.4, 20, 3.4, 15)
+						.fillRect(17.4, 20, 3.4, 15)
+						.fillRect(24.6, 20, 3.4, 15)
+						.fillRect(29.4, 20, 3.4, 15); // long legs
+					g.fillStyle(BODY, 1);
+					g.fillEllipse(20, 20, 28, 14); // deep body
+					g.fillEllipse(26, 15, 14, 10); // humped shoulders
+					g.fillEllipse(6.8, 18, 3, 4); // stub tail, set against the rump
+					g.fillTriangle(29, 21, 34, 20, 32, 11); // short thick neck
+					g.fillCircle(33, 12, 4.4); // head
+					g.fillEllipse(37, 15, 8, 5); // long overhanging muzzle
+					g.fillTriangle(31, 16, 35, 16, 33, 22); // dewlap bell
+					g.fillEllipse(30, 8, 3, 5); // ear
+					// palmate antlers: broad flat paddles with short tines along the edge
+					g.fillStyle(C('#b8a07a'), 1);
+					g.fillEllipse(27, 5.4, 9, 4).fillEllipse(37, 5.4, 8, 4); // paddles kept inside the canvas
+					for (const x of [23, 25.5, 28]) g.fillTriangle(x, 4.4, x + 1, 1, x + 2, 4.4);
+					for (const x of [35, 37.4, 39.6]) g.fillTriangle(x - 1, 4.4, x, 1, x + 1, 4.4);
+					g.fillRect(31, 6, 2.4, 2).fillRect(34, 6, 2.4, 2); // pedicels
+					g.fillStyle(NOSE, 1).fillCircle(40, 16, 1.1);
+					g.fillStyle(DK, 1).fillCircle(34, 11, 1.2);
+				}),
+			};
+		}
+		// --- Deer / elk: long legs, raised neck, big ears, antlers ---
+		if (t(/deer|elk|caribou|pronghorn/)) {
+			const elk = t(/elk/);
+			const NECK = elk && look ? C('#5e4028') : BODY; // elk wear a dark shaggy neck and head
 			return {
 				w: 40,
 				h: 34,
 				draw: draw((g) => {
 					g.fillStyle(BODY, 1);
-					g.fillRect(11, 24, 3.4, 9).fillRect(17, 24, 3.4, 9).fillRect(24, 24, 3.4, 9).fillRect(29, 24, 3.4, 9); // 4 long legs
+					g.fillRect(12.6, 19, 3.4, 14)
+						.fillRect(17.4, 19, 3.4, 14)
+						.fillRect(23.4, 19, 3.4, 14)
+						.fillRect(28, 19, 3.4, 14); // 4 long legs, tops tucked inside the body
 					g.fillEllipse(20, 19, 26, 14); // deep body
 					g.fillStyle(C('#f4ecd8'), 1).fillEllipse(8, 17, 7, 9); // pale rump patch
-					g.fillStyle(BODY, 1);
-					g.fillTriangle(28, 20, 33, 20, 31, 9); // raised neck
+					g.fillStyle(NECK, 1);
+					g.fillTriangle(27, 21, 34, 21, 31, 9); // raised neck
 					g.fillCircle(32, 9, 4.4); // head
 					g.fillEllipse(34, 11, 6, 3.4); // muzzle
-					g.fillEllipse(28, 5, 3.4, 7).fillEllipse(33, 4, 3.4, 7); // big mule ears
+					g.fillEllipse(28, 5, 3.4, 7).fillEllipse(33, 4, 3.4, 7); // big ears
 					// antlers (bulls) — a branched beam sweeping up and back, in-frame
-					if (big) {
-						g.lineStyle(2.2, C('#9a7a52'), 1);
-						g.lineBetween(31, 6, 29, 0).lineBetween(29, 0, 26, 1).lineBetween(29, 0, 30, 2); // left beam + tines
-						g.lineBetween(34, 6, 36, 0).lineBetween(36, 0, 39, 1).lineBetween(36, 0, 35, 2); // right beam + tines
+					if (elk) {
+						g.lineStyle(2, C('#9a7a52'), 1);
+						g.lineBetween(30, 6, 26.4, 1.4).lineBetween(28.2, 3.6, 25, 3.8).lineBetween(27.2, 2.4, 24.4, 1.6); // left beam + tines
+						g.lineBetween(34, 5, 36.4, 1.4).lineBetween(35.2, 3.2, 38.4, 3.4).lineBetween(35.8, 2.2, 38.6, 1.4); // right beam + tines
 					}
 					g.fillStyle(NOSE, 1).fillCircle(36, 11, 1);
 					g.fillStyle(DK, 1).fillCircle(33, 8, 1.2);
@@ -416,8 +477,8 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 						g.fillStyle(C('#f4ecd8'), 1).fillEllipse(8, 15, 6, 8);
 					} // curl horn + white rump
 					else {
-						g.fillStyle(C('#efe9dc'), 1).fillTriangle(28, 8, 27, 0, 30, 8).fillTriangle(32, 8, 33, 0, 30, 8);
-						g.fillTriangle(29, 15, 33, 15, 31, 22);
+						g.fillStyle(C('#1e1c1a'), 1).fillTriangle(28, 8, 27, 0, 30, 8).fillTriangle(32, 8, 33, 0, 30, 8); // short black dagger horns
+						g.fillStyle(look ? BODY : C('#efe9dc'), 1).fillTriangle(29, 15, 33, 15, 31, 22); // beard
 					} // straight horns + beard
 					g.fillStyle(NOSE, 1).fillCircle(34, 13, 1);
 					g.fillStyle(DK, 1).fillCircle(31, 11, 1.2);
@@ -570,9 +631,12 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillCircle(20, 9, 5); // head
 					g.fillCircle(18, 4, 2.2).fillCircle(23, 4, 2.2); // round ears
 					g.fillEllipse(17, 18, 4, 5); // little forepaws
-					if (striped) {
+					if (t(/chipmunk/)) {
 						g.fillStyle(C('#3a2c1e'), 1).fillRect(11, 13, 11, 1.3).fillRect(11, 17, 11, 1.3);
 						g.fillStyle(C('#f4efe6'), 1).fillRect(11, 15, 11, 1.2);
+						g.fillStyle(C('#f4efe6'), 1).fillRect(19, 9.6, 4, 0.9); // pale facial stripe
+					} else if (striped) {
+						g.fillStyle(C('#f4efe6'), 1).fillRect(11, 15, 11, 1.4); // antelope squirrel: one white side stripe
 					}
 					g.fillStyle(DK, 1).fillCircle(22, 8, 1.3);
 					g.fillStyle(NOSE, 1).fillCircle(24, 10, 0.8);
@@ -648,9 +712,43 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					if (kit)
 						g.fillTriangle(29, 7, 30, 0.5, 33, 6).fillTriangle(34, 6, 37, 0.5, 38, 7); // kit fox = huge ears
 					else g.fillTriangle(30, 6, 31, 2, 33, 6).fillTriangle(34, 6, 36, 2, 37, 6);
-					g.fillStyle(0xffffff, 1).fillCircle(4, 17, 3); // tail tip
+					g.fillStyle(kit ? 0x1e1a16 : 0xffffff, 1).fillCircle(4, 17, 3); // tail tip (black on a kit fox)
 					g.fillStyle(NOSE, 1).fillCircle(39, 11, 1);
 					g.fillStyle(DK, 1).fillCircle(34, 7, 1.2);
+				}),
+			};
+		}
+
+		// --- Wolverine: a low, heavy, hump-backed weasel. Short thick legs on big
+		//     paws, the head carried low, small ears, a bushy tail, and the pale
+		//     band that sweeps from the shoulder along the flank to the tail. ---
+		if (t(/wolverine/)) {
+			const BAND = C('#c9a46a');
+			return {
+				w: 40,
+				h: 26,
+				draw: draw((g) => {
+					g.fillStyle(BODY, 1);
+					g.fillEllipse(6, 14, 11, 6.4); // bushy tail, held low
+					g.fillRect(11, 17, 4.4, 7).fillRect(16, 17, 4.4, 7).fillRect(26, 17, 4.4, 7).fillRect(31, 17, 4.4, 7); // short thick legs
+					g.fillEllipse(13.2, 24, 6.4, 3)
+						.fillEllipse(18.2, 24, 6.4, 3)
+						.fillEllipse(28.2, 24, 6.4, 3)
+						.fillEllipse(33.2, 24, 6.4, 3); // big paws
+					g.fillEllipse(20, 15, 26, 12); // heavy body
+					g.fillEllipse(14, 12.4, 14, 10); // high, arched hindquarters
+					g.fillCircle(32.4, 15.4, 5); // broad head, carried low
+					g.fillEllipse(36.6, 16.8, 5, 3.6); // blunt muzzle
+					g.fillCircle(30, 10.8, 1.7).fillCircle(33.8, 10.8, 1.7); // small round ears
+					g.fillStyle(BAND, 1).fillEllipse(20, 12.4, 18, 2.8).fillEllipse(10, 12.4, 6, 2.2); // pale flank band to the tail
+					g.fillStyle(C('#b89a6a'), 0.9).fillEllipse(31.6, 12.6, 6.4, 2); // pale brow band
+					g.fillStyle(C('#efe6d4'), 1)
+						.fillTriangle(13, 25, 15, 25, 14, 26)
+						.fillTriangle(28, 25, 30, 25, 29, 26)
+						.fillTriangle(33, 25, 35, 25, 34, 26); // pale claws
+					g.fillStyle(NOSE, 1).fillCircle(38.8, 16.4, 1.1);
+					g.fillStyle(C('#d8c8aa'), 1).fillCircle(33.4, 14.6, 1.1); // eye, ringed so it reads on dark fur
+					g.fillStyle(DK, 1).fillCircle(33.6, 14.6, 0.6);
 				}),
 			};
 		}
@@ -688,7 +786,7 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 				h: 28,
 				draw: draw((g) => {
 					// Shorter, contained legs so journal/card thumbnails do not crop the bird.
-					g.lineStyle(1.3, C('#c9a35c'), 1);
+					g.lineStyle(1.3, LEGS, 1);
 					g.lineBetween(12, 18, 12, 25)
 						.lineBetween(17, 18, 16, 25)
 						.lineBetween(12, 25, 9, 26)
@@ -700,10 +798,10 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(BODY, 1);
 					g.fillTriangle(5, 12, 10, 9, 10, 16);
 					g.fillRect(20, 5, 3, 10);
-					g.fillCircle(22, 5, 4.2);
+					g.fillStyle(HEAD, 1).fillCircle(22, 5, 4.2);
 
 					// Beak + eye.
-					g.fillStyle(C('#e0a93f'), 1).fillTriangle(25, 4, 33, 5.5, 25, 7);
+					g.fillStyle(BILL, 1).fillTriangle(25, 4, 33, 5.5, 25, 7);
 					g.fillStyle(DK, 1).fillCircle(23, 4.5, 1);
 				}),
 			};
@@ -720,6 +818,7 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(BODY, 1);
 					g.fillEllipse(13, 15, 22, 11); // boat body
 					g.fillTriangle(2, 12, 8, 16, 4, 17); // upswept tail
+					g.fillStyle(HEAD, 1);
 					if (goose) {
 						g.fillRect(20, 4, 3.4, 9);
 						g.fillCircle(22, 4, 3.8);
@@ -727,8 +826,8 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					else g.fillCircle(23, 9, 5); // tucked head
 					const hx = goose ? 22 : 25,
 						hy = goose ? 4 : 9;
-					g.fillStyle(C('#e0a93f'), 1).fillEllipse(hx + 4, hy + 0.5, 6, 3.2); // broad flat bill
-					g.fillStyle(0xffffff, 0.5).fillEllipse(11, 13, 12, 4); // wing highlight
+					g.fillStyle(BILL, 1).fillEllipse(hx + 4, hy + 0.5, 6, 3.2); // broad flat bill
+					g.fillStyle(0xffffff, look ? 0.18 : 0.5).fillEllipse(11, 13, 12, 4); // wing highlight
 					g.fillStyle(DK, 1).fillCircle(hx, hy - 0.5, 1.1);
 				}),
 			};
@@ -740,14 +839,16 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 				w: 34,
 				h: 26,
 				draw: draw((g) => {
-					g.lineStyle(1.5, C('#8a6a44'), 1).lineBetween(12, 16, 11, 24).lineBetween(16, 16, 18, 24); // legs
+					g.lineStyle(1.5, look?.legs ? LEGS : C('#8a6a44'), 1)
+						.lineBetween(12, 16, 11, 24)
+						.lineBetween(16, 16, 18, 24); // legs
 					g.fillStyle(BODY, 1);
 					g.fillEllipse(13, 12, 16, 9); // body
 					g.fillTriangle(1, 4, 8, 12, 6, 16); // long cocked tail
 					g.fillRect(18, 6, 3, 6);
 					g.fillCircle(21, 6, 4); // neck + head
 					g.fillTriangle(19, 3, 23, 0, 24, 4); // shaggy crest
-					g.fillStyle(C('#e0a93f'), 1).fillTriangle(24, 5, 31, 6, 24, 7.5); // long straight bill
+					g.fillStyle(BILL, 1).fillTriangle(24, 5, 31, 6, 24, 7.5); // long straight bill
 					g.fillStyle(DK, 1).fillCircle(22, 5, 1.1);
 				}),
 			};
@@ -759,12 +860,12 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 				w: 28,
 				h: 26,
 				draw: draw((g) => {
-					g.lineStyle(1.3, C('#c9a35c'), 1).lineBetween(11, 16, 10, 24).lineBetween(15, 16, 16, 24); // legs
+					g.lineStyle(1.3, LEGS, 1).lineBetween(11, 16, 10, 24).lineBetween(15, 16, 16, 24); // legs
 					g.fillStyle(BODY, 1);
 					g.fillEllipse(12, 12, 15, 11); // plump body
-					g.fillCircle(18, 6, 4); // head high on body
 					g.fillTriangle(2, 9, 7, 12, 3, 14); // short tail
-					g.fillStyle(DK, 1);
+					g.fillStyle(HEAD, 1).fillCircle(18, 6, 4); // head high on body
+					g.fillStyle(look?.bill ? BILL : DK, 1);
 					g.fillTriangle(21, 5.5, 27, 6, 21, 7); // straight bill
 					g.fillCircle(19, 5, 1.1);
 				}),
@@ -772,7 +873,8 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 		}
 		// Seabird (gull / tern / cormorant): sleek elongated body; gulls get a
 		// slightly hooked bill, cormorants a long neck + hook.
-		if (t(/gull|tern|cormorant|guillemot|kittiwake/)) {
+		// (tern is matched as a whole word, or it catches the western meadowlark)
+		if (t(/gull|(^|-)tern(-|$)|cormorant|guillemot|kittiwake/)) {
 			const corm = t(/cormorant|guillemot/);
 			return {
 				w: 32,
@@ -781,14 +883,15 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(BODY, 1);
 					g.fillEllipse(13, 14, 20, 10); // sleek body
 					g.fillTriangle(2, 11, 8, 15, 3, 16); // tail
+					g.fillStyle(HEAD, 1);
 					if (corm) {
 						g.fillRect(19, 5, 3, 8);
 						g.fillCircle(21, 5, 4);
 					} else g.fillCircle(21, 9, 4.6);
 					const hx = corm ? 21 : 22,
 						hy = corm ? 5 : 9;
-					g.fillStyle(C('#e0a93f'), 1).fillTriangle(hx + 3, hy - 1, hx + 9, hy, hx + 3, hy + 1.5); // hooked-ish bill
-					g.lineStyle(1.4, C('#e0a93f'), 1).lineBetween(hx + 9, hy, hx + 8, hy + 1.5);
+					g.fillStyle(BILL, 1).fillTriangle(hx + 3, hy - 1, hx + 9, hy, hx + 3, hy + 1.5); // hooked-ish bill
+					g.lineStyle(1.4, BILL, 1).lineBetween(hx + 9, hy, hx + 8, hy + 1.5);
 					g.fillStyle(0x000000, 0.14).fillEllipse(9, 11, 13, 4); // grey wing
 					g.fillStyle(DK, 1).fillCircle(hx, hy - 0.5, 1.1);
 				}),
@@ -813,11 +916,11 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(BODY, 1);
 					g.fillTriangle(2, 8, 9, 13, 3, 15);
 					g.fillEllipse(13, 13, 19, 15);
-					g.fillCircle(20, 7, 5.4);
+					g.fillStyle(HEAD, 1).fillCircle(20, 7, 5.4);
 					// one restrained folded-wing accent, same touch as the gull/duck
 					g.fillStyle(0x000000, 0.12).fillEllipse(11, 13, 13, 6);
 					// the golden eagle's signature tawny nape, a clean patch on the crown
-					g.fillStyle(C('#c79a3f'), 1).fillEllipse(17, 5, 6, 5);
+					if (t(/golden/)) g.fillStyle(C('#c79a3f'), 1).fillEllipse(17, 5, 6, 5);
 					// heavy hooked bill: yellow, tipped with a small dark down-curved hook
 					g.fillStyle(C('#e0a93f'), 1).fillTriangle(23, 5.5, 29, 7, 23, 9);
 					g.fillStyle(C('#33302b'), 1).fillTriangle(27, 6.4, 29.6, 8, 27, 9.2);
@@ -828,8 +931,122 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 			};
 		}
 
+		// Small owls (burrowing, elf): owls sit UPRIGHT with a big round head, a
+		// facial disc and forward-facing eyes. Neither species has ear tufts; the
+		// burrowing owl stands on long bare legs, the elf owl is a tiny round ball.
+		// (whole word, or it catches the meadowlark)
+		if (t(/(^|-)owl(-|$)/)) {
+			const burrow = t(/burrowing/);
+			const snowy = t(/snowy/);
+			const w = 24,
+				h = burrow ? 30 : 26;
+			return {
+				w,
+				h,
+				draw: draw((g) => {
+					const cx = 12;
+					const by = burrow ? 15 : 16; // body centre
+					const hy = burrow ? 7 : 8; // head centre
+					if (snowy) {
+						// Snowy owl: a big white owl with a round head, no ear tufts, dark
+						// flecks scattered over the body, yellow eyes and a dark bill.
+						g.fillStyle(BODY, 1).fillEllipse(cx, by, 17, 17); // body
+						g.fillCircle(cx, hy, 6.6); // round head
+						g.fillStyle(C('#3a3430'), 1);
+						for (const [x, y] of [
+							[7, by - 3],
+							[12, by - 2],
+							[17, by - 3],
+							[5.6, by + 1.6],
+							[9.6, by + 2.4],
+							[14.4, by + 2.4],
+							[18.4, by + 1.6],
+							[8, by + 5.6],
+							[12, by + 6],
+							[16, by + 5.6],
+							[9.4, hy - 4],
+							[14.6, hy - 4],
+						] as const)
+							g.fillEllipse(x, y, 2, 1); // dark flecks
+						g.fillStyle(C('#f2c033'), 1).fillCircle(9.4, hy, 2).fillCircle(14.6, hy, 2); // yellow eyes
+						g.fillStyle(DK, 1).fillCircle(9.4, hy, 1).fillCircle(14.6, hy, 1);
+						g.fillStyle(C('#3a3430'), 1).fillTriangle(11, hy + 1, 13, hy + 1, 12, hy + 3); // dark bill
+						return;
+					}
+					if (burrow) {
+						g.lineStyle(1.4, C('#c9b48a'), 1).lineBetween(10, 20, 9.6, 28).lineBetween(14, 20, 14.4, 28); // long bare legs
+						g.lineStyle(1, C('#c9b48a'), 1).lineBetween(9.6, 28, 7.4, 29).lineBetween(14.4, 28, 16.6, 29);
+					}
+					g.fillStyle(BODY, 1).fillEllipse(cx, by, burrow ? 14 : 16, burrow ? 14 : 16); // body
+					g.fillCircle(cx, hy, burrow ? 6 : 6.4); // big round head, no tufts
+					g.fillStyle(C('#efe6d4'), 1).fillEllipse(cx, by + 2, burrow ? 9 : 10, burrow ? 9 : 9); // pale breast
+					g.fillStyle(BODY, 1);
+					for (const [x, y] of [
+						[9, by],
+						[15, by + 1],
+						[12, by + 4],
+					] as const)
+						g.fillEllipse(x, y, 2.4, 1.6); // barring on the breast
+					g.fillStyle(0xf4f1ea, 1);
+					for (const [x, y] of [
+						[8, hy - 3],
+						[12, hy - 4.4],
+						[16, hy - 3],
+						[5.6, by - 1],
+						[18.4, by - 1],
+					] as const)
+						g.fillCircle(x, y, 0.8); // white spots on crown and wings
+					g.fillStyle(C('#f4f1ea'), 1).fillEllipse(cx, hy + 3.4, 6, 2); // white chin bar
+					g.lineStyle(1, C('#f4f1ea'), 1)
+						.lineBetween(7, hy - 1.8, 11, hy - 1.2)
+						.lineBetween(13, hy - 1.2, 17, hy - 1.8); // white brows
+					g.fillStyle(C('#f2c033'), 1).fillCircle(9.4, hy, 2).fillCircle(14.6, hy, 2); // yellow eyes
+					g.fillStyle(DK, 1).fillCircle(9.4, hy, 1).fillCircle(14.6, hy, 1);
+					g.fillStyle(C('#c9b070'), 1).fillTriangle(11, hy + 1, 13, hy + 1, 12, hy + 3); // small bill
+				}),
+			};
+		}
+		// Swifts: a slim cigar body on long swept-back scythe wings.
+		if (t(/swift/)) {
+			return {
+				w: 34,
+				h: 20,
+				draw: draw((g) => {
+					g.fillStyle(BODY, 1).fillEllipse(17, 11, 16, 7.4); // slim body
+					g.fillTriangle(15, 9, 1, 1, 12, 13).fillTriangle(19, 9, 33, 1, 22, 13); // long scythe wings
+					g.fillCircle(23, 9.4, 3.8); // head
+					g.fillTriangle(3, 13, 12, 12, 5, 16); // short square tail
+					g.fillStyle(0xffffff, 0.12).fillEllipse(23.6, 11, 4, 2.4); // faint pale face
+					g.fillStyle(C('#141418'), 1).fillTriangle(26.4, 8.4, 28.4, 9.6, 26.4, 10.6); // tiny bill
+					g.fillStyle(C('#e8e4dc'), 1).fillCircle(23.6, 8.6, 1.1);
+					g.fillStyle(DK, 1).fillCircle(23.8, 8.6, 0.6);
+				}),
+			};
+		}
+		// Raven: bigger and heavier than the crow, with a massive arched bill,
+		// shaggy throat hackles and a wedge-shaped tail.
+		if (t(/raven/)) {
+			return {
+				w: 34,
+				h: 26,
+				draw: draw((g) => {
+					g.fillStyle(C('#141418'), 1).fillRect(13, 19, 2, 6).fillRect(18, 19, 2, 6); // legs
+					g.fillStyle(BODY, 1).fillEllipse(16, 14, 26, 14); // body
+					g.fillTriangle(1, 13, 8, 10, 8, 17); // wedge tail
+					g.fillStyle(C('#2a2a34'), 1).fillEllipse(15, 12, 17, 7); // folded wing
+					g.fillStyle(C('#3a3a48'), 0.6).fillEllipse(14, 10, 12, 3); // blue-black sheen
+					g.fillStyle(BODY, 1).fillCircle(25, 9, 5.6); // head
+					g.fillTriangle(21, 12, 27, 12, 23, 17).fillTriangle(24, 12, 28, 12, 26, 16); // shaggy throat hackles
+					g.fillStyle(C('#141418'), 1).fillTriangle(28, 6, 34, 9.6, 28, 12.6); // massive bill
+					g.fillTriangle(28, 6, 32, 7, 33, 9); // arched culmen
+					g.fillStyle(C('#c9c4bb'), 1).fillCircle(25.6, 8, 1.3);
+					g.fillStyle(C('#141418'), 1).fillCircle(25.8, 8, 0.8);
+				}),
+			};
+		}
+
 		const wader = t(/heron|crane|egret|bittern|stilt|flamingo|sandhill/);
-		const raptor = t(/hawk|owl|falcon|kite|harrier|osprey|goshawk|kestrel|merlin/);
+		const raptor = t(/hawk|(^|-)owl(-|$)|falcon|kite|harrier|osprey|goshawk|kestrel|merlin/);
 		const finch = t(/finch|grosbeak|goldfinch|sparrow|bunting|crossbill|junco|towhee/);
 		const chunky = t(/white-tailed-ptarmigan|quail|grouse|partridge/);
 		// Long-billed birds need a wider canvas so the bill tip isn't clipped;
@@ -847,22 +1064,24 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 				g.fillStyle(BODY, 1);
 				// legs
 				if (wader) {
-					g.lineStyle(1.4, C('#c9a35c'), 1);
+					g.lineStyle(1.4, LEGS, 1);
 					g.lineBetween(12, baseY + 8, 11, H - 1).lineBetween(16, baseY + 8, 17, H - 1);
 					g.fillStyle(BODY, 1);
 				}
 				// body + head — plump, rounded body for chunky ground birds (white-tailed-ptarmigan/quail)
-				if (chunky) g.fillEllipse(12, baseY, 20, 15).fillCircle(20, baseY - 7, 4.6);
-				else g.fillEllipse(13, baseY, 17, 12).fillCircle(20, baseY - 6, 4.6);
-				if (wader) {
-					g.fillRect(18, baseY - 9, 3, 8);
-					g.fillCircle(20, baseY - 10, 4);
-				} // long neck + head
+				if (chunky) g.fillEllipse(12, baseY, 20, 15);
+				else g.fillEllipse(13, baseY, 17, 12);
 				// tail
 				if (t(/wren/)) g.fillTriangle(3, baseY - 5, 7, baseY, 4, baseY - 1);
 				else g.fillTriangle(2, baseY - 3, 8, baseY, 3, baseY + 4);
-				// crest
-				if (t(/quail|cardinal|jay|waxwing|nutcracker|titmouse|chickadee|kingfisher|phainopepla/)) {
+				g.fillStyle(HEAD, 1);
+				if (wader) {
+					g.fillStyle(BODY, 1).fillRect(18, baseY - 9, 3, 8);
+					g.fillStyle(HEAD, 1).fillCircle(20, baseY - 10, 4);
+				} // long neck + head
+				else g.fillCircle(20, baseY - (chunky ? 7 : 6), 4.6);
+				// crest (quail draw their own forward plume in looks.ts)
+				if (t(/cardinal|jay|waxwing|titmouse|kingfisher|phainopepla/)) {
 					g.fillTriangle(18, baseY - 9, 21, baseY - 13, 24, baseY - 8);
 				}
 				// beak
@@ -872,16 +1091,23 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(DK, 1);
 					g.lineStyle(1.2, DK, 1).lineBetween(hx + 3, hy, hx + 11, hy - 1);
 				} else if (t(/heron|crane|egret|bittern|kingfisher|woodpecker|sapsucker|stork|brown-pelican|oystercatcher/)) {
-					g.fillStyle(C('#e0a93f'), 1).fillTriangle(hx + 3, hy - 1.5, hx + 11, hy, hx + 3, hy + 1.5);
+					g.fillStyle(look?.bill ? BILL : C('#e0a93f'), 1).fillTriangle(
+						hx + 3,
+						hy - 1.5,
+						hx + 11,
+						hy,
+						hx + 3,
+						hy + 1.5,
+					);
 				} else if (raptor) {
 					g.fillStyle(C('#e6b84a'), 1).fillTriangle(hx + 3, hy - 1, hx + 7, hy + 0.5, hx + 3, hy + 2.5);
 					g.fillStyle(C('#33302b'), 1).fillTriangle(hx + 6, hy - 0.2, hx + 9, hy + 1, hx + 5.5, hy + 2);
 				}
 				// finches/sparrows/grosbeaks: short, deep conical seed-cracking bill
 				else if (finch) {
-					g.fillStyle(C('#d8b25a'), 1).fillTriangle(hx + 3, hy - 2, hx + 7, hy, hx + 3, hy + 2);
+					g.fillStyle(look?.bill ? BILL : C('#d8b25a'), 1).fillTriangle(hx + 3, hy - 2, hx + 7, hy, hx + 3, hy + 2);
 				} else {
-					g.fillStyle(C('#e0a93f'), 1).fillTriangle(hx + 3, hy - 1, hx + 7, hy, hx + 3, hy + 1.5);
+					g.fillStyle(BILL, 1).fillTriangle(hx + 3, hy - 1, hx + 7, hy, hx + 3, hy + 1.5);
 				}
 				// brown-pelican: a big orange gular pouch slung under the long bill
 				if (t(/brown-pelican/)) {
@@ -889,7 +1115,7 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 					g.fillStyle(C('#f0c060'), 1).fillEllipse(hx + 6, hy + 3, 8, 5);
 				}
 				// owl big eyes / ear tufts
-				if (t(/owl/)) {
+				if (t(/(^|-)owl(-|$)/)) {
 					g.fillStyle(C('#f4e3b1'), 1).fillCircle(18, hy, 2).fillCircle(22, hy, 2);
 					g.fillStyle(DK, 1).fillCircle(18, hy, 1).fillCircle(22, hy, 1);
 					g.fillStyle(BODY, 1)
@@ -968,15 +1194,92 @@ export function composeAnimalDraw(id: string, kind: string): { w: number; h: num
 	}
 
 	if (kind === 'reptile') {
-		if (t(/turtle|tortoise/)) {
+		// --- Snakes: one smooth tapering S-curve, not a string of beads ---
+		if (t(/snake/)) {
+			const rattler = t(/rattle/);
+			const garter = t(/garter/);
+			return {
+				w: 38,
+				h: 18,
+				draw: draw((g) => {
+					const path = (u: number) => ({ x: 5 + u * 26, y: 9.6 - Math.sin(u * Math.PI * 2) * 3.6 });
+					const rad = (u: number) => 0.9 + Math.min(u * 3.2, 2.3); // tail tip tapers to a point
+					// rattle on the tail tip
+					if (rattler) {
+						g.fillStyle(C('#c9b48a'), 1);
+						for (let i = 0; i < 3; i++) g.fillEllipse(4 - i * 1.4, 9.6, 2, 2.4 - i * 0.3);
+					}
+					g.fillStyle(BODY, 1);
+					for (let u = 0; u <= 1.0001; u += 0.02) {
+						const p = path(u);
+						g.fillCircle(p.x, p.y, rad(u));
+					}
+					// pattern along the body
+					if (rattler) {
+						// dark diamonds, and the black-and-white "coon tail" bands near the rattle
+						for (let u = 0.3; u < 0.95; u += 0.11) {
+							const p = path(u);
+							g.fillStyle(C('#efe6d0'), 1).fillCircle(p.x, p.y, rad(u) * 0.78);
+							g.fillStyle(C('#6e5a40'), 1).fillCircle(p.x, p.y, rad(u) * 0.58);
+						}
+						for (const u of [0.1, 0.18]) {
+							const p = path(u);
+							g.fillStyle(0x1e1a16, 1).fillCircle(p.x, p.y, rad(u));
+						}
+					} else if (garter) {
+						g.fillStyle(C('#e8d04a'), 1);
+						for (let u = 0.04; u <= 1.0001; u += 0.02) {
+							const p = path(u);
+							g.fillCircle(p.x, p.y, Math.max(0.35, rad(u) * 0.28)); // yellow back stripe
+						}
+					} else if (look) {
+						g.fillStyle(0xffffff, 0.08);
+						for (let u = 0.2; u < 0.95; u += 0.09) {
+							const p = path(u);
+							g.fillCircle(p.x, p.y, rad(u) * 0.6); // faint blotches on a ratsnake
+						}
+					}
+					// head: broad and arrow-shaped on a viper, slim and rounded otherwise
+					const hx = 32.6,
+						hy = 9.6;
+					g.fillStyle(BODY, 1);
+					if (rattler) g.fillEllipse(hx, hy, 7.4, 6).fillTriangle(29, 6.4, 29, 12.8, 36.6, hy);
+					else g.fillEllipse(hx, hy, 6.4, 4.8);
+					if (garter) g.fillStyle(C('#e8d04a'), 1).fillEllipse(hx - 0.6, hy + 1.6, 4, 1.4); // pale lips
+					if (rattler) g.lineStyle(0.7, C('#efe6d0'), 1).lineBetween(30, 8, 35, 9.2); // pale line through the eye
+					g.lineStyle(0.8, C('#c0392b'), 1)
+						.lineBetween(36, hy, 38, hy - 1.4)
+						.lineBetween(36, hy, 38, hy + 1.4); // forked tongue
+					g.fillStyle(DK, 1).fillCircle(hx + 0.6, hy - 0.8, 0.9);
+				}),
+			};
+		}
+		if (t(/turtle|tortoise|cooter|slider/)) {
+			const sea = t(/sea-turtle/);
+			const snapper = t(/snapping/);
+			const tortoise = t(/tortoise/);
 			return {
 				w: 30,
 				h: 20,
 				draw: draw((g) => {
-					g.fillStyle(BODY, 1).fillEllipse(15, 12, 22, 13);
+					if (sea) {
+						// flippers instead of feet: a long front paddle and a small rear one
+						g.fillStyle(look ? C('#a8946a') : BODY, 1);
+						g.fillTriangle(16, 14, 24, 13, 29, 20).fillTriangle(9, 15, 5, 14, 1, 19); // long front paddle, small rear one
+					}
+					if (snapper) {
+						g.fillStyle(BODY, 1).fillTriangle(5, 11, 5, 15, 0, 15); // long saw-ridged tail
+					}
+					g.fillStyle(BODY, 1).fillEllipse(15, 12, 22, tortoise ? 15 : 13);
 					g.fillStyle(0x000000, 0.16).fillEllipse(15, 14, 22, 7);
 					g.lineStyle(1, 0x000000, 0.25).strokeCircle(15, 11, 5);
-					g.fillStyle(BODY, 1).fillCircle(26, 12, 3.4).fillRect(7, 16, 3, 4).fillRect(20, 16, 3, 4); // head + legs
+					if (snapper) {
+						g.fillStyle(0x000000, 0.18);
+						for (const x of [9, 13, 17, 21]) g.fillTriangle(x, 7, x + 1.5, 4.6, x + 3, 7); // keeled ridges
+						g.fillStyle(BODY, 1).fillCircle(26, 12, 4.4); // big head
+						g.fillTriangle(29, 11, 30, 14, 27, 15); // hooked beak
+					} else g.fillStyle(sea && look ? C('#a8946a') : BODY, 1).fillCircle(26, 12, 3.4); // head
+					if (!sea) g.fillStyle(BODY, 1).fillRect(7, 16, 3, 4).fillRect(20, 16, 3, 4); // legs
 					g.fillStyle(DK, 1).fillCircle(27, 11, 1);
 				}),
 			};

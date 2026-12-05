@@ -146,7 +146,11 @@ export function makePlayerTexture(
 		g.fillStyle(skin, 1).fillCircle(16, 12, 8.4);
 		// hairstyle fringe / volume
 		g.fillStyle(hair, 1);
-		if (a.hairstyle === 'curly' || a.hairstyle === 'curly-long') {
+		if ((a.hairstyle === 'curly' || a.hairstyle === 'curly-long') && !bareHead) {
+			// under a hat: no crown curls standing up past the brim (see CharacterPreview)
+			g.fillEllipse(16, 9, 15, 6).fillCircle(8.5, 11, 2.8).fillCircle(23.5, 11, 2.8);
+			g.fillCircle(8, 13.5, 3).fillCircle(24, 13.5, 3);
+		} else if (a.hairstyle === 'curly' || a.hairstyle === 'curly-long') {
 			g.fillCircle(10, 8, 4).fillCircle(15, 6, 4.4).fillCircle(21, 8, 4).fillCircle(8, 12, 3).fillCircle(24, 12, 3);
 		} else if (a.hairstyle === 'afro') {
 			g.fillCircle(10, 7, 4.4)

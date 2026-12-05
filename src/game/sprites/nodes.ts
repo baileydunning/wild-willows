@@ -6,6 +6,7 @@ import Phaser from 'phaser';
 import { bridge } from '../bridge';
 import { C, PICKED, tex } from './canvas';
 import type { G } from './canvas';
+import { canvasReadbackWorks } from '../../graphicsHealth';
 
 export function makeNodeTextures(scene: Phaser.Scene) {
 	const n = (id: string, w: number, h: number, draw: (g: G) => void) => tex(scene, `rnode-${id}`, w, h, draw);
@@ -331,9 +332,22 @@ export function makeNodeTextures(scene: Phaser.Scene) {
 		g.fillStyle(0xffffff, 1).fillCircle(13, 14, 10);
 		g.fillStyle(0xffffff, 0.5).fillCircle(9, 9, 4);
 	});
+	// The small mark on a gathering spot that has been picked and is regrowing
+	// (water and stone included, so it stays faint and generic).
 	tex(scene, 'sprout', 20, 20, (g) => {
 		g.fillStyle(C('#7fa05a'), 0.8);
 		g.fillEllipse(10, 13, 4, 10).fillEllipse(6, 14, 6, 4).fillEllipse(14, 14, 6, 4);
+	});
+	// A fresh planting, its own texture rather than the regrowth mark above. That
+	// mark was three faint green dabs that vanished on a dark watered bed, and
+	// playtesters thought what they planted had disappeared. This is a little
+	// mound of turned soil with an opaque, outlined pair of leaves.
+	tex(scene, 'seedling', 22, 22, (g) => {
+		g.fillStyle(C('#5c4128'), 1).fillEllipse(11, 18, 16, 6);
+		g.fillStyle(C('#7a5a3a'), 1).fillEllipse(11, 17, 12, 4);
+		g.fillStyle(C('#3d6b2a'), 1).fillRect(10, 8, 2, 10);
+		g.fillStyle(C('#3d6b2a'), 1).fillEllipse(6, 9, 9, 6).fillEllipse(16, 8, 9, 6);
+		g.fillStyle(C('#9ad15f'), 1).fillEllipse(6, 9, 7, 4).fillEllipse(16, 8, 7, 4);
 	});
 	tex(scene, 'ghost-ok', 36, 36, (g) => {
 		g.fillStyle(0x7fd87f, 0.35).fillRect(0, 0, 36, 36);
@@ -350,12 +364,25 @@ const iconSnapshotCounts: Record<string, number> = {};
 function snapshotIcons(
 	scene: Phaser.Scene,
 	prefix: string,
+	ns: 'res' | 'obj',
 	keep?: (key: string) => boolean,
 ): Record<string, string> | null {
 	const keys = scene.textures.getTextureKeys().filter((k) => k.startsWith(prefix) && (!keep || keep(k)));
 	if (iconSnapshotCounts[prefix] === keys.length) return null;
 	const icons: Record<string, string> = {};
+	// Tor and Firefox's resist-fingerprinting hand back a blank image from
+	// toDataURL, so every crafting picture came out empty (playtest, Tor). There,
+	// keep the texture's own canvas and let the UI draw it; drawing a canvas onto
+	// another is allowed, only reading pixels out of one is blocked.
+	const readable = canvasReadbackWorks();
 	for (const key of keys) {
+		if (!readable) {
+			const src = scene.textures.get(key).getSourceImage();
+			if (src instanceof HTMLCanvasElement || src instanceof HTMLImageElement) {
+				bridge.shared.iconSources[`${ns}:${key.slice(prefix.length)}`] = src;
+			}
+			continue;
+		}
 		try {
 			const uri = scene.textures.getBase64(key);
 			if (uri) icons[key.slice(prefix.length)] = uri;
@@ -368,7 +395,7 @@ function snapshotIcons(
 }
 
 export function snapshotResourceIcons(scene: Phaser.Scene) {
-	const icons = snapshotIcons(scene, 'rnode-');
+	const icons = snapshotIcons(scene, 'rnode-', 'res');
 	if (icons) bridge.shared.resourceIcons = icons;
 }
 
@@ -381,6 +408,6 @@ export function snapshotResourceIcons(scene: Phaser.Scene) {
 export function snapshotObjectIcons(scene: Phaser.Scene) {
 	// `-picked` variants are the stripped, just-harvested state of a plant: a
 	// world sprite only, never what a planting or crafting menu should offer.
-	const icons = snapshotIcons(scene, 'obj-', (k) => !k.endsWith(PICKED));
+	const icons = snapshotIcons(scene, 'obj-', 'obj', (k) => !k.endsWith(PICKED));
 	if (icons) bridge.shared.objectIcons = icons;
 }

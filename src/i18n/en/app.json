@@ -10,7 +10,37 @@
 		"dismiss": "Dismiss",
 		"dismissMessage": "Dismiss message"
 	},
+	"graphics": {
+		"canvas": {
+			"title": "Your browser has graphics acceleration turned off.",
+			"body": "The world can't show its real colors this way, so it will look pale. Turn on hardware acceleration in your browser settings, or restart the browser, then reload."
+		},
+		"lost": {
+			"title": "The graphics stopped responding.",
+			"body": "Your progress is saved. Reload to keep playing. If the colors look wrong afterwards, restart your browser."
+		},
+		"reload": "Reload"
+	},
+	"habitat": {
+		"title": "{name} helps:",
+		"unknown": "Unknown {kind}",
+		"needs": "{met} of {total} needs met",
+		"ready": "Everything it needs is here. It will come back soon.",
+		"readySky": "Everything it needs is here. It only comes out in certain weather or at certain times.",
+		"afterFirst": "Everything it needs is here. It comes after the grasshopper.",
+		"growing": "It counts once it has grown.",
+		"more": {
+			"one": "And 1 more animal.",
+			"other": "And {count} more animals."
+		},
+		"comforts": {
+			"one": "It also makes 1 animal that is already back more comfortable.",
+			"other": "It also makes {count} animals that are already back more comfortable."
+		},
+		"openGuide": "See what they need in the field guide"
+	},
 	"list": {
+		"or": " or ",
 		"and": " and "
 	},
 	"format": {
@@ -48,6 +78,12 @@
 		"animalReturned": "{name} has returned to the preserve!",
 		"biomeUnlocked": "New biome unlocked: {name}!",
 		"dugUp": "Dug up {qty}× {name}!",
+		"noWater": "Your basket has no water. Switch to the basket and gather some at a puddle or the stream.",
+		"noWaterInChest": {
+			"one": "Your basket has no water. You have 1 water in a chest: take it out, or gather more at a puddle.",
+			"other": "Your basket has no water. You have {count} water in your chests: take some out, or gather more at a puddle."
+		},
+		"harvestWeather": "The {name} only fills in {weather}. Come back when the weather turns.",
 		"bedReady": "Bed ready — walk up and press E (or tap it) to plant.",
 		"crafted": "Crafted {name}",
 		"craftedFromChests": "Crafted {name} (used linked chest materials)",
@@ -197,7 +233,19 @@
 		"importing": "Importing…",
 		"importDone": "Imported {name} — pick it below to play.",
 		"errImport": "That save file is missing, edited, or damaged — it couldn’t be imported.",
-		"quit": "Quit"
+		"quit": "Quit",
+		"onboarding": {
+			"title": "How would you like to start?",
+			"guided": {
+				"title": "Guided",
+				"text": "Learn the basics one step at a time, with an arrow pointing the way."
+			},
+			"quick": {
+				"title": "Quick Start",
+				"text": "Start exploring right away. Short tips show up when you need them."
+			},
+			"note": "You can start the guided tutorial any time from How to Play."
+		}
 	},
 	"hud": {
 		"yourHome": "Your Home",
@@ -255,6 +303,7 @@
 		"navFeed": "Activity feed (F)",
 		"navInventory": "Basket contents (B)",
 		"navCrafting": "Crafting (C)",
+		"padMenus": "Menus",
 		"navTools": "Tool upgrades (T)",
 		"navGoals": "Your goals (G)",
 		"navBiomes": "Preserve map (M)",
@@ -267,6 +316,7 @@
 		"saveQuit": "Save and quit",
 		"placing": "Placing",
 		"placingHint": "— click a tile",
+		"placingNearWater": "It has to sit right beside open water.",
 		"stopPlacing": "stop placing",
 		"dayTimerTitle": "The preserve clock — a full day passes in about 24 minutes.",
 		"demoGoal": "Demo · {returned}/{total} animals home",

@@ -5,7 +5,7 @@
 // in-app against local save files, fully offline (see src/solo). `transport`
 // selects which is live.
 
-import type { Appearance, GameData, GameState } from './types';
+import type { Appearance, GameData, GameState, Onboarding } from './types';
 import { t, getLocale } from './i18n';
 import { soloRequest } from './solo/backend';
 import { persist as persistSolo, persistOnUnload, type SaveMeta } from './solo/saves';
@@ -549,7 +549,13 @@ export const api = {
 	gameData: () => request<GameData>('/GameData/'),
 	gameState: (playerId?: string) =>
 		playerId ? request<GameState>(`/GameState/${playerId}`) : session((id) => request<GameState>(`/GameState/${id}`)),
-	createPlayer: (name: string, passcode: string, appearance: Appearance, creationMs = 0) =>
+	createPlayer: (
+		name: string,
+		passcode: string,
+		appearance: Appearance,
+		creationMs = 0,
+		onboarding: Onboarding = 'guided',
+	) =>
 		post<{ ok: boolean; playerId: string; state: GameState }>('/CreatePlayer/', {
 			name,
 			passcode,
@@ -557,6 +563,7 @@ export const api = {
 			tzOffsetMinutes: -new Date().getTimezoneOffset(),
 			creationMs,
 			edition: EDITION,
+			onboarding,
 		}),
 	login: (name: string, passcode: string) =>
 		post<{ ok: boolean; playerId: string; state: GameState }>('/LoginPlayer/', {
@@ -753,9 +760,10 @@ export async function startSoloGame(
 	name: string,
 	appearance: Appearance,
 	creationMs = 0,
+	onboarding: Onboarding = 'guided',
 ): Promise<{ playerId: string; state: GameState; slot: SaveMeta }> {
 	setTransport('solo');
-	const created = await backendNew(name, appearance, creationMs);
+	const created = await backendNew(name, appearance, creationMs, onboarding);
 	const slot = await createSlot({ playerId: created.playerId, name, appearance });
 	setSoloSlot(slot);
 	setPlayerId(created.playerId);

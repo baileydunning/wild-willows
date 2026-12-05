@@ -2608,6 +2608,128 @@
 			}
 		},
 		{
+			"id": "sifting-screen",
+			"name": "Sifting Screen",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 18,
+				"requiresTool": {
+					"id": "shovel",
+					"tier": 2
+				},
+				"label": "Restore Willow Meadow to 18% health and upgrade your Basic Shovel to the Restoration Shovel"
+			},
+			"output": {
+				"itemId": "sifting-screen",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"fiber": 4
+			}
+		},
+		{
+			"id": "silt-trap",
+			"name": "Silt Trap",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 22,
+				"requiresWater": {
+					"tiles": 6
+				},
+				"label": "Restore Willow Meadow to 22% health and shape 6 tiles of open water in Willow Meadow"
+			},
+			"output": {
+				"itemId": "silt-trap",
+				"qty": 1
+			},
+			"materials": {
+				"stones": 5,
+				"branches": 3
+			}
+		},
+		{
+			"id": "mossy-log",
+			"name": "Mossy Log",
+			"category": "structure",
+			"unlockBiome": "forest",
+			"unlock": {
+				"minHealth": 20,
+				"requiresCrafted": "tree-stump",
+				"label": "Restore Old Hollow Forest to 20% health and craft a Tree Stump"
+			},
+			"output": {
+				"itemId": "mossy-log",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"bark": 2,
+				"moss": 2
+			}
+		},
+		{
+			"id": "tideline-crate",
+			"name": "Tideline Crate",
+			"category": "structure",
+			"unlockBiome": "coastal",
+			"unlock": {
+				"minHealth": 16,
+				"label": "Restore Pelican Shore to 16% health"
+			},
+			"output": {
+				"itemId": "tideline-crate",
+				"qty": 1
+			},
+			"materials": {
+				"driftwood": 5,
+				"fiber": 2
+			}
+		},
+		{
+			"id": "fog-net",
+			"name": "Fog Net",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 24,
+				"requiresTool": {
+					"id": "watering-can",
+					"tier": 2
+				},
+				"label": "Restore Willow Meadow to 24% health and upgrade your Tin Watering Can to the Rainwater Canteen"
+			},
+			"output": {
+				"itemId": "fog-net",
+				"qty": 1
+			},
+			"materials": {
+				"fiber": 6,
+				"branches": 2
+			}
+		},
+		{
+			"id": "lightning-rod",
+			"name": "Lightning Rod",
+			"category": "structure",
+			"unlockBiome": "desert",
+			"unlock": {
+				"minHealth": 28,
+				"label": "Restore Redstone Scrubland to 28% health"
+			},
+			"output": {
+				"itemId": "lightning-rod",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"stones": 4,
+				"quartz-crystal": 1
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"category": "structure",
@@ -3099,8 +3221,8 @@
 			"category": "habitat",
 			"unlockBiome": "alpine",
 			"unlock": {
-				"requiresAnimal": "rock-squirrel",
-				"label": "Welcome the Rock Squirrel back to Graywind Heights"
+				"requiresAnimal": "yellow-bellied-marmot",
+				"label": "Welcome the Yellow-bellied Marmot back to Graywind Heights"
 			},
 			"output": {
 				"itemId": "old-woodpecker-cavity",

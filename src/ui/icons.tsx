@@ -1,7 +1,6 @@
-// Hand-drawn SVG icon set + the character preview used in the creator.
 // All icons inherit currentColor so they re-tint with the UI.
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { hatPalette, flowerPalette } from '../color';
 import { bridge } from '../game/bridge';
 import type { Appearance } from '../types';
@@ -376,6 +375,48 @@ export function Icon({ name, size = 20, className }: { name: string; size?: numb
 }
 
 /**
+ * Draws a sprite's own canvas into a small <canvas>, for browsers that block
+ * reading canvases back into data URLs (Tor). Contained and centred in a square.
+ */
+function SourceIcon({
+	src,
+	size,
+	className,
+	style,
+}: {
+	src: HTMLCanvasElement | HTMLImageElement;
+	size: number;
+	className: string;
+	style?: React.CSSProperties;
+}) {
+	const ref = useRef<HTMLCanvasElement>(null);
+	useEffect(() => {
+		const c = ref.current;
+		if (!c) return;
+		const dpr = Math.min(2, window.devicePixelRatio || 1);
+		const px = Math.round(size * dpr);
+		c.width = c.height = px;
+		const ctx = c.getContext('2d');
+		if (!ctx) return;
+		ctx.clearRect(0, 0, px, px);
+		const sw = (src as HTMLCanvasElement).width || 1;
+		const sh = (src as HTMLCanvasElement).height || 1;
+		const k = Math.min(px / sw, px / sh);
+		const w = sw * k,
+			h = sh * k;
+		ctx.drawImage(src, (px - w) / 2, (px - h) / 2, w, h);
+	}, [src, size]);
+	return (
+		<canvas
+			ref={ref}
+			className={className}
+			style={{ width: size, height: size, verticalAlign: 'middle', ...style }}
+			aria-hidden="true"
+		/>
+	);
+}
+
+/**
  * The hand-drawn picture for a gathered material — the same sprite the world
  * draws, snapshotted to a data URL at boot (`snapshotResourceIcons`). Falls
  * back to the old flat colour swatch when the picture isn't ready yet (before
@@ -393,6 +434,8 @@ export function ResourceIcon({
 	className?: string;
 }) {
 	const uri = bridge.shared.resourceIcons[id];
+	const src = !uri ? bridge.shared.iconSources[`res:${id}`] : undefined;
+	if (src) return <SourceIcon src={src} size={size} className={`res-icon ${className || ''}`} />;
 	if (uri) {
 		return (
 			<img
@@ -434,6 +477,9 @@ export function ObjectIcon({
 	className?: string;
 }) {
 	const uri = shape ? bridge.shared.objectIcons[shape] : undefined;
+	const src = shape && !uri ? bridge.shared.iconSources[`obj:${shape}`] : undefined;
+	if (src)
+		return <SourceIcon src={src} size={size} className={`obj-icon ${className || ''}`} style={{ flex: 'none' }} />;
 	if (uri) {
 		return (
 			<img
@@ -585,7 +631,7 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 			{/* head */}
 			<circle cx="50" cy="38" r="21" fill={skin} />
 			{/* hair on the head */}
-			{(hairstyle === 'curly' || hairstyle === 'curly-long') && (
+			{(hairstyle === 'curly' || hairstyle === 'curly-long') && bareHead && (
 				<g fill={hair}>
 					<circle cx="34" cy="27" r="9" />
 					<circle cx="44" cy="21" r="10" />
@@ -593,6 +639,18 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<circle cx="66" cy="27" r="9" />
 					<circle cx="29" cy="38" r="7" />
 					<circle cx="71" cy="38" r="7" />
+				</g>
+			)}
+			{/* Under a hat the crown curls stood up past the brim of anything narrower
+			    than a straw hat, so the hat looked sunk into the hair (playtest). Hatted,
+			    the curls start below the brim and puff out at the sides instead. */}
+			{(hairstyle === 'curly' || hairstyle === 'curly-long') && !bareHead && (
+				<g fill={hair}>
+					<path d="M30 33 Q31 22 50 21 Q69 22 70 33 Z" />
+					<circle cx="30" cy="33" r="6.5" />
+					<circle cx="70" cy="33" r="6.5" />
+					<circle cx="29" cy="40" r="7" />
+					<circle cx="71" cy="40" r="7" />
 				</g>
 			)}
 			{hairstyle === 'afro' && (

@@ -589,8 +589,11 @@ export class GameData extends PublicEndpoint {
 export class CreatePlayer extends PublicEndpoint {
 	static rateTier = 'auth'; // scrypt runs on this path
 	async post(data: any) {
-		const { name, passcode, appearance, tzOffsetMinutes, creationMs, edition } = await bodyOf(data, this);
+		const { name, passcode, appearance, tzOffsetMinutes, creationMs, edition, onboarding } = await bodyOf(data, this);
 		const ed: 'demo' | 'full' = edition === 'demo' ? 'demo' : 'full';
+		// Anything but an explicit Quick Start gets the guided tutorial, which is
+		// also what an older client that never sends this field gets.
+		const path: 'guided' | 'quick' = onboarding === 'quick' ? 'quick' : 'guided';
 		const cleanName = String(name || '').trim();
 		if (cleanName.length < 2 || cleanName.length > 24)
 			throw new GameError(tr('server.err.nameLength'), 400, 'server.err.nameLength');
@@ -631,6 +634,7 @@ export class CreatePlayer extends PublicEndpoint {
 			sanitizeTzOffset(tzOffsetMinutes),
 			cms,
 			ed,
+			path,
 		);
 		await indexPlayerName(cleanName, playerId);
 		// Per-save setup must never block starting a save — if it throws, the save
@@ -1671,6 +1675,21 @@ async function saveCoziness(playerId: string, homePlacements: any[], d: any, pla
 }
 
 /** POST /PlaceObject/ {playerId, objectId, area, x, y, rotation?} — area is a biome id or 'home'. */
+/** Open water on one of a tile's four sides (the silt trap's placement rule;
+ *  the client mirrors it in canPlaceAt, src/game/worldRules.ts). */
+async function hasWaterBeside(table: any, wid: string, area: string, x: number, y: number): Promise<boolean> {
+	for (const [dx, dy] of [
+		[1, 0],
+		[-1, 0],
+		[0, 1],
+		[0, -1],
+	]) {
+		const tile = await findTerrainAt(table, wid, area, x + dx, y + dy);
+		if (tile?.type === 'water') return true;
+	}
+	return false;
+}
+
 export class PlaceObject extends PublicEndpoint {
 	async post(data: any) {
 		const { playerId, objectId, area, x, y, rotation } = await bodyOf(data, this);
@@ -1802,6 +1821,9 @@ export class PlaceObject extends PublicEndpoint {
 				}
 			} else if (def.bridge && !indoors) {
 				throw new GameError(tr('server.err.bridgeNeedsWater'), 409, 'server.err.bridgeNeedsWater');
+			}
+			if (def.nearWater && !indoors && !(await hasWaterBeside(t.TerrainTile, wid, area, tx, ty))) {
+				throw new GameError(tr('server.err.needsWaterBeside', { name: def.name }), 409, 'server.err.needsWaterBeside');
 			}
 
 			const craftedItems = { ...(player.craftedItems || {}) };
@@ -2059,11 +2081,36 @@ export class HarvestPlacement extends PublicEndpoint {
 				}
 			}
 
-			// grant the yield, respecting carrying capacity
+			// grant the yield, respecting carrying capacity. A `pool` yield (mixed
+			// finds) draws each item from its weights; anything the basket has no
+			// room for is left behind, as with a single-resource yield.
 			const inventory = { ...(player.inventory || {}) };
-			const take = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+			const gained: Record<string, number> = {};
+			if (y.pool && Object.keys(y.pool).length) {
+				const entries = Object.entries(y.pool as Record<string, number>).filter(([, w]) => w > 0);
+				const total = entries.reduce((n, [, w]) => n + w, 0);
+				for (let i = 0; i < (y.qty || 1); i++) {
+					let roll = Math.random() * total;
+					let pick = entries[entries.length - 1][0];
+					for (const [id, w] of entries) {
+						if ((roll -= w) < 0) {
+							pick = id;
+							break;
+						}
+					}
+					if (roomFor(pick, inventory, d, player) < 1) continue;
+					inventory[pick] = (inventory[pick] || 0) + 1;
+					gained[pick] = (gained[pick] || 0) + 1;
+				}
+			} else {
+				const n = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+				if (n > 0) {
+					inventory[y.resourceId] = (inventory[y.resourceId] || 0) + n;
+					gained[y.resourceId] = n;
+				}
+			}
+			const take = Object.values(gained).reduce((n, q) => n + q, 0);
 			if (take <= 0) throw new GameError(tr('server.err.basketFullHarvest'), 409, 'server.err.basketFullHarvest');
-			inventory[y.resourceId] = (inventory[y.resourceId] || 0) + take;
 
 			await patchPlayer(playerId, { inventory });
 			await t.Placement.patch(placementId, { lastHarvestAt: now });
@@ -2078,7 +2125,7 @@ export class HarvestPlacement extends PublicEndpoint {
 			return {
 				ok: true,
 				placementId,
-				gained: { [y.resourceId]: take },
+				gained,
 				inventory,
 				placement: { ...placement, lastHarvestAt: now },
 			};
@@ -2195,6 +2242,13 @@ export class MoveObject extends PublicEndpoint {
 			}
 		} else if (movingDef?.bridge) {
 			throw new GameError(tr('server.err.bridgesOverWater'), 409, 'server.err.bridgesOverWater');
+		}
+		if (movingDef?.nearWater && !(await hasWaterBeside(t.TerrainTile, wid, placement.area, tx, ty))) {
+			throw new GameError(
+				tr('server.err.needsWaterBeside', { name: movingDef.name }),
+				409,
+				'server.err.needsWaterBeside',
+			);
 		}
 
 		const patch: any = { x: tx, y: ty };

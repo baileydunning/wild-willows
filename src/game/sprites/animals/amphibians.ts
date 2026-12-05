@@ -7,7 +7,18 @@ export const AMPHIBIANS: SpriteSet = {
 	salamander: def(30, 18, (g) => {
 		g.fillStyle(C('#3a4a3a'), 1).fillEllipse(13, 10, 18, 8).fillCircle(22, 8, 4);
 		g.fillEllipse(5, 11, 10, 4); // tail
-		g.fillStyle(C('#e8954f'), 1).fillCircle(10, 9, 1.6).fillCircle(15, 11, 1.6).fillCircle(19, 8, 1.4);
+		// tiger salamander: dark body with bold yellow blotches and bars
+		g.fillStyle(C('#e3c44a'), 1).fillEllipse(9, 9, 3, 2.4).fillEllipse(14, 11, 2.6, 2.2).fillEllipse(18, 8, 2.6, 2.2);
+		g.fillEllipse(5, 10.6, 2.4, 1.6).fillCircle(21, 10, 1.1).fillCircle(11.6, 12, 1);
+		g.fillStyle(0x2e2018, 1).fillCircle(24, 7, 1);
+	}),
+	redbacksalamander: def(30, 16, (g) => {
+		// red-backed salamander: slim and dark grey with a rust-red stripe down the back
+		g.fillStyle(C('#3a3a3e'), 1).fillEllipse(14, 9, 18, 6).fillCircle(23, 8, 3.2); // slender body + head
+		g.fillEllipse(6, 9.6, 12, 3); // long tail
+		g.fillRect(9, 10.6, 2, 3).fillRect(17, 10.6, 2, 3); // tiny legs
+		g.fillStyle(C('#b8502e'), 1).fillEllipse(13, 7.4, 17, 2.6).fillEllipse(5, 8.6, 8, 1.6); // red dorsal stripe
+		g.fillStyle(C('#c9c4bc'), 0.5).fillEllipse(14, 11, 14, 1.6); // salt-and-pepper belly edge
 		g.fillStyle(0x2e2018, 1).fillCircle(24, 7, 1);
 	}),
 	ensatina: def(28, 16, (g) => {

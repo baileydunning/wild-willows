@@ -33,6 +33,8 @@ async function journalWithOwl(page: import('@playwright/test').Page) {
 	// through the dev panel — see the note in tests/e2e/solo.spec.ts.
 	await page.getByPlaceholder('Caretaker name').fill('bailey_test');
 	await page.getByRole('button', { name: 'Begin restoring' }).click();
+	// Onboarding choice: the guided tutorial, which these tests were written against.
+	await page.getByRole('button', { name: /^Guided/ }).click();
 	await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
 
 	// Hidden dev panel (Cmd/Ctrl+Shift+Backspace) — the quickest way to a discovery.

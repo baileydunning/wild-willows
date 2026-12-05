@@ -52,6 +52,10 @@
 		"storageNote": "La fabricación puede usar materiales directamente de cualquiera de tus cofres — guarda con libertad."
 	},
 	"crafting": {
+		"comingUpLink": "Cómo desbloquear más recetas",
+		"wantedBy": "Lo buscan",
+		"wantedReady": "ya tiene todo lo que necesita",
+		"wantedBack": "ya volvió, esto lo hace estar más cómodo",
 		"title": "Fabricación",
 		"thisArea": "esta área",
 		"intro": {
@@ -211,7 +215,7 @@
 		"unknownFirst": "Desconocidos primero",
 		"searchPlaceholder": "Buscar por nombre, tipo o rol…",
 		"searchAria": "Buscar en la guía de campo",
-		"upsell": "Redacta la Guía de campo de {biome} para leer la página completa de cada animal de aquí: su papel, qué come y quién lo come, cuándo se deja ver y el hábitat que ocupa. Consulta el menú de Herramientas.",
+		"upsell": "Redacta la Guía de campo de {biome} para leer la página completa de cada animal de aquí: su papel, qué come y quién lo come, cuándo se deja ver y el hábitat que ocupa. Es una mejora en Mejoras de herramientas (T).",
 		"noMatch": "Ningún animal coincide con tu búsqueda.",
 		"overviewEmpty": "Todavía no ha regresado ningún animal. Restaura hábitat y empezarán a llegar — vuelve aquí para ver a todos los que ya están en casa.",
 		"comfort": {
@@ -317,7 +321,9 @@
 		"historyForward": "Avanzar por tu recorrido del diario",
 		"addGoal": "Añadir 'atraer a este animal' a tus objetivos",
 		"animalReqUnknown": "Primero debe regresar otro {kind}",
-		"lockedCard": "Redacta la Guía de campo de {biome} para leer la ficha completa de este animal: su papel ecológico, su dieta y sus vínculos en la red trófica.",
+		"openUpgrades": "Abrir Mejoras de herramientas",
+		"waterHow": "Para hacer agua abierta, cava un bancal con la pala y riégalo dos veces. Los bancales contiguos se unen en un estanque o arroyo.",
+		"lockedCard": "Esta página se abre cuando redactas la Guía de campo de {biome}, una mejora en Mejoras de herramientas (T). Añade el papel ecológico de este animal, su dieta y sus vínculos en la red trófica.",
 		"stage": {
 			"eggs": "(huevos)",
 			"young": "(crías)",
@@ -336,7 +342,7 @@
 			"apex-predator": "Caza en lo más alto, y aquí nada lo caza a él. Su regreso suele ser la última pieza de un área restaurada, porque necesita que todo lo que tiene debajo sea abundante primero. Cuando se asienta, presiona a los depredadores medios, lo que alivia a los animales pequeños y, más abajo, a las plantas.",
 			"wildlife": "Un papel que la guía todavía no ha clasificado. Cuenta igual como animal que vive aquí, pero aún no tiene sitio asignado en la red."
 		},
-		"upsellExpanded": "Redacta la Guía Ampliada de {biome} para ver exactamente qué espera cada animal de aquí, en este diario y en las metas que te propongas. Consulta el menú de Herramientas.",
+		"upsellExpanded": "Redacta la Guía Ampliada de {biome} para ver exactamente qué espera cada animal de aquí, en este diario y en las metas que te propongas. Es una mejora en Mejoras de herramientas (T).",
 		"sourcesTitle": {
 			"one": "Fuente",
 			"other": "Fuentes ({count})"
@@ -551,7 +557,7 @@
 			"title": "Abre la fabricación",
 			"text": "La fabricación convierte materiales en hábitat para los animales. Pulsa {crafting} o haz clic en el martillo del menú de arriba a la derecha.",
 			"touch": "La fabricación convierte materiales en hábitat para los animales. Toca el martillo del menú de arriba a la derecha.",
-			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla.",
+			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla. Todos los menús, los Ajustes y Guardar y salir están en la barra de arriba a la derecha: pulsa {view} para ir allí.",
 			"done": "Aquí es donde se crea el hábitat."
 		},
 		"craftGrass": {
@@ -578,6 +584,13 @@
 			"title": "Crea pequeños vecindarios",
 			"text": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas.",
 			"touch": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atraerá más visitas que piezas separadas."
+		},
+		"secondAnimal": {
+			"title": "Trae de vuelta a otro animal",
+			"text": "El saltamontes volvió solo. Otros animales necesitan más. Abre tu diario ({journal}), elige un animal y construye lo que pide, todo cerca.",
+			"touch": "El saltamontes volvió solo. Otros animales necesitan más. Toca el libro del menú, elige un animal y construye lo que pide, todo cerca.",
+			"pad": "El saltamontes volvió solo. Otros animales necesitan más. Pulsa {y} para abrir tu diario, elige un animal y construye lo que pide, todo cerca.",
+			"done": "Ha vuelto otro animal. Así es como sana toda la reserva."
 		},
 		"grasshopper": {
 			"title": "Tu primera visita",
@@ -619,22 +632,22 @@
 		},
 		"navigate": {
 			"title": "Mira cómo está la pradera",
-			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por una barra para saber más y luego haz clic en Siguiente.",
-			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube.",
+			"text": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pasa el ratón por el ? junto a una barra para saber más.",
+			"touch": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Toca el ? junto a una barra para saber más.",
 			"pad": "La tarjeta de arriba a la izquierda muestra cómo está la pradera. La salud indica cuánta vida puede sostener, y está baja porque el suelo está desnudo. El hábitat que añadas la sube. Pulsa {down} cuando estés lista."
 		},
 		"moreAnimals": {
 			"title": "Explora a tu ritmo",
 			"text": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({journal}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa ({map}) muestra lo que hace falta.",
 			"touch": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa muestra lo que hace falta.",
-			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa."
+			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa. {view} te lleva a todos los menús, los Ajustes y Guardar y salir, y con un menú abierto {lb} y {rb} cambian entre ellos."
 		},
 		"keyOr": "{a} o {b}"
 	},
 	"help": {
 		"title": "Cómo jugar",
-		"replayTitle": "Reiniciar el tutorial interactivo",
-		"replay": "Repetir tutorial",
+		"replayTitle": "Recorre lo básico paso a paso",
+		"replay": "Tutorial guiado",
 		"intro": "Un ciclo tranquilo: reúne materiales, conviértelos en hábitat, colócalo en la tierra y da la bienvenida a la fauna.",
 		"loopLabel": "El ciclo",
 		"keysLabel": "Teclado y ratón",
@@ -887,7 +900,35 @@
 		"biomes": "La Reserva: el progreso de cada zona, lo que hace falta para abrir la siguiente y viaje rápido a lugares visitados.",
 		"weather": "Clima y estaciones: cómo cambian las condiciones por la reserva y moldean la tierra; algunos materiales y animales solo aparecen con el clima adecuado.",
 		"settings": "Ajustes: sonido, accesibilidad, tu personaje y opciones de partida.",
-		"demoNear": "Un animal más y completarás la demo: ¡ya casi estás!"
+		"demoNear": "Un animal más y completarás la demo: ¡ya casi estás!",
+		"moment": {
+			"start": {
+				"text": "Camina con {move}. Acércate a un punto que brilla y pulsa {interact} para recogerlo.",
+				"pad": "Camina con el {stick}. Acércate a un punto que brilla y pulsa {a} para recogerlo.",
+				"touch": "Camina con el joystick. Acércate a un punto que brilla y tócalo para recogerlo."
+			},
+			"craft": {
+				"text": "Ya tienes suficiente para una Mata de Hierba. Pulsa {crafting} para abrir la fabricación.",
+				"pad": "Ya tienes suficiente para una Mata de Hierba. Pulsa {x} para abrir la fabricación.",
+				"touch": "Ya tienes suficiente para una Mata de Hierba. Toca el martillo del menú para abrir la fabricación."
+			},
+			"place": {
+				"text": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar» y luego haz clic en suelo despejado cerca de ti.",
+				"pad": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar», camina hasta suelo despejado y pulsa {a}.",
+				"touch": "Tu hábitat está listo. Abre la fabricación, elígelo en «Listo para colocar» y luego toca suelo despejado cerca de ti."
+			},
+			"needs": {
+				"text": "Los animales solo vuelven cuando tienen todo lo que necesitan. Tu diario ({journal}) muestra lo que busca cada uno.",
+				"pad": "Los animales solo vuelven cuando tienen todo lo que necesitan. Tu diario ({y}) muestra lo que busca cada uno.",
+				"touch": "Los animales solo vuelven cuando tienen todo lo que necesitan. Toca el libro del menú para ver lo que busca cada uno."
+			},
+			"seedling": {
+				"text": "Plantado. Las plántulas empiezan pequeñas y crecen con el tiempo."
+			},
+			"pond": {
+				"text": "Riega otra vez un lecho regado para inundarlo. Tres casillas inundadas juntas forman un estanque."
+			}
+		}
 	},
 	"telescope": {
 		"_readme": "El Telescopio de Observación (ui/Telescope.tsx). Nubes de día, constelaciones de noche — lo que es cada cosa vive en narrative.sky.*; esto es la interfaz del panel.",

@@ -21,6 +21,8 @@ async function newSolo(page: Page, name: string) {
 	await page.getByRole('button', { name: 'New Game' }).click();
 	await page.getByPlaceholder('Caretaker name').fill(name);
 	await page.getByRole('button', { name: 'Begin restoring' }).click();
+	// Onboarding choice: the guided tutorial, which these tests were written against.
+	await page.getByRole('button', { name: /^Guided/ }).click();
 	await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
 	await expect(page.locator('canvas:not(.confetti-canvas)')).toBeVisible();
 }
