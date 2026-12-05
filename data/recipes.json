@@ -2630,6 +2630,27 @@
 			}
 		},
 		{
+			"id": "silt-trap",
+			"name": "Silt Trap",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 22,
+				"requiresWater": {
+					"tiles": 6
+				},
+				"label": "Restore Willow Meadow to 22% health and shape 6 tiles of open water in Willow Meadow"
+			},
+			"output": {
+				"itemId": "silt-trap",
+				"qty": 1
+			},
+			"materials": {
+				"stones": 5,
+				"branches": 3
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"category": "structure",

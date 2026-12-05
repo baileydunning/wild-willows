@@ -269,6 +269,8 @@ export interface PlaceableDef {
 	/** Small enough to stand on one of those. */
 	small?: boolean;
 	bridge?: boolean;
+	/** Has to stand beside open water (the silt trap). */
+	nearWater?: boolean;
 }
 
 /**
@@ -400,6 +402,11 @@ export function canPlaceAt(
 	// water tiles only accept bridges (terraform clicks are exempt — the can/shovel work on water)
 	if (!forTerraform && ctx.isWater(tx, ty)) {
 		return !!(ctx.activeObjectId && ctx.activeDef?.bridge);
+	}
+	// beside-water items (the silt trap) need open water on one of their four
+	// sides; mirrored on the server in PlaceObject/MovePlacement (hasWaterBeside)
+	if (!forTerraform && ctx.activeDef?.nearWater) {
+		return ctx.isWater(tx + 1, ty) || ctx.isWater(tx - 1, ty) || ctx.isWater(tx, ty + 1) || ctx.isWater(tx, ty - 1);
 	}
 	return true;
 }

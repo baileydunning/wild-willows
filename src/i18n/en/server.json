@@ -76,6 +76,7 @@
 		"tentTooSmall": "{name} will not fit in a tent — it needs a proper house",
 		"openWaterBridge": "That is open water — a wooden bridge can span it",
 		"bedForPlanting": "That soil bed is for planting — or clear it with the shovel",
+		"needsWaterBeside": "The {name} has to go right beside open water. Flood a tile next to where you want it first.",
 		"bridgeNeedsWater": "Bridges go over open water — flood a channel first",
 		"notPlantable": "That cannot be planted",
 		"wouldNotTakeRoot": "{name} would not take root in the {biome}",

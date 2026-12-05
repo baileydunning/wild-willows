@@ -230,6 +230,9 @@ export interface HabitatObjectDef {
 	 * be miscategorised indoors to be lightable. */
 	light?: boolean;
 	bridge?: boolean;
+	/** Must be placed beside open water (a water tile on one of its four sides),
+	 *  e.g. the silt trap, which catches clay settling out of still water. */
+	nearWater?: boolean;
 	/** Indoor items: minimum home size (Space track level) needed to place — a tent
 	 * fits the basics; a fireplace needs a proper house. */
 	homeMin?: number;

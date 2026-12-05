@@ -314,6 +314,7 @@
 		"saveQuit": "Save and quit",
 		"placing": "Placing",
 		"placingHint": "— click a tile",
+		"placingNearWater": "It has to sit right beside open water.",
 		"stopPlacing": "stop placing",
 		"dayTimerTitle": "The preserve clock — a full day passes in about 24 minutes.",
 		"demoGoal": "Demo · {returned}/{total} animals home",

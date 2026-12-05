@@ -314,6 +314,7 @@
 		"saveQuit": "Guardar y salir",
 		"placing": "Colocando",
 		"placingHint": "— haz clic en una casilla",
+		"placingNearWater": "Tiene que ir justo al lado del agua abierta.",
 		"stopPlacing": "dejar de colocar",
 		"dayTimerTitle": "El reloj de la reserva — un día completo pasa en unos 24 minutos.",
 		"demoGoal": "Demo · {returned}/{total} animales en casa",

@@ -3798,6 +3798,10 @@
 				"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
 				"name": "Sifting Screen"
 			},
+			"silt-trap": {
+				"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
+				"name": "Silt Trap"
+			},
 			"redstone-waymarker": {
 				"description": "A stacked marker on the ridge line, sited to be visible from the wash below — where the walls are high, the sun is overhead, and every bend looks like the last.",
 				"name": "Redstone Waymarker"
@@ -5171,6 +5175,9 @@
 			},
 			"sifting-screen": {
 				"name": "Sifting Screen"
+			},
+			"silt-trap": {
+				"name": "Silt Trap"
 			},
 			"redstone-waymarker": {
 				"name": "Redstone Waymarker"

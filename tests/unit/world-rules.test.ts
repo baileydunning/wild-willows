@@ -212,6 +212,15 @@ describe('canPlaceAt — outdoors', () => {
 		// forTerraform: shaping a water tile is exactly what the can is for
 		expect(canPlaceAt(10, 10, water, true)).toBe(true);
 	});
+
+	it('a silt trap goes beside open water and nowhere else', () => {
+		const trap = { nearWater: true };
+		const pondEast = (x: number, y: number) => x === 11 && y === 10;
+		expect(canPlaceAt(10, 10, outdoorCtx({ activeDef: trap }))).toBe(false); // dry ground
+		expect(canPlaceAt(10, 10, outdoorCtx({ activeDef: trap, isWater: pondEast }))).toBe(true); // water beside
+		expect(canPlaceAt(9, 9, outdoorCtx({ activeDef: trap, isWater: pondEast }))).toBe(false); // diagonal doesn't count
+		expect(canPlaceAt(11, 10, outdoorCtx({ activeDef: trap, isWater: pondEast }))).toBe(false); // not IN the water
+	});
 });
 
 describe('canPlaceAt — indoors', () => {

@@ -76,6 +76,7 @@
 		"tentTooSmall": "{name} no cabe en una tienda — necesita una casa de verdad",
 		"openWaterBridge": "Eso es agua abierta — un puente de madera puede cruzarla",
 		"bedForPlanting": "Ese bancal es para plantar — o despéjalo con la pala",
+		"needsWaterBeside": "{name}: tiene que ir justo al lado del agua abierta. Inunda primero una casilla junto a donde lo quieres poner.",
 		"bridgeNeedsWater": "Los puentes van sobre agua abierta — inunda un canal primero",
 		"notPlantable": "Eso no se puede plantar",
 		"wouldNotTakeRoot": "{name} no echaría raíces en {biome}",

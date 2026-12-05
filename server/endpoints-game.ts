@@ -1675,6 +1675,21 @@ async function saveCoziness(playerId: string, homePlacements: any[], d: any, pla
 }
 
 /** POST /PlaceObject/ {playerId, objectId, area, x, y, rotation?} — area is a biome id or 'home'. */
+/** Open water on one of a tile's four sides (the silt trap's placement rule;
+ *  the client mirrors it in canPlaceAt, src/game/worldRules.ts). */
+async function hasWaterBeside(table: any, wid: string, area: string, x: number, y: number): Promise<boolean> {
+	for (const [dx, dy] of [
+		[1, 0],
+		[-1, 0],
+		[0, 1],
+		[0, -1],
+	]) {
+		const tile = await findTerrainAt(table, wid, area, x + dx, y + dy);
+		if (tile?.type === 'water') return true;
+	}
+	return false;
+}
+
 export class PlaceObject extends PublicEndpoint {
 	async post(data: any) {
 		const { playerId, objectId, area, x, y, rotation } = await bodyOf(data, this);
@@ -1806,6 +1821,9 @@ export class PlaceObject extends PublicEndpoint {
 				}
 			} else if (def.bridge && !indoors) {
 				throw new GameError(tr('server.err.bridgeNeedsWater'), 409, 'server.err.bridgeNeedsWater');
+			}
+			if (def.nearWater && !indoors && !(await hasWaterBeside(t.TerrainTile, wid, area, tx, ty))) {
+				throw new GameError(tr('server.err.needsWaterBeside', { name: def.name }), 409, 'server.err.needsWaterBeside');
 			}
 
 			const craftedItems = { ...(player.craftedItems || {}) };
@@ -2199,6 +2217,13 @@ export class MoveObject extends PublicEndpoint {
 			}
 		} else if (movingDef?.bridge) {
 			throw new GameError(tr('server.err.bridgesOverWater'), 409, 'server.err.bridgesOverWater');
+		}
+		if (movingDef?.nearWater && !(await hasWaterBeside(t.TerrainTile, wid, placement.area, tx, ty))) {
+			throw new GameError(
+				tr('server.err.needsWaterBeside', { name: movingDef.name }),
+				409,
+				'server.err.needsWaterBeside',
+			);
 		}
 
 		const patch: any = { x: tx, y: ty };

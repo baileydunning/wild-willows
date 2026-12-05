@@ -1542,6 +1542,9 @@
 			"sifting-screen": {
 				"description": "Un marco de madera con una malla de fibra. La tierra cae y las piedras se quedan arriba. Vuelve de vez en cuando a recoger las piedras."
 			},
+			"silt-trap": {
+				"description": "Un pequeño muro de piedras y un tronco al borde del agua. El agua se frena detrás y la arcilla se hunde al fondo. Vuelve de vez en cuando a sacar la arcilla."
+			},
 			"sunstone-cairn": {
 				"description": "Un montón de piedras al sol que guardan el calor del día hasta la tarde."
 			},

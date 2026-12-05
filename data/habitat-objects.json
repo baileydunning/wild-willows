@@ -3172,6 +3172,28 @@
 			}
 		},
 		{
+			"id": "silt-trap",
+			"name": "Silt Trap",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "silttrap",
+			"color": "#9a7f62",
+			"nearWater": true,
+			"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
+			"yield": {
+				"resourceId": "clay",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"placement": "both",

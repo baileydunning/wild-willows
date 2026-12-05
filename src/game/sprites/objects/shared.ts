@@ -572,6 +572,39 @@ export const SHARED: SpriteSet = {
 			g.fillStyle(0xffffff, 0.35).fillEllipse(x - r * 0.3, y - r * 0.3, r * 0.8, r * 0.5);
 		}
 	}),
+	// Silt Trap: a low curve of stones with a log laid along it, holding a still
+	// pool on the water side. Ready, a bank of pale grey clay has settled in the
+	// pool; scooped out, the pool is clear brown water again.
+	...pickable('silttrap', 36, 30, (g, picked) => {
+		g.fillStyle(C('#5e7f9a'), 1).fillEllipse(18, 12, 30, 14); // the still pool behind
+		if (picked) {
+			g.fillStyle(C('#6f8a8f'), 1).fillEllipse(18, 12, 22, 9);
+		} else {
+			g.fillStyle(C('#a69a88'), 1).fillEllipse(17, 13, 22, 9); // settled clay
+			g.fillStyle(C('#bdb2a0'), 1).fillEllipse(15, 12, 13, 5);
+			g.fillStyle(0xffffff, 0.25).fillEllipse(13, 11, 6, 2); // wet sheen
+		}
+		g.fillStyle(C('#bfe0f4'), 0.35).fillEllipse(26, 8, 6, 2); // light on the water
+		// the stones, in a low curve along the front
+		const stones: [number, number, number][] = [
+			[4, 19, 3.2],
+			[9, 21.5, 3.6],
+			[15, 22.6, 3.8],
+			[21, 22.6, 3.6],
+			[27, 21.4, 3.6],
+			[32, 19, 3.2],
+		];
+		for (const [x, y, r] of stones) {
+			g.fillStyle(C('#86817a'), 1).fillEllipse(x, y + 1, r * 2.1, r * 1.5);
+			g.fillStyle(C('#a39d93'), 1).fillEllipse(x, y, r * 2, r * 1.4);
+			g.fillStyle(0xffffff, 0.3).fillEllipse(x - r * 0.4, y - r * 0.35, r * 0.8, r * 0.45);
+		}
+		// the log laid along the top of the stones
+		g.fillStyle(C('#7a5a34'), 1).fillRoundedRect(5, 15.5, 26, 4.6, 2.3);
+		g.fillStyle(C('#9a7448'), 1).fillRoundedRect(6, 15.8, 24, 2, 1);
+		g.fillStyle(C('#c19a63'), 1).fillEllipse(31, 17.8, 3.4, 4.4); // sawn end
+		g.lineStyle(0.7, C('#a3814f'), 1).strokeEllipse(31, 17.8, 1.6, 2.2);
+	}),
 	// Dewlit Lantern — a glass globe of glowing morning dew on a slim post.
 	...lightable('dewlantern', 24, 38, (g, lit) => {
 		g.fillStyle(C('#6e5a3a'), 1).fillRect(11, 20, 2, 16); // post

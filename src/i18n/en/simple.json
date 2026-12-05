@@ -1458,6 +1458,9 @@
 			"sifting-screen": {
 				"description": "A wooden frame with a mesh made of plant fiber. Dirt falls through and stones stay on top. Come back now and then to pick up the stones."
 			},
+			"silt-trap": {
+				"description": "A little wall of stones and a log at the edge of the water. The water slows down behind it and clay sinks to the bottom. Come back now and then to scoop out the clay."
+			},
 			"sunstone-cairn": {
 				"description": "A stack of sun-baked stones that hold the day heat into the evening."
 			},

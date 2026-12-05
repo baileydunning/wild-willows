@@ -535,6 +535,9 @@ export function HUD() {
 								)}
 							</b>{' '}
 							{onPad ? t('app.hud.placingHintPad', padVars(t)) : t('app.hud.placingHint')}
+							{data.habitatObjects.find((o) => o.id === placementObjectId)?.nearWater && (
+								<> {t('app.hud.placingNearWater')}</>
+							)}
 							<button className="link" onClick={cancelPlacement}>
 								{t('app.hud.stopPlacing')}
 							</button>
