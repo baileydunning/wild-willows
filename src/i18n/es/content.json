@@ -2578,6 +2578,10 @@
 				"description": "Un cuenco de piedra tallado que atrapa el agua de lluvia: un bebedero para la fauna que visita.",
 				"name": "Pileta de Lluvia"
 			},
+			"sifting-screen": {
+				"description": "Un marco de madera con una malla de fibra tejida, apoyado en ángulo sobre tierra suelta. La tierra cae y las piedras se quedan arriba, como los jardineros limpian sus bancales desde hace siglos. Vuelve de vez en cuando a recoger lo que ha atrapado.",
+				"name": "Criba de Piedras"
+			},
 			"reed-bed": {
 				"description": "Densos juncos replantados: guardería para ranas, libélulas y tordos.",
 				"name": "Cañaveral"
@@ -4038,6 +4042,9 @@
 			},
 			"rain-basin": {
 				"name": "Pileta de Lluvia"
+			},
+			"sifting-screen": {
+				"name": "Criba de Piedras"
 			},
 			"reed-bed": {
 				"name": "Cañaveral"

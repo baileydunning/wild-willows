@@ -2608,6 +2608,28 @@
 			}
 		},
 		{
+			"id": "sifting-screen",
+			"name": "Sifting Screen",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 18,
+				"requiresTool": {
+					"id": "shovel",
+					"tier": 2
+				},
+				"label": "Restore Willow Meadow to 18% health and upgrade your Basic Shovel to the Restoration Shovel"
+			},
+			"output": {
+				"itemId": "sifting-screen",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"fiber": 4
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"category": "structure",

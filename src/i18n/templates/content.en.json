@@ -3794,6 +3794,10 @@
 				"description": "A carved stone bowl that catches rainwater and holds it. Precious out here, and rarely full for long.",
 				"name": "Rain Basin"
 			},
+			"sifting-screen": {
+				"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
+				"name": "Sifting Screen"
+			},
 			"redstone-waymarker": {
 				"description": "A stacked marker on the ridge line, sited to be visible from the wash below — where the walls are high, the sun is overhead, and every bend looks like the last.",
 				"name": "Redstone Waymarker"
@@ -5164,6 +5168,9 @@
 			},
 			"rain-basin": {
 				"name": "Rain Basin"
+			},
+			"sifting-screen": {
+				"name": "Sifting Screen"
 			},
 			"redstone-waymarker": {
 				"name": "Redstone Waymarker"

@@ -1539,6 +1539,9 @@
 			"rain-basin": {
 				"description": "Un cuenco de piedra tallada que junta lluvia. Un bebedero para los animales."
 			},
+			"sifting-screen": {
+				"description": "Un marco de madera con una malla de fibra. La tierra cae y las piedras se quedan arriba. Vuelve de vez en cuando a recoger las piedras."
+			},
 			"sunstone-cairn": {
 				"description": "Un montón de piedras al sol que guardan el calor del día hasta la tarde."
 			},

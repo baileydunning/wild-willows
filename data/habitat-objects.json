@@ -3150,6 +3150,28 @@
 			}
 		},
 		{
+			"id": "sifting-screen",
+			"name": "Sifting Screen",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"desert",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "siftingscreen",
+			"color": "#a3814f",
+			"description": "A wooden frame with a woven fiber mesh, propped at an angle over loose soil. Earth falls through and the stones stay on top, the way gardeners have cleared beds for centuries. Come back now and then to pick off what it has caught.",
+			"yield": {
+				"resourceId": "stones",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"placement": "both",

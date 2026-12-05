@@ -534,6 +534,44 @@ export const SHARED: SpriteSet = {
 		g.lineStyle(1, C('#bfe0f4'), 0.5).strokeEllipse(17, 12, 13, 4); // ripple
 		g.fillStyle(C('#cdecff'), 0.9).fillCircle(21, 6, 1).fillCircle(15, 4, 1); // falling drops
 	}),
+	// Sifting Screen: a wooden frame with a woven fiber mesh, propped at a slant
+	// on a stick over a mound of sifted earth. Ready, a few stones sit on the
+	// mesh; picked, the mesh is bare.
+	...pickable('siftingscreen', 36, 32, (g, picked) => {
+		g.fillStyle(C('#6b4f36'), 1).fillEllipse(18, 27, 30, 8); // the sifted earth below
+		g.fillStyle(C('#7f5f40'), 1).fillEllipse(17, 26, 20, 5);
+		g.lineStyle(2, C('#7c5a3c'), 1).lineBetween(27, 27, 28, 11); // the prop stick
+		// the frame, leaning: low at the left, raised at the right
+		const frame = [
+			{ x: 3, y: 23 },
+			{ x: 22, y: 25 },
+			{ x: 33, y: 13 },
+			{ x: 14, y: 11 },
+		];
+		g.fillStyle(C('#d8c79a'), 0.55).fillPoints(frame); // the mesh, see-through
+		// mesh threads, both ways
+		g.lineStyle(0.6, C('#b8a06a'), 0.9);
+		for (let k = 1; k < 5; k++) {
+			const f = k / 5;
+			g.lineBetween(3 + 11 * f, 23 - 12 * f, 22 + 11 * f, 25 - 12 * f);
+			g.lineBetween(3 + 19 * f, 23 + 2 * f, 14 + 19 * f, 11 + 2 * f);
+		}
+		// the wooden rails
+		g.lineStyle(2.2, C('#9a7448'), 1);
+		g.lineBetween(3, 23, 22, 25).lineBetween(22, 25, 33, 13).lineBetween(33, 13, 14, 11).lineBetween(14, 11, 3, 23);
+		if (picked) return;
+		// stones caught on the mesh
+		const stones: [number, number, number, string][] = [
+			[14, 18, 2.6, '#9a948a'],
+			[19, 20, 2.2, '#8e8e8a'],
+			[22, 16, 2.4, '#a8a39a'],
+			[17, 14.5, 1.8, '#8a857c'],
+		];
+		for (const [x, y, r, c] of stones) {
+			g.fillStyle(C(c), 1).fillEllipse(x, y, r * 2, r * 1.6);
+			g.fillStyle(0xffffff, 0.35).fillEllipse(x - r * 0.3, y - r * 0.3, r * 0.8, r * 0.5);
+		}
+	}),
 	// Dewlit Lantern — a glass globe of glowing morning dew on a slim post.
 	...lightable('dewlantern', 24, 38, (g, lit) => {
 		g.fillStyle(C('#6e5a3a'), 1).fillRect(11, 20, 2, 16); // post

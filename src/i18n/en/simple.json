@@ -1455,6 +1455,9 @@
 			"rain-basin": {
 				"description": "A carved stone bowl that catches rain. A drinking spot for visiting animals."
 			},
+			"sifting-screen": {
+				"description": "A wooden frame with a mesh made of plant fiber. Dirt falls through and stones stay on top. Come back now and then to pick up the stones."
+			},
 			"sunstone-cairn": {
 				"description": "A stack of sun-baked stones that hold the day heat into the evening."
 			},
