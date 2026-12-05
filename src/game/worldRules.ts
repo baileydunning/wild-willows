@@ -24,6 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
+import { onStationGrounds } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -210,6 +211,13 @@ export function inCamp(area: string, tx: number, ty: number): boolean {
 	);
 }
 
+/** Ground that stays clear of gather nodes: the meadow camp, and every
+ *  station's grounds (src/structures.ts). The server refuses to build there,
+ *  so a node there would be a node nobody could ever build around. */
+export function keepClear(area: string, tx: number, ty: number): boolean {
+	return inCamp(area, tx, ty) || onStationGrounds(area, tx, ty);
+}
+
 /** Keep gather nodes clear of the gate openings (both edges, at the gate row)
  *  so nothing spawns blocking the way into the next/previous biome. */
 export function nearGate(tx: number, ty: number, dims: AreaDims): boolean {
@@ -234,7 +242,7 @@ export function findFreeTile(
 				const ty = cy + dy;
 				if (tx < 1 || ty < dims.playTop || tx > dims.landRight - 2 || ty > dims.rows - 2) continue;
 				const key = `${tx},${ty}`;
-				if (occupied.has(key) || taken.has(key) || inCamp(area, tx, ty) || nearGate(tx, ty, dims)) continue;
+				if (occupied.has(key) || taken.has(key) || keepClear(area, tx, ty) || nearGate(tx, ty, dims)) continue;
 				// Don't let gather nodes clump: skip any tile touching an existing node
 				// (Chebyshev-adjacent), matching the spacing the main scatter enforces.
 				let adjacent = false;
@@ -394,6 +402,9 @@ export function canPlaceAt(
 		ty <= Math.floor(CAMP.fire.y)
 	)
 		return false; // tent + campfire tiles (rows derived from the camp so they track it)
+	// Station grounds: held clear at their Tier 3 size, for placing and shaping
+	// alike. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
+	if (onStationGrounds(ctx.area, tx, ty)) return false;
 	const occupant = ctx.occupantIdAt(tx, ty);
 	if (occupant !== undefined && occupant !== ignoreId && !canStackOn(ctx.activeDef, ctx.occupantDefsAt?.(tx, ty) || []))
 		return false;
@@ -508,7 +519,8 @@ export type SpawnKind = 'in-place' | 'camp-door' | 'tent-door' | 'west-edge' | '
 /**
  * Where to stand when arriving in an area: beside the gate on the edge that
  * faces where you came from, computed from the DESTINATION's own grid size
- * (biomes are different sizes now, the meadow biggest of all).
+ * (every biome is 44 columns of land now, but the coast's grid also carries its
+ * ocean, so this still reads each area's own dims).
  */
 export function spawnFor(
 	kind: SpawnKind,
@@ -608,7 +620,7 @@ export function computeNodeLayout(input: NodeLayoutInput): NodeDef[] {
 		attempts++;
 		const tx = 1 + Math.floor(rng() * (dims.landRight - 3));
 		const ty = dims.playTop + 1 + Math.floor(rng() * (dims.rows - dims.playTop - 3));
-		if (inCamp(area, tx, ty) || nearGate(tx, ty, dims)) continue;
+		if (keepClear(area, tx, ty) || nearGate(tx, ty, dims)) continue;
 		if (nodes.some((n) => Math.abs(n.tx - tx) < 2 && Math.abs(n.ty - ty) < 2)) continue;
 		const resourceId = pool[nodes.length] || res[nodes.length % res.length];
 		nodes.push({ id: `n${nodes.length}`, resourceId, tx, ty });
@@ -683,7 +695,7 @@ export function computeNodeLayout(input: NodeLayoutInput): NodeDef[] {
 				anchor.ty <= dims.rows - 2 &&
 				!occupied.has(aKey) &&
 				!taken.has(aKey) &&
-				!inCamp(area, anchor.tx, anchor.ty);
+				!keepClear(area, anchor.tx, anchor.ty);
 			const spot = anchorFree ? anchor : findFreeTile(anchor.tx, anchor.ty, occupied, taken, area, dims);
 			if (spot) {
 				nodes.push({ id: 'nw', resourceId: waterRes, tx: spot.tx, ty: spot.ty });

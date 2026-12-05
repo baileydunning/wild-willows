@@ -1,0 +1,135 @@
+// Wild Willows — station grounds and world structures (shared geometry)
+//
+// The one description of the fixed things that stand in a biome's new east
+// zone: each area's station and the ground reserved around it. Read by both
+// halves of the game, the same way src/homePlan.ts is: the server refuses to
+// build or shape on reserved ground (PlaceObject, MoveObject, Terraform), and
+// the client keeps its placement ghost, gather-node scatter and collision in
+// step with it (src/game/worldRules.ts, src/game/WorldScene.ts). Two copies of
+// a footprint is two footprints, so this is imported rather than mirrored.
+//
+// THE GROUNDS ARE RESERVED FROM DAY ONE, AT THEIR FULLEST. A station grows over
+// three tiers, and its grounds are sized for the largest one. If the ground
+// were only reserved as each tier was bought, an upgrade could land on a path,
+// a planter or a pond the player had put there in the meantime — and the only
+// honest answers to that are to refuse the upgrade or to move the player's
+// work, both worse than never letting anything go there. So nothing is placed,
+// planted, dug or flooded on station grounds at any tier, and gather nodes
+// keep clear of them.
+//
+// All of it sits east of column 30. The five smaller biomes grew eastward to
+// Willow Meadow's 44 columns (see data/biomes.json and the decision log in
+// ARCHITECTURE.md), so every tile a player could have built on before the
+// expansion is west of every reserved tile here. Nothing in an existing save
+// can be standing on station grounds.
+//
+// PURE MODULE — no imports from the game, no database, no Phaser.
+
+/** A tile rectangle, inclusive on all four sides. Same shape as homePlan's. */
+export interface TileRect {
+	x0: number;
+	y0: number;
+	x1: number;
+	y1: number;
+}
+
+/** The areas that have a station. The meadow's is the home, which keeps its own
+ *  geometry (CAMP in worldRules.ts) and is deliberately not listed here. */
+export const STATION_BIOMES = ['forest', 'wetland', 'desert', 'alpine', 'coastal'] as const;
+export type StationBiome = (typeof STATION_BIOMES)[number];
+
+export const STATION_TIERS = [1, 2, 3] as const;
+export type StationTier = (typeof STATION_TIERS)[number];
+
+export interface StationSite {
+	/** Everything reserved: the Tier 3 footprint plus a ring of yard around it.
+	 *  Nothing is placed, planted or shaped in here, and nodes avoid it. */
+	grounds: TileRect;
+	/** The solid part of the building at each tier — what the caretaker walks
+	 *  around. Always inside `grounds`, and each tier contains the one before,
+	 *  so an upgrade only ever grows the building outward over its own yard. */
+	footprint: Record<StationTier, TileRect>;
+	/** The tile just outside the door, where the caretaker lands stepping out
+	 *  and where the "step inside" prompt is anchored. Inside `grounds`, below
+	 *  every footprint, so the door is never covered by a later tier. */
+	door: { x: number; y: number };
+}
+
+/**
+ * Where each station stands.
+ *
+ * The rows are chosen to stay well clear of each area's trail-gate row (the
+ * middle of the playable band: y ≈ 12.8, or 20.8 in Graywind Heights, whose
+ * playable rows start below its 8-row mountain band) and the columns stay inside
+ * the land — Pelican Shore's 44 land columns end at 43, the ocean beyond.
+ */
+export const STATION_SITES: Record<StationBiome, StationSite> = {
+	// On a rise in the north-east, looking south over a clearing.
+	forest: site(34, 3, 41, 9),
+	// North of the new marsh, so its boardwalk can run south toward the water.
+	wetland: site(33, 4, 40, 10),
+	// Beside a sandstone outcrop, for shade.
+	desert: site(35, 4, 42, 10),
+	// Just under the range, backed by it.
+	alpine: site(35, 9, 42, 15),
+	// On a low bluff near the north end of the beach.
+	coastal: site(35, 3, 42, 9),
+};
+
+/**
+ * One site from its grounds. The building is centered across the grounds and
+ * stands at their back (north), with the door on the south face and a row of
+ * yard in front of it, so every site has the same shape and only its position
+ * needs choosing. Tier 1 is a 2x2 lookout or shelter, Tier 2 is 4x3, Tier 3 is
+ * 6x4.
+ */
+function site(x0: number, y0: number, x1: number, y1: number): StationSite {
+	const cx = Math.floor((x0 + x1) / 2);
+	const top = y0 + 1;
+	const fp = (w: number, h: number): TileRect => ({
+		x0: cx - Math.floor((w - 1) / 2),
+		y0: top,
+		x1: cx - Math.floor((w - 1) / 2) + w - 1,
+		y1: top + h - 1,
+	});
+	const t3 = fp(6, 4);
+	return {
+		grounds: { x0, y0, x1, y1 },
+		footprint: { 1: fp(2, 2), 2: fp(4, 3), 3: t3 },
+		door: { x: cx, y: t3.y1 + 1 },
+	};
+}
+
+/** True if `area` is one of the five areas with a station. */
+export const isStationBiome = (area: string): area is StationBiome =>
+	(STATION_BIOMES as readonly string[]).includes(area);
+
+/** The station site of an area, or null for the meadow, interiors and anything else. */
+export function stationSiteOf(area: string): StationSite | null {
+	return isStationBiome(area) ? STATION_SITES[area] : null;
+}
+
+const inRect = (r: TileRect, tx: number, ty: number): boolean => tx >= r.x0 && tx <= r.x1 && ty >= r.y0 && ty <= r.y1;
+
+/**
+ * True if (tx, ty) is station ground in `area` — reserved at every tier.
+ *
+ * The question PlaceObject, MoveObject and Terraform ask on the server, and the
+ * placement ghost and node scatter ask on the client. Whole tiles only.
+ */
+export function onStationGrounds(area: string, tx: number, ty: number): boolean {
+	const s = stationSiteOf(area);
+	return !!s && inRect(s.grounds, tx, ty);
+}
+
+/**
+ * True if a point in WORLD PIXELS falls on the solid part of the station at
+ * `tier` — the collision question, asked about the caretaker's feet. A tier of
+ * 0 means the area is not open yet and nothing stands there.
+ */
+export function stationBlocksAt(area: string, tier: number, px: number, py: number, tile = 32): boolean {
+	const s = stationSiteOf(area);
+	if (!s || tier < 1) return false;
+	const fp = s.footprint[Math.min(3, Math.max(1, Math.floor(tier))) as StationTier];
+	return inRect(fp, Math.floor(px / tile), Math.floor(py / tile));
+}

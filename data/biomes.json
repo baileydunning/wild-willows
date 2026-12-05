@@ -69,7 +69,7 @@
         "healthy": "#5e9455"
       },
       "grid": {
-        "cols": 30,
+        "cols": 44,
         "rows": 26
       }
     },
@@ -107,7 +107,7 @@
         "healthy": "#6aa884"
       },
       "grid": {
-        "cols": 30,
+        "cols": 44,
         "rows": 26
       }
     },
@@ -147,7 +147,7 @@
       },
       "canFlood": false,
       "grid": {
-        "cols": 30,
+        "cols": 44,
         "rows": 26
       }
     },
@@ -190,7 +190,7 @@
         "healthy": "#a6ad93"
       },
       "grid": {
-        "cols": 30,
+        "cols": 44,
         "rows": 26
       }
     },
@@ -228,7 +228,7 @@
         "healthy": "#e8d9a8"
       },
       "grid": {
-        "cols": 36,
+        "cols": 54,
         "rows": 26
       },
       "oceanCols": 10

@@ -7,6 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
+import { onStationGrounds } from '../src/structures';
 import { buildStamp } from './pages';
 import {
 	DAY_MS,
@@ -1780,6 +1781,11 @@ export class PlaceObject extends PublicEndpoint {
 				// nothing builds on the open ocean — coastal land ends before the reserved ocean columns
 				if (biome.oceanCols && tx >= grid.cols - biome.oceanCols)
 					throw new GameError(tr('server.err.openOcean'), 409, 'server.err.openOcean');
+				// ...nor on a station's grounds, which are held at their Tier 3 size from
+				// the start so an upgrade never lands on something the player built
+				// (src/structures.ts).
+				if (onStationGrounds(area, tx, ty))
+					throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
 			}
 			if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
 				throw new GameError(
@@ -2202,6 +2208,9 @@ export class MoveObject extends PublicEndpoint {
 				);
 			}
 		}
+		// Station grounds are as closed to a move as to a fresh placement.
+		if (onStationGrounds(placement.area, tx, ty))
+			throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
 		// Same tabletop exception as PlaceObject: a small thing may be moved ONTO a
 		// surface, and anything else wants an empty tile. Asked of (tx, ty) as the
 		// interior rules resolved it above, not as the player aimed it.
@@ -2982,6 +2991,7 @@ export class SetGoals extends PublicEndpoint {
  * otherwise.
  */
 function brushTargets(
+	area: string,
 	tx: number,
 	ty: number,
 	size: number,
@@ -2999,6 +3009,8 @@ function brushTargets(
 				const x = tx + dx;
 				const y = ty + dy;
 				if (x < 1 || y < 1 || x > grid.cols - 2 || y > grid.rows - 2) continue;
+				// a wide brush stops at the edge of station grounds, like any other edge
+				if (onStationGrounds(area, x, y)) continue;
 				if (!fits(x, y)) continue;
 				out.push({ x, y });
 			}
@@ -3041,6 +3053,9 @@ export class Terraform extends PublicEndpoint {
 			if (placements.some((p) => p.x === tx && p.y === ty)) {
 				throw new GameError(tr('server.err.somethingPlaced'), 400, 'server.err.somethingPlaced');
 			}
+			// Station grounds stay as they are: no beds, no ponds (src/structures.ts).
+			if (onStationGrounds(area, tx, ty))
+				throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
 
 			const tileId = `${wid}:${area}:${tx}:${ty}`;
 			// Match by position, not id: legacy beds carry an old id but must still be
@@ -3055,6 +3070,8 @@ export class Terraform extends PublicEndpoint {
 			// is what is on THIS square, which is one row by id — with the same
 			// coordinate fallback behind it for a legacy save.
 			const existing = await findTerrainAt(t.TerrainTile, wid, area, tx, ty);
+			// Scenery is part of the landscape, not a bed or a pond anyone dug.
+			if (existing?.scenery) throw new GameError(tr('server.err.sceneryTerrain'), 409, 'server.err.sceneryTerrain');
 
 			// Compare-and-swap on the tile's type.
 			//
@@ -3137,7 +3154,7 @@ export class Terraform extends PublicEndpoint {
 						!(x2 === tx && y2 === ty) &&
 						!(areaTiles || []).some((tt: any) => tt.x === x2 && tt.y === y2) &&
 						!placements.some((pl: any) => pl.x === x2 && pl.y === y2);
-					for (const c of brushTargets(tx, ty, brush, grid, bare)) {
+					for (const c of brushTargets(area, tx, ty, brush, grid, bare)) {
 						const extra = {
 							id: `${wid}:${area}:${c.x}:${c.y}`,
 							worldId: wid,
@@ -3225,7 +3242,7 @@ export class Terraform extends PublicEndpoint {
 					const tilledAt = (x2: number, y2: number) =>
 						!(x2 === tx && y2 === ty) &&
 						(areaTiles || []).some((tt: any) => tt.x === x2 && tt.y === y2 && tt.type === 'tilled');
-					for (const c of brushTargets(tx, ty, brush, grid, tilledAt)) {
+					for (const c of brushTargets(area, tx, ty, brush, grid, tilledAt)) {
 						const held = (inventory.water || 0) + (inventory['clean-water'] || 0);
 						if (held < 1) break; // out of water — the pour simply stops here
 						inventory = { ...inventory };

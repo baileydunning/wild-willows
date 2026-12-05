@@ -561,6 +561,11 @@ export interface TerrainTile {
 	 *  did, so it counts toward neither biome health nor the "shape N water tiles"
 	 *  recipe gates — see seedStartingTerrain() and analyzeWater() on the server. */
 	seeded?: boolean;
+	/** Landscape laid down in an expanded east zone (a marsh, a tidepool). Drawn
+	 *  and walked like any other terrain, but it counts toward nothing — not
+	 *  health, not water gates, not any animal's water need — and it cannot be
+	 *  dug or cleared. See src/structures.ts and analyzeWater() on the server. */
+	scenery?: boolean;
 }
 
 export interface BiomeState {

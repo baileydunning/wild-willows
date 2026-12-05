@@ -68,6 +68,8 @@
 		"indoorOnly": "{name} cannot be placed out in the preserve",
 		"wrongHabitat": "{name} does not suit the {biome} habitat",
 		"openOcean": "That is open ocean — build on the shore",
+		"stationGrounds": "That ground is kept clear around the station",
+		"sceneryTerrain": "That is part of the landscape and stays as it is",
 		"placeRequiresTool": "Placing {name} requires an upgraded {tool}",
 		"spotTaken": "That spot is already taken",
 		"onePerArea": "You already have a {name} in this biome — one per biome keeps camp light",

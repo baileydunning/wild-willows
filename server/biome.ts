@@ -619,8 +619,13 @@ export function analyzeWater(terrain: any[], playerOnly = false) {
 	// river + pond) so achievements like Lakemaker only reward water the PLAYER
 	// actually shaped — otherwise unlocking the wetland auto-granted it. Animal
 	// water needs still count the natural channels (default: everything).
+	//
+	// `scenery` water is left out of BOTH answers. It is landscape laid down in
+	// the expanded east zones (src/structures.ts) — a marsh, a tidepool — and
+	// letting it meet an animal's water need would hand existing saves returns
+	// the update did and the player didn't.
 	const cells = new Set(
-		terrain.filter((t) => t.type === 'water' && (!playerOnly || !t.seeded)).map((t) => `${t.x},${t.y}`),
+		terrain.filter((t) => t.type === 'water' && !t.scenery && (!playerOnly || !t.seeded)).map((t) => `${t.x},${t.y}`),
 	);
 	const seen = new Set<string>();
 	let lake = 0;
@@ -698,10 +703,11 @@ export type TerrainChange = { from: string | null; to: string | null };
 function terrainCountsFrom(terrain: any[]): TerrainCounts {
 	return {
 		rev: TERRAIN_COUNTS_REV,
-		watered: terrain.filter((tt) => tt.type === 'watered').length,
+		watered: terrain.filter((tt) => tt.type === 'watered' && !tt.scenery).length,
 		// Pre-seeded starting water (the wetland's channels) is not the player's
 		// work and does not count toward health — only water they shaped does.
-		openWater: terrain.filter((tt) => tt.type === 'water' && !tt.seeded).length,
+		// Scenery (see analyzeWater) counts toward nothing at all.
+		openWater: terrain.filter((tt) => tt.type === 'water' && !tt.seeded && !tt.scenery).length,
 		water: analyzeWater(terrain),
 	};
 }

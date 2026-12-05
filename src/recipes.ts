@@ -57,7 +57,7 @@ export function waterShape(state: GameState, biomeId: string): { tiles: number; 
 	if (stored) return { tiles: stored.tiles || 0, lake: stored.lake || 0, river: stored.river || 0 };
 	const cells = new Set(
 		(state.terrain || [])
-			.filter((t) => t.area === biomeId && t.type === 'water' && !t.seeded)
+			.filter((t) => t.area === biomeId && t.type === 'water' && !t.seeded && !t.scenery)
 			.map((t) => `${t.x},${t.y}`),
 	);
 	const seen = new Set<string>();
