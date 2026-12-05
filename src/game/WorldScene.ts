@@ -497,6 +497,8 @@ export class WorldScene extends Phaser.Scene {
 	/** Draw scale of the camp building (tent, then a house that grows with
 	 *  Space). Its collision footprint is sized from this. */
 	private campScale = 0.85;
+	/** Last tile written to `data-player-tile` (see publishTile). */
+	private lastTileAttr = '';
 	private alive = false; // true between create() and shutdown (scene.isActive() is false DURING create)
 	/** Unique per scene instance, so queued flushes are namespaced to the scene
 	 *  that queued them and can't fire against a restarted one. */
@@ -6698,6 +6700,7 @@ export class WorldScene extends Phaser.Scene {
 			const rot = this.player.rotation;
 			if (rot !== 0) this.player.setRotation(Math.abs(rot) < 1e-3 ? 0 : rot * 0.8);
 			this.noteStandingStill();
+			this.publishTile(); // a fresh spawn or a door lands you on a tile too
 			return;
 		}
 		// Walking again ends whatever had gathered, exactly as getting off a bench
@@ -6785,6 +6788,26 @@ export class WorldScene extends Phaser.Scene {
 		const depth = ny + 16;
 		if (this.player.depth !== depth) this.player.setDepth(depth);
 		this.setWalkAudio(moved);
+		this.publishTile();
+	}
+
+	/**
+	 * The tile under the caretaker's feet, as `data-player-tile="x,y"` (and the
+	 * area as `data-player-area`) on the game screen element. Read by the browser
+	 * tests, which have no other way to know where the caretaker is standing.
+	 * Written only when the tile changes, so it costs one string compare a frame.
+	 * Same feet rule as the collision test in handleMovement.
+	 */
+	private publishTile() {
+		const tx = Math.floor(this.player.x / TILE);
+		const ty = Math.floor((this.player.y + 8) / TILE);
+		const v = `${this.area}|${tx},${ty}`;
+		if (v === this.lastTileAttr) return;
+		this.lastTileAttr = v;
+		const el = this.game.canvas?.closest('.game-screen');
+		if (!el) return;
+		el.setAttribute('data-player-tile', `${tx},${ty}`);
+		el.setAttribute('data-player-area', this.area);
 	}
 
 	/** What the controller layer needs from the world each frame: whether an

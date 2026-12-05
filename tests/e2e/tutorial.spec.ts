@@ -418,3 +418,19 @@ test('the card follows the input in hand without losing its place', async ({ pag
 	await expect(page.locator('.tutorial-text')).toContainText('WASD');
 	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 15');
 });
+
+test('"Read the meadow" moves on when a health ? is hovered', async ({ page }) => {
+	await newSave(page);
+	await expect(title(page)).toHaveText('Welcome, caretaker');
+	await page.getByRole('button', { name: 'Next step' }).click();
+	await expect(title(page)).toHaveText('Gather materials');
+	await page.getByRole('button', { name: 'Next step' }).click();
+	await expect(title(page)).toHaveText('Read the meadow');
+
+	// The arrow and the ring are on the ? itself, not on the whole card, which a
+	// playtester kept clicking while the tutorial waited for Next.
+	const hint = page.locator('[data-tut="meadow-card"] .meter-hint').first();
+	await expect(hint).toHaveClass(/tut-target/);
+	await hint.hover();
+	await expect(title(page)).toHaveText('Open crafting', { timeout: 15_000 });
+});

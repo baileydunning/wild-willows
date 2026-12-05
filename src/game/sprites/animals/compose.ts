@@ -937,6 +937,7 @@ function composeBody(id: string, kind: string): { w: number; h: number; draw: (g
 		// (whole word, or it catches the meadowlark)
 		if (t(/(^|-)owl(-|$)/)) {
 			const burrow = t(/burrowing/);
+			const snowy = t(/snowy/);
 			const w = 24,
 				h = burrow ? 30 : 26;
 			return {
@@ -946,6 +947,32 @@ function composeBody(id: string, kind: string): { w: number; h: number; draw: (g
 					const cx = 12;
 					const by = burrow ? 15 : 16; // body centre
 					const hy = burrow ? 7 : 8; // head centre
+					if (snowy) {
+						// Snowy owl: a big white owl with a round head, no ear tufts, dark
+						// flecks scattered over the body, yellow eyes and a dark bill.
+						g.fillStyle(BODY, 1).fillEllipse(cx, by, 17, 17); // body
+						g.fillCircle(cx, hy, 6.6); // round head
+						g.fillStyle(C('#3a3430'), 1);
+						for (const [x, y] of [
+							[7, by - 3],
+							[12, by - 2],
+							[17, by - 3],
+							[5.6, by + 1.6],
+							[9.6, by + 2.4],
+							[14.4, by + 2.4],
+							[18.4, by + 1.6],
+							[8, by + 5.6],
+							[12, by + 6],
+							[16, by + 5.6],
+							[9.4, hy - 4],
+							[14.6, hy - 4],
+						] as const)
+							g.fillEllipse(x, y, 2, 1); // dark flecks
+						g.fillStyle(C('#f2c033'), 1).fillCircle(9.4, hy, 2).fillCircle(14.6, hy, 2); // yellow eyes
+						g.fillStyle(DK, 1).fillCircle(9.4, hy, 1).fillCircle(14.6, hy, 1);
+						g.fillStyle(C('#3a3430'), 1).fillTriangle(11, hy + 1, 13, hy + 1, 12, hy + 3); // dark bill
+						return;
+					}
 					if (burrow) {
 						g.lineStyle(1.4, C('#c9b48a'), 1).lineBetween(10, 20, 9.6, 28).lineBetween(14, 20, 14.4, 28); // long bare legs
 						g.lineStyle(1, C('#c9b48a'), 1).lineBetween(9.6, 28, 7.4, 29).lineBetween(14.4, 28, 16.6, 29);

@@ -79,7 +79,6 @@ export const FEATURED_TEXTURE: Record<string, string> = {
 	'purple-sea-urchin': 'ani-urchin',
 	'kangaroo-rat': 'ani-kangaroorat',
 	'mountain-lion': 'ani-mountainlion',
-	'rock-squirrel': 'ani-rocksquirrel',
 	'white-throated-swift': 'ani-swift',
 	coyote: 'ani-coyote',
 	'sand-dollar': 'ani-sanddollar',

@@ -3,10 +3,6 @@
   "table": "AnimalAlias",
   "records": [
     {
-      "from": "alpine-chipmunk",
-      "to": "rock-squirrel"
-    },
-    {
       "from": "alpine-springtail",
       "to": "snow-flea"
     },
@@ -169,6 +165,10 @@
     {
       "from": "red-fox-meadow",
       "to": "red-fox"
+    },
+    {
+      "from": "rock-squirrel",
+      "to": "snowy-owl"
     },
     {
       "from": "rosy-finch",

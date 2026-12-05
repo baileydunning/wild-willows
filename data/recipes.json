@@ -3099,8 +3099,8 @@
 			"category": "habitat",
 			"unlockBiome": "alpine",
 			"unlock": {
-				"requiresAnimal": "rock-squirrel",
-				"label": "Welcome the Rock Squirrel back to Graywind Heights"
+				"requiresAnimal": "yellow-bellied-marmot",
+				"label": "Welcome the Yellow-bellied Marmot back to Graywind Heights"
 			},
 			"output": {
 				"itemId": "old-woodpecker-cavity",

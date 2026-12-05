@@ -419,7 +419,7 @@
 			},
 			"leopard-frog": {
 				"hint": "A lily pool and a few open water tiles.",
-				"fact": "Leopard frogs escape with wild zig-zag leaps straight back into the water.",
+				"fact": "Leopard frogs escape with wild zigzag leaps straight back into the water.",
 				"role": "A wide-mouthed frog. It eats almost any small animal it can swallow, even other frogs. Herons, mink, and snakes need it for food."
 			},
 			"boreal-toad": {
@@ -431,7 +431,7 @@
 			},
 			"elf-owl": {
 				"hint": "A cactus is not enough. Something has to drill the hole first.",
-				"fact": "The world’s smallest owl pulls the stinger off scorpions before eating them.",
+				"fact": "One of the world’s smallest owls pulls the stinger off scorpions before eating them.",
 				"role": "The smallest owl in the world. It hunts bugs and scorpions at night and nests in old woodpecker holes. Snakes and bigger owls are a danger to it."
 			},
 			"mountain-chickadee": {
@@ -439,12 +439,6 @@
 				"diet": "Bugs and spiders in summer. Pine seeds and nuts in fall and winter",
 				"shelter": "Old woodpecker holes and tree holes in pines and aspens",
 				"role": "A busy little bird that picks bugs off pine twigs and lives on seeds it hid away in winter. Mixed flocks often form around it, and it spreads pine seeds. Small hawks, weasels, and martens eat it and its chicks."
-			},
-			"rock-squirrel": {
-				"hint": "It is only above ground for half the year, so look in the warm months. Give it seed-heavy flowers to fatten on, rock to duck into, and diggable ground under a boulder for the long sleep.",
-				"preferredHabitat": "Sunny rocky slopes, loose rock edges, and open dwarf pine at and above the tree line",
-				"fact": "People call it a giant chipmunk, but it has no stripes on its cheeks. In winter it cools until it is barely above freezing and its heart beats only a few times a minute.",
-				"role": "A stripe-backed seed eater. It spends the short summer eating until it is round, then vanishes underground for half the year. It buries seeds all over the slope and forgets enough of them to replant it. It also digs up and eats underground fungi, so the spores ride through its gut and get planted somewhere new. Ermines, martens, lynx, and eagles all hunt it."
 			},
 			"black-turnstone": {
 				"hint": "Tidepools and kelp wrack with a driftwood pile to hide in.",
@@ -519,7 +513,7 @@
 				"diet": "Mice, voles, rabbits, squirrels, birds, and eggs. In late summer, a huge amount of fruit",
 				"shelter": "Hollow logs, rock cracks, and old dens. It will also curl up on a high branch",
 				"preferredHabitat": "Brushy forest edges and old clearings growing back, with tangled cover to climb",
-				"fact": "It is the only dog in the world that climbs trees. It hooks its curved claws into the bark, goes up the trunk like a cat, and naps ten meters up, where nothing that hunts it can follow.",
+				"fact": "It is one of only two dogs in the world that climb trees. It hooks its curved claws into the bark, goes up the trunk like a cat, and naps 30 feet up, where nothing that hunts it can follow.",
 				"role": "The forest's climbing fox. It hunts the brushy edges for mice, rabbits, and ground-nesting birds, then goes straight up a trunk after squirrels, nests, and grapes. By late summer it eats so much fruit that its droppings are half seeds, which plants the next berry tangles all along the edge. Bobcats kill it in the open and great horned owls take its kits, so it always keeps a climbable tree close."
 			},
 			"raccoon": {
@@ -662,7 +656,7 @@
 				"diet": "Digs out squirrels, gophers, voles, and mice. Also eats bugs",
 				"shelter": "Digs its own big burrows. A very strong digger",
 				"preferredHabitat": "Open meadows and grassland with soft soil and mice to hunt",
-				"fact": "Badgers sometimes team up with coyotes. The badger digs prey out below while the mountain lion catches the ones that run.",
+				"fact": "Badgers sometimes team up with coyotes. The badger digs prey out below while the coyote catches the ones that run.",
 				"role": "A meat eater that digs prey right out of their tunnels. That keeps ground squirrel and vole numbers down. The holes it leaves behind help other animals. Almost nothing hunts a grown badger in this meadow."
 			},
 			"pileated-woodpecker": {
@@ -731,7 +725,7 @@
 				"diet": "Beetle grubs and bugs dug out of the soil, plus eggs, berries, and mice",
 				"shelter": "A borrowed burrow or a hollow under a log. In the coldest weeks it plugs the door with leaves",
 				"preferredHabitat": "Forest edges and clearings with soft ground to dig and plenty of cover",
-				"fact": "A skunk would rather not spray you. First it stamps its front feet. Then it hisses. Then it does a handstand. Only if you ignore all three does it turn around and fire.",
+				"fact": "A skunk would rather not spray you. First it stamps its front feet. Then it hisses. Then it raises its tail. Only if you keep coming does it turn around and spray.",
 				"role": "The forest's night gardener. At night it digs little cone-shaped holes across the forest floor looking for beetle grubs, and that turns the soil over as it goes. Almost nothing dares hunt it, except the great horned owl, which can barely smell."
 			},
 			"towhee": {
@@ -1040,7 +1034,7 @@
 				"diet": "Jackrabbits, ground squirrels, quail, woodrats, and lizards",
 				"shelter": "A big stick nest wedged in the arms of a tall cactus or a thorny tree, built and guarded by the whole family",
 				"preferredHabitat": "Open scrub with tall cactus and trees to nest in and watch from",
-				"fact": "These are the only birds of prey in the world that hunt in packs. A family of five or six spreads out. Some crash into a thorn bush to panic a rabbit while the others wait on the far side. And when there is nowhere good to perch, they stand on each other's backs, three birds high.",
+				"fact": "Almost no other bird of prey hunts in packs like these hawks do. A family of five or six spreads out. Some crash into a thorn bush to panic a rabbit while the others wait on the far side. And when there is nowhere good to perch, they stand on each other's backs, three birds high.",
 				"role": "The top hunter by day. It works the same desert the mountain lion works at night. Two or three generations live together all year. They share every kill, help feed each other's chicks, and take turns on lookout. That teamwork lets them bring down jackrabbits far heavier than one bird could handle alone. They need tall lookouts above open ground, and a big cactus strong enough to hold a family nest.",
 				"hint": "One bird is never the whole story. A family needs a tall cactus strong enough to hold the nest, high lookouts all around it, and open ground with rabbits crossing it."
 			},
@@ -1160,7 +1154,7 @@
 				"diet": "Grass, clover, dandelions, and just about any soft green thing it can reach",
 				"shelter": "A burrow with several doors, a sleeping room lined with grass, and a separate toilet room",
 				"preferredHabitat": "Meadow edges with deep, well-drained soil it can dig through",
-				"fact": "A groundhog digs a burrow with a front door, a back door, a bedroom, and a separate room for the toilet. It moves about a tonne of soil doing it. In winter its heart slows to about five beats a minute.",
+				"fact": "A groundhog digs a burrow with a front door, a back door, a bedroom, and a separate room for the toilet. It moves about 700 pounds of dirt doing it. In winter its heart slows to about five beats a minute.",
 				"role": "The meadow's earthmover. Its old burrows become homes for foxes, snakes, rabbits, and half the small animals here. So one groundhog's digging lasts for years after the digger has gone.",
 				"hint": "Deep, well-drained soil at the edge of the grass, with a bolt-hole close by. It wants a place to dig more than a place to hide."
 			},
@@ -1179,6 +1173,12 @@
 				"fact": "Three coyotes can sound like a dozen. Each one slides its voice up and down as it howls. So a small family throws up a wall of sound. Scientists call it the 'beau geste' trick.",
 				"role": "The top hunter of this meadow, and the one that copes with anything. It hunts voles and rabbits alone. It hunts young deer in pairs. In between it eats fruit, bugs, and dead animals. Its return finally puts pressure on the foxes, badgers, and deer that nothing else here could touch. It will even trail a digging badger and grab whatever bolts out the far side.",
 				"hint": "A brushy bank for a den, wide grass full of rabbits and voles, and water close by. It only moves in where there is already plenty to eat."
+			},
+			"snowy-owl": {
+				"hint": "A winter visitor from the far north. It needs wide open ground with nothing tall in the way, a high spot to watch from, and lots of pikas and ptarmigan already living here.",
+				"preferredHabitat": "Wide open, treeless, windy ground with a high rock or snowbank to watch from",
+				"fact": "The snowy owl is the heaviest owl in North America. Where it nests in the far north, the summer sun never sets, so it hunts in full daylight.",
+				"role": "The white hunter of the open mountaintops. It sits still for a long time on a high rock or snowdrift, watching and listening. Then it glides down onto voles, pikas, hares, and ptarmigan. Snowy owls follow their food. When you see one on the ridge, the animals below it are doing well."
 			}
 		},
 		"biome": {

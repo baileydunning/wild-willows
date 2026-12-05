@@ -41,14 +41,23 @@ interface Mode {
 	newGame: string;
 	begin: string;
 	guided: string;
+	/** Heading of the onboarding choice that follows the creator. */
+	choiceTitle: string;
 	namePlaceholder: string;
 }
 
-const EN = { newGame: 'New Game', begin: 'Begin restoring', guided: 'Guided', namePlaceholder: 'Caretaker name' };
+const EN = {
+	newGame: 'New Game',
+	begin: 'Begin restoring',
+	guided: 'Guided',
+	choiceTitle: 'How would you like to start?',
+	namePlaceholder: 'Caretaker name',
+};
 const ES = {
 	newGame: 'Nueva partida',
 	begin: 'Comenzar a restaurar',
 	guided: 'Guiado',
+	choiceTitle: '¿Cómo quieres empezar?',
 	namePlaceholder: 'Nombre de cuidador',
 };
 
@@ -145,6 +154,23 @@ for (const mode of MODES) {
 		// it, an English build would sail through every other assertion below.
 		await expect(page.getByRole('button', { name: mode.newGame })).toBeEnabled();
 		expect(await unfinishedStrings(page)).toEqual([]);
+	});
+
+	test(`the onboarding choice is fully translated and fits — ${mode.id}`, async ({ page }) => {
+		await bootIn(page, mode);
+		await page.getByRole('button', { name: mode.newGame }).click();
+		await page.getByPlaceholder(mode.namePlaceholder).fill('i18n');
+		await page.getByRole('button', { name: mode.begin }).click();
+		await expect(page.getByRole('heading', { name: mode.choiceTitle })).toBeVisible();
+		expect(await unfinishedStrings(page)).toEqual([]);
+		// Both cards hold their text without clipping, in the longer language too.
+		const clipped = await page
+			.locator('.onboarding-card')
+			.evaluateAll(
+				(cards) => cards.filter((c) => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).length,
+			);
+		expect(clipped).toBe(0);
+		await expect(page.locator('.onboarding-card')).toHaveCount(2);
 	});
 
 	test(`every panel is fully translated — ${mode.id}`, async ({ page }) => {

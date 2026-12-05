@@ -276,18 +276,6 @@ export const MAMMALS: SpriteSet = {
 		g.fillStyle(C('#c9a24a'), 1).fillEllipse(35.6, 11.4, 2.8, 2).fillEllipse(40.4, 11.4, 2.8, 2); // eyes
 		g.fillStyle(C('#241a12'), 1).fillCircle(35.6, 11.4, 0.9).fillCircle(40.4, 11.4, 0.9);
 	}),
-	rocksquirrel: def(30, 26, (g) => {
-		g.fillStyle(C('#9a8a68'), 1).fillEllipse(6, 14, 11, 16); // full bushy tail held up
-		g.fillStyle(C('#b8a882'), 1).fillEllipse(6, 14, 7, 12);
-		g.fillStyle(C('#8a7a58'), 1).fillRect(13, 18, 3.6, 6).fillRect(19, 18, 3.6, 6); // legs
-		g.fillStyle(C('#a89568'), 1).fillEllipse(17, 15, 20, 12); // body
-		g.fillStyle(C('#e0d2b0'), 1).fillEllipse(13, 8, 9, 4).fillEllipse(21, 8, 9, 4); // pale mantle over the shoulders
-		g.fillStyle(C('#a89568'), 1).fillCircle(24, 11, 5.4); // head
-		g.fillStyle(C('#8a7a58'), 1).fillCircle(22.5, 6.6, 2.2); // small round ear
-		g.fillStyle(C('#e0d2b0'), 1).fillEllipse(27, 13, 6, 4); // pale cheek
-		g.fillStyle(C('#241a12'), 1).fillCircle(29, 12.4, 1); // nose
-		g.fillStyle(C('#2e2018'), 1).fillCircle(25, 10, 1.2); // eye
-	}),
 	kangaroorat: def(32, 24, (g) => {
 		g.lineStyle(1.8, C('#c9ab7c'), 1).lineBetween(7, 16, 2, 8); // long tail sweeping up
 		g.fillStyle(C('#3a2c1c'), 1).fillEllipse(2, 6, 4, 5); // dark tail tuft

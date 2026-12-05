@@ -540,6 +540,7 @@ export const LOOKS: Record<string, Look> = {
 	'black-swift': { body: '#26262e' },
 	'burrowing-owl': { body: '#8a6a46' },
 	'elf-owl': { body: '#8a7e6a' },
+	'snowy-owl': { body: '#f4f2ec' },
 	'snow-bunting': {
 		body: '#f2f0ea',
 		bill: '#3a3a3a',
