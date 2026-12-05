@@ -21,6 +21,24 @@
 		},
 		"reload": "Volver a cargar"
 	},
+	"habitat": {
+		"title": "{name} ayuda a:",
+		"unknown": "{kind} desconocido",
+		"needs": "{met} de {total} necesidades cubiertas",
+		"ready": "Ya tiene todo lo que necesita. Volverá pronto.",
+		"readySky": "Ya tiene todo lo que necesita. Solo sale con cierto clima o a ciertas horas.",
+		"afterFirst": "Ya tiene todo lo que necesita. Llegará después del saltamontes.",
+		"growing": "Cuenta cuando haya crecido.",
+		"more": {
+			"one": "Y 1 animal más.",
+			"other": "Y {count} animales más."
+		},
+		"comforts": {
+			"one": "También hace que 1 animal que ya volvió esté más cómodo.",
+			"other": "También hace que {count} animales que ya volvieron estén más cómodos."
+		},
+		"openGuide": "Ver lo que necesitan en la guía de campo"
+	},
 	"list": {
 		"and": " y "
 	},

@@ -21,6 +21,24 @@
 		},
 		"reload": "Reload"
 	},
+	"habitat": {
+		"title": "{name} helps:",
+		"unknown": "Unknown {kind}",
+		"needs": "{met} of {total} needs met",
+		"ready": "Everything it needs is here. It will come back soon.",
+		"readySky": "Everything it needs is here. It only comes out in certain weather or at certain times.",
+		"afterFirst": "Everything it needs is here. It comes after the grasshopper.",
+		"growing": "It counts once it has grown.",
+		"more": {
+			"one": "And 1 more animal.",
+			"other": "And {count} more animals."
+		},
+		"comforts": {
+			"one": "It also makes 1 animal that is already back more comfortable.",
+			"other": "It also makes {count} animals that are already back more comfortable."
+		},
+		"openGuide": "See what they need in the field guide"
+	},
 	"list": {
 		"and": " and "
 	},

@@ -52,6 +52,10 @@
 		"storageNote": "La fabricación puede usar materiales directamente de cualquiera de tus cofres — guarda con libertad."
 	},
 	"crafting": {
+		"comingUpLink": "Cómo desbloquear más recetas",
+		"wantedBy": "Lo buscan",
+		"wantedReady": "ya tiene todo lo que necesita",
+		"wantedBack": "ya volvió, esto lo hace estar más cómodo",
 		"title": "Fabricación",
 		"thisArea": "esta área",
 		"intro": {
@@ -211,7 +215,7 @@
 		"unknownFirst": "Desconocidos primero",
 		"searchPlaceholder": "Buscar por nombre, tipo o rol…",
 		"searchAria": "Buscar en la guía de campo",
-		"upsell": "Redacta la Guía de campo de {biome} para leer la página completa de cada animal de aquí: su papel, qué come y quién lo come, cuándo se deja ver y el hábitat que ocupa. Consulta el menú de Herramientas.",
+		"upsell": "Redacta la Guía de campo de {biome} para leer la página completa de cada animal de aquí: su papel, qué come y quién lo come, cuándo se deja ver y el hábitat que ocupa. Es una mejora en Mejoras de herramientas (T).",
 		"noMatch": "Ningún animal coincide con tu búsqueda.",
 		"overviewEmpty": "Todavía no ha regresado ningún animal. Restaura hábitat y empezarán a llegar — vuelve aquí para ver a todos los que ya están en casa.",
 		"comfort": {
@@ -317,7 +321,9 @@
 		"historyForward": "Avanzar por tu recorrido del diario",
 		"addGoal": "Añadir 'atraer a este animal' a tus objetivos",
 		"animalReqUnknown": "Primero debe regresar otro {kind}",
-		"lockedCard": "Redacta la Guía de campo de {biome} para leer la ficha completa de este animal: su papel ecológico, su dieta y sus vínculos en la red trófica.",
+		"openUpgrades": "Abrir Mejoras de herramientas",
+		"waterHow": "Para hacer agua abierta, cava un bancal con la pala y riégalo dos veces. Los bancales contiguos se unen en un estanque o arroyo.",
+		"lockedCard": "Esta página se abre cuando redactas la Guía de campo de {biome}, una mejora en Mejoras de herramientas (T). Añade el papel ecológico de este animal, su dieta y sus vínculos en la red trófica.",
 		"stage": {
 			"eggs": "(huevos)",
 			"young": "(crías)",
@@ -336,7 +342,7 @@
 			"apex-predator": "Caza en lo más alto, y aquí nada lo caza a él. Su regreso suele ser la última pieza de un área restaurada, porque necesita que todo lo que tiene debajo sea abundante primero. Cuando se asienta, presiona a los depredadores medios, lo que alivia a los animales pequeños y, más abajo, a las plantas.",
 			"wildlife": "Un papel que la guía todavía no ha clasificado. Cuenta igual como animal que vive aquí, pero aún no tiene sitio asignado en la red."
 		},
-		"upsellExpanded": "Redacta la Guía Ampliada de {biome} para ver exactamente qué espera cada animal de aquí, en este diario y en las metas que te propongas. Consulta el menú de Herramientas.",
+		"upsellExpanded": "Redacta la Guía Ampliada de {biome} para ver exactamente qué espera cada animal de aquí, en este diario y en las metas que te propongas. Es una mejora en Mejoras de herramientas (T).",
 		"sourcesTitle": {
 			"one": "Fuente",
 			"other": "Fuentes ({count})"

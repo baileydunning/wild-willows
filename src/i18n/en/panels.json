@@ -52,6 +52,10 @@
 		"storageNote": "Crafting can use materials straight from any of your chests — store freely."
 	},
 	"crafting": {
+		"comingUpLink": "How to unlock more recipes",
+		"wantedBy": "Wanted by",
+		"wantedReady": "everything it needs is here",
+		"wantedBack": "already back, this makes it more comfortable",
 		"title": "Crafting",
 		"thisArea": "this area",
 		"intro": {
@@ -211,7 +215,7 @@
 		"unknownFirst": "Unknown first",
 		"searchPlaceholder": "Search by name, kind, or role…",
 		"searchAria": "Search the field guide",
-		"upsell": "Write up the {biome} Field Guide to read the full page for every animal here — their role, what they eat and are eaten by, when they're about, and the habitat they keep. See the Tools menu.",
+		"upsell": "Write up the {biome} Field Guide to read the full page for every animal here: their role, what they eat and are eaten by, when they're about, and the habitat they keep. It's an upgrade in Tool upgrades (T).",
 		"noMatch": "No animals match your search.",
 		"overviewEmpty": "No animals have returned yet. Restore habitat and they'll start arriving — check back here to see everyone who's home.",
 		"comfort": {
@@ -317,7 +321,9 @@
 		"historyForward": "Forward along your journal trail",
 		"addGoal": "Add 'attract this animal' to your goals",
 		"animalReqUnknown": "Another {kind} needs to return first",
-		"lockedCard": "Write up the {biome} Field Guide to read this animal's full entry — its ecological role, diet, and food-web links.",
+		"openUpgrades": "Open Tool upgrades",
+		"waterHow": "To make open water, dig a bed with the shovel, then water it twice. Beds next to each other join into one pond or stream.",
+		"lockedCard": "This page opens when you write up the {biome} Field Guide, an upgrade in Tool upgrades (T). It adds this animal's ecological role, diet, and food-web links.",
 		"stage": {
 			"eggs": "(eggs)",
 			"young": "(young)",
@@ -336,7 +342,7 @@
 			"apex-predator": "It hunts at the top, and nothing here hunts it back. Its return is usually the last piece of a restored area, because it needs everything underneath it to be abundant first. Once it settles it leans on the mid predators, which takes the pressure off the small animals and, further down, off the plants.",
 			"wildlife": "A role the guide has not classified yet. It still counts as an animal living here, but it has not been slotted into the web."
 		},
-		"upsellExpanded": "Write up the Expanded {biome} Guide to see exactly what each animal here is waiting for — in this journal and on the goals you set. See the Tools menu.",
+		"upsellExpanded": "Write up the Expanded {biome} Guide to see exactly what each animal here is waiting for, in this journal and on the goals you set. It's an upgrade in Tool upgrades (T).",
 		"sourcesTitle": {
 			"one": "Source",
 			"other": "Sources ({count})"

@@ -28,6 +28,7 @@ import { HelpModal } from './ui/Help';
 import { ColorblindFilters } from './ui/ColorblindFilters';
 import { HUD, Toasts } from './ui/HUD';
 import { GraphicsNotice } from './ui/GraphicsNotice';
+import { HabitatProgress } from './ui/HabitatProgress';
 import { Confetti } from './ui/Confetti';
 import { MobileControls } from './ui/MobileControls';
 import { MirrorPanel, SettingsPanel } from './ui/Settings';
@@ -647,6 +648,7 @@ function GameScreen() {
 				<MobileControls />
 				<Toasts />
 				<GraphicsNotice />
+				<HabitatProgress />
 				<Confetti />
 				{clickedPlacement && <PlacementMenu item={clickedPlacement} onClose={() => setClickedPlacement(null)} />}
 				{clickedBed && <PlantMenu bed={clickedBed} onClose={() => setClickedBed(null)} />}

@@ -231,7 +231,7 @@ Barn Owl</pre>
         <tr><td><code>biome</code></td><td class="tight">string</td><td>One of the six biome ids. Exactly 25 species per biome.</td></tr>
         <tr><td><code>kind</code></td><td class="tight">string</td><td>Broad group: <code>mammal</code>, <code>bird</code>, <code>insect</code>, <code>invertebrate</code>, <code>reptile</code>, <code>amphibian</code>, <code>fish</code>.</td></tr>
         <tr><td><code>trophic</code></td><td class="tight">string</td><td>Role in the food web. Nine values, listed below.</td></tr>
-        <tr><td><code>rarity</code></td><td class="tight">string</td><td><code>common</code> (69), <code>uncommon</code> (41) or <code>rare</code> (40).</td></tr>
+        <tr><td><code>rarity</code></td><td class="tight">string</td><td><code>common</code> (68), <code>uncommon</code> (41) or <code>rare</code> (41).</td></tr>
         <tr><td><code>diet</code></td><td class="tight">string</td><td>A sentence, not a tag list. <code>"grasses, sedges and broadleaf forbs"</code>.</td></tr>
         <tr><td><code>shelter</code></td><td class="tight">string</td><td>Where it nests, dens or hides, in a sentence.</td></tr>
         <tr><td><code>preferredHabitat</code></td><td class="tight">string</td><td>The conditions it wants, in a sentence.</td></tr>
@@ -250,10 +250,10 @@ Barn Owl</pre>
 
   <h3>Trophic roles</h3>
   <div class="vocab">
-    <div class="vrow"><b>herbivore</b><span>Eats plants. 46 species, the widest group.</span></div>
+    <div class="vrow"><b>herbivore</b><span>Eats plants. 44 species, the widest group.</span></div>
     <div class="vrow"><b>insectivore</b><span>Eats insects. 29.</span></div>
-    <div class="vrow"><b>mesopredator</b><span>A hunter that is also hunted. 23.</span></div>
-    <div class="vrow"><b>omnivore</b><span>Eats both. 18.</span></div>
+    <div class="vrow"><b>mesopredator</b><span>A hunter that is also hunted. 24.</span></div>
+    <div class="vrow"><b>omnivore</b><span>Eats both. 19.</span></div>
     <div class="vrow"><b>apex-predator</b><span>Nothing in the dataset eats it. 17, and <code>eatenBy</code> is empty for all of them.</span></div>
     <div class="vrow"><b>detritivore</b><span>Eats dead and rotting material. 10.</span></div>
     <div class="vrow"><b>filter-feeder</b><span>Strains food from water. 4.</span></div>
@@ -348,10 +348,10 @@ data = requests.get("https://wildwillows.app/GameData", timeout=30).json()
 counts = Counter(a["trophic"] for a in data["animals"])
 for role, n in counts.most_common():
     print(f"{role:16} {n}")</pre>
-  <pre class="hcode">herbivore        46
+  <pre class="hcode">herbivore        44
 insectivore      29
-mesopredator     23
-omnivore         18
+mesopredator     24
+omnivore         19
 apex-predator    17
 detritivore      10
 filter-feeder    4

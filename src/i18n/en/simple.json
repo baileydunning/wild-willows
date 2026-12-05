@@ -122,10 +122,10 @@
 		"journal": {
 			"comfortGrows": "Comfort grows with good homes. Place more of what it likes, like {items}, and it will settle in.",
 			"foodWebIntro": "Higher rows eat the rows below. You have found {returned} of {total}. Build more homes to see the rest.",
-			"lockedCard": "Write up the {biome} Field Guide to read this animal’s full page. It shows its job, its food, and who it eats.",
+			"lockedCard": "Write up the {biome} Field Guide in Tool upgrades (T) to read this animal’s full page. It shows its job, its food, and who it eats.",
 			"overviewEmpty": "No animals have come back yet. Build homes and they will start to arrive. Check back here to see everyone.",
-			"upsell": "Write up the {biome} Field Guide. It opens the whole page for each animal here. Look in Tools.",
-			"upsellExpanded": "Write up the Bigger {biome} Guide. It says exactly what each animal here is waiting for. Look in Tools.",
+			"upsell": "Write up the {biome} Field Guide. It opens the whole page for each animal here. It is in Tool upgrades (T).",
+			"upsellExpanded": "Write up the Bigger {biome} Guide. It says exactly what each animal here is waiting for. It is in Tool upgrades (T).",
 			"guessPrompt": "Guess first! Which one do you think it needs most?",
 			"guessSkip": "Skip — just show the list",
 			"guessCorrect": "Yes! The {name} is the thing it needs most.",

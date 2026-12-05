@@ -25,6 +25,7 @@ import { content } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Meter } from './HUD';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
+import { WantedBy } from './WantedBy';
 import { confirmAsync } from './ConfirmDialog';
 import { BIOME_LORE, loreStage } from './lore';
 import { stories, story, type StoryId } from './stories';
@@ -589,6 +590,19 @@ export function CraftingPanel() {
 						aria-label={t('panels.crafting.searchRecipes')}
 					/>
 				</div>
+				{/* "Coming up next" sits at the very bottom of a long list, and a
+				    playtester only found how to unlock more recipes by scrolling past
+				    everything. Point at it from the top. */}
+				{!searching && upcoming.length > 0 && (
+					<button
+						className="link coming-up-link"
+						onClick={() =>
+							document.getElementById('craft-coming-up')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+						}
+					>
+						<Icon name="lock" size={12} /> {t('panels.crafting.comingUpLink')}
+					</button>
+				)}
 				{placeable.length > 0 && (
 					<div className="placeable-bar">
 						<b>{t('panels.crafting.readyToPlace')}</b>
@@ -666,7 +680,11 @@ export function CraftingPanel() {
 								(g) => g.kind === 'craft' && g.itemId === r.output.itemId,
 							);
 							return (
-								<div className={`recipe ${ok || made ? '' : 'recipe-off'}`} key={r.id} data-tut={`recipe-${r.id}`}>
+								<div
+									className={`recipe ${ok ? 'recipe-ready' : made ? '' : 'recipe-off'}`}
+									key={r.id}
+									data-tut={`recipe-${r.id}`}
+								>
 									{/* the same sprite the world will draw once it's placed */}
 									<ObjectIcon shape={def?.shape} color={def?.color} size={34} />
 									<div className="grow">
@@ -688,6 +706,7 @@ export function CraftingPanel() {
 											{def ? content('habitatObject', def.id, 'description', def.description) : ''}
 										</div>
 										<AreaTags data={data} def={def} />
+										<WantedBy data={data} state={state} def={def} />
 										<div className="mats">
 											{Object.entries(costOf(r)).map(([id, q]) => {
 												const av = availability(id);
@@ -746,7 +765,7 @@ export function CraftingPanel() {
 			    doubles as a list of different things worth doing today. Hidden while
 			    searching (the search is about what you can make now). */}
 			{!searching && upcoming.length > 0 && (
-				<div>
+				<div id="craft-coming-up">
 					<h3>
 						<Icon name="lock" size={14} /> {t('panels.crafting.comingUp')}
 					</h3>

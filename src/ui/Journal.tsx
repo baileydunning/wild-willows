@@ -393,6 +393,14 @@ function RequirementHints({ animal, full }: { animal: AnimalDef; full: boolean }
 					</li>
 				))}
 			</ul>
+			{/* How water gets made isn't written anywhere else, and a playtester only
+			    worked out "dig a bed, water it twice" by accident. Shown while a
+			    water need on this list is still open. */}
+			{steps.some((st) => ['lake', 'river', 'water'].includes(st.key) && !st.done) ? (
+				<p className="req-when">
+					<Icon name="drop" size={11} /> {t('panels.journal.waterHow')}
+				</p>
+			) : null}
 			{/* When to look, rather than what to gather: a weather window is not
 			    something you can have in hand, so it sits under the checklist instead
 			    of pretending to be a box you can tick. */}
@@ -1013,12 +1021,18 @@ export function JournalPanel() {
 						<div className="guide-upsell small">
 							<Icon name="lock" size={13} />
 							<span>{t('panels.journal.upsell', { biome: tabBiomeName || '' })}</span>
+							<button className="link" onClick={() => setPanel('tools')}>
+								{t('panels.journal.openUpgrades')}
+							</button>
 						</div>
 					)}
 					{!isOverview && full && !expanded && (
 						<div className="guide-upsell small">
 							<Icon name="lock" size={13} />
 							<span>{t('panels.journal.upsellExpanded', { biome: tabBiomeName || '' })}</span>
+							<button className="link" onClick={() => setPanel('tools')}>
+								{t('panels.journal.openUpgrades')}
+							</button>
 						</div>
 					)}
 
@@ -1304,6 +1318,17 @@ export function AnimalCard() {
 							<p className="muted">
 								<Icon name="lock" size={14} /> {t('panels.journal.lockedCard', { biome: biomeName || '' })}
 							</p>
+							{/* "Write up the Field Guide" read like something to do at the field
+							    journal stand; it is an upgrade in Tool upgrades (playtest). */}
+							<button
+								className="link"
+								onClick={() => {
+									setAnimalCardId(null);
+									setPanel('tools');
+								}}
+							>
+								{t('panels.journal.openUpgrades')}
+							</button>{' '}
 							<button className="link" onClick={backToJournal}>
 								{t('panels.journal.backToJournal')}
 							</button>

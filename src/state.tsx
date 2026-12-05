@@ -1550,6 +1550,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 						typeof h === 'number' ? t('app.log.placedWithHealth', { name, health: h }) : t('app.log.placed', { name }),
 					);
 					bridge.emit('audio-sfx', { id: 'place' });
+					// Tell the player what that patch does for the area's animals (see
+					// src/ui/HabitatProgress.tsx). Read after the result is applied.
+					bridge.emit('habitat-placed', { objectId, area });
 				},
 				{ apply: applyPlaceResult },
 			),
