@@ -17,7 +17,8 @@ import { usePrefs } from '../prefs';
 // stays there to scroll back to. Each hint fires once ever (localStorage), so the
 // guidance never repeats or nags. A hint is tied to whatever it describes and
 // goes when that does: a menu hint clears when its menu closes, an area hint when
-// you walk out of the area.
+// you walk out of the area. Either way it also fades out on its own once there
+// has been time to read it (see the timer above the render).
 
 // Which menus explain themselves on first open. Keys resolve to panels.coach.<key>
 // (a single short sentence); the icon matches the menu's own button.
@@ -279,12 +280,43 @@ export function CoachTips() {
 		};
 	}, [active]);
 
+	// Tips go away on their own after enough time to read them: about 5 seconds
+	// plus a beat per word, capped. They're also in the activity feed, so nothing
+	// is lost. The clock pauses while the pointer is on the banner, so a player who
+	// is still reading isn't cut off.
+	const hovering = useRef(false);
+	useEffect(() => {
+		if (!active) return;
+		const text = active.text ?? t(`panels.coach.${active.key}`);
+		const words = text.split(/\s+/).length;
+		const ms = Math.min(15000, 5000 + words * 250);
+		let id = 0;
+		const arm = () => {
+			id = window.setTimeout(() => {
+				if (hovering.current) arm();
+				else setActive((a) => (a === active ? null : a));
+			}, ms);
+		};
+		arm();
+		return () => window.clearTimeout(id);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [active]);
+
 	if (!active) return null;
 
 	return (
 		// A moment tip is about the world, so it sits low, just above the toolbelt
 		// near the caretaker; a menu tip stays up top, over the menu it explains.
-		<div className={`coach-banner${active.text ? ' coach-banner-moment' : ''}`} role="status">
+		<div
+			className={`coach-banner${active.text ? ' coach-banner-moment' : ''}`}
+			role="status"
+			onMouseEnter={() => {
+				hovering.current = true;
+			}}
+			onMouseLeave={() => {
+				hovering.current = false;
+			}}
+		>
 			<div className="coach-banner-icon">
 				<Icon name={active.icon} size={18} />
 			</div>

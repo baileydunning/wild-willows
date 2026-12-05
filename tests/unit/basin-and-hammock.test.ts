@@ -63,9 +63,16 @@ describe('the rain basin', () => {
 		expect(harvestReadyAt(oak, { plantedAt: now })).toBe(now + (oak.growSeconds || 0) * 1000);
 	});
 
-	it('is the only thing that fills with weather, so nothing else changed', () => {
-		const gated = OBJECTS.filter((o) => o.harvestWeather?.length).map((o) => o.id);
-		expect(gated).toEqual(['rain-basin']);
+	it('is one of only three things that fill with weather, so nothing else changed', () => {
+		// The fog net (fog) and the lightning rod (storms) joined it on purpose.
+		const gated = Object.fromEntries(
+			OBJECTS.filter((o) => o.harvestWeather?.length).map((o) => [o.id, o.harvestWeather]),
+		);
+		expect(gated).toEqual({
+			'rain-basin': ['rain', 'storm'],
+			'fog-net': ['fog'],
+			'lightning-rod': ['storm'],
+		});
 	});
 });
 

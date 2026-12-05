@@ -121,3 +121,23 @@ describe('the weather collectors', () => {
 		expect(r.gained).toEqual({ stormglass: 1 });
 	});
 });
+
+describe('crafted ponds', () => {
+	it('a small pond gives water', async () => {
+		const placementId = await standing('small-pond', 'meadow');
+		const r = await w.post('HarvestPlacement', { playerId: pid, placementId });
+		expect(r.gained).toEqual({ water: 1 });
+	});
+
+	it('a dammed pond gives more', async () => {
+		const placementId = await standing('beaver-pond', 'wetland');
+		const r = await w.post('HarvestPlacement', { playerId: pid, placementId });
+		expect(r.gained).toEqual({ water: 2 });
+	});
+
+	it('a spring gives clean water', async () => {
+		const placementId = await standing('fern-spring', 'forest');
+		const r = await w.post('HarvestPlacement', { playerId: pid, placementId });
+		expect(r.gained).toEqual({ 'clean-water': 1 });
+	});
+});

@@ -377,7 +377,12 @@
 			],
 			"shape": "pond",
 			"color": "#5d96c8",
-			"description": "A clay-lined pond. Clean drinking water changes everything."
+			"description": "A clay-lined pond. Clean drinking water changes everything.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "woodland-pool",
@@ -393,7 +398,12 @@
 			],
 			"shape": "woodlandpool",
 			"color": "#4f86a8",
-			"description": "A shaded forest pool fed by a cold spring. Deep shade, cold clean water, and a soft muddy edge you can walk right down to."
+			"description": "A shaded forest pool fed by a cold spring. Deep shade, cold clean water, and a soft muddy edge you can walk right down to.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "fern-spring",
@@ -409,7 +419,12 @@
 			],
 			"shape": "springseep",
 			"color": "#6aa884",
-			"description": "A mossy seep ringed with ferns — damp ground that wakes the whole understory."
+			"description": "A mossy seep ringed with ferns — damp ground that wakes the whole understory.",
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 1,
+				"regrowSeconds": 120
+			}
 		},
 		{
 			"id": "shallow-water-pool",
@@ -426,7 +441,12 @@
 			],
 			"shape": "shallowpool",
 			"color": "#7fb4d8",
-			"description": "A gently sloped pool with a long sunlit shallow edge you could wade across without wetting your knees. Shallow and warm rather than deep — no substitute for real depth."
+			"description": "A gently sloped pool with a long sunlit shallow edge you could wade across without wetting your knees. Shallow and warm rather than deep — no substitute for real depth.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "log-shelter",
@@ -821,7 +841,12 @@
 			],
 			"shape": "lilypool",
 			"color": "#6fae86",
-			"description": "Still, clean water blanketed edge to edge with lily pads, with cool shaded water underneath them."
+			"description": "Still, clean water blanketed edge to edge with lily pads, with cool shaded water underneath them.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "burrow-mound",
@@ -950,7 +975,12 @@
 			],
 			"shape": "snowmeltpool",
 			"color": "#8fd0e8",
-			"description": "A stone-lined pool that catches cold, clean snowmelt and holds it clear. Leave it unstocked — high alpine water was naturally barren, and what gets put into it does not come out again."
+			"description": "A stone-lined pool that catches cold, clean snowmelt and holds it clear. Leave it unstocked — high alpine water was naturally barren, and what gets put into it does not come out again.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "tidepool",
@@ -2747,7 +2777,12 @@
 			],
 			"shape": "crystalspring",
 			"color": "#9fdff0",
-			"description": "An ice-cold spring welling up through quartz — the purest, coldest water in the heights."
+			"description": "An ice-cold spring welling up through quartz — the purest, coldest water in the heights.",
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 1,
+				"regrowSeconds": 120
+			}
 		},
 		{
 			"id": "summit-prayer-flags",
@@ -3421,7 +3456,12 @@
 			],
 			"shape": "dragonflypond",
 			"color": "#5aa6cf",
-			"description": "A clear pool ringed with reeds — open sunlit water in the middle, and stems running from the bottom right up past the surface."
+			"description": "A clear pool ringed with reeds — open sunlit water in the middle, and stems running from the bottom right up past the surface.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "trail-tent",
@@ -5605,7 +5645,12 @@
 			],
 			"shape": "vernalpool",
 			"color": "#7fb2a8",
-			"description": "A shallow, separate pool that fills with snowmelt and dries out completely by late summer. Drying is the point: nothing that needs water year-round can ever establish in it."
+			"description": "A shallow, separate pool that fills with snowmelt and dries out completely by late summer. Drying is the point: nothing that needs water year-round can ever establish in it.",
+			"yield": {
+				"resourceId": "water",
+				"qty": 1,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "wet-meadow-margin",
@@ -5749,7 +5794,12 @@
 			"color": "#4f7d93",
 			"description": "Deep, permanent water held back behind a stick-and-mud dam, with drowned trees still standing in it. Quite different from open cattail marsh — deeper, more open, and it does not appear on its own.",
 			"matureHours": 12,
-			"matureBonus": 3
+			"matureBonus": 3,
+			"yield": {
+				"resourceId": "water",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
 		},
 		{
 			"id": "beaver-canal",
