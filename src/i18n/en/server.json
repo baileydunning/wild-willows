@@ -84,7 +84,7 @@
 		"placementNotFound": "Placement not found",
 		"notHarvestable": "There's nothing to harvest from that",
 		"notReadyYet": "Not ready to harvest yet — give it time to grow back",
-		"harvestWeatherOnly": "The {name} is empty — wait for rain to fill it",
+		"harvestWeatherOnly": "The {name} is empty. It only fills in certain weather.",
 		"basketFullHarvest": "Your basket is full — make room before harvesting",
 		"workbenchStays": "Your crafting station stays put — the preserve needs it",
 		"openWaterBridgeOnly": "That is open water — only a bridge can sit there",

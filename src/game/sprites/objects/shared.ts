@@ -672,6 +672,59 @@ export const SHARED: SpriteSet = {
 		g.fillStyle(C('#7fcfb8'), 0.95).fillRoundedRect(23.5, 25.4, 4, 3, 1.2); // sea glass
 		g.fillStyle(0xffffff, 0.7).fillCircle(24.6, 26.2, 0.7);
 	}),
+	// Fog Net: a fine mesh strung between two poles over a wooden trough. Ready,
+	// beads of water cling to the mesh and the trough is full; emptied, the
+	// trough is dry and the mesh is bare.
+	...pickable('fognet', 36, 40, (g, picked) => {
+		g.fillStyle(C('#4a5a34'), 0.35).fillEllipse(18, 37, 32, 5); // shadow
+		g.fillStyle(C('#7c5a3c'), 1).fillRect(4, 4, 2.4, 32).fillRect(29.6, 4, 2.4, 32); // poles
+		g.fillStyle(C('#e6ece9'), 0.5).fillRect(6.4, 6, 23.2, 18); // the mesh
+		g.lineStyle(0.5, C('#b9c6c2'), 0.9);
+		for (let x = 8; x < 30; x += 2.4) g.lineBetween(x, 6, x, 24);
+		for (let y = 7.5; y < 24; y += 2.4) g.lineBetween(6.4, y, 29.6, y);
+		g.lineStyle(1, C('#9aa8a4'), 1).strokeRect(6.4, 6, 23.2, 18); // its edge cord
+		// the trough
+		g.fillStyle(C('#8a6a48'), 1).fillRoundedRect(6, 26, 24, 6, 2);
+		g.fillStyle(C('#6b4f36'), 1).fillRect(7.5, 27, 21, 2.6);
+		if (picked) return;
+		g.fillStyle(C('#9fd3ea'), 1).fillRect(7.5, 27, 21, 2.2); // water in it
+		g.fillStyle(0xffffff, 0.6).fillRect(9, 27.2, 6, 0.8);
+		g.fillStyle(C('#cfeefa'), 0.95);
+		for (const [x, y] of [
+			[10, 10],
+			[15, 14],
+			[21, 9],
+			[25, 17],
+			[12, 20],
+			[19, 21],
+			[27, 12],
+		])
+			g.fillCircle(x, y, 0.9);
+		g.fillCircle(18, 25, 0.8); // a drop on its way down
+	}),
+	// Lightning Rod: a tall pole with a quartz tip, standing in a trench of sand.
+	// Ready, glassy blue fulgurite tubes poke out of the sand where the strike
+	// went in; dug out, just the sand.
+	...pickable('lightningrod', 30, 48, (g, picked) => {
+		g.fillStyle(C('#d9c79a'), 1).fillEllipse(15, 43, 26, 8); // the sand trench
+		g.fillStyle(C('#c4b083'), 1).fillEllipse(15, 43, 18, 4.6);
+		g.fillStyle(C('#7c5a3c'), 1).fillRect(13.6, 8, 2.8, 36); // the pole
+		g.fillStyle(C('#9a7448'), 1).fillRect(13.6, 8, 1.1, 36);
+		g.lineStyle(1, C('#5f4630'), 1).lineBetween(12.5, 18, 17.5, 18).lineBetween(12.5, 30, 17.5, 30); // lashings
+		g.fillStyle(C('#e8eef6'), 1).fillTriangle(12.6, 9, 15, 0.5, 17.4, 9); // quartz tip
+		g.fillStyle(C('#bfcbe0'), 1).fillTriangle(15, 0.5, 17.4, 9, 15.4, 9);
+		if (picked) return;
+		// fulgurite tubes, glassy and branching
+		const tube = (x: number, y: number, h: number) => {
+			g.fillStyle(C('#5566a3'), 1).fillRoundedRect(x, y - h, 2.4, h, 1.1);
+			g.fillStyle(C('#9aa9dd'), 0.9).fillRect(x + 0.4, y - h + 0.6, 0.7, h - 1.2);
+		};
+		tube(8, 44, 5);
+		tube(10.5, 45, 3.4);
+		tube(19, 44.5, 4.4);
+		tube(21.6, 43.5, 2.8);
+		g.fillStyle(0xffffff, 0.8).fillCircle(9, 39.6, 0.6).fillCircle(20, 40.6, 0.6); // glints
+	}),
 	// Dewlit Lantern — a glass globe of glowing morning dew on a slim post.
 	...lightable('dewlantern', 24, 38, (g, lit) => {
 		g.fillStyle(C('#6e5a3a'), 1).fillRect(11, 20, 2, 16); // post

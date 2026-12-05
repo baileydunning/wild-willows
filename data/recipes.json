@@ -2689,6 +2689,47 @@
 			}
 		},
 		{
+			"id": "fog-net",
+			"name": "Fog Net",
+			"category": "structure",
+			"unlockBiome": "meadow",
+			"unlock": {
+				"minHealth": 24,
+				"requiresTool": {
+					"id": "watering-can",
+					"tier": 2
+				},
+				"label": "Restore Willow Meadow to 24% health and upgrade your Tin Watering Can to the Rainwater Canteen"
+			},
+			"output": {
+				"itemId": "fog-net",
+				"qty": 1
+			},
+			"materials": {
+				"fiber": 6,
+				"branches": 2
+			}
+		},
+		{
+			"id": "lightning-rod",
+			"name": "Lightning Rod",
+			"category": "structure",
+			"unlockBiome": "desert",
+			"unlock": {
+				"minHealth": 28,
+				"label": "Restore Redstone Scrubland to 28% health"
+			},
+			"output": {
+				"itemId": "lightning-rod",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"stones": 4,
+				"quartz-crystal": 1
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"category": "structure",

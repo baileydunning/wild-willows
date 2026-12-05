@@ -40,6 +40,7 @@
 		"openGuide": "Ver lo que necesitan en la guía de campo"
 	},
 	"list": {
+		"or": " o ",
 		"and": " y "
 	},
 	"format": {
@@ -82,6 +83,7 @@
 			"one": "No llevas agua en la cesta. Tienes 1 de agua en un cofre: sácala o recoge más en un charco.",
 			"other": "No llevas agua en la cesta. Tienes {count} de agua en tus cofres: saca un poco o recoge más en un charco."
 		},
+		"harvestWeather": "{name} solo se llena con {weather}. Vuelve cuando cambie el tiempo.",
 		"bedReady": "Bancal listo — acércate y presiona E (o tócalo) para plantar.",
 		"crafted": "Fabricaste {name}",
 		"craftedFromChests": "Fabricaste {name} (usando materiales de cofres vinculados)",

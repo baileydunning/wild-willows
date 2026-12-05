@@ -421,6 +421,10 @@ const LANDING_CLICK_TARGETS = new Set([
 	// footer link. Its own target rather than "other" so the dashboard can say how
 	// many people the page actually sends to the community.
 	'reddit',
+	// The "Comment on itch.io" button under the landing page's reviews. Its own
+	// target, not 'itch', because asking someone to leave a comment and sending
+	// a new visitor to the store page are different asks.
+	'review',
 ]);
 
 /**

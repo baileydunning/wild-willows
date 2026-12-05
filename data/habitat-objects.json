@@ -3237,6 +3237,53 @@
 			}
 		},
 		{
+			"id": "fog-net",
+			"name": "Fog Net",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"wetland",
+				"alpine",
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "fognet",
+			"color": "#cfd8d6",
+			"description": "A fine mesh net strung between two poles, facing the wind. Fog drifts through it, tiny droplets cling to the threads and run together, and clean water drips into the trough below. Villages in Chile, Peru and Morocco collect drinking water from fog this way. It only fills on foggy days.",
+			"harvestWeather": [
+				"fog"
+			],
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 2,
+				"regrowSeconds": 120
+			}
+		},
+		{
+			"id": "lightning-rod",
+			"name": "Lightning Rod",
+			"placement": "outdoor",
+			"biomes": [
+				"desert",
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "lightningrod",
+			"color": "#5566a3",
+			"description": "A tall pole with a quartz tip, set on open ground with a trench of sand at its foot. When lightning strikes sand, the heat melts it into glassy tubes called fulgurites. Check the trench during a storm for stormglass.",
+			"harvestWeather": [
+				"storm"
+			],
+			"yield": {
+				"resourceId": "stormglass",
+				"qty": 1,
+				"regrowSeconds": 360
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"placement": "both",

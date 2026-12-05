@@ -1551,6 +1551,12 @@
 			"tideline-crate": {
 				"description": "Una caja vieja junto a la orilla. Las olas dejan conchas, madera de deriva y a veces vidrio de mar. Las algas se quedan en la playa porque los animales de la playa se las comen."
 			},
+			"fog-net": {
+				"description": "Una red entre dos postes. Los días de niebla, las gotitas se pegan a ella y caen como agua limpia en un abrevadero."
+			},
+			"lightning-rod": {
+				"description": "Un poste alto en un trozo de arena. Cuando un rayo cae en la arena, se funde en vidrio. Revísalo en las tormentas."
+			},
 			"sunstone-cairn": {
 				"description": "Un montón de piedras al sol que guardan el calor del día hasta la tarde."
 			},

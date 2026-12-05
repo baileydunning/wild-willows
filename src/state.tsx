@@ -41,7 +41,14 @@ import {
 } from './actionPatch';
 import { coalesceAfter, cancelCoalesced } from './perf';
 import { narrativeBeats, nextFeedFact, healthMilestoneLine, HEALTH_THRESHOLDS } from './ui/narrative';
-import { weatherForArea, weatherFeedLine, seasonFeedLine, liveCalendar, resyncLiveClock } from './weather';
+import {
+	weatherForArea,
+	weatherFeedLine,
+	seasonFeedLine,
+	liveCalendar,
+	resyncLiveClock,
+	liveWeatherType,
+} from './weather';
 import type { Appearance, GameData, GameState, Onboarding, PanelId } from './types';
 import { notePanelOpen, resetPanelOpens, settlePanelOpens, snapshotPanelOpens } from './menuMetrics';
 import { getInputMode, subscribePadActivity } from './gamepad/pad';
@@ -1463,8 +1470,30 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
 	// Gather a mature plant's yield without uprooting it — it regrows for next time.
 	const harvest = useCallback(
-		(placementId: string) =>
-			act(
+		(placementId: string) => {
+			// Weather-only collectors (rain basin, fog net, lightning rod): say which
+			// weather fills it, in the player's language. The server refuses too, but
+			// its message can't name the weather.
+			const snap = bridge.shared.state;
+			const pl = snap?.placements.find((p) => p.id === placementId);
+			const def = pl ? data?.habitatObjects.find((o) => o.id === pl.objectId) : undefined;
+			if (snap && pl && def?.harvestWeather?.length) {
+				const now = liveWeatherType((snap as any).worldId || snap.player.id, pl.area, snap.weather);
+				if (!def.harvestWeather.includes(now)) {
+					const weather = def.harvestWeather
+						.map((w) => content('weather', w, 'name', w).toLowerCase())
+						.join(t('app.list.or'));
+					toast(
+						t('app.toast.harvestWeather', {
+							name: content('habitatObject', def.id, 'name', def.name),
+							weather,
+						}),
+						'info',
+					);
+					return Promise.resolve();
+				}
+			}
+			return act(
 				() => api.harvest(placementId),
 				(r) => {
 					const gained = Object.entries(r?.gained || {})
@@ -1483,7 +1512,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					}
 				},
 				{ apply: applyHarvestResult },
-			),
+			);
+		},
 		[act, data, toast, pushLog],
 	);
 

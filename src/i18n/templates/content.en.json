@@ -3810,6 +3810,14 @@
 				"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
 				"name": "Tideline Crate"
 			},
+			"fog-net": {
+				"description": "A fine mesh net strung between two poles, facing the wind. Fog drifts through it, tiny droplets cling to the threads and run together, and clean water drips into the trough below. Villages in Chile, Peru and Morocco collect drinking water from fog this way. It only fills on foggy days.",
+				"name": "Fog Net"
+			},
+			"lightning-rod": {
+				"description": "A tall pole with a quartz tip, set on open ground with a trench of sand at its foot. When lightning strikes sand, the heat melts it into glassy tubes called fulgurites. Check the trench during a storm for stormglass.",
+				"name": "Lightning Rod"
+			},
 			"redstone-waymarker": {
 				"description": "A stacked marker on the ridge line, sited to be visible from the wash below — where the walls are high, the sun is overhead, and every bend looks like the last.",
 				"name": "Redstone Waymarker"
@@ -5192,6 +5200,12 @@
 			},
 			"tideline-crate": {
 				"name": "Tideline Crate"
+			},
+			"fog-net": {
+				"name": "Fog Net"
+			},
+			"lightning-rod": {
+				"name": "Lightning Rod"
 			},
 			"redstone-waymarker": {
 				"name": "Redstone Waymarker"

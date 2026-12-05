@@ -40,6 +40,7 @@
 		"openGuide": "See what they need in the field guide"
 	},
 	"list": {
+		"or": " or ",
 		"and": " and "
 	},
 	"format": {
@@ -82,6 +83,7 @@
 			"one": "Your basket has no water. You have 1 water in a chest: take it out, or gather more at a puddle.",
 			"other": "Your basket has no water. You have {count} water in your chests: take some out, or gather more at a puddle."
 		},
+		"harvestWeather": "The {name} only fills in {weather}. Come back when the weather turns.",
 		"bedReady": "Bed ready — walk up and press E (or tap it) to plant.",
 		"crafted": "Crafted {name}",
 		"craftedFromChests": "Crafted {name} (used linked chest materials)",

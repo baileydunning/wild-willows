@@ -84,7 +84,7 @@
 		"placementNotFound": "Colocación no encontrada",
 		"notHarvestable": "No hay nada que cosechar de eso",
 		"notReadyYet": "Aún no está listo para cosechar — dale tiempo para volver a crecer",
-		"harvestWeatherOnly": "El {name} está vacío — espera a que llueva para que se llene",
+		"harvestWeatherOnly": "{name} todavía está vacío. Solo se llena con cierto tiempo.",
 		"basketFullHarvest": "Tu cesta está llena — haz espacio antes de cosechar",
 		"workbenchStays": "Tu estación de fabricación se queda en su lugar — la reserva la necesita",
 		"openWaterBridgeOnly": "Eso es agua abierta — solo un puente puede ir ahí",

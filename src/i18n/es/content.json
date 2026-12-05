@@ -2594,6 +2594,14 @@
 				"description": "Una caja gastada clavada justo por encima de la línea de la marea alta. Cada marea deja conchas, madera de deriva y, de vez en cuando, un trozo de vidrio de mar atrapado contra sus tablas. El kelp se deja donde cae: el kelp varado que se pudre alimenta a las pulgas de playa y a las aves costeras que se las comen.",
 				"name": "Caja de la Marea"
 			},
+			"fog-net": {
+				"description": "Una malla fina tendida entre dos postes, de cara al viento. La niebla la atraviesa, las gotitas se quedan en los hilos y se juntan, y el agua limpia gotea en el abrevadero de abajo. Pueblos de Chile, Perú y Marruecos recogen agua potable de la niebla así. Solo se llena los días de niebla.",
+				"name": "Atrapanieblas"
+			},
+			"lightning-rod": {
+				"description": "Un poste alto con punta de cuarzo, clavado en terreno abierto con una zanja de arena al pie. Cuando un rayo cae en la arena, el calor la funde en tubos de vidrio llamados fulguritas. Revisa la zanja durante una tormenta para encontrar vidrio de tormenta.",
+				"name": "Pararrayos"
+			},
 			"reed-bed": {
 				"description": "Densos juncos replantados: guardería para ranas, libélulas y tordos.",
 				"name": "Cañaveral"
@@ -4066,6 +4074,12 @@
 			},
 			"tideline-crate": {
 				"name": "Caja de la Marea"
+			},
+			"fog-net": {
+				"name": "Atrapanieblas"
+			},
+			"lightning-rod": {
+				"name": "Pararrayos"
 			},
 			"reed-bed": {
 				"name": "Cañaveral"

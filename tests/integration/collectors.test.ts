@@ -99,3 +99,25 @@ describe('the silt trap', () => {
 		expect(r.gained).toEqual({ clay: 2 });
 	});
 });
+
+describe('the weather collectors', () => {
+	const setWeather = (type: string) => w.db.Player.patch(pid, { devWeather: { type } });
+
+	it('a fog net gives clean water in fog, and nothing in clear weather', async () => {
+		const placementId = await standing('fog-net', 'meadow');
+		await setWeather('clear');
+		await expect(w.post('HarvestPlacement', { playerId: pid, placementId })).rejects.toThrow(/empty/i);
+		await setWeather('fog');
+		const r = await w.post('HarvestPlacement', { playerId: pid, placementId });
+		expect(r.gained).toEqual({ 'clean-water': 2 });
+	});
+
+	it('a lightning rod gives stormglass in a storm, and only then', async () => {
+		const placementId = await standing('lightning-rod', 'desert');
+		await setWeather('heat');
+		await expect(w.post('HarvestPlacement', { playerId: pid, placementId })).rejects.toThrow(/empty/i);
+		await setWeather('storm');
+		const r = await w.post('HarvestPlacement', { playerId: pid, placementId });
+		expect(r.gained).toEqual({ stormglass: 1 });
+	});
+});
