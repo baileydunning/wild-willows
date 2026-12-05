@@ -4078,6 +4078,10 @@
 				"description": "Tall common sunflowers (Helianthus annuus), a true North American native, left standing through the autumn instead of cut back — the seed heads dry hard on the stalk and stay put.",
 				"name": "Sunflower Patch"
 			},
+			"prairie-flax": {
+				"description": "Lewis flax (Linum lewisii), the native blue flax of western meadows and mountain slopes. Its stems are full of long, strong fibers that people across the West twisted into cordage, nets and snares. It grows back from the root each year, so you can cut the stems for plant fiber and it will send up more.",
+				"name": "Prairie Flax"
+			},
 			"sunlit-mudflat": {
 				"description": "A bare shelf of wet, sun-warmed mud at the water's edge. Cattail seed is tiny and needs light and open ground to germinate — it will not sprout in shade or under standing water.",
 				"name": "Sunlit Mudflat"

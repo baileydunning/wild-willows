@@ -127,6 +127,37 @@
 			}
 		},
 		{
+			"id": "prairie-flax",
+			"name": "Prairie Flax",
+			"placement": "outdoor",
+			"biomes": [
+				"meadow",
+				"forest",
+				"alpine"
+			],
+			"healthValue": 5,
+			"needs": [
+				"plant"
+			],
+			"shape": "flax",
+			"color": "#7f9fd9",
+			"plantable": true,
+			"plantCost": {
+				"seeds": 4,
+				"wildflowers": 3,
+				"water": 1
+			},
+			"growSeconds": 120,
+			"description": "Lewis flax (Linum lewisii), the native blue flax of western meadows and mountain slopes. Its stems are full of long, strong fibers that people across the West twisted into cordage, nets and snares. It grows back from the root each year, so you can cut the stems for plant fiber and it will send up more.",
+			"matureHours": 3,
+			"matureBonus": 1,
+			"yield": {
+				"resourceId": "fiber",
+				"qty": 2,
+				"regrowSeconds": 90
+			}
+		},
+		{
 			"id": "lupine-patch",
 			"name": "Lupine Patch",
 			"placement": "outdoor",

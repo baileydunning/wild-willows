@@ -98,6 +98,47 @@ export const MEADOW: SpriteSet = {
 			if (picked) g.fillStyle(C('#6b4f36'), 1).fillCircle(x, y, 1.6);
 		});
 	}),
+	// Prairie flax: a loose clump of thin, wiry stems with small sky-blue
+	// five-petalled flowers nodding at the tips. Picked, the stems are cut back to
+	// short stubble with the base leaves left, ready to send up more.
+	...pickable('flax', 34, 38, (g, picked) => {
+		const stems: [number, number, number][] = [
+			// base x, tip x, tip y
+			[14, 4, 13],
+			[15, 10, 6],
+			[16, 17, 3],
+			[18, 24, 7],
+			[19, 30, 12],
+			[15, 12, 18],
+			[18, 23, 19],
+		];
+		g.fillStyle(C('#557f3c'), 1).fillEllipse(17, 35, 16, 4); // the root crown
+		if (picked) {
+			g.lineStyle(0.9, C('#6f9a4a'), 1);
+			for (const [bx, tx] of stems) g.lineBetween(bx, 35, bx + (tx - bx) * 0.22, 28);
+			g.fillStyle(C('#7fae52'), 1).fillEllipse(12, 32, 5, 2).fillEllipse(22, 32, 5, 2);
+			return;
+		}
+		g.lineStyle(0.7, C('#5f9e44'), 1);
+		for (const [bx, tx, ty] of stems) g.lineBetween(bx, 35, tx, ty + 1.5);
+		// tiny needle leaves up the stems
+		g.fillStyle(C('#7fae52'), 1);
+		for (const [bx, tx, ty] of stems) {
+			for (const f of [0.35, 0.62]) {
+				const x = bx + (tx - bx) * f,
+					y = 35 + (ty + 1.5 - 35) * f;
+				g.fillEllipse(x + 1.2, y, 2.2, 0.8);
+			}
+		}
+		for (const [, tx, ty] of stems) {
+			g.fillStyle(C('#7f9fd9'), 1);
+			for (let k = 0; k < 5; k++) {
+				const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
+				g.fillCircle(tx + Math.cos(a) * 1.3, ty + Math.sin(a) * 1.3, 1.05);
+			}
+			g.fillStyle(C('#f2d36b'), 1).fillCircle(tx, ty, 0.55); // yellow eye
+		}
+	}),
 	// --- new craftable habitat shelters ---
 	insecthotel: def(30, 36, (g) => {
 		g.fillStyle(C('#8c6a42'), 1).fillRoundedRect(4, 8, 22, 26, 2); // frame

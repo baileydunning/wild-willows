@@ -1329,6 +1329,9 @@
 			"sunflower-patch": {
 				"description": "Girasoles altos que dan semillas a las aves toda la temporada."
 			},
+			"prairie-flax": {
+				"description": "Un lino azul silvestre de las praderas y colinas del oeste. Sus tallos tienen hilos fuertes que la gente retorcía para hacer cuerdas y redes. Corta los tallos para sacar fibra vegetal y crecerán más."
+			},
 			"willow-tree": {
 				"description": "El árbol que da nombre a este sitio, crecido de un bancal regado."
 			},

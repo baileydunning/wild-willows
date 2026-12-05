@@ -2694,6 +2694,10 @@
 				"description": "Altos girasoles que alimentan a las aves granívoras toda la temporada.",
 				"name": "Parche de Girasoles"
 			},
+			"prairie-flax": {
+				"description": "Lino de Lewis (Linum lewisii), el lino azul nativo de las praderas y laderas de montaña del oeste. Sus tallos están llenos de fibras largas y resistentes que los pueblos del oeste retorcían para hacer cuerdas, redes y trampas. Rebrota de la raíz cada año, así que puedes cortar los tallos para sacar fibra vegetal y volverá a echar más.",
+				"name": "Lino de la Pradera"
+			},
 			"sunstone-cairn": {
 				"description": "Una pila de piedras horneadas por el sol que conservan el calor del día hasta la fresca tarde.",
 				"name": "Mojón de Piedra Solar"
