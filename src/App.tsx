@@ -27,6 +27,7 @@ import { isTypingTarget } from './typing';
 import { HelpModal } from './ui/Help';
 import { ColorblindFilters } from './ui/ColorblindFilters';
 import { HUD, Toasts } from './ui/HUD';
+import { GraphicsNotice } from './ui/GraphicsNotice';
 import { Confetti } from './ui/Confetti';
 import { MobileControls } from './ui/MobileControls';
 import { MirrorPanel, SettingsPanel } from './ui/Settings';
@@ -645,6 +646,7 @@ function GameScreen() {
 				<CoachTips />
 				<MobileControls />
 				<Toasts />
+				<GraphicsNotice />
 				<Confetti />
 				{clickedPlacement && <PlacementMenu item={clickedPlacement} onClose={() => setClickedPlacement(null)} />}
 				{clickedBed && <PlantMenu bed={clickedBed} onClose={() => setClickedBed(null)} />}

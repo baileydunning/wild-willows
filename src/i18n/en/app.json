@@ -10,6 +10,17 @@
 		"dismiss": "Dismiss",
 		"dismissMessage": "Dismiss message"
 	},
+	"graphics": {
+		"canvas": {
+			"title": "Your browser has graphics acceleration turned off.",
+			"body": "The world can't show its real colors this way, so it will look pale. Turn on hardware acceleration in your browser settings, or restart the browser, then reload."
+		},
+		"lost": {
+			"title": "The graphics stopped responding.",
+			"body": "Your progress is saved. Reload to keep playing. If the colors look wrong afterwards, restart your browser."
+		},
+		"reload": "Reload"
+	},
 	"list": {
 		"and": " and "
 	},

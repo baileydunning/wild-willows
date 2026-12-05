@@ -514,7 +514,10 @@ export function HUD() {
 				)}
 			</div>
 
-			{(placementObjectId || prompt) && (
+			{/* An open panel hides the world's "press E to…" line: it sat over the
+			    bottom of the Crafting, Field Guide and Progress windows (playtest),
+			    and nothing it offers can be done until the panel closes anyway. */}
+			{(placementObjectId || (prompt && !panel)) && (
 				<div className={`hud-bottom ${placementObjectId ? 'placing' : ''}`}>
 					{placementObjectId ? (
 						<span className="prompt-line">

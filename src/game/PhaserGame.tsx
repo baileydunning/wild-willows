@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import { WorldScene } from './WorldScene';
 import { getPrefs, renderScale, subscribe as subscribePrefs } from '../prefs';
+import { setGraphicsIssue } from '../graphicsHealth';
 
 export function PhaserGame() {
 	const host = useRef<HTMLDivElement>(null);
@@ -109,6 +110,35 @@ export function PhaserGame() {
 			g.canvas.style.width = `${cssW}px`;
 			g.canvas.style.height = `${cssH}px`;
 		};
+		// Phaser.AUTO lands on Canvas when the browser has WebGL off (blocklisted
+		// GPU, hardware acceleration disabled, or Firefox switching it off for the
+		// rest of the session after a GPU fault). Canvas can't tint, so the world
+		// comes up pale and wrong; tell the player why. A WebGL context that is lost
+		// mid-session freezes the frame; Phaser restores it when the browser allows,
+		// and if that hasn't happened in a few seconds the player needs to reload.
+		let lostTimer = 0;
+		const g0 = game.current;
+		if (g0.config.renderType === Phaser.CANVAS || (g0.renderer && g0.renderer.type === Phaser.CANVAS)) {
+			setGraphicsIssue('canvas');
+		}
+		const onReady = () => {
+			const r = game.current?.renderer;
+			if (!r) return;
+			if (r.type === Phaser.CANVAS) {
+				setGraphicsIssue('canvas');
+				return;
+			}
+			r.on(Phaser.Renderer.Events.LOSE_WEBGL, () => {
+				window.clearTimeout(lostTimer);
+				lostTimer = window.setTimeout(() => setGraphicsIssue('lost'), 4000);
+			});
+			r.on(Phaser.Renderer.Events.RESTORE_WEBGL, () => {
+				window.clearTimeout(lostTimer);
+				setGraphicsIssue('none');
+			});
+		};
+		if (g0.isBooted) onReady();
+		else g0.events.once(Phaser.Core.Events.READY, onReady);
 		const ro = new ResizeObserver(applySize);
 		ro.observe(el);
 		window.addEventListener('resize', applySize);
@@ -134,6 +164,7 @@ export function PhaserGame() {
 		});
 		return () => {
 			ro.disconnect();
+			window.clearTimeout(lostTimer);
 			window.removeEventListener('resize', applySize);
 			unsubPrefs();
 			game.current?.destroy(true);

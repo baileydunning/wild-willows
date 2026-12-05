@@ -497,6 +497,10 @@ export class WorldScene extends Phaser.Scene {
 	/** Draw scale of the camp building (tent, then a house that grows with
 	 *  Space). Its collision footprint is sized from this. */
 	private campScale = 0.85;
+	/** Small props you bump into rather than walk through: chests and the camp
+	 *  signpost (playtest: "you can walk through the sign and chest"). Held by
+	 *  sprite, so anything destroyed by a repaint drops out on its own. */
+	private solidProps = new Set<Phaser.GameObjects.Image>();
 	/** Last tile written to `data-player-tile` (see publishTile). */
 	private lastTileAttr = '';
 	private alive = false; // true between create() and shutdown (scene.isActive() is false DURING create)
@@ -906,6 +910,20 @@ export class WorldScene extends Phaser.Scene {
 		this.startLeaves();
 	}
 
+	/** Would feet at (px, feetY) stand inside a chest or the camp signpost? Only
+	 *  the base of the sprite is solid, so you still walk behind the top of it. */
+	private hitsSolidProp(px: number, feetY: number): boolean {
+		for (const img of this.solidProps) {
+			if (!img.active) {
+				this.solidProps.delete(img);
+				continue;
+			}
+			const base = img.y + img.displayHeight * 0.5;
+			if (Math.abs(px - img.x) < img.displayWidth * 0.42 && feetY > base - 12 && feetY < base + 3) return true;
+		}
+		return false;
+	}
+
 	private installKeyboard() {
 		// Arrows, Space, Esc, Shift are fixed. Movement (WASD by default) and the
 		// interact key are player-rebindable (see keybindings.ts); the arrows always
@@ -1021,6 +1039,19 @@ export class WorldScene extends Phaser.Scene {
 		};
 		document.addEventListener('focusin', onFocusIn);
 		document.addEventListener('focusout', onFocusOut);
+		// A focused field that is REMOVED (closing the crafting panel with its search
+		// box or a filter dropdown still focused) never fires focusout in Firefox, so
+		// the keyboard stayed off and the caretaker stood frozen while the number keys,
+		// which React handles, still switched tools (playtest, Firefox). Before any
+		// key reaches Phaser, turn the keyboard back on if nothing typeable has focus.
+		// Capture phase on window runs ahead of Phaser's own window listener.
+		const onKeyCapture = () => {
+			const kb = liveKeyboard();
+			if (!kb || kb.enabled || isTypingTarget(document.activeElement)) return;
+			kb.enabled = true;
+			kb.enableGlobalCapture();
+		};
+		window.addEventListener('keydown', onKeyCapture, true);
 		// If the window loses focus while a movement key is held (alt-tab, a click
 		// outside the game, an OS overlay…) the keyup never reaches us and Phaser
 		// keeps the key "down" forever. A stuck RIGHT then cancels every LEFT
@@ -1065,6 +1096,7 @@ export class WorldScene extends Phaser.Scene {
 		this.unsubs.push(() => {
 			document.removeEventListener('focusin', onFocusIn);
 			document.removeEventListener('focusout', onFocusOut);
+			window.removeEventListener('keydown', onKeyCapture, true);
 			window.removeEventListener('blur', onWindowBlur);
 			window.removeEventListener('contextmenu', onContextMenu);
 			document.removeEventListener('visibilitychange', onHidden);
@@ -1174,8 +1206,15 @@ export class WorldScene extends Phaser.Scene {
 		// Flipping a gear toggle takes effect immediately: the headlamp halo and
 		// boots speed are read live each frame, and the binoculars' glint markers
 		// are baked into the animal layer, so rebuild it here.
+		// Only the binoculars change what the animal layer draws. Rebuilding on every
+		// toggle redrew the whole cast at fresh spawn points, so switching the
+		// headlamp on or off snapped every animal back across the field (playtest).
+		let lastBinoculars = gearOn('binoculars');
 		const unsubGear = subscribeGear(() => {
 			if (!this.alive) return;
+			const binoculars = gearOn('binoculars');
+			if (binoculars === lastBinoculars) return;
+			lastBinoculars = binoculars;
 			scheduleFlush(this.flushKey('gear'), () => {
 				if (!this.alive) return;
 				this.rebuildAnimals();
@@ -3232,7 +3271,12 @@ export class WorldScene extends Phaser.Scene {
 	private registerInteractable(
 		it: Interactable,
 		hitObject?: Phaser.GameObjects.GameObject,
-		opts: { terraformPassthrough?: boolean; keyOnly?: boolean; collect?: Interactable[] } = {},
+		opts: {
+			terraformPassthrough?: boolean;
+			keyOnly?: boolean;
+			collect?: Interactable[];
+			beforeTerraform?: (tx: number, ty: number) => void;
+		} = {},
 	) {
 		// `collect` routes the interactable into a diffed entry instead of the live
 		// list, so a surviving sprite can re-announce itself on later rebuilds
@@ -3269,6 +3313,7 @@ export class WorldScene extends Phaser.Scene {
 				const tx = Math.floor(pointer.worldX / TILE);
 				const ty = Math.floor(pointer.worldY / TILE);
 				if (this.tileReachable(tx, ty) && !this.terraformRepeatGuard(tx, ty)) {
+					opts.beforeTerraform?.(tx, ty);
 					bridge.emit('terraform-at', this.terraformPayload(tx, ty));
 				}
 				return;
@@ -3581,7 +3626,7 @@ export class WorldScene extends Phaser.Scene {
 					.setDepth(3)
 					.setScale(0.9 * INV_TEX_SCALE, 0.7 * INV_TEX_SCALE),
 			);
-			this.addDyn(this.img(sgx, sgy, 'sign').setDepth(sgy));
+			this.solidProps.add(this.addDyn(this.img(sgx, sgy, 'sign').setDepth(sgy)));
 			this.registerInteractable({
 				x: sgx,
 				y: sgy,
@@ -4044,7 +4089,23 @@ export class WorldScene extends Phaser.Scene {
 		// cooldown, so digging under one nudges it aside rather than refusing.
 		// (Chests and stations still swallow the click — those can't be nudged, and
 		// turning "open chest" into a terraform error was the bug that rule fixed.)
-		this.registerInteractable(it, container, { terraformPassthrough: true });
+		//
+		// A READY node you dig under goes into the basket first. Nudged aside with its
+		// item still on it, it looked like the dig had flung the item onto the next
+		// tile (playtest). A node that is still regrowing just steps aside as before.
+		this.registerInteractable(it, container, {
+			terraformPassthrough: true,
+			beforeTerraform: (tx, ty) => {
+				if (tx !== node.tx || ty !== node.ty) return;
+				if (this.terraformActionFor(tx, ty) !== 'dig' || !this.nodeAvailable(node)) return;
+				bridge.emit('collect-node', {
+					biomeId: this.area,
+					nodeId: node.id,
+					resourceId: node.resourceId,
+					alsoNodeIds: [],
+				});
+			},
+		});
 		return { key: this.nodeKey(node), container, it };
 	}
 
@@ -4073,27 +4134,41 @@ export class WorldScene extends Phaser.Scene {
 		const sy = node ? node.ty * TILE + 16 : this.player.y;
 		const texKey = this.textures.exists(`rnode-${p.resourceId}`) ? `rnode-${p.resourceId}` : 'node';
 
-		// tool swing beside the player
+		// tool swing beside the player. It rides along with the caretaker for its
+		// whole life, and the items below fly into it wherever it is by then: gathered
+		// on the move, the basket used to hang where you'd been standing while the
+		// items flew past it to your feet (playtest).
 		const toolKey = `tool-${p.tool}`;
+		const toolAt = () => ({ x: this.player.x + 14, y: this.player.y - 4 });
+		let toolImg: Phaser.GameObjects.Image | null = null;
 		if (this.textures.exists(toolKey)) {
-			const toolImg = this.fxSprite(this.player.x + 14, this.player.y - 4, toolKey)
-				.setDepth(6500)
-				.setAngle(-30);
+			const at = toolAt();
+			const img = this.fxSprite(at.x, at.y, toolKey).setDepth(6500).setAngle(-30);
+			toolImg = img;
+			const follow = () => {
+				const a = toolAt();
+				img.setPosition(a.x, a.y);
+			};
 			this.tweens.add({
-				targets: toolImg,
+				targets: img,
 				angle: 28,
 				duration: 220,
 				yoyo: true,
+				onUpdate: follow,
 				onComplete: () =>
 					this.tweens.add({
-						targets: toolImg,
+						targets: img,
 						alpha: 0,
 						duration: 160,
+						onUpdate: follow,
 						// Parked, not destroyed — it belongs to whoever asks next.
-						onComplete: () => toolImg.setVisible(false),
+						onComplete: () => img.setVisible(false),
 					}),
 			});
 		}
+		// Where an item lands: in the basket while it's out, else at the caretaker.
+		const landAt = () =>
+			toolImg && toolImg.visible ? { x: toolImg.x, y: toolImg.y + 2 } : { x: this.player.x, y: this.player.y - 6 };
 		// Little squash on the player — you can see yourself grab it.
 		//
 		// A yoyo tween captures its START value at the moment it begins and returns
@@ -4124,23 +4199,28 @@ export class WorldScene extends Phaser.Scene {
 			const item = this.fxSprite(sx, sy, texKey)
 				.setDepth(6400)
 				.setScale(0.55 * INV_TEX_SCALE);
-			this.tweens.add({
-				targets: item,
-				x: {
-					value: () => this.player.x,
-					duration: 430 + i * 90,
-					ease: 'Sine.easeIn',
-				},
-				y: {
-					value: () => this.player.y - 6,
-					duration: 430 + i * 90,
-					ease: 'Back.easeIn',
-				},
-				scale: 0.2 * INV_TEX_SCALE,
-				alpha: { from: 1, to: 0.7 },
+			// Driven by one progress value so the target is re-read every frame and
+			// the item still lands in the basket if you're walking.
+			const prog = { t: 0 };
+			const ex = Phaser.Math.Easing.Sine.In;
+			const ey = Phaser.Math.Easing.Back.In;
+			const tw = this.tweens.add({
+				targets: prog,
+				t: 1,
+				duration: 430 + i * 90,
 				delay: i * 70,
-				onComplete: () => item.setVisible(false),
+				onUpdate: () => {
+					const to = landAt();
+					item.setPosition(sx + (to.x - sx) * ex(prog.t), sy + (to.y - sy) * ey(prog.t));
+					item.setScale((0.55 - 0.35 * prog.t) * INV_TEX_SCALE);
+					item.setAlpha(1 - 0.3 * prog.t);
+				},
+				onComplete: () => {
+					item.setVisible(false);
+					item.setData('fxTween', null);
+				},
 			});
+			item.setData('fxTween', tw);
 		}
 		const res = bridge.shared.data?.resources.find((r) => r.id === p.resourceId);
 		this.floatText(
@@ -4761,6 +4841,10 @@ export class WorldScene extends Phaser.Scene {
 		// Wrapping the ring mid-flight cuts the oldest effect short rather than
 		// leaving two tweens fighting over one sprite.
 		this.tweens.killTweensOf(img);
+		// A pickup drives its item through a separate progress tween (see
+		// playPickup), which killTweensOf can't see; stop that one too.
+		(img.getData('fxTween') as Phaser.Tweens.Tween | null)?.remove();
+		img.setData('fxTween', null);
 		return img.setTexture(key).setPosition(x, y).setScale(INV_TEX_SCALE).setAngle(0).setAlpha(1).setVisible(true);
 	}
 
@@ -5360,6 +5444,7 @@ export class WorldScene extends Phaser.Scene {
 				{ collect: its },
 			);
 		} else if (def.isChest) {
+			if (!this.isIndoors) this.solidProps.add(img);
 			this.registerInteractable(
 				{
 					x,
@@ -6763,6 +6848,7 @@ export class WorldScene extends Phaser.Scene {
 				const feet = py + 8;
 				if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
 			}
+			if (this.hitsSolidProp(px, py + 8)) return true;
 			const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
 			return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
 		};

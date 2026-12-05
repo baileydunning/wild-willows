@@ -10,6 +10,17 @@
 		"dismiss": "Descartar",
 		"dismissMessage": "Descartar mensaje"
 	},
+	"graphics": {
+		"canvas": {
+			"title": "Tu navegador tiene la aceleración gráfica desactivada.",
+			"body": "Así el mundo no puede mostrar sus colores reales y se verá pálido. Activa la aceleración por hardware en la configuración del navegador, o reinícialo, y vuelve a cargar."
+		},
+		"lost": {
+			"title": "Los gráficos dejaron de responder.",
+			"body": "Tu progreso está guardado. Vuelve a cargar para seguir jugando. Si después los colores se ven mal, reinicia el navegador."
+		},
+		"reload": "Volver a cargar"
+	},
 	"list": {
 		"and": " y "
 	},
