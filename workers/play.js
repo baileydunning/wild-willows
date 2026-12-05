@@ -64,6 +64,7 @@ const PROXIED = new Set([
 	'ChestTransfer',
 	'DiscardItem',
 	'ObserveAnimal',
+	'RecordFind',
 	'ClaimTask',
 	'SetGoals',
 	'Rest',

@@ -1000,5 +1000,14 @@
 		"turnHint": "Dale la vuelta a una carta para leerla aquí. Van de izquierda a derecha.",
 		"majorLabel": "Arcanos Mayores",
 		"wholeCard": "Qué quiere decir eso"
+	},
+	"discovery": {
+		"placeTag": "Lugar",
+		"specimenTag": "Hallazgo",
+		"noted": "Añadido a tu cuaderno.",
+		"sketched": "Dibujado en tu cuaderno. Se queda donde lo encontraste.",
+		"source": "Fuente",
+		"tally": "{found} de {total} lugares y hallazgos encontrados en {area}",
+		"close": "Cerrar"
 	}
 }

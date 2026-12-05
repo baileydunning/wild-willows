@@ -7,7 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
-import { onStationGrounds } from '../src/structures';
+import { onReservedTile, placeById, specimenById } from '../src/structures';
 import { buildStamp } from './pages';
 import {
 	DAY_MS,
@@ -1781,11 +1781,11 @@ export class PlaceObject extends PublicEndpoint {
 				// nothing builds on the open ocean — coastal land ends before the reserved ocean columns
 				if (biome.oceanCols && tx >= grid.cols - biome.oceanCols)
 					throw new GameError(tr('server.err.openOcean'), 409, 'server.err.openOcean');
-				// ...nor on a station's grounds, which are held at their Tier 3 size from
-				// the start so an upgrade never lands on something the player built
-				// (src/structures.ts).
-				if (onStationGrounds(area, tx, ty))
-					throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
+				// ...nor on ground the world already holds: a station's grounds (held at
+				// their Tier 3 size from the start, so an upgrade never lands on something
+				// the player built), a solid landmark, or a specimen (src/structures.ts).
+				if (onReservedTile(area, tx, ty))
+					throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 			}
 			if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
 				throw new GameError(
@@ -2208,9 +2208,9 @@ export class MoveObject extends PublicEndpoint {
 				);
 			}
 		}
-		// Station grounds are as closed to a move as to a fresh placement.
-		if (onStationGrounds(placement.area, tx, ty))
-			throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
+		// Reserved ground is as closed to a move as to a fresh placement.
+		if (onReservedTile(placement.area, tx, ty))
+			throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 		// Same tabletop exception as PlaceObject: a small thing may be moved ONTO a
 		// surface, and anything else wants an empty tile. Asked of (tx, ty) as the
 		// interior rules resolved it above, not as the player aimed it.
@@ -2798,6 +2798,50 @@ export class ObserveAnimal extends PublicEndpoint {
 }
 
 /**
+ * POST /RecordFind/ {playerId, kind, id} — note a place or a specimen in the
+ * caretaker's notebook (src/structures.ts).
+ *
+ * `kind` is 'place' or 'specimen'. Finding is one-way and idempotent: the first
+ * call adds the id to `player.found` and counts it, every later call answers
+ * the same and changes nothing, so walking back up to a landmark to read it
+ * again costs a read and no write.
+ *
+ * Like ObserveAnimal, this does not check where the caretaker is standing. The
+ * client only offers it beside the thing itself, and the worst a forged call
+ * can do is tick a notebook entry early: it grants no material, opens no gate
+ * and moves no number anything else depends on. The area must be open, which
+ * is the check that keeps a fresh save from reading the coast on day one.
+ */
+export class RecordFind extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, kind, id } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const def = kind === 'place' ? placeById(String(id)) : kind === 'specimen' ? specimenById(String(id)) : undefined;
+			if (!def) throw new GameError(tr('server.err.unknownFind'), 400, 'server.err.unknownFind');
+			const { player } = await requirePlayer(playerId);
+			if (!(player.unlockedBiomes || []).includes(def.area)) {
+				const d = await defs();
+				const biome = d.biome.get(def.area);
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: biome?.name || def.area }),
+					403,
+					'server.err.biomeLocked',
+				);
+			}
+			const list = kind === 'place' ? 'places' : 'specimens';
+			const found = { places: [], specimens: [], ...(player.found || {}) } as { places: string[]; specimens: string[] };
+			const first = !found[list].includes(def.id);
+			if (first) {
+				found[list] = [...found[list], def.id];
+				await patchPlayer(playerId, { found });
+				await bumpMetrics(player, kind === 'place' ? { placesFound: 1 } : { specimensFound: 1 });
+			}
+			return { ok: true, kind, id: def.id, first, found };
+		});
+	}
+}
+
+/**
  * POST /ClaimTask/ {playerId, taskId} — claim a finished daily task's reward.
  * The board itself is derived (see dailyTasksFor); only the claim is stored.
  */
@@ -3009,8 +3053,8 @@ function brushTargets(
 				const x = tx + dx;
 				const y = ty + dy;
 				if (x < 1 || y < 1 || x > grid.cols - 2 || y > grid.rows - 2) continue;
-				// a wide brush stops at the edge of station grounds, like any other edge
-				if (onStationGrounds(area, x, y)) continue;
+				// a wide brush stops at reserved ground, like any other edge
+				if (onReservedTile(area, x, y)) continue;
 				if (!fits(x, y)) continue;
 				out.push({ x, y });
 			}
@@ -3053,9 +3097,9 @@ export class Terraform extends PublicEndpoint {
 			if (placements.some((p) => p.x === tx && p.y === ty)) {
 				throw new GameError(tr('server.err.somethingPlaced'), 400, 'server.err.somethingPlaced');
 			}
-			// Station grounds stay as they are: no beds, no ponds (src/structures.ts).
-			if (onStationGrounds(area, tx, ty))
-				throw new GameError(tr('server.err.stationGrounds'), 409, 'server.err.stationGrounds');
+			// Reserved ground stays as it is: no beds, no ponds (src/structures.ts).
+			if (onReservedTile(area, tx, ty))
+				throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 
 			const tileId = `${wid}:${area}:${tx}:${ty}`;
 			// Match by position, not id: legacy beds carry an old id but must still be

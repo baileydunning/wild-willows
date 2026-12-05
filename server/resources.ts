@@ -65,6 +65,7 @@ export {
 	PlaceObject,
 	Plant,
 	RecalcBiome,
+	RecordFind,
 	RemoveObject,
 	Rest,
 	SetGoals,

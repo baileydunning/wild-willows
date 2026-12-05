@@ -51,7 +51,11 @@
 			"tidechime": "Hacer sonar el carillón de mar (E)",
 			"windchime": "Hacer sonar el carillón (E)"
 		},
-		"readTarot": "Leer las cartas del tarot"
+		"readTarot": "Leer las cartas del tarot",
+		"lookCloser": "Mirar de cerca",
+		"lookAgain": "Mirar: {name}",
+		"sketch": "Dibujar lo que encontraste",
+		"viewSketch": "Tu dibujo: {name}"
 	},
 	"gate": {
 		"locked": "{name} aún no está abierto.",

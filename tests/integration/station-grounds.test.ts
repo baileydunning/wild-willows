@@ -58,7 +58,7 @@ beforeEach(async () => {
 
 describe('station grounds', () => {
 	it('refuse a placement', async () => {
-		await expect(place(onGrounds.x, onGrounds.y)).rejects.toMatchObject({ code: 'server.err.stationGrounds' });
+		await expect(place(onGrounds.x, onGrounds.y)).rejects.toMatchObject({ code: 'server.err.reservedGround' });
 	});
 
 	it('allow the same placement just off the grounds, in the new land', async () => {
@@ -72,12 +72,12 @@ describe('station grounds', () => {
 		expect(placementId).toBeTruthy();
 		await expect(
 			post('MoveObject', { playerId: pid, placementId, x: onGrounds.x, y: onGrounds.y }),
-		).rejects.toMatchObject({ code: 'server.err.stationGrounds' });
+		).rejects.toMatchObject({ code: 'server.err.reservedGround' });
 	});
 
 	it('refuse digging', async () => {
 		await expect(
 			post('Terraform', { playerId: pid, area: 'forest', x: onGrounds.x, y: onGrounds.y, action: 'dig' }),
-		).rejects.toMatchObject({ code: 'server.err.stationGrounds' });
+		).rejects.toMatchObject({ code: 'server.err.reservedGround' });
 	});
 });

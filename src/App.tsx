@@ -141,6 +141,7 @@ const StoriesPanel = lazyPanel(() => import('./ui/Panels').then((m) => m.Stories
 const JournalPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.JournalPanel));
 const AnimalCard = lazyPanel(() => import('./ui/Journal').then((m) => m.AnimalCard));
 const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.FindsBoardPanel));
+const DiscoveryPanel = lazyPanel(() => import('./ui/Discovery').then((m) => m.DiscoveryPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
 const AchievementsPanel = lazyPanel(() => import('./ui/Achievements').then((m) => m.AchievementsPanel));
@@ -177,6 +178,7 @@ const WARM_PANELS = [
 	JournalPanel,
 	AnimalCard,
 	FindsBoardPanel,
+	DiscoveryPanel,
 	TelescopePanel,
 	TarotPanel,
 	AchievementsPanel,
@@ -457,6 +459,8 @@ function GameScreen() {
 			bridge.on('open-mirror', () => setPanel('mirror')),
 			// the pin board on the wall of the house: who has come back so far
 			bridge.on('open-finds', () => setPanel('finds')),
+			// a landmark or specimen out in an expanded zone: its note, and the find
+			bridge.on('open-discovery', (p: any) => game.openDiscovery(p.kind, p.id)),
 			bridge.on('open-stories', () => setPanel('stories')),
 			bridge.on('open-telescope', () => setPanel('telescope')),
 			bridge.on('open-tarot', () => setPanel('tarot')),
@@ -665,6 +669,7 @@ function GameScreen() {
 				{panel === 'settings' && <SettingsPanel />}
 				{panel === 'mirror' && <MirrorPanel />}
 				{panel === 'finds' && <FindsBoardPanel />}
+				{panel === 'discovery' && <DiscoveryPanel />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}
 				{panel === 'weather' && <WeatherPanel />}

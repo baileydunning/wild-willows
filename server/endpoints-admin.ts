@@ -4,7 +4,7 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
-import { onStationGrounds } from '../src/structures';
+import { onReservedTile } from '../src/structures';
 import { t as tr } from '../src/i18n/server';
 import { buildStamp } from './pages';
 import { SEASONS, WEATHER_TYPES, nextPhaseAt } from './weather';
@@ -1463,7 +1463,7 @@ export class DevTools extends PublicEndpoint {
 				// Kept clear: the meadow camp, and every station's grounds (the server
 				// refuses to build there, so a dev populate must too).
 				const inCamp = (x: number, y: number) =>
-					(ar === 'meadow' && x >= 19 && x <= 24 && y >= 3 && y <= 6) || onStationGrounds(ar, x, y);
+					(ar === 'meadow' && x >= 19 && x <= 24 && y >= 3 && y <= 6) || onReservedTile(ar, x, y);
 				const OLD = Date.now() - 45 * 86400000; // 45 days ago → plants read fully grown, objects fully "matured"
 
 				const rng = seededRng(hash32(`populate:${wid}:${ar}:${runSeed}`));

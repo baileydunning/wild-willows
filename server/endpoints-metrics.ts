@@ -94,6 +94,8 @@ const MENU_PANELS = new Set([
 	'finds',
 	'telescope',
 	'tarot',
+	// A landmark's or specimen's note in an expanded east zone.
+	'discovery',
 	'help',
 ]);
 /** At most this many opens of one menu per beat — a beat covers ~90s, so a

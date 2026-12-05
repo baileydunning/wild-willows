@@ -1943,5 +1943,229 @@
 			}
 		},
 		"majorGloss": "Veintidós cartas para los giros que nombrarías si contaras tu vida en diez frases. Cuando cae una, la lectura no va de tu semana. Va de algo en mitad de lo cual estás, lo hubieras notado o no."
+	},
+	"places": {
+		"old-hemlocks": {
+			"name": "Tsugas Viejas",
+			"text": "Un bosquecillo que los leñadores pasaron por alto. Las tsugas crecen despacio a la sombra y pueden vivir siglos, y sus copas densas mantienen el suelo fresco y húmedo."
+		},
+		"nurse-log": {
+			"name": "Tronco Nodriza",
+			"text": "Un tronco caído que se convierte poco a poco en suelo. Las plántulas echan raíces sobre él, donde el musgo guarda agua y la madera las alimenta, así que los árboles jóvenes suelen crecer en fila."
+		},
+		"pileated-snag": {
+			"name": "Tocón del Carpintero",
+			"text": "Un árbol muerto todavía en pie, marcado con grandes agujeros rectangulares. Los carpinteros picapinos los excavan buscando hormigas, y luego búhos, patos y ardillas anidan en las cavidades."
+		},
+		"mushroom-stump": {
+			"name": "Tocón con Hongos",
+			"text": "Los hongos descomponen este tocón desde dentro. Las setas son solo el fruto; el cuerpo principal es una red de hilos finos que recorre la madera."
+		},
+		"browse-line": {
+			"name": "Línea de Ramoneo",
+			"text": "Arbustos mordisqueados a la misma altura. Venados y alces comen cada brote tierno que alcanzan, y una línea así muestra cuánto dependen del sotobosque."
+		},
+		"fern-seep": {
+			"name": "Manantial de Helechos",
+			"text": "Aquí el agua subterránea sale a la superficie y mantiene el suelo húmedo todo el año. Helechos, musgos y salamandras se reúnen donde nunca se seca."
+		},
+		"beaver-lodge": {
+			"name": "Madriguera de Castores",
+			"text": "Una cúpula de palos y barro con las entradas bajo el agua. Dentro, por encima del agua, una familia de castores se mantiene seca y abrigada, y el estanque que represaron da refugio a muchos otros animales."
+		},
+		"heron-rookery": {
+			"name": "Garcera",
+			"text": "Las garzas azuladas anidan juntas en árboles altos cerca del agua, a veces docenas de nidos en un solo grupo de árboles. Suelen volver a la misma garcera año tras año."
+		},
+		"muskrat-pushup": {
+			"name": "Refugio de Rata Almizclera",
+			"text": "Un montículo de espadañas y barro sobre un agujero en el hielo o el pantano. Las ratas almizcleras lo usan para comer y descansar lejos de su madriguera principal."
+		},
+		"willow-carr": {
+			"name": "Sauceda Húmeda",
+			"text": "Un matorral húmedo de sauces al borde del pantano. Las raíces sujetan la orilla, y los brotes alimentan a castores, alces y muchos insectos."
+		},
+		"sedge-meadow": {
+			"name": "Pradera de Juncias",
+			"text": "Las juncias parecen pasto, pero sus tallos son triangulares. Una forma fácil de recordarlo: las juncias tienen aristas."
+		},
+		"flooded-snag": {
+			"name": "Árbol Inundado",
+			"text": "Un árbol que se ahogó cuando subió el agua. Muerto y en pie en el pantano, da a martines pescadores y garzas un posadero y a los carpinteros un lugar para anidar."
+		},
+		"balanced-rock": {
+			"name": "Roca Equilibrada",
+			"text": "El viento y el agua desgastaron la roca blanda de abajo más rápido que la capa dura de arriba, y quedó una columna. A estas torres de roca se les llama chimeneas de hadas."
+		},
+		"packrat-midden": {
+			"name": "Basurero de Rata Cambalachera",
+			"text": "Un montón de palos, trozos de cactus y cualquier cosa brillante que junta una rata cambalachera. Los basureros antiguos pueden durar miles de años, y los científicos estudian sus plantas para conocer climas del pasado."
+		},
+		"harvester-mound": {
+			"name": "Hormiguero de Hormigas Cosechadoras",
+			"text": "Un disco despejado de grava alrededor de la entrada del nido. Las hormigas cosechadoras juntan semillas y las guardan en cámaras subterráneas, y algunas de las que dejan caer brotan en el borde."
+		},
+		"creosote-ring": {
+			"name": "Anillo de Gobernadora",
+			"text": "Una gobernadora puede crecer hacia fuera en anillo mientras su centro muere. Un anillo del desierto de Mojave, llamado King Clone, tendría unos 11 700 años."
+		},
+		"dry-wash": {
+			"name": "Arroyo Seco",
+			"text": "Casi todo el año este cauce está seco. Tras una tormenta de verano puede llenarse de agua rápida en minutos, por eso quien viaja por el desierto nunca acampa en un arroyo."
+		},
+		"soil-crust": {
+			"name": "Costra Biológica del Suelo",
+			"text": "El suelo oscuro y grumoso está vivo: cianobacterias, líquenes y musgos unidos. Sujeta la tierra y tarda décadas en recuperarse si se pisa, así que rodéalo."
+		},
+		"cairn": {
+			"name": "Hito de Piedras",
+			"text": "Un montón de piedras que marca la ruta donde el sendero se pierde. Construir hitos nuevos puede desorientar a otros excursionistas, así que déjalos como los encuentres."
+		},
+		"pika-haypile": {
+			"name": "Pajar de Pika",
+			"text": "Las pikas no hibernan. Todo el verano cortan plantas y las apilan bajo las rocas para que se sequen, y comen ese heno durante el invierno."
+		},
+		"talus-field": {
+			"name": "Pedrera",
+			"text": "Una ladera de rocas rotas que cayeron de los riscos. Los huecos entre las rocas se mantienen frescos incluso en verano, por eso aquí viven pikas y marmotas."
+		},
+		"krummholz": {
+			"name": "Krummholz",
+			"text": "Cerca del límite del bosque, el viento y el hielo mantienen los árboles bajos y retorcidos. El nombre significa madera torcida en alemán, y estos árboles enanos pueden tener siglos."
+		},
+		"tarn-shore": {
+			"name": "Ibón",
+			"text": "Un pequeño lago de montaña en una hondonada excavada por un glaciar. Los ibones se alimentan del deshielo y pasan helados buena parte del año."
+		},
+		"whitebark-pine": {
+			"name": "Pino de Corteza Blanca",
+			"text": "Los cascanueces americanos entierran las semillas de este pino para el invierno, y las que olvidan se convierten en árboles nuevos. El pino depende del ave para extenderse."
+		},
+		"tidepool": {
+			"name": "Poza de Marea",
+			"text": "Agua de mar atrapada entre las rocas cuando baja la marea. Las anémonas, estrellas de mar y cangrejos de aquí soportan sol, olas y cambios de salinidad cada día."
+		},
+		"sea-stack": {
+			"name": "Farallón",
+			"text": "Una columna de roca que quedó en pie mar adentro cuando las olas desgastaron el acantilado de alrededor. Las aves marinas anidan en los farallones, donde no llegan los depredadores de tierra."
+		},
+		"plover-nesting": {
+			"name": "Zona de Anidación del Chorlo",
+			"text": "Los chorlos nevados anidan en un hoyo poco profundo en la arena abierta, y sus huevos parecen piedritas. Por eso las playas cierran zonas de anidación en primavera y piden llevar a los perros con correa."
+		},
+		"wreck-timber": {
+			"name": "Madero de Naufragio",
+			"text": "Una viga de un barco antiguo, medio enterrada en la arena. La madera que llega a la orilla da refugio a las pulgas de playa y sirve de mirador a las aves costeras."
+		},
+		"dune-crest": {
+			"name": "Cresta de Duna",
+			"text": "Las plantas de la duna atrapan la arena que vuela y la sujetan con sus raíces, haciendo crecer la duna. Sin ellas, las dunas se desplazan y las tormentas se las llevan."
+		},
+		"wrack-line": {
+			"name": "Línea de Resaca",
+			"text": "La línea de algas que deja la marea alta. Las pulgas de playa se alimentan de ellas, y las aves costeras se alimentan de las pulgas."
+		}
+	},
+	"specimens": {
+		"owl-pellet": {
+			"name": "Egagrópila de Búho",
+			"text": "Los búhos tragan presas pequeñas enteras y regurgitan el pelo y los huesos que no pueden digerir. Al deshacer una egagrópila se ve justo lo que ha comido el búho."
+		},
+		"shed-antler": {
+			"name": "Asta Mudada",
+			"text": "Los machos de alce y venado pierden las astas cada final de invierno y les crece un juego nuevo para el otoño. Ratones y ardillas roen las astas caídas por sus minerales."
+		},
+		"snake-shed": {
+			"name": "Muda de Serpiente",
+			"text": "Las serpientes se quedan pequeñas en su piel y salen de ella de una pieza, incluso las escamas transparentes de los ojos. Esta es de una serpiente ratonera."
+		},
+		"beetle-gallery": {
+			"name": "Galerías de Escarabajo",
+			"text": "Dibujos grabados bajo la corteza suelta. Las larvas de escarabajo de la corteza excavan estos túneles al alimentarse, y los carpinteros arrancan la corteza para alcanzarlas."
+		},
+		"buried-acorns": {
+			"name": "Bellotas Enterradas",
+			"text": "Un arrendajo azul las enterró y quizá nunca vuelva por ellas. Los arrendajos llevan bellotas lejos del árbol, y las olvidadas pueden convertirse en robles nuevos."
+		},
+		"dragonfly-shell": {
+			"name": "Exuvia de Libélula",
+			"text": "La piel vacía de una ninfa de libélula. Tras un año o más bajo el agua, la ninfa trepó por un tallo, se abrió la espalda y salió volando como adulta."
+		},
+		"crayfish-molt": {
+			"name": "Muda de Cangrejo de Río",
+			"text": "Los cangrejos de río mudan su caparazón duro para crecer. El nuevo se mantiene blando unos días, así que se esconden hasta que endurece."
+		},
+		"heron-feather": {
+			"name": "Pluma de Garza",
+			"text": "Una pluma larga y gris de garza azulada. En Estados Unidos las plumas de la mayoría de las aves silvestres están protegidas por ley, así que dibújala y déjala donde cayó."
+		},
+		"mussel-shell": {
+			"name": "Concha de Mejillón de Río",
+			"text": "Los mejillones de agua dulce filtran el agua al alimentarse y limpian una cantidad sorprendente cada día. Muchas especies son ya raras, así que encontrar sus conchas es buena señal."
+		},
+		"beaver-stick": {
+			"name": "Palo Roído por Castor",
+			"text": "Corteza arrancada por un castor. Los castores comen la corteza interior y usan los palos pelados para construir presas y madrigueras."
+		},
+		"tortoise-scute": {
+			"name": "Escudo de Tortuga",
+			"text": "Una de las placas que cubren el caparazón de una tortuga. Están hechas de queratina, como las uñas, y crecen en anillos, aunque contarlos no sirve para saber la edad."
+		},
+		"quail-feather": {
+			"name": "Pluma de Codorniz",
+			"text": "Una pluma de codorniz de Gambel. Las codornices viven en grupos y obtienen gran parte del agua de las plantas e insectos que comen."
+		},
+		"rattlesnake-shed": {
+			"name": "Muda de Cascabel",
+			"text": "Cada vez que una cascabel muda, suma un segmento nuevo a su cascabel. Pero los segmentos se rompen, así que no sirve para saber su edad."
+		},
+		"tarantula-molt": {
+			"name": "Muda de Tarántula",
+			"text": "Las tarántulas mudan toda la piel, colmillos incluidos, y dejan una copia casi perfecta de sí mismas. Las hembras pueden vivir décadas y siguen mudando toda la vida."
+		},
+		"creosote-seed": {
+			"name": "Semilla de Gobernadora",
+			"text": "El fruto de la gobernadora es una bolita peluda. Sus hojas tienen una resina que reduce la pérdida de agua y da al desierto su olor después de la lluvia."
+		},
+		"ptarmigan-feather": {
+			"name": "Pluma de Perdiz Nival",
+			"text": "La perdiz nival coliblanca se vuelve blanca en invierno y parda en verano, y sus patas tienen plumas como raquetas de nieve."
+		},
+		"goat-wool": {
+			"name": "Lana de Cabra de las Rocosas",
+			"text": "Las cabras de las Rocosas sueltan su gruesa lana de invierno a principios del verano, y quedan mechones enganchados en rocas y arbustos. Esa capa las abriga muy por debajo de cero."
+		},
+		"nutcracker-cone": {
+			"name": "Piña Abierta",
+			"text": "Una piña abierta por un cascanueces americano. Un cascanueces puede llevar docenas de semillas a la vez en una bolsa bajo la lengua."
+		},
+		"hare-fur": {
+			"name": "Pelo de Liebre Americana",
+			"text": "La liebre americana cambia a pelaje blanco en invierno y pardo en verano. El cambio lo marca la duración del día, no la nieve."
+		},
+		"ermine-tracks": {
+			"name": "Huellas de Armiño",
+			"text": "Una fila de huellas en pares. El armiño avanza a saltos y apoya las patas traseras donde pisaron las delanteras, así que las huellas van de dos en dos."
+		},
+		"sand-dollar": {
+			"name": "Dólar de Arena",
+			"text": "El esqueleto de un erizo de mar plano. En vida está cubierto de púas cortas y moradas y vive medio enterrado en la arena mar adentro."
+		},
+		"moon-snail-collar": {
+			"name": "Collar de Caracol Luna",
+			"text": "Este collar curvo de arena es una puesta de huevos. El caracol luna pega arena y huevos con mucosidad, y el collar se deshace cuando nacen las crías."
+		},
+		"crab-molt": {
+			"name": "Muda de Cangrejo",
+			"text": "No es un cangrejo muerto, solo su caparazón viejo. Los cangrejos salen de él para crecer, y una muda se reconoce porque está vacía y es ligera."
+		},
+		"kelp-holdfast": {
+			"name": "Disco de Fijación del Kelp",
+			"text": "La base parecida a una raíz que sujeta el kelp a la roca. No es una raíz ni absorbe alimento; el kelp toma lo que necesita por sus láminas. En la maraña viven animales diminutos."
+		},
+		"skate-egg-case": {
+			"name": "Cápsula de Raya",
+			"text": "Llamada a veces bolsa de sirena, esta funda correosa guardó una raya en desarrollo. La cría nació meses después de la puesta."
+		}
 	}
 }

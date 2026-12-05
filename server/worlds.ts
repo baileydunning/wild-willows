@@ -23,7 +23,7 @@ import { KEY_REV, WORLD_KEYED, keyedWorlds, migrateWorldKeys, rememberKeyed, sca
 import { cached } from './scan-cache';
 import { GUIDE_MAX, LEGACY_JOURNAL_TOOL, getPlayer, guideTool, patchPlayer } from './player';
 import { freshStanding, standingOf } from './metrics';
-import { blocksGateTrail, gateGeomOf, recalcBiome, whyReturnedText } from './biome';
+import { blocksGateTrail, gateGeomOf, recalcBiome, seedSceneryTerrain, whyReturnedText } from './biome';
 import {
 	canHangAt,
 	homeCozyOpts,
@@ -686,7 +686,12 @@ export const rehangWallDecor = reflowInterior;
 // furniture laid out for the old rectangle, and some of those tiles are now
 // wall or doorway. reflowInterior slides each stranded piece to the nearest
 // legal tile; every save runs it once.
-export const REPAIR_REV = 9;
+// REV 10: five biomes grew east to Willow Meadow's 44 columns, and the new east
+// zones carry scenery water (a marsh, a tarn, a tidepool; src/structures.ts). An
+// area unlocked from here on is seeded when it opens; an area this save opened
+// before the expansion needs the same water laid down once. It counts toward
+// nothing, so this does not join the recalc condition.
+export const REPAIR_REV = 10;
 
 /**
  * Work out a save's standing tallies from its own placements and write them.
@@ -782,6 +787,7 @@ export async function repairSave(
 		// scan is not paid for twice. A save that has one on every open biome —
 		// which is every save recalculated even once since 0.3.12 — does no work.
 		const states = await byWorld(db().BiomeState, worldId);
+		for (const b of states) if (b.unlocked) await seedSceneryTerrain(worldId, playerId, b.biomeId);
 		const missingWater = states.some((b: any) => b.unlocked && d.biome.get(b.biomeId) && !b.playerWater);
 		if (renamed || dropped || refiled || unblocked || missingWater)
 			await recalcRepairedBiomes(worldId, playerId, d, states);

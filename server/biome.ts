@@ -6,6 +6,7 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
+import { SCENERY_WATER, isStationBiome } from '../src/structures';
 import { t as tr } from '../src/i18n/server';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
 
@@ -1182,6 +1183,39 @@ export async function seedStartingTerrain(wid: string, playerId: string, biomeId
 }
 
 /**
+ * Lay down an area's scenery water (src/structures.ts): the marsh, the tarn, the
+ * tidepool in the expanded east zones. Flagged `scenery`, so it counts toward
+ * nothing (see analyzeWater) and Terraform refuses to touch it.
+ *
+ * Run when an area unlocks and, for saves that opened it before the expansion,
+ * once by the save repair (REPAIR_REV 10). Never overwrites a tile the world
+ * already has: idempotent, and safe to run on any save.
+ */
+export async function seedSceneryTerrain(wid: string, playerId: string, biomeId: string): Promise<number> {
+	const cells = isStationBiome(biomeId) ? SCENERY_WATER[biomeId] : undefined;
+	if (!cells?.length) return 0;
+	const t = db();
+	let added = 0;
+	for (const cell of cells) {
+		const id = `${wid}:${biomeId}:${cell.x}:${cell.y}`;
+		if (await t.TerrainTile.get(id)) continue;
+		await t.TerrainTile.put({
+			id,
+			worldId: wid,
+			playerId,
+			area: biomeId,
+			x: cell.x,
+			y: cell.y,
+			type: 'water',
+			scenery: true,
+			updatedAt: Date.now(),
+		});
+		added++;
+	}
+	return added;
+}
+
+/**
  * Evaluate biome unlock requirements; unlock anything newly earned. Biome
  * unlock is a world property (BiomeState.unlocked under the world id), but the
  * acting player's personal `unlockedBiomes` is also updated so their action
@@ -1241,6 +1275,7 @@ export async function checkUnlocks(
 		const bsRow = await findBiomeState(t.BiomeState, wid, biome.id);
 		await t.BiomeState.patch(bsRow?.id ?? `${wid}:${biome.id}`, { unlocked: true });
 		await seedStartingTerrain(wid, playerId, biome.id);
+		await seedSceneryTerrain(wid, playerId, biome.id);
 		unlockedNow.push({ id: biome.id, name: biome.name });
 	}
 	return unlockedNow;

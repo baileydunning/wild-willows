@@ -62,6 +62,7 @@ import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
 import { restedSpeed } from '../../server/cozy';
 import type { BiomeDef, HabitatObjectDef, Placement } from '../types';
+import { placesIn, specimensIn } from '../structures';
 import {
 	type HomeLayout,
 	type PlanDef,
@@ -2909,7 +2910,12 @@ export class WorldScene extends Phaser.Scene {
 		const unlocked = (st.player?.unlockedBiomes || []).slice().sort().join(',');
 		const h: any = st.player?.home || {};
 		const home = `${h.style || ''}:${h.styleLocked ? 1 : 0}:${h.space || 0}:${h.comfort || 0}:${h.decor || 0}:${h.light || 0}`;
-		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}`;
+		// Finds change how a place or specimen is drawn (the shimmer goes, the
+		// marker dims), so they are part of the signature too. Counts are enough:
+		// the lists only ever grow.
+		const f = st.player?.found;
+		const finds = `${f?.places?.length || 0}.${f?.specimens?.length || 0}`;
+		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#f${finds}`;
 	}
 
 	/** Flush keys are per-scene-instance so a restarted scene never inherits the
@@ -3563,6 +3569,7 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private drawStaticFeatures() {
 		const state = bridge.shared.state;
+		this.drawDiscoveries();
 		switch (this.area) {
 			case 'meadow':
 				return this.drawMeadowFeatures(state);
@@ -3577,6 +3584,109 @@ export class WorldScene extends Phaser.Scene {
 			case 'coastal':
 				return this.drawCoastalFeatures(state);
 		}
+	}
+
+	/**
+	 * The places and specimens of this area's expanded east zone (src/structures.ts).
+	 *
+	 * A place is drawn with an existing habitat-object sprite, half again the size
+	 * of a placed one so it reads as part of the land rather than something the
+	 * caretaker put down; the solid ones join solidProps and are walked around. A
+	 * specimen is a small marker on the ground. Both are examined with interact,
+	 * which opens the note (DiscoveryPanel) and, the first time, records the find.
+	 *
+	 * Until something is found it carries a slow shimmer, the same star the world
+	 * uses wherever it says "something here for you". A found specimen stays
+	 * (specimens are sketched, never taken) with its marker dimmed.
+	 */
+	private drawDiscoveries() {
+		const st = bridge.shared.state;
+		if (!st) return;
+		const found = st.player.found || {};
+		for (const p of placesIn(this.area)) {
+			const key = `obj-${p.shape}`;
+			if (!this.textures.exists(key)) continue;
+			const ax = (p.x + 0.5) * TILE;
+			const ay = (p.y + 0.5) * TILE;
+			const dx = (p.drawDx || 0) * TILE;
+			if (!dx)
+				this.addDyn(
+					this.img(ax, ay + 16, 'shadow')
+						.setDepth(3)
+						.setScale(1.5 * INV_TEX_SCALE, 0.9 * INV_TEX_SCALE),
+				);
+			const img = this.addDyn(this.img(ax + dx, ay, key).setDepth(ay)) as Phaser.GameObjects.Image;
+			img.setScale(1.5 * INV_TEX_SCALE);
+			if (p.solid) this.solidProps.add(img);
+			const isFound = !!found.places?.includes(p.id);
+			if (!isFound) this.discoveryShimmer(ax, ay - 10);
+			const name = t(`narrative.places.${p.id}.name`);
+			this.registerInteractable({
+				x: ax,
+				y: ay,
+				label: isFound ? t('game.label.lookAgain', { name }) : t('game.label.lookCloser'),
+				action: () => bridge.emit('open-discovery', { kind: 'place', id: p.id }),
+			});
+		}
+		const specimens = specimensIn(this.area);
+		if (specimens.length) this.ensureSpecimenTexture();
+		for (const sp of specimens) {
+			const x = (sp.x + 0.5) * TILE;
+			const y = (sp.y + 0.5) * TILE;
+			const isFound = !!found.specimens?.includes(sp.id);
+			this.addDyn(
+				this.img(x, y, 'specimen-mark')
+					.setDepth(y)
+					.setAlpha(isFound ? 0.45 : 1),
+			);
+			if (!isFound) this.discoveryShimmer(x, y - 8);
+			const name = t(`narrative.specimens.${sp.id}.name`);
+			this.registerInteractable({
+				x,
+				y,
+				label: isFound ? t('game.label.viewSketch', { name }) : t('game.label.sketch'),
+				action: () => bridge.emit('open-discovery', { kind: 'specimen', id: sp.id }),
+			});
+		}
+	}
+
+	/** A small field marker for a specimen: a thin stake with a pennant, the kind
+	 *  surveyors leave beside something worth a second look. */
+	private ensureSpecimenTexture() {
+		if (this.textures.exists('specimen-mark')) return;
+		const g = this.make.graphics({ x: 0, y: 0 }, false);
+		g.scaleCanvas(TEX_SCALE, TEX_SCALE);
+		g.fillStyle(0x1a2012, 0.18).fillEllipse(7, 17, 10, 3);
+		g.fillStyle(0x7a5a3a, 1).fillRect(5.5, 3, 1.4, 14);
+		g.fillStyle(0xe8a33d, 1).fillTriangle(6.9, 3, 13, 5.5, 6.9, 8);
+		g.lineStyle(0.8, 0x8a5a1c, 1).strokeTriangle(6.9, 3, 13, 5.5, 6.9, 8);
+		g.generateTexture('specimen-mark', 14 * TEX_SCALE, 19 * TEX_SCALE);
+		g.destroy();
+	}
+
+	/** One slow star over something not found yet. Still with reduce-motion on. */
+	private discoveryShimmer(x: number, y: number) {
+		this.ensureMoteTexture();
+		const star = this.addDyn(this.img(x, y, 'harvest-mote'))
+			.setDepth(y + 60)
+			.setTint(0xfff1b8) as Phaser.GameObjects.Image;
+		star.setBlendMode(Phaser.BlendModes.ADD);
+		if (getPrefs().reduceMotion) {
+			star.setAlpha(0.8).setScale(0.6 * INV_TEX_SCALE);
+			return;
+		}
+		star.setAlpha(0).setScale(0.3 * INV_TEX_SCALE);
+		this.tweens.add({
+			targets: star,
+			alpha: { from: 0, to: 0.9 },
+			scale: { from: 0.3 * INV_TEX_SCALE, to: 0.75 * INV_TEX_SCALE },
+			duration: 900,
+			hold: 200,
+			yoyo: true,
+			repeat: -1,
+			repeatDelay: 1400,
+			ease: 'Sine.easeInOut',
+		});
 	}
 
 	private drawMeadowFeatures(state: typeof bridge.shared.state) {

@@ -77,6 +77,7 @@ const PUBLIC = [
 	'HarvestPlacement',
 	'MoveObject',
 	'ObserveAnimal',
+	'RecordFind',
 	'PlaceObject',
 	'Plant',
 	'RecalcBiome',

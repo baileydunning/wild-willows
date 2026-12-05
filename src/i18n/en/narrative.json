@@ -1944,5 +1944,229 @@
 			}
 		},
 		"majorGloss": "Twenty-two cards for the turns you would name if you told your life in ten sentences. When one lands, the reading is not about your week. It is about something you are in the middle of, whether or not you had noticed."
+	},
+	"places": {
+		"old-hemlocks": {
+			"name": "Old Hemlocks",
+			"text": "A stand of trees the loggers missed. Hemlocks grow slowly in deep shade and can live for centuries, and their dense crowns keep the ground below cool and damp."
+		},
+		"nurse-log": {
+			"name": "Nurse Log",
+			"text": "A fallen trunk slowly rotting into soil. Seedlings root along its top, where moss holds water and the wood feeds them, so young trees often grow in a straight line."
+		},
+		"pileated-snag": {
+			"name": "Pileated Snag",
+			"text": "A dead tree still standing, marked with big rectangular holes. Pileated woodpeckers dig them hunting carpenter ants, and owls, ducks and squirrels later nest in the cavities."
+		},
+		"mushroom-stump": {
+			"name": "Mushroom Stump",
+			"text": "Fungi are breaking this stump down from the inside. The mushrooms are only the fruit; the main body is a web of fine threads running through the wood."
+		},
+		"browse-line": {
+			"name": "Browse Line",
+			"text": "Shrubs nibbled to the same height. Deer and elk eat every tender tip they can reach, and a sharp line like this shows how much they rely on the understory."
+		},
+		"fern-seep": {
+			"name": "Fern Seep",
+			"text": "Groundwater reaches the surface here and keeps the soil wet all year. Ferns, mosses and salamanders gather where it never dries out."
+		},
+		"beaver-lodge": {
+			"name": "Beaver Lodge",
+			"text": "A dome of sticks and mud with its entrances underwater. Inside, above the waterline, a beaver family stays dry and warm, and the pond they dammed shelters many other animals."
+		},
+		"heron-rookery": {
+			"name": "Heron Rookery",
+			"text": "Great blue herons nest together in tall trees near water, sometimes dozens of nests in a single stand. They often return to the same rookery year after year."
+		},
+		"muskrat-pushup": {
+			"name": "Muskrat Push-up",
+			"text": "A small mound of cattails and mud built over a hole in the ice or marsh. Muskrats use push-ups as places to feed and rest away from their main lodge."
+		},
+		"willow-carr": {
+			"name": "Willow Carr",
+			"text": "A wet thicket of willows at the marsh edge. The roots hold the bank together, and the shoots feed beavers, moose and many insects."
+		},
+		"sedge-meadow": {
+			"name": "Sedge Meadow",
+			"text": "Sedges look like grass, but their stems are triangular. An easy way to remember it: sedges have edges."
+		},
+		"flooded-snag": {
+			"name": "Flooded Snag",
+			"text": "A tree that drowned when the water rose. Standing dead in the marsh, it gives kingfishers and herons a perch and woodpeckers a place to nest."
+		},
+		"balanced-rock": {
+			"name": "Balanced Rock",
+			"text": "Wind and water wore away the softer rock underneath faster than the hard cap on top, leaving a column. Rock towers like this are called hoodoos."
+		},
+		"packrat-midden": {
+			"name": "Packrat Midden",
+			"text": "A packrat's pile of sticks, cactus pieces and anything shiny. Old middens can last thousands of years, and scientists study the plants in them to learn about past climates."
+		},
+		"harvester-mound": {
+			"name": "Harvester Ant Mound",
+			"text": "A cleared disk of gravel around a nest entrance. Harvester ants gather seeds and store them in underground chambers, and some of the seeds they drop sprout around the edge."
+		},
+		"creosote-ring": {
+			"name": "Creosote Ring",
+			"text": "A creosote bush can grow outward in a ring as its center dies. One ring in the Mojave Desert, called King Clone, is thought to be about 11,700 years old."
+		},
+		"dry-wash": {
+			"name": "Dry Wash",
+			"text": "Most of the year this channel is dry. After a summer storm it can fill with fast water in minutes, which is why desert travelers never camp in a wash."
+		},
+		"soil-crust": {
+			"name": "Living Soil Crust",
+			"text": "The dark, lumpy ground is alive: cyanobacteria, lichens and mosses bound together. It holds the soil in place and takes decades to recover once it's crushed, so walk around it."
+		},
+		"cairn": {
+			"name": "Cairn",
+			"text": "A stack of rocks marking the route where the trail is hard to see. Building new cairns can lead hikers astray, so leave them as you find them."
+		},
+		"pika-haypile": {
+			"name": "Pika Haypile",
+			"text": "Pikas don't hibernate. All summer they cut plants and stack them under rocks to dry, then eat this hay through the winter."
+		},
+		"talus-field": {
+			"name": "Talus Field",
+			"text": "A slope of broken rock that fell from the cliffs above. The gaps between the rocks stay cool even in summer, which is why pikas and marmots live here."
+		},
+		"krummholz": {
+			"name": "Krummholz",
+			"text": "Near treeline, wind and ice keep trees short and twisted. The name is German for crooked wood, and these stunted trees can be centuries old."
+		},
+		"tarn-shore": {
+			"name": "Tarn",
+			"text": "A small mountain lake in a hollow carved out by a glacier. Tarns are fed by snowmelt and stay frozen for much of the year."
+		},
+		"whitebark-pine": {
+			"name": "Whitebark Pine",
+			"text": "Clark's nutcrackers bury this pine's seeds for the winter, and the seeds they forget grow into new trees. The pine depends on the bird to spread."
+		},
+		"tidepool": {
+			"name": "Tidepool",
+			"text": "Seawater trapped in the rocks when the tide goes out. The anemones, sea stars and crabs here cope with sun, waves and changing saltiness every day."
+		},
+		"sea-stack": {
+			"name": "Sea Stack",
+			"text": "A column of rock left standing offshore after the waves wore away the cliff around it. Seabirds nest on stacks where land predators can't reach them."
+		},
+		"plover-nesting": {
+			"name": "Plover Nesting Area",
+			"text": "Snowy plovers nest in a shallow scrape in open sand, and their eggs look just like pebbles. That's why beaches close nesting areas in spring and ask that dogs stay on leash."
+		},
+		"wreck-timber": {
+			"name": "Wreck Timber",
+			"text": "A beam from an old ship, half buried in the sand. Wood that washes up becomes shelter for beach hoppers and a lookout for shorebirds."
+		},
+		"dune-crest": {
+			"name": "Dune Crest",
+			"text": "Dune plants catch blowing sand and hold it with their roots, building the dune up. Without them, dunes drift away and wash out in storms."
+		},
+		"wrack-line": {
+			"name": "Wrack Line",
+			"text": "The line of kelp and seaweed left behind at high tide. Beach hoppers feed on it, and shorebirds feed on the hoppers."
+		}
+	},
+	"specimens": {
+		"owl-pellet": {
+			"name": "Owl Pellet",
+			"text": "Owls swallow small prey whole and cough up the fur and bones they can't digest. Picking a pellet apart shows exactly what an owl has been eating."
+		},
+		"shed-antler": {
+			"name": "Shed Antler",
+			"text": "Male elk and deer drop their antlers every late winter and grow a new set by fall. Mice and squirrels gnaw fallen antlers for the minerals."
+		},
+		"snake-shed": {
+			"name": "Shed Snakeskin",
+			"text": "Snakes outgrow their skin and slide out of it in one piece, even the clear scales over their eyes. This one came off a rat snake."
+		},
+		"beetle-gallery": {
+			"name": "Beetle Galleries",
+			"text": "Patterns etched under loose bark. Bark beetle larvae chew these tunnels as they feed, and woodpeckers pry the bark off to reach them."
+		},
+		"buried-acorns": {
+			"name": "Buried Acorns",
+			"text": "A blue jay buried these and may never come back for them. Jays carry acorns far from the parent tree, and forgotten ones can grow into new oaks."
+		},
+		"dragonfly-shell": {
+			"name": "Dragonfly Shell",
+			"text": "The empty skin of a dragonfly nymph. After a year or more underwater, the nymph climbed a stem, split open its back and flew off as an adult."
+		},
+		"crayfish-molt": {
+			"name": "Crayfish Molt",
+			"text": "Crayfish shed their hard outer shell to grow. The new shell stays soft for a few days, so they hide until it hardens."
+		},
+		"heron-feather": {
+			"name": "Heron Feather",
+			"text": "A long gray feather from a great blue heron. In the United States the feathers of most wild birds are protected by law, so sketch it and leave it where it fell."
+		},
+		"mussel-shell": {
+			"name": "Mussel Shell",
+			"text": "Freshwater mussels filter the water as they feed, cleaning a surprising amount of it every day. Many kinds are now rare, so finding their shells is a good sign."
+		},
+		"beaver-stick": {
+			"name": "Beaver-Chewed Stick",
+			"text": "Bark stripped clean by a beaver. Beavers eat the inner bark and use the bare sticks to build their dams and lodges."
+		},
+		"tortoise-scute": {
+			"name": "Tortoise Scute",
+			"text": "One of the plates that cover a tortoise's shell. Scutes are made of keratin, like fingernails, and grow in rings, though counting them isn't a reliable way to tell a tortoise's age."
+		},
+		"quail-feather": {
+			"name": "Quail Feather",
+			"text": "A feather from a Gambel's quail. Quail live in groups called coveys and get much of their water from the plants and insects they eat."
+		},
+		"rattlesnake-shed": {
+			"name": "Rattlesnake Shed",
+			"text": "Each time a rattlesnake sheds, it adds a new segment to its rattle. Segments break off, though, so the rattle can't tell you how old the snake is."
+		},
+		"tarantula-molt": {
+			"name": "Tarantula Molt",
+			"text": "Tarantulas shed their whole skin, fangs included, leaving a near-perfect copy of themselves. Females can live for decades and keep molting all their lives."
+		},
+		"creosote-seed": {
+			"name": "Creosote Seed",
+			"text": "Creosote fruit is a small fuzzy ball. The leaves are coated in a resin that slows water loss, and it gives the desert its smell after rain."
+		},
+		"ptarmigan-feather": {
+			"name": "Ptarmigan Feather",
+			"text": "White-tailed ptarmigan turn white in winter and mottled brown in summer, and their feet are feathered like snowshoes."
+		},
+		"goat-wool": {
+			"name": "Mountain Goat Wool",
+			"text": "Mountain goats shed their thick winter wool in early summer, and tufts snag on rocks and shrubs. The undercoat keeps them warm far below freezing."
+		},
+		"nutcracker-cone": {
+			"name": "Pried Pine Cone",
+			"text": "A cone torn open by a Clark's nutcracker. A nutcracker can carry dozens of seeds at once in a pouch under its tongue."
+		},
+		"hare-fur": {
+			"name": "Snowshoe Hare Fur",
+			"text": "Snowshoe hares grow white fur for winter and brown for summer. The change is set off by the length of the day, not by snow."
+		},
+		"ermine-tracks": {
+			"name": "Ermine Tracks",
+			"text": "A line of paired prints. Ermine travel in bounds, landing their back feet in their front prints, so the tracks come in twos."
+		},
+		"sand-dollar": {
+			"name": "Sand Dollar",
+			"text": "The skeleton of a flat sea urchin. When it's alive it is covered in short purple spines and lives half buried in the sand offshore."
+		},
+		"moon-snail-collar": {
+			"name": "Moon Snail Collar",
+			"text": "This curved collar of sand is an egg case. A moon snail glues sand and eggs together with mucus, and the collar crumbles when the young hatch."
+		},
+		"crab-molt": {
+			"name": "Crab Molt",
+			"text": "Not a dead crab, just its old shell. Crabs back out of their shell to grow, and you can tell a molt because it's empty and light."
+		},
+		"kelp-holdfast": {
+			"name": "Kelp Holdfast",
+			"text": "The root-like base that anchors kelp to rock. It isn't a root and takes in no food; kelp absorbs what it needs through its blades. Tiny animals live in the tangle."
+		},
+		"skate-egg-case": {
+			"name": "Skate Egg Case",
+			"text": "Often called a mermaid's purse, this leathery pouch once held a growing skate. The young skate hatched months after the case was laid."
+		}
 	}
 }

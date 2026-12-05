@@ -24,7 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
-import { onStationGrounds } from '../structures';
+import { onReservedTile } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -215,7 +215,7 @@ export function inCamp(area: string, tx: number, ty: number): boolean {
  *  station's grounds (src/structures.ts). The server refuses to build there,
  *  so a node there would be a node nobody could ever build around. */
 export function keepClear(area: string, tx: number, ty: number): boolean {
-	return inCamp(area, tx, ty) || onStationGrounds(area, tx, ty);
+	return inCamp(area, tx, ty) || onReservedTile(area, tx, ty);
 }
 
 /** Keep gather nodes clear of the gate openings (both edges, at the gate row)
@@ -404,7 +404,7 @@ export function canPlaceAt(
 		return false; // tent + campfire tiles (rows derived from the camp so they track it)
 	// Station grounds: held clear at their Tier 3 size, for placing and shaping
 	// alike. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
-	if (onStationGrounds(ctx.area, tx, ty)) return false;
+	if (onReservedTile(ctx.area, tx, ty)) return false;
 	const occupant = ctx.occupantIdAt(tx, ty);
 	if (occupant !== undefined && occupant !== ignoreId && !canStackOn(ctx.activeDef, ctx.occupantDefsAt?.(tx, ty) || []))
 		return false;

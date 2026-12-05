@@ -609,6 +609,8 @@ export const api = {
 	setPlacementLit: (placementId: string, lit: boolean) =>
 		session((playerId) => post<any>('/SetPlacementLit/', { playerId, placementId, lit })),
 	observe: (animalId: string) => session((playerId) => post<any>('/ObserveAnimal/', { playerId, animalId })),
+	recordFind: (kind: 'place' | 'specimen', id: string) =>
+		session((playerId) => post<any>('/RecordFind/', { playerId, kind, id })),
 	claimTask: (taskId: string) => session((playerId) => post<any>('/ClaimTask/', { playerId, taskId })),
 	setGoals: (goals: any[]) => session((playerId) => post<any>('/SetGoals/', { playerId, goals })),
 	// `expect` is the tile type the click was decided against ('tilled', 'watered',

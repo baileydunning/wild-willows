@@ -498,6 +498,9 @@ export interface Player {
 	unlockedBiomes: string[];
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
+	/** Places and specimens noted in the notebook (src/structures.ts, RecordFind).
+	 *  Absent on a save that has found nothing yet. */
+	found?: { places?: string[]; specimens?: string[] };
 	tutorialStep?: number;
 	/** Which onboarding the player chose at New Game. Absent on saves made before
 	 *  the choice existed, which all had the guided tutorial. */
@@ -844,6 +847,7 @@ export interface CustomGoal {
 }
 
 export type PanelId =
+	| 'discovery'
 	| 'inventory'
 	| 'crafting'
 	| 'chest'

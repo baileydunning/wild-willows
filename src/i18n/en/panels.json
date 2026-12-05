@@ -1002,5 +1002,14 @@
 		"turnHint": "Turn a card to read it here. They go left to right.",
 		"majorLabel": "Major Arcana",
 		"wholeCard": "What that means"
+	},
+	"discovery": {
+		"placeTag": "Place",
+		"specimenTag": "Specimen",
+		"noted": "Added to your notebook.",
+		"sketched": "Sketched into your notebook. It stays where you found it.",
+		"source": "Source",
+		"tally": "{found} of {total} places and specimens found in {area}",
+		"close": "Close"
 	}
 }
