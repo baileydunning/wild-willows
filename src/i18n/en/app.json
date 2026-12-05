@@ -77,6 +77,11 @@
 		"animalReturned": "{name} has returned to the preserve!",
 		"biomeUnlocked": "New biome unlocked: {name}!",
 		"dugUp": "Dug up {qty}× {name}!",
+		"noWater": "Your basket has no water. Switch to the basket and gather some at a puddle or the stream.",
+		"noWaterInChest": {
+			"one": "Your basket has no water. You have 1 water in a chest: take it out, or gather more at a puddle.",
+			"other": "Your basket has no water. You have {count} water in your chests: take some out, or gather more at a puddle."
+		},
 		"bedReady": "Bed ready — walk up and press E (or tap it) to plant.",
 		"crafted": "Crafted {name}",
 		"craftedFromChests": "Crafted {name} (used linked chest materials)",
@@ -296,6 +301,7 @@
 		"navFeed": "Activity feed (F)",
 		"navInventory": "Basket contents (B)",
 		"navCrafting": "Crafting (C)",
+		"padMenus": "Menus",
 		"navTools": "Tool upgrades (T)",
 		"navGoals": "Your goals (G)",
 		"navBiomes": "Preserve map (M)",

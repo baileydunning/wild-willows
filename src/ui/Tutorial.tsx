@@ -219,8 +219,14 @@ const BASE_STEPS: StepDef[] = [
 		done: ({ state }) => openWaterTiles(state) >= 3,
 		// Each watering spends water from the basket, and three flooded tiles take
 		// more than a new caretaker starts with: when it runs out, the nearest puddle.
+		// With the can in hand, the arrow and a ring go to a watered bed: pointing
+		// only at the can left a Deck tester holding it, watering the stream, and
+		// finding nothing (playtest). A bed already flooded counts as open water, so
+		// a watered one is always the next tile to pour on.
 		arrow: ({ state }) =>
-			(state?.player?.inventory?.water || 0) > 0 ? [TOOL('watering-can')] : [{ world: 'gather:water' }],
+			(state?.player?.inventory?.water || 0) > 0
+				? [TOOL('watering-can'), { world: hasTerrain(state, 'watered') ? 'terrain:watered' : 'terrain:tilled' }]
+				: [{ world: 'gather:water' }],
 	},
 	{
 		icon: 'home',

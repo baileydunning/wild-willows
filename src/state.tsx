@@ -1375,8 +1375,24 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	);
 
 	const terraform = useCallback(
-		(area: string, x: number, y: number, action: 'dig' | 'water' | 'clear', expect?: string | null) =>
-			act(
+		(area: string, x: number, y: number, action: 'dig' | 'water' | 'clear', expect?: string | null) => {
+			// Out of water: say so here, and say where it went. A Deck tester had put
+			// all of theirs in the camp chest and spent minutes not knowing why the
+			// can did nothing (playtest). The server would refuse anyway; this just
+			// gives the reason that helps.
+			const snap = bridge.shared.state;
+			if (action === 'water' && snap) {
+				const inv = snap.player.inventory || {};
+				if ((inv.water || 0) + (inv['clean-water'] || 0) < 1) {
+					const stored = (snap.chests || []).reduce(
+						(n: number, c: any) => n + (c.contents?.water || 0) + (c.contents?.['clean-water'] || 0),
+						0,
+					);
+					toast(stored > 0 ? t('app.toast.noWaterInChest', { count: stored }) : t('app.toast.noWater'), 'error');
+					return Promise.resolve();
+				}
+			}
+			return act(
 				// Clearing is never brushed — taking nine squares back at once is not
 				// something to do by accident.
 				() => api.terraform(area, x, y, action, expect, action === 'clear' ? 1 : brushSize),
@@ -1416,7 +1432,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					// dig. The trailing reconcile picks up anything not in the response.
 					apply: (r, prev) => applyTerraformResult(r, prev, area, x, y),
 				},
-			),
+			);
+		},
 		[act, pushLog, toast, data, brushSize],
 	);
 

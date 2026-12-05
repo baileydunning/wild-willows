@@ -1914,6 +1914,23 @@ input {
 	flex-direction: column;
 	gap: 7px;
 }
+/* The tutorial card sits in exactly this spot, above the toasts, so while it
+   was up every toast landed behind it. A Deck tester never saw "you need
+   water" and spent minutes stuck (playtest). With the card showing, the toasts
+   move to its left; on a narrow screen, where the card is nearly full width,
+   they drop to just above the toolbelt instead. */
+.ui-layer:has(.tutorial-card) .toasts {
+	right: calc(400px * var(--panel-grow) + 26px);
+}
+@media (max-width: 900px) {
+	.ui-layer:has(.tutorial-card) .toasts {
+		top: auto;
+		right: 14px;
+		left: 14px;
+		bottom: 120px;
+		align-items: flex-end;
+	}
+}
 .toast {
 	display: flex;
 	align-items: center;
@@ -9277,6 +9294,13 @@ kbd.pad-cap.pad-cap-dpad {
 	padding-right: 10px;
 	margin-right: 2px;
 	border-right: 1.5px solid var(--line);
+}
+.hud-menu-pad-label {
+	font-size: calc(11px * var(--ui-scale));
+	font-weight: 700;
+	color: var(--bubble-ink, var(--ink));
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+	white-space: nowrap;
 }
 .hud-menu-pad-hint kbd.pad-cap.pad-cap-system {
 	min-width: calc(40px * var(--ui-scale));

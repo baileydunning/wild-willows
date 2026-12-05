@@ -421,6 +421,9 @@ export function HUD() {
 				{onPad && (
 					<span className="hud-menu-pad-hint">
 						<PadCap btn="VIEW" className="hud-menu-pad-cap" />
+						{/* The glyph alone didn't read as a prompt: a Steam Deck tester
+						    couldn't find a way up here and used the touchscreen to quit. */}
+						<span className="hud-menu-pad-label">{t('app.hud.padMenus')}</span>
 					</span>
 				)}
 				{/* Collapse toggle so the whole menu can tuck out of the way. */}

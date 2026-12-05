@@ -558,7 +558,7 @@
 			"title": "Open crafting",
 			"text": "Crafting turns materials into habitat for animals. Press {crafting}, or click the hammer in the menu at the top right.",
 			"touch": "Crafting turns materials into habitat for animals. Tap the hammer in the menu at the top right.",
-			"pad": "Crafting turns materials into habitat for animals. Press {x} to open it.",
+			"pad": "Crafting turns materials into habitat for animals. Press {x} to open it. Every menu, Settings and Save and quit are in the bar at the top right: press {view} to go up there.",
 			"done": "This is where habitat gets made."
 		},
 		"craftGrass": {
@@ -641,7 +641,7 @@
 			"title": "Explore at your own pace",
 			"text": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({journal}) shows what animals still need. As the meadow heals, the trail to the next area opens. The map ({map}) shows what it takes.",
 			"touch": "You know the loop now: gather, build habitat, and see who comes back. Your journal shows what animals still need. As the meadow heals, the trail to the next area opens. The map shows what it takes.",
-			"pad": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({y}) shows what animals still need. As the meadow heals, the trail to the next area opens. After this, {up} on the d-pad opens the map."
+			"pad": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({y}) shows what animals still need. As the meadow heals, the trail to the next area opens. After this, {up} on the d-pad opens the map. {view} takes you up to every menu, Settings and Save and quit, and once a menu is open {lb} and {rb} switch between them."
 		},
 		"keyOr": "{a} or {b}"
 	},

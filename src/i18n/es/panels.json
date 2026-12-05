@@ -557,7 +557,7 @@
 			"title": "Abre la fabricación",
 			"text": "La fabricación convierte materiales en hábitat para los animales. Pulsa {crafting} o haz clic en el martillo del menú de arriba a la derecha.",
 			"touch": "La fabricación convierte materiales en hábitat para los animales. Toca el martillo del menú de arriba a la derecha.",
-			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla.",
+			"pad": "La fabricación convierte materiales en hábitat para los animales. Pulsa {x} para abrirla. Todos los menús, los Ajustes y Guardar y salir están en la barra de arriba a la derecha: pulsa {view} para ir allí.",
 			"done": "Aquí es donde se crea el hábitat."
 		},
 		"craftGrass": {
@@ -640,7 +640,7 @@
 			"title": "Explora a tu ritmo",
 			"text": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({journal}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa ({map}) muestra lo que hace falta.",
 			"touch": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa muestra lo que hace falta.",
-			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa."
+			"pad": "Ya conoces el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Tu diario ({y}) muestra lo que aún necesitan los animales. Al sanar la pradera se abre el sendero a la siguiente zona. Después, {up} en la cruceta abre el mapa. {view} te lleva a todos los menús, los Ajustes y Guardar y salir, y con un menú abierto {lb} y {rb} cambian entre ellos."
 		},
 		"keyOr": "{a} o {b}"
 	},

@@ -77,6 +77,11 @@
 		"animalReturned": "¡{name} ha regresado a la reserva!",
 		"biomeUnlocked": "¡Nuevo bioma desbloqueado: {name}!",
 		"dugUp": "¡Desenterraste {qty}× {name}!",
+		"noWater": "No llevas agua en la cesta. Cambia a la cesta y recoge agua en un charco o en el arroyo.",
+		"noWaterInChest": {
+			"one": "No llevas agua en la cesta. Tienes 1 de agua en un cofre: sácala o recoge más en un charco.",
+			"other": "No llevas agua en la cesta. Tienes {count} de agua en tus cofres: saca un poco o recoge más en un charco."
+		},
 		"bedReady": "Bancal listo — acércate y presiona E (o tócalo) para plantar.",
 		"crafted": "Fabricaste {name}",
 		"craftedFromChests": "Fabricaste {name} (usando materiales de cofres vinculados)",
@@ -296,6 +301,7 @@
 		"navFeed": "Registro de actividad (F)",
 		"navInventory": "Contenido de la cesta (B)",
 		"navCrafting": "Fabricación (C)",
+		"padMenus": "Menús",
 		"navTools": "Mejoras de herramientas (T)",
 		"navGoals": "Tus objetivos (G)",
 		"navBiomes": "Mapa de la reserva (M)",

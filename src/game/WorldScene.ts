@@ -6924,10 +6924,29 @@ export class WorldScene extends Phaser.Scene {
 	// second rather than every frame; turning it into screen space is every frame,
 	// so the arrow stays pinned while the camera moves.
 	private tutPick = { key: '', at: -Infinity, found: false, wx: 0, wy: 0, lift: 0 };
+	/** A pulsing outline on the tile the tutorial means, when it means a kind of
+	 *  ground. The arrow alone pointed at the watering can; a Deck tester held the
+	 *  can and still couldn't tell which tile was the bed (playtest). */
+	private tutTile: Phaser.GameObjects.Graphics | null = null;
+	private showTutorialTile(wx: number | null, wy = 0) {
+		if (wx === null) {
+			this.tutTile?.setVisible(false);
+			return;
+		}
+		if (!this.tutTile || !this.tutTile.scene) {
+			this.tutTile = this.add.graphics().setDepth(4);
+			const g = this.tutTile;
+			g.lineStyle(3, 0xfff1a8, 1).strokeRoundedRect(-TILE / 2 + 2, -TILE / 2 + 2, TILE - 4, TILE - 4, 6);
+			g.lineStyle(6, 0xfff1a8, 0.25).strokeRoundedRect(-TILE / 2, -TILE / 2, TILE, TILE, 8);
+		}
+		const pulse = getPrefs().reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(this.time.now / 260);
+		this.tutTile.setPosition(wx, wy).setAlpha(pulse).setVisible(true);
+	}
 	private publishTutorialPoint() {
 		const want = bridge.shared.tutorialWorld;
 		if (!want || this.isIndoors) {
 			bridge.shared.tutorialPoint = null;
+			this.showTutorialTile(null);
 			return;
 		}
 		const now = this.time.now;
@@ -6945,8 +6964,10 @@ export class WorldScene extends Phaser.Scene {
 		}
 		if (!pick.found) {
 			bridge.shared.tutorialPoint = null;
+			this.showTutorialTile(null);
 			return;
 		}
+		this.showTutorialTile(want.startsWith('terrain:') ? pick.wx : null, pick.wy);
 		const cam = this.cameras.main;
 		const wv = cam.worldView;
 		const x = (pick.wx - wv.x) * cam.zoom;
