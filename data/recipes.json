@@ -2651,6 +2651,44 @@
 			}
 		},
 		{
+			"id": "mossy-log",
+			"name": "Mossy Log",
+			"category": "structure",
+			"unlockBiome": "forest",
+			"unlock": {
+				"minHealth": 20,
+				"requiresCrafted": "tree-stump",
+				"label": "Restore Old Hollow Forest to 20% health and craft a Tree Stump"
+			},
+			"output": {
+				"itemId": "mossy-log",
+				"qty": 1
+			},
+			"materials": {
+				"branches": 4,
+				"bark": 2,
+				"moss": 2
+			}
+		},
+		{
+			"id": "tideline-crate",
+			"name": "Tideline Crate",
+			"category": "structure",
+			"unlockBiome": "coastal",
+			"unlock": {
+				"minHealth": 16,
+				"label": "Restore Pelican Shore to 16% health"
+			},
+			"output": {
+				"itemId": "tideline-crate",
+				"qty": 1
+			},
+			"materials": {
+				"driftwood": 5,
+				"fiber": 2
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"category": "structure",

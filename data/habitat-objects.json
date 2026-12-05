@@ -3194,6 +3194,49 @@
 			}
 		},
 		{
+			"id": "mossy-log",
+			"name": "Mossy Log",
+			"placement": "outdoor",
+			"biomes": [
+				"forest",
+				"wetland",
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "mossylog",
+			"color": "#5f8f3e",
+			"description": "A fallen log rolled into the shade and kept damp, its bark furred over with thick green moss. Peel off a strip now and then, never the whole cover, and the moss creeps back over the bare patch from the edges.",
+			"yield": {
+				"resourceId": "moss",
+				"qty": 2,
+				"regrowSeconds": 150
+			}
+		},
+		{
+			"id": "tideline-crate",
+			"name": "Tideline Crate",
+			"placement": "outdoor",
+			"biomes": [
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "tidelinecrate",
+			"color": "#b9a688",
+			"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
+			"yield": {
+				"resourceId": "shells",
+				"qty": 2,
+				"regrowSeconds": 150,
+				"pool": {
+					"shells": 5,
+					"driftwood": 4,
+					"sea-glass": 1
+				}
+			}
+		},
+		{
 			"id": "dew-lantern",
 			"name": "Dewlit Lantern",
 			"placement": "both",

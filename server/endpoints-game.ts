@@ -2081,11 +2081,36 @@ export class HarvestPlacement extends PublicEndpoint {
 				}
 			}
 
-			// grant the yield, respecting carrying capacity
+			// grant the yield, respecting carrying capacity. A `pool` yield (mixed
+			// finds) draws each item from its weights; anything the basket has no
+			// room for is left behind, as with a single-resource yield.
 			const inventory = { ...(player.inventory || {}) };
-			const take = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+			const gained: Record<string, number> = {};
+			if (y.pool && Object.keys(y.pool).length) {
+				const entries = Object.entries(y.pool as Record<string, number>).filter(([, w]) => w > 0);
+				const total = entries.reduce((n, [, w]) => n + w, 0);
+				for (let i = 0; i < (y.qty || 1); i++) {
+					let roll = Math.random() * total;
+					let pick = entries[entries.length - 1][0];
+					for (const [id, w] of entries) {
+						if ((roll -= w) < 0) {
+							pick = id;
+							break;
+						}
+					}
+					if (roomFor(pick, inventory, d, player) < 1) continue;
+					inventory[pick] = (inventory[pick] || 0) + 1;
+					gained[pick] = (gained[pick] || 0) + 1;
+				}
+			} else {
+				const n = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+				if (n > 0) {
+					inventory[y.resourceId] = (inventory[y.resourceId] || 0) + n;
+					gained[y.resourceId] = n;
+				}
+			}
+			const take = Object.values(gained).reduce((n, q) => n + q, 0);
 			if (take <= 0) throw new GameError(tr('server.err.basketFullHarvest'), 409, 'server.err.basketFullHarvest');
-			inventory[y.resourceId] = (inventory[y.resourceId] || 0) + take;
 
 			await patchPlayer(playerId, { inventory });
 			await t.Placement.patch(placementId, { lastHarvestAt: now });
@@ -2100,7 +2125,7 @@ export class HarvestPlacement extends PublicEndpoint {
 			return {
 				ok: true,
 				placementId,
-				gained: { [y.resourceId]: take },
+				gained,
 				inventory,
 				placement: { ...placement, lastHarvestAt: now },
 			};

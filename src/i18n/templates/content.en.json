@@ -3802,6 +3802,14 @@
 				"description": "A small weir of stones and a log set at the edge of open water. The current slows behind it, and the fine clay it was carrying settles to the bottom, the same idea as the sediment basins used to keep streams clear. Scoop out the clay now and then.",
 				"name": "Silt Trap"
 			},
+			"mossy-log": {
+				"description": "A fallen log rolled into the shade and kept damp, its bark furred over with thick green moss. Peel off a strip now and then, never the whole cover, and the moss creeps back over the bare patch from the edges.",
+				"name": "Mossy Log"
+			},
+			"tideline-crate": {
+				"description": "A weathered crate staked just above the high-tide line. Each tide leaves shells, driftwood and now and then a piece of sea glass caught against its slats. The kelp is left where it lands: rotting wrack feeds the beach hoppers and the shorebirds that eat them.",
+				"name": "Tideline Crate"
+			},
 			"redstone-waymarker": {
 				"description": "A stacked marker on the ridge line, sited to be visible from the wash below — where the walls are high, the sun is overhead, and every bend looks like the last.",
 				"name": "Redstone Waymarker"
@@ -5178,6 +5186,12 @@
 			},
 			"silt-trap": {
 				"name": "Silt Trap"
+			},
+			"mossy-log": {
+				"name": "Mossy Log"
+			},
+			"tideline-crate": {
+				"name": "Tideline Crate"
 			},
 			"redstone-waymarker": {
 				"name": "Redstone Waymarker"

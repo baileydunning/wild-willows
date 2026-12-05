@@ -213,7 +213,15 @@ export interface HabitatObjectDef {
 	 * regrows it after `regrowSeconds` (it stays planted). A crafted structure can
 	 * carry one too — the rain basin fills with water — in which case it is ready
 	 * from the moment it is placed rather than from the moment it finishes growing. */
-	yield?: { resourceId: string; qty: number; regrowSeconds: number };
+	yield?: {
+		resourceId: string;
+		qty: number;
+		regrowSeconds: number;
+		/** Mixed finds instead of one thing: each of the `qty` items is drawn from
+		 *  these weights (the tideline crate: shells, driftwood, the odd sea glass).
+		 *  `resourceId` is still set, as the most common find. */
+		pool?: Record<string, number>;
+	};
 	/** Weather types this object's yield can be taken in. A rain basin only gives
 	 * up its water while rain is actually falling; absent means any weather. */
 	harvestWeather?: string[];

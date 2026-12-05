@@ -1461,6 +1461,12 @@
 			"silt-trap": {
 				"description": "A little wall of stones and a log at the edge of the water. The water slows down behind it and clay sinks to the bottom. Come back now and then to scoop out the clay."
 			},
+			"mossy-log": {
+				"description": "A fallen log in the shade, covered in moss. Peel off a little at a time and the moss grows back."
+			},
+			"tideline-crate": {
+				"description": "An old crate by the edge of the tide. The waves leave shells, driftwood and sometimes sea glass in it. The seaweed stays on the beach because beach animals eat it."
+			},
 			"sunstone-cairn": {
 				"description": "A stack of sun-baked stones that hold the day heat into the evening."
 			},

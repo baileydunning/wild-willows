@@ -1545,6 +1545,12 @@
 			"silt-trap": {
 				"description": "Un pequeño muro de piedras y un tronco al borde del agua. El agua se frena detrás y la arcilla se hunde al fondo. Vuelve de vez en cuando a sacar la arcilla."
 			},
+			"mossy-log": {
+				"description": "Un tronco caído a la sombra, cubierto de musgo. Arranca un poco cada vez y el musgo vuelve a crecer."
+			},
+			"tideline-crate": {
+				"description": "Una caja vieja junto a la orilla. Las olas dejan conchas, madera de deriva y a veces vidrio de mar. Las algas se quedan en la playa porque los animales de la playa se las comen."
+			},
 			"sunstone-cairn": {
 				"description": "Un montón de piedras al sol que guardan el calor del día hasta la tarde."
 			},

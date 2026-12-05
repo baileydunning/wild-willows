@@ -343,13 +343,12 @@ function PlacementMenu({ item, onClose }: { item: ClickedPlacement; onClose: () 
 	// toggle landed.
 	const lightable = !!def?.light && def.shape !== 'lanternstring' && def.shape !== 'lanternrow';
 	const burning = state?.placements.find((p) => p.id === item.placementId)?.lit !== false;
+	const resName = (id: string) => content('resource', id, 'name', data?.resources.find((r) => r.id === id)?.name || id);
+	// A mixed-finds yield (the tideline crate) names everything it can give.
 	const yieldName = def?.yield
-		? content(
-				'resource',
-				def.yield.resourceId,
-				'name',
-				data?.resources.find((r) => r.id === def.yield!.resourceId)?.name || def.yield.resourceId,
-			)
+		? def.yield.pool
+			? Object.keys(def.yield.pool).map(resName).join(', ')
+			: resName(def.yield.resourceId)
 		: '';
 	return (
 		<div className="placement-menu">

@@ -2586,6 +2586,14 @@
 				"description": "Una pequeña presa de piedras y un tronco al borde del agua abierta. La corriente se frena detrás y la arcilla fina que arrastraba se asienta en el fondo, la misma idea que los estanques de sedimentación que mantienen limpios los arroyos. Saca la arcilla de vez en cuando.",
 				"name": "Trampa de Limo"
 			},
+			"mossy-log": {
+				"description": "Un tronco caído llevado a la sombra y mantenido húmedo, con la corteza cubierta de musgo espeso. Arranca una tira de vez en cuando, nunca toda la capa, y el musgo vuelve a cubrir la parte desnuda desde los bordes.",
+				"name": "Tronco Musgoso"
+			},
+			"tideline-crate": {
+				"description": "Una caja gastada clavada justo por encima de la línea de la marea alta. Cada marea deja conchas, madera de deriva y, de vez en cuando, un trozo de vidrio de mar atrapado contra sus tablas. El kelp se deja donde cae: el kelp varado que se pudre alimenta a las pulgas de playa y a las aves costeras que se las comen.",
+				"name": "Caja de la Marea"
+			},
 			"reed-bed": {
 				"description": "Densos juncos replantados: guardería para ranas, libélulas y tordos.",
 				"name": "Cañaveral"
@@ -4052,6 +4060,12 @@
 			},
 			"silt-trap": {
 				"name": "Trampa de Limo"
+			},
+			"mossy-log": {
+				"name": "Tronco Musgoso"
+			},
+			"tideline-crate": {
+				"name": "Caja de la Marea"
 			},
 			"reed-bed": {
 				"name": "Cañaveral"
