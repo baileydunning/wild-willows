@@ -5328,6 +5328,7 @@ export class WorldScene extends Phaser.Scene {
 		// placement id, so no two crafted items look exactly alike.
 		const isFixture =
 			def.isChest ||
+			!!def.stationMade ||
 			!!def.onePerArea ||
 			['workbench', 'field-journal-stand', 'bed', 'home-bed', 'home-sleeping-bag'].includes(p.objectId);
 		// Living habitat keeps growing for real hours after placement

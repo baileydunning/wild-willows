@@ -258,3 +258,14 @@ export function onReservedTile(area: string, tx: number, ty: number): boolean {
 	for (const s of SPECIMENS) if (s.area === area && s.x === tx && s.y === ty) return true;
 	return false;
 }
+
+/**
+ * The tile in a station's yard where it builds something of its own (the
+ * Meltwater Cistern, the Wrack Rack): the east end of the grounds, level with
+ * the door. On the grounds, so nothing the player builds can be there, and off
+ * every footprint, so a later tier never covers it.
+ */
+export function stationYard(biome: StationBiome): { x: number; y: number } {
+	const s = STATION_SITES[biome];
+	return { x: s.grounds.x1, y: s.door.y };
+}

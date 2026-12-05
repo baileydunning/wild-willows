@@ -206,6 +206,9 @@ export interface HabitatObjectDef {
 	onePerArea?: boolean;
 	plantable?: boolean;
 	plantCost?: Record<string, number>;
+	/** Built by a station for itself (src/stations.ts, TierDef.builds): never
+	 *  crafted or placed by the player, and never moved or removed. */
+	stationMade?: boolean;
 	growSeconds?: number;
 	/** Real-time growth: hours until this living habitat is fully grown… */
 	matureHours?: number;

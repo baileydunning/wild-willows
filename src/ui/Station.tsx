@@ -1,4 +1,5 @@
 import { useGame } from '../state';
+import { plantCostFor } from '../stations';
 import { useI18n } from '../i18n/react';
 import { content as contentOf } from '../i18n';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
@@ -212,6 +213,14 @@ export function StationFixturePanel() {
 		<Shell title={title} icon="leaf" onClose={close}>
 			{fixture.id === 'observation-board' ? (
 				<ObservationBoard data={data} biomeStates={state.biomeStates} discoveries={state.discoveries} tier={tier} />
+			) : fixture.id === 'water-monitor' ? (
+				<WaterMonitor data={data} biomeStates={state.biomeStates} discoveries={state.discoveries} />
+			) : fixture.id === 'shade-survey' ? (
+				<ShadeSurvey data={data} biomeStates={state.biomeStates} discoveries={state.discoveries} />
+			) : fixture.id === 'seed-library' ? (
+				<SeedLibrary data={data} />
+			) : fixture.id === 'offshore-deck' ? (
+				<OffshoreDeck data={data} discoveries={state.discoveries} />
 			) : (
 				<div className="finds-detail">
 					<ObjectIcon shape={fixture.shape} size={72} />
@@ -325,6 +334,223 @@ function ObservationBoard({
 						))}
 					</ul>
 				</>
+			)}
+		</div>
+	);
+}
+
+type Disc = { animalId: string; comfort: number };
+
+/**
+ * The Wetland Research Station's Water Monitor (Tier 2): for every open biome,
+ * the open water there as the animals read it (tiles, the largest lake, the
+ * longest river), and every animal still waiting on water, with whether that
+ * water is there yet. The numbers are the biome rows' own (BiomeState), so it
+ * reads the whole preserve from inside the station.
+ */
+function WaterMonitor({
+	data,
+	biomeStates,
+	discoveries,
+}: {
+	data: GameData;
+	biomeStates: BiomeState[];
+	discoveries: Disc[];
+}) {
+	const { t, content } = useI18n();
+	const back = new Set(discoveries.map((d) => d.animalId));
+	const open = biomeStates.filter((b) => b.unlocked);
+	return (
+		<div className="observation-board">
+			<p className="muted small">{t('panels.waterMonitor.intro')}</p>
+			{open.map((bs) => {
+				const b = data.biomes.find((bb) => bb.id === bs.biomeId);
+				if (!b) return null;
+				const w = bs.playerWater || { tiles: 0, lake: 0, river: 0 };
+				const waiting = data.animals.filter(
+					(a) => a.biome === b.id && !back.has(a.id) && (a.requirements as any)?.water,
+				);
+				return (
+					<div key={b.id}>
+						<h3>{content('biome', b.id, 'name', b.name)}</h3>
+						<p className="small">
+							{t('panels.waterMonitor.reading', { tiles: w.tiles || 0, lake: w.lake || 0, river: w.river || 0 })}
+						</p>
+						{waiting.length > 0 && (
+							<ul className="station-fixtures">
+								{waiting.map((a) => {
+									const need = (a.requirements as any).water as { tiles?: number; lake?: number; river?: number };
+									const met =
+										(w.tiles || 0) >= (need.tiles || 0) &&
+										(w.lake || 0) >= (need.lake || 0) &&
+										(w.river || 0) >= (need.river || 0);
+									return (
+										<li key={a.id}>
+											<b>{content('animal', a.id, 'name', a.name)}</b>{' '}
+											<span className="small">
+												{t('panels.waterMonitor.needs', {
+													tiles: need.tiles || 0,
+													lake: need.lake || 0,
+													river: need.river || 0,
+												})}
+											</span>{' '}
+											<span className="small">
+												{met ? t('panels.waterMonitor.met') : t('panels.waterMonitor.notYet')}
+											</span>
+										</li>
+									);
+								})}
+							</ul>
+						)}
+					</div>
+				);
+			})}
+		</div>
+	);
+}
+
+/**
+ * The Desert Field Station's Shade and Burrow Survey (Tier 2): how much living
+ * shade (shrubs and trees that also shelter) and ground shelter (rocks, burrows,
+ * caves) stands in Redstone Scrubland, and which desert animals still to come
+ * are missing which of them. Read from the biome's own counts.
+ */
+function ShadeSurvey({
+	data,
+	biomeStates,
+	discoveries,
+}: {
+	data: GameData;
+	biomeStates: BiomeState[];
+	discoveries: Disc[];
+}) {
+	const { t, content } = useI18n();
+	const bs = biomeStates.find((b) => b.biomeId === 'desert');
+	const counts: Record<string, number> = (bs as any)?.objectCounts || {};
+	const desertObjs = data.habitatObjects.filter((o) => (o.biomes || []).includes('desert'));
+	const isShade = (id: string) => {
+		const o = desertObjs.find((oo) => oo.id === id);
+		return !!o && o.needs.includes('shelter') && o.needs.includes('plant');
+	};
+	const isGround = (id: string) => {
+		const o = desertObjs.find((oo) => oo.id === id);
+		return !!o && o.needs.includes('shelter') && !o.needs.includes('plant');
+	};
+	const total = (pred: (id: string) => boolean) =>
+		Object.entries(counts).reduce((n, [id, c]) => n + (pred(id) ? c : 0), 0);
+	const back = new Set(discoveries.map((d) => d.animalId));
+	const objName = (id: string) => {
+		const o = data.habitatObjects.find((oo) => oo.id === id);
+		return o ? content('habitatObject', o.id, 'name', o.name) : id;
+	};
+	const rows = data.animals
+		.filter((a) => a.biome === 'desert' && !back.has(a.id))
+		.map((a) => {
+			const missing = Object.entries((a.requirements?.objects || {}) as Record<string, number>)
+				.filter(([id, n]) => (isShade(id) || isGround(id)) && (counts[id] || 0) < n)
+				.map(([id]) => id);
+			return { a, missing };
+		})
+		.filter((r) => r.missing.length);
+	return (
+		<div className="observation-board">
+			<p className="muted small">{t('panels.shadeSurvey.intro')}</p>
+			<p className="small">
+				{t('panels.shadeSurvey.shade', { count: total(isShade) })} ·{' '}
+				{t('panels.shadeSurvey.ground', { count: total(isGround) })}
+			</p>
+			{rows.length === 0 ? (
+				<p className="muted">{t('panels.shadeSurvey.none')}</p>
+			) : (
+				<ul className="station-fixtures">
+					{rows.map(({ a, missing }) => (
+						<li key={a.id}>
+							<b>{content('animal', a.id, 'name', a.name)}</b>{' '}
+							<span className="muted small">
+								{t('panels.shadeSurvey.wants', {
+									items: missing
+										.map(
+											(id) =>
+												`${objName(id)} (${t(isShade(id) ? 'panels.shadeSurvey.shadeTag' : 'panels.shadeSurvey.groundTag')})`,
+										)
+										.join(', '),
+								})}
+							</span>
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
+	);
+}
+
+/**
+ * The Desert Field Station's Seed Library (Tier 3): what it does, and what each
+ * desert native costs to plant now that seed is provided.
+ */
+function SeedLibrary({ data }: { data: GameData }) {
+	const { t, content } = useI18n();
+	const { state } = useGame();
+	const natives = data.habitatObjects.filter((o) => o.plantable && (o.biomes || []).includes('desert'));
+	return (
+		<div className="observation-board">
+			<p>{t('panels.seedLibrary.intro')}</p>
+			<ul className="station-fixtures">
+				{natives.map((o) => {
+					const cost = plantCostFor(o, state?.player, 'desert');
+					const saved = (o.plantCost?.seeds || 0) > 0;
+					return (
+						<li key={o.id}>
+							<ObjectIcon shape={o.shape} size={22} /> <b>{content('habitatObject', o.id, 'name', o.name)}</b>{' '}
+							<span className="muted small">
+								{Object.entries(cost)
+									.map(([id, q]) => `${q} ${resName(data, id)}`)
+									.join(', ')}
+								{saved ? ` · ${t('panels.seedLibrary.noSeeds')}` : ''}
+							</span>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	);
+}
+
+/** Migrants the Offshore Deck has a note for. */
+const MIGRANTS = ['gray-whale', 'brant-goose', 'sea-turtle'];
+
+/**
+ * The Coastal Discovery Center's Offshore Deck (Tier 2): the ocean animals that
+ * have come back to Pelican Shore, each one a door into its journal page (which
+ * is also what counts as observing it), and a note on the long-distance
+ * travellers among them.
+ */
+function OffshoreDeck({ data, discoveries }: { data: GameData; discoveries: Disc[] }) {
+	const { t, content } = useI18n();
+	const { observe } = useGame();
+	const back = new Set(discoveries.map((d) => d.animalId));
+	const ocean = data.animals.filter(
+		(a) => a.biome === 'coastal' && ((a as any).ocean || (a as any).aquatic || MIGRANTS.includes(a.id)),
+	);
+	const seen = ocean.filter((a) => back.has(a.id));
+	return (
+		<div className="observation-board">
+			<p className="muted small">{t('panels.offshoreDeck.intro', { seen: seen.length, total: ocean.length })}</p>
+			{seen.length === 0 ? (
+				<p className="muted">{t('panels.offshoreDeck.empty')}</p>
+			) : (
+				<ul className="station-fixtures">
+					{seen.map((a) => (
+						<li key={a.id}>
+							<button className="link" onClick={() => observe(a.id)}>
+								{content('animal', a.id, 'name', a.name)}
+							</button>
+							{MIGRANTS.includes(a.id) && (
+								<div className="muted small">{t(`panels.offshoreDeck.migrants.${a.id}`)}</div>
+							)}
+						</li>
+					))}
+				</ul>
 			)}
 		</div>
 	);

@@ -3737,6 +3737,22 @@
 			"observation-blind": {
 				"name": "Escondite de Observación",
 				"description": "Una pantalla baja de ramas tejidas con un banco detrás. Siéntate quieto aquí y el bosque se olvida de que estás."
+			},
+			"floating-treatment-wetland": {
+				"name": "Humedal Flotante",
+				"description": "Una balsa de esteras de junco plantada con juncias y juncos, anclada al borde del agua abierta. Las raíces cuelgan en el agua, donde los microbios que viven en ellas absorben el exceso de nutrientes y el limo fino se asienta. Algunas ciudades usan las mismas balsas para limpiar estanques de aguas pluviales."
+			},
+			"gear-lockers": {
+				"name": "Taquillas de Material",
+				"description": "La sala de material del Refugio de Montaña: taquillas para equipo y provisiones. Guarda 250 materiales y cuenta como uno de tus cofres."
+			},
+			"meltwater-cistern": {
+				"name": "Cisterna de Deshielo",
+				"description": "Un depósito de piedra cubierto junto al Refugio de Montaña. La nieve acumulada en su tapa se derrite despacio dentro, igual que la nieve de la montaña alimenta los arroyos mucho después de la tormenta. Solo se llena cuando nieva."
+			},
+			"wrack-rack": {
+				"name": "Secadero de Algas",
+				"description": "Un secadero junto al Centro de Descubrimiento Costero. Las tormentas arrancan el kelp mar adentro y lo lanzan a la playa; el secadero guarda lo que trajo la última. Casi toda la resaca conviene dejarla en la playa para los animales que viven en ella, así que el secadero solo toma un poco."
 			}
 		},
 		"recipe": {
@@ -4852,6 +4868,9 @@
 			},
 			"observation-blind": {
 				"name": "Escondite de Observación"
+			},
+			"floating-treatment-wetland": {
+				"name": "Humedal Flotante"
 			}
 		},
 		"resource": {

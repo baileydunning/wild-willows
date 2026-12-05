@@ -7921,6 +7921,28 @@
 				"fiber": 6,
 				"bark": 4
 			}
+		},
+		{
+			"id": "floating-treatment-wetland",
+			"name": "Floating Treatment Wetland",
+			"category": "habitat",
+			"unlockBiome": "wetland",
+			"unlock": {
+				"requiresStation": {
+					"biome": "wetland",
+					"tier": 3
+				},
+				"label": "Build the Wetland Research Station to Tier 3"
+			},
+			"output": {
+				"itemId": "floating-treatment-wetland",
+				"qty": 1
+			},
+			"materials": {
+				"reeds": 10,
+				"fiber": 6,
+				"mud": 4
+			}
 		}
 	]
 }

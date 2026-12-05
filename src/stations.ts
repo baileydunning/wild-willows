@@ -58,6 +58,21 @@ export interface TierDef {
 	/** Cost to buy THIS tier. Tier 1 is free and has none. */
 	materials?: Record<string, number>;
 	gate?: TierGate;
+	/** Things the station builds for itself when this tier is bought, and keeps
+	 *  at every tier after (so Tier 3 lists Tier 2's builds too). Each is a real
+	 *  placement of a `stationMade` habitat object, written by UpgradeStation: a
+	 *  chest inside, or a collector out in the yard. */
+	builds?: StationBuild[];
+}
+
+export interface StationBuild {
+	objectId: string;
+	/** 'inside' stands in a room of the tier's plan; 'yard' stands on the station's
+	 *  own grounds outside, on the tile stationYard() names (src/structures.ts). */
+	where: 'inside' | 'yard';
+	room?: string;
+	dx?: number;
+	dy?: number;
 }
 
 export interface StationDef {
@@ -68,11 +83,11 @@ export interface StationDef {
 }
 
 /**
- * The stations that are built and drawn. A station not listed here keeps its
- * definition and its reserved grounds but does not appear in the world and
- * cannot be entered or upgraded yet; Phase 4 of the update adds the other four.
+ * The stations that are built and drawn. A station not listed here would keep
+ * its definition and its reserved grounds but not appear in the world, nor be
+ * entered or upgraded: the switch a station that is not ready yet sits behind.
  */
-export const LIVE_STATIONS: readonly StationBiome[] = ['forest'];
+export const LIVE_STATIONS: readonly StationBiome[] = ['forest', 'wetland', 'desert', 'alpine', 'coastal'];
 
 export const isLiveStation = (biome: string): biome is StationBiome =>
 	(LIVE_STATIONS as readonly string[]).includes(biome);
@@ -150,33 +165,158 @@ export const STATIONS: Record<StationBiome, StationDef> = {
 			},
 		],
 	},
-	// The other four stations keep a plain plan until their phase fills them in.
-	wetland: placeholder(
+	wetland: station(
 		'wetland',
-		{ reeds: 18, clay: 10, fiber: 10 },
-		{ mud: 16, reeds: 20, 'clean-water': 10, branches: 12 },
+		{ floor: '#a8946a', wall: '#55604a', accent: '#6aa884', rug: '#5d8f74' },
+		['lab', 'Lab'],
+		['court', 'Boardwalk Room'],
+		{
+			t1: [fx('sample-jars', 'main', 1, 1, 'bottlerack'), fx('reed-bed-model', 'main', 5, 1, 'marshterrarium')],
+			t2: [
+				fx('water-bench', 'main', 3, 3, 'table'),
+				fx('pond-web', 'main', 6, 4, 'logtable'),
+				fx('water-monitor', 'lab', 2, 0, 'pebblefountain', 'function'),
+			],
+			t3: [
+				fx('water-cycle-model', 'court', 1, 1, 'aquarium'),
+				fx('filtration-experiment', 'court', 4, 1, 'potrow'),
+				fx('habitat-compare', 'court', 2, 3, 'stand'),
+			],
+			m2: { reeds: 18, clay: 10, fiber: 10 },
+			m3: { mud: 16, reeds: 20, 'clean-water': 10, branches: 12 },
+		},
 	),
-	desert: placeholder('desert', { stones: 18, clay: 12, sand: 16 }, { sand: 24, clay: 16, geode: 6, branches: 10 }),
-	alpine: placeholder(
+	desert: station(
+		'desert',
+		{ floor: '#d8b98a', wall: '#9a6a44', accent: '#e08a3c', rug: '#c9763a' },
+		['lab', 'Storeroom'],
+		['wing', 'Field Room'],
+		{
+			t1: [fx('shade-thermometers', 'main', 1, 1, 'sundial'), fx('adaptation-shelf', 'main', 5, 1, 'cactuspot')],
+			t2: [
+				fx('erosion-tray', 'main', 3, 3, 'sandgarden'),
+				fx('who-uses-what', 'main', 6, 4, 'clayurn'),
+				fx('shade-survey', 'lab', 2, 0, 'starchart', 'function'),
+			],
+			t3: [
+				fx('pollination-puzzle', 'wing', 1, 1, 'pressedflowers'),
+				fx('camouflage-board', 'wing', 4, 1, 'fossilplaque'),
+				fx('disturbance-model', 'wing', 2, 3, 'table'),
+				fx('seed-library', 'wing', 4, 4, 'bookshelf', 'function'),
+			],
+			m2: { stones: 18, clay: 12, sand: 16 },
+			m3: { sand: 24, clay: 16, geode: 6, branches: 10 },
+		},
+	),
+	alpine: station(
 		'alpine',
-		{ stones: 22, moss: 10, branches: 12 },
-		{ stones: 28, 'quartz-crystal': 6, obsidian: 6, moss: 12 },
+		{ floor: '#a99a84', wall: '#6f6a62', accent: '#a6ad93', rug: '#8a9478' },
+		['gear', 'Gear Room'],
+		['upper', 'Upper Room'],
+		{
+			t1: [fx('elevation-model', 'main', 1, 1, 'summitmap'), fx('refuge-logbook', 'main', 5, 1, 'stand')],
+			t2: [fx('microclimate-station', 'main', 3, 3, 'windchime'), fx('snowpack-core', 'main', 6, 4, 'snowglobe')],
+			t3: [
+				fx('bands-diorama', 'upper', 1, 1, 'table'),
+				fx('survival-specimens', 'upper', 4, 1, 'geodeslice'),
+				fx('warming-model', 'upper', 2, 3, 'logtable'),
+			],
+			m2: { stones: 22, moss: 10, branches: 12 },
+			m3: { stones: 28, 'quartz-crystal': 6, obsidian: 6, moss: 12 },
+			// Tier 2's Gear Room: a built-in chest, linked like every other.
+			b2: [{ objectId: 'gear-lockers', where: 'inside', room: 'gear', dx: 2, dy: 2 }],
+			// Tier 3's Meltwater Cistern, out in the station's yard.
+			b3: [{ objectId: 'meltwater-cistern', where: 'yard' }],
+		},
 	),
-	coastal: placeholder(
+	coastal: station(
 		'coastal',
-		{ driftwood: 20, shells: 12, sand: 12 },
-		{ driftwood: 26, 'sea-glass': 10, shells: 16, kelp: 10 },
+		{ floor: '#cdb98e', wall: '#6e7f86', accent: '#e8d9a8', rug: '#7fa3ad' },
+		['lab', 'Lab'],
+		['marine', 'Marine Room'],
+		{
+			t1: [fx('shell-table', 'main', 1, 1, 'driftwoodshelf'), fx('wrack-line-board', 'main', 5, 1, 'netdrape')],
+			t2: [
+				fx('tide-model', 'main', 3, 3, 'birdbath'),
+				fx('shorebird-scope', 'main', 6, 4, 'telescope'),
+				fx('offshore-deck', 'lab', 2, 0, 'modelboat', 'function'),
+			],
+			t3: [
+				fx('touch-table', 'marine', 1, 1, 'aquarium'),
+				fx('migration-map', 'marine', 4, 1, 'shellgarland'),
+				fx('dune-to-sea-model', 'marine', 2, 3, 'sandgarden'),
+			],
+			m2: { driftwood: 20, shells: 12, sand: 12 },
+			m3: { driftwood: 26, 'sea-glass': 10, shells: 16, kelp: 10 },
+			// Tier 3's Wrack Rack, out in the yard: kelp after a storm.
+			b3: [{ objectId: 'wrack-rack', where: 'yard' }],
+		},
 	),
 };
 
-function placeholder(biome: StationBiome, t2: Record<string, number>, t3: Record<string, number>): StationDef {
+/**
+ * One station from its pieces. Every station shares the Observatory's growth:
+ * one room at Tier 1; a second, smaller room through a doorway at Tier 2; a
+ * third, a wing below the second, at Tier 3. Only the rooms' names and what
+ * stands in them differ, so a station is defined by its fixtures.
+ */
+function station(
+	biome: StationBiome,
+	paint: StationDef['paint'],
+	side: [string, string],
+	wing: [string, string],
+	p: {
+		t1: FixtureDef[];
+		t2: FixtureDef[];
+		t3: FixtureDef[];
+		m2: Record<string, number>;
+		m3: Record<string, number>;
+		b2?: StationBuild[];
+		b3?: StationBuild[];
+	},
+): StationDef {
+	const t1 = p.t1;
+	const t2 = [...t1, ...p.t2];
+	const t3 = [...t2, ...p.t3];
 	return {
 		biome,
-		paint: { floor: '#b9a07a', wall: '#6d5a42', accent: '#9ab07a', rug: '#7f9a62' },
+		paint,
 		tiers: [
-			{ tier: 1, plan: oneRoom(8, 6), fixtures: [] },
-			{ tier: 2, plan: oneRoom(12, 7), fixtures: [], materials: t2, gate: T2_GATE },
-			{ tier: 3, plan: oneRoom(14, 9), fixtures: [], materials: t3, gate: T3_GATE },
+			{ tier: 1, plan: oneRoom(8, 6), fixtures: t1 },
+			{
+				tier: 2,
+				plan: {
+					inner: { w: 15, h: 7 },
+					rooms: [
+						{ id: 'main', name: 'Main Room', x: 0, y: 0, w: 9, h: 7 },
+						{ id: side[0], name: side[1], x: 10, y: 0, w: 5, h: 5 },
+					],
+					doors: [{ x: 9, y: 2 }],
+				},
+				fixtures: t2,
+				materials: p.m2,
+				gate: T2_GATE,
+				builds: p.b2,
+			},
+			{
+				tier: 3,
+				plan: {
+					inner: { w: 16, h: 12 },
+					rooms: [
+						{ id: 'main', name: 'Main Room', x: 0, y: 0, w: 9, h: 8 },
+						{ id: side[0], name: side[1], x: 10, y: 0, w: 6, h: 5 },
+						{ id: wing[0], name: wing[1], x: 10, y: 6, w: 6, h: 6 },
+					],
+					doors: [
+						{ x: 9, y: 2 },
+						{ x: 9, y: 7 },
+					],
+				},
+				fixtures: t3,
+				materials: p.m3,
+				gate: T3_GATE,
+				builds: [...(p.b2 || []), ...(p.b3 || [])],
+			},
 		],
 	};
 }
@@ -238,3 +378,28 @@ export function stationAreaBiome(area: string | null | undefined): StationBiome 
 
 /** The interior area id of a station. */
 export const stationArea = (biome: StationBiome): string => `station-${biome}`;
+
+// ---------------------------------------------------------------- Seed Library
+
+/** Tier of the Desert Field Station whose Seed Library makes desert natives free of seed. */
+export const SEED_LIBRARY_TIER = 3;
+
+/**
+ * What planting `def` in `area` costs this save.
+ *
+ * The plant's own cost, except in Redstone Scrubland once the Desert Field
+ * Station has its Seed Library (Tier 3): a desert native grown from seed no
+ * longer costs any seeds, because handing out native seed is what a seed
+ * library is for. Everything else in the cost (sand, cactus fruit) still
+ * applies. The server charges this (Plant) and refunds what was actually paid
+ * when a planting is dug up; the client's plant menu quotes the same function.
+ */
+export function plantCostFor(
+	def: { plantable?: boolean; plantCost?: Record<string, number> } | null | undefined,
+	player: { stations?: Partial<Record<string, number>>; unlockedBiomes?: string[] } | null | undefined,
+	area: string,
+): Record<string, number> {
+	const cost = { ...(def?.plantCost || {}) };
+	if (area === 'desert' && def?.plantable && stationTier(player, 'desert') >= SEED_LIBRARY_TIER) delete cost.seeds;
+	return cost;
+}

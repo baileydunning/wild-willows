@@ -2998,6 +2998,10 @@
 				"description": "Broad flat stones set into the earth.",
 				"name": "Flagstone Path"
 			},
+			"floating-treatment-wetland": {
+				"description": "A raft of woven reed mats planted with sedges and rushes, anchored at the edge of open water. The roots hang down into the water, where the microbes living on them take up extra nutrients and the fine silt settles out. Towns use the same rafts to clean up stormwater ponds.",
+				"name": "Floating Treatment Wetland"
+			},
 			"flooded-cavity-snag": {
 				"description": "A dead trunk standing in shallow water with an old cavity high in it. Nothing below the hole but open air, and several metres down, water.",
 				"name": "Dead Tree Over Water"
@@ -3057,6 +3061,10 @@
 			"gazebo": {
 				"description": "A roofed open-air pavilion — a charming centerpiece and a shady spot to watch the preserve.",
 				"name": "Gazebo"
+			},
+			"gear-lockers": {
+				"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 250 materials and counts as one of your chests.",
+				"name": "Gear Lockers"
 			},
 			"gentian-patch": {
 				"description": "Vivid blue alpine gentians, low against the wind.",
@@ -3585,6 +3593,10 @@
 			"medium-chest": {
 				"description": "A sturdier chest. Holds 250 materials.",
 				"name": "Medium Chest"
+			},
+			"meltwater-cistern": {
+				"description": "A covered stone tank beside the Mountain Refuge. Snow piled on its lid melts slowly into it, the way mountain snowpack feeds streams long after the storm. It only fills when it snows.",
+				"name": "Meltwater Cistern"
 			},
 			"mesquite-tree": {
 				"description": "A low, spreading desert tree — airy shade and seed pods for the scrubland.",
@@ -4293,6 +4305,10 @@
 			"woodland-pool": {
 				"description": "A shaded forest pool fed by a cold spring. Deep shade, cold clean water, and a soft muddy edge you can walk right down to.",
 				"name": "Woodland Pool"
+			},
+			"wrack-rack": {
+				"description": "A drying rack beside the Coastal Discovery Center. Storms tear kelp loose offshore and throw it up the beach; the rack holds what the last one brought. Most wrack is best left on the beach for the animals that live in it, so the rack only takes a little.",
+				"name": "Wrack Rack"
 			}
 		},
 		"recipe": {
@@ -4637,6 +4653,9 @@
 			},
 			"flagstone-path": {
 				"name": "Flagstone Path"
+			},
+			"floating-treatment-wetland": {
+				"name": "Floating Treatment Wetland"
 			},
 			"flooded-cavity-snag": {
 				"name": "Dead Tree Over Water"

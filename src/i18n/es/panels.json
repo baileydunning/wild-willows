@@ -1085,6 +1085,134 @@
 			"caching-diorama": {
 				"name": "Diorama de Escondites",
 				"blurb": "Cómo los arrendajos y las ardillas plantan el bosque al esconder semillas."
+			},
+			"sample-jars": {
+				"name": "Frascos de muestras",
+				"blurb": "Frascos de agua del estanque para mirar a contraluz y buscar vida diminuta."
+			},
+			"reed-bed-model": {
+				"name": "Maqueta de carrizal",
+				"blurb": "Un corte de un carrizal que muestra las raíces, el barro y el agua que pasa entre ellos."
+			},
+			"water-bench": {
+				"name": "Banco de agua",
+				"blurb": "Equipos sencillos para medir qué tan clara, templada y oxigenada está el agua."
+			},
+			"pond-web": {
+				"name": "Red del estanque",
+				"blurb": "Un tablero de quién se come a quién en un estanque, de las algas a las garzas."
+			},
+			"water-monitor": {
+				"name": "Monitor de agua",
+				"blurb": "Lecturas del agua abierta de cada bioma y de los animales que aún la esperan."
+			},
+			"water-cycle-model": {
+				"name": "Maqueta del ciclo del agua",
+				"blurb": "Una maqueta cerrada donde el agua sube, cae y vuelve a filtrarse."
+			},
+			"filtration-experiment": {
+				"name": "Experimento de filtración",
+				"blurb": "Agua turbia que pasa por arena, grava y raíces para mostrar cómo la limpian los humedales."
+			},
+			"habitat-compare": {
+				"name": "Comparador de hábitats",
+				"blurb": "Paneles lado a lado de marisma, pantano, turbera y ciénaga."
+			},
+			"shade-thermometers": {
+				"name": "Termómetros de sombra",
+				"blurb": "Dos termómetros, uno al sol y otro bajo un arbusto, a pocos pasos."
+			},
+			"adaptation-shelf": {
+				"name": "Estante de adaptaciones",
+				"blurb": "Espinas, hojas cerosas y moldes de madrigueras que muestran cómo la vida del desierto ahorra agua."
+			},
+			"erosion-tray": {
+				"name": "Bandeja de erosión",
+				"blurb": "Arena desnuda y arena con plantas lado a lado bajo la misma lluvia."
+			},
+			"who-uses-what": {
+				"name": "Quién usa qué",
+				"blurb": "Tarjetas que unen a los animales del desierto con las plantas y refugios de los que dependen."
+			},
+			"shade-survey": {
+				"name": "Censo de sombra y madrigueras",
+				"blurb": "Un recuento de la sombra y los refugios del matorral, y de quién necesita más."
+			},
+			"pollination-puzzle": {
+				"name": "Rompecabezas de polinización",
+				"blurb": "Flores y las abejas, murciélagos y aves con la forma justa para ellas."
+			},
+			"camouflage-board": {
+				"name": "Tablero de camuflaje",
+				"blurb": "Animales del desierto escondidos entre arena, roca y matorral. ¿Cuántos encuentras?"
+			},
+			"disturbance-model": {
+				"name": "Maqueta de alteración",
+				"blurb": "La costra biológica del suelo antes y después de una sola pisada."
+			},
+			"seed-library": {
+				"name": "Biblioteca de semillas",
+				"blurb": "Semillas guardadas de plantas nativas del desierto, para que plantarlas no cueste semillas."
+			},
+			"elevation-model": {
+				"name": "Maqueta de altitud",
+				"blurb": "Una montaña por capas, del bosque al límite arbóreo y la tundra."
+			},
+			"refuge-logbook": {
+				"name": "Libro del refugio",
+				"blurb": "Notas de quienes pasaron por aquí sobre el tiempo, la nieve y lo que vieron."
+			},
+			"microclimate-station": {
+				"name": "Estación de microclima",
+				"blurb": "Sensores tras una roca y al viento, que muestran lo distinto que miden."
+			},
+			"snowpack-core": {
+				"name": "Testigo de nieve",
+				"blurb": "Un tubo de nieve por capas, cada una de una tormenta distinta."
+			},
+			"bands-diorama": {
+				"name": "Diorama de pisos de vida",
+				"blurb": "Las plantas y animales de cada franja de la montaña."
+			},
+			"survival-specimens": {
+				"name": "Especímenes de supervivencia",
+				"blurb": "Plantas en cojín, pelaje y plumas que guardan el calor en el aire frío y fino."
+			},
+			"warming-model": {
+				"name": "Maqueta del calentamiento",
+				"blurb": "Cómo los pisos de vida suben montaña arriba cuando se calienta."
+			},
+			"shell-table": {
+				"name": "Mesa de conchas",
+				"blurb": "Conchas para ordenar según quién las hizo y cómo vivía."
+			},
+			"wrack-line-board": {
+				"name": "Tablero de la línea de resaca",
+				"blurb": "Lo que deja la marea y quién se alimenta de ello."
+			},
+			"tide-model": {
+				"name": "Maqueta de mareas",
+				"blurb": "Una cubeta que se llena y se vacía para mostrar la orilla alta, media y baja."
+			},
+			"shorebird-scope": {
+				"name": "Telescopio de aves costeras",
+				"blurb": "Un telescopio sobre las marismas con una ficha de picos y lo que busca cada uno."
+			},
+			"offshore-deck": {
+				"name": "Mirador al mar",
+				"blurb": "Una vista de los animales marinos que han vuelto y de los largos viajes de algunos."
+			},
+			"touch-table": {
+				"name": "Mesa táctil",
+				"blurb": "Estrellas de mar, erizos y anémonas para mirar de cerca, con un dedo y con cuidado."
+			},
+			"migration-map": {
+				"name": "Mapa de migraciones",
+				"blurb": "Rutas de ballenas, gansos y tortugas que pasan por esta costa."
+			},
+			"dune-to-sea-model": {
+				"name": "Maqueta de la duna al mar",
+				"blurb": "Un corte de costa desde la duna trasera hasta el bosque de algas."
 			}
 		}
 	},
@@ -1117,5 +1245,34 @@
 		"raise": "Ayudaría tener más de esto cerca: {items}",
 		"almostTitle": "Casi aquí",
 		"almost": "{met} de {total} necesidades cubiertas"
+	},
+	"waterMonitor": {
+		"intro": "El agua abierta que has formado en cada bioma, leída como la leen los animales.",
+		"reading": "{tiles} casillas · lago mayor {lake} · río más largo {river}",
+		"needs": "necesita {tiles} casillas, lago {lake}, río {river}",
+		"met": "El agua está lista",
+		"notYet": "Aún no hay agua suficiente"
+	},
+	"shadeSurvey": {
+		"intro": "La sombra viva viene de arbustos y árboles. El refugio en el suelo son rocas, madrigueras y cuevas.",
+		"shade": "Sombra viva: {count}",
+		"ground": "Refugio en el suelo: {count}",
+		"none": "Todos los animales del desierto que faltan tienen la sombra y el refugio que necesitan.",
+		"wants": "aún necesita {items}",
+		"shadeTag": "sombra",
+		"groundTag": "refugio"
+	},
+	"seedLibrary": {
+		"intro": "La estación guarda semillas de plantas nativas del desierto. Plantarlas aquí no cuesta semillas.",
+		"noSeeds": "sin semillas"
+	},
+	"offshoreDeck": {
+		"intro": "Han vuelto {seen} de {total} animales marinos.",
+		"empty": "Aún no ha vuelto ningún animal marino.",
+		"migrants": {
+			"gray-whale": "Viaja entre las aguas árticas donde come y las lagunas de México, una de las migraciones más largas de un mamífero.",
+			"brant-goose": "Anida en el Ártico e inverna en la costa, parando donde crece la zostera.",
+			"sea-turtle": "Cruza océanos enteros entre sus zonas de alimentación y las playas donde anida."
+		}
 	}
 }

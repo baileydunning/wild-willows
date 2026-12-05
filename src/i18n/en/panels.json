@@ -1087,6 +1087,134 @@
 			"caching-diorama": {
 				"name": "Caching Diorama",
 				"blurb": "How jays and squirrels plant the forest by hiding seeds."
+			},
+			"sample-jars": {
+				"name": "Sample Jars",
+				"blurb": "Jars of pond water to hold up to the light and look for tiny life."
+			},
+			"reed-bed-model": {
+				"name": "Reed Bed Model",
+				"blurb": "A cutaway of a reed bed showing roots, mud and the water moving through them."
+			},
+			"water-bench": {
+				"name": "Water Bench",
+				"blurb": "Simple kits for testing how clear, warm and oxygen-rich water is."
+			},
+			"pond-web": {
+				"name": "Pond Web",
+				"blurb": "A board of who eats whom in a pond, from algae to herons."
+			},
+			"water-monitor": {
+				"name": "Water Monitor",
+				"blurb": "Readings of the open water in every biome and the animals still waiting on it."
+			},
+			"water-cycle-model": {
+				"name": "Water Cycle Model",
+				"blurb": "A sealed model where water rises, falls and soaks back in."
+			},
+			"filtration-experiment": {
+				"name": "Filtration Experiment",
+				"blurb": "Muddy water poured through sand, gravel and roots to show how wetlands clean it."
+			},
+			"habitat-compare": {
+				"name": "Habitat Compare",
+				"blurb": "Side-by-side panels of marsh, swamp, bog and fen."
+			},
+			"shade-thermometers": {
+				"name": "Shade Thermometers",
+				"blurb": "Two thermometers, one in the sun and one under a shrub, a few steps apart."
+			},
+			"adaptation-shelf": {
+				"name": "Adaptation Shelf",
+				"blurb": "Spines, waxy leaves and burrow casts showing how desert life saves water."
+			},
+			"erosion-tray": {
+				"name": "Erosion Tray",
+				"blurb": "Bare sand and planted sand side by side under the same rain."
+			},
+			"who-uses-what": {
+				"name": "Who Uses What",
+				"blurb": "Cards matching desert animals to the plants and shelters they depend on."
+			},
+			"shade-survey": {
+				"name": "Shade and Burrow Survey",
+				"blurb": "A count of the shade and ground shelter in the scrubland, and who still needs more."
+			},
+			"pollination-puzzle": {
+				"name": "Pollination Puzzle",
+				"blurb": "Flowers and the bees, bats and birds shaped to fit them."
+			},
+			"camouflage-board": {
+				"name": "Camouflage Board",
+				"blurb": "Desert animals hidden against sand, rock and brush. How many can you find?"
+			},
+			"disturbance-model": {
+				"name": "Disturbance Model",
+				"blurb": "Biological soil crust before and after a single footstep."
+			},
+			"seed-library": {
+				"name": "Seed Library",
+				"blurb": "Saved seed for desert natives, so planting them costs no seeds."
+			},
+			"elevation-model": {
+				"name": "Elevation Model",
+				"blurb": "A mountain in layers, from forest to treeline to tundra."
+			},
+			"refuge-logbook": {
+				"name": "Refuge Logbook",
+				"blurb": "Notes left by people who came through, on weather, snow and what they saw."
+			},
+			"microclimate-station": {
+				"name": "Microclimate Station",
+				"blurb": "Sensors behind a boulder and out in the wind, showing how different they read."
+			},
+			"snowpack-core": {
+				"name": "Snowpack Core",
+				"blurb": "A tube of snow in layers, each one a different storm."
+			},
+			"bands-diorama": {
+				"name": "Life Zones Diorama",
+				"blurb": "The plants and animals of each band up the mountain."
+			},
+			"survival-specimens": {
+				"name": "Survival Specimens",
+				"blurb": "Cushion plants, fur and feathers that hold heat in thin cold air."
+			},
+			"warming-model": {
+				"name": "Warming Model",
+				"blurb": "How the life zones shift uphill as the mountain warms."
+			},
+			"shell-table": {
+				"name": "Shell Table",
+				"blurb": "Shells to sort by who made them and how they lived."
+			},
+			"wrack-line-board": {
+				"name": "Wrack Line Board",
+				"blurb": "What the tide leaves behind, and who feeds on it."
+			},
+			"tide-model": {
+				"name": "Tide Model",
+				"blurb": "A basin that fills and drains to show the high, middle and low shore."
+			},
+			"shorebird-scope": {
+				"name": "Shorebird Scope",
+				"blurb": "A scope on the tideflats with a card of bill shapes and what each one probes for."
+			},
+			"offshore-deck": {
+				"name": "Offshore Deck",
+				"blurb": "A view of the ocean animals that have come back, and the long trips some of them make."
+			},
+			"touch-table": {
+				"name": "Touch Table",
+				"blurb": "Sea stars, urchins and anemones to look at closely, with one finger, gently."
+			},
+			"migration-map": {
+				"name": "Migration Map",
+				"blurb": "Routes of whales, geese and turtles that pass this shore."
+			},
+			"dune-to-sea-model": {
+				"name": "Dune to Sea Model",
+				"blurb": "A slice of shore from the back dune out to the kelp."
 			}
 		}
 	},
@@ -1119,5 +1247,34 @@
 		"raise": "More of these nearby would help: {items}",
 		"almostTitle": "Almost here",
 		"almost": "{met} of {total} needs met"
+	},
+	"waterMonitor": {
+		"intro": "Open water you have shaped in each biome, read the way the animals read it.",
+		"reading": "{tiles} tiles · largest lake {lake} · longest river {river}",
+		"needs": "needs {tiles} tiles, lake {lake}, river {river}",
+		"met": "Water is ready",
+		"notYet": "Not enough water yet"
+	},
+	"shadeSurvey": {
+		"intro": "Living shade comes from shrubs and trees. Ground shelter is rocks, burrows and caves.",
+		"shade": "Living shade: {count}",
+		"ground": "Ground shelter: {count}",
+		"none": "Every desert animal still to come has the shade and shelter it needs.",
+		"wants": "still needs {items}",
+		"shadeTag": "shade",
+		"groundTag": "shelter"
+	},
+	"seedLibrary": {
+		"intro": "The station saves seed from desert natives. Planting them here costs no seeds.",
+		"noSeeds": "no seeds needed"
+	},
+	"offshoreDeck": {
+		"intro": "{seen} of {total} ocean animals have come back.",
+		"empty": "No ocean animals have come back yet.",
+		"migrants": {
+			"gray-whale": "Swims between Arctic feeding waters and lagoons in Mexico, one of the longest migrations of any mammal.",
+			"brant-goose": "Nests in the Arctic and winters along the coast, stopping where eelgrass grows.",
+			"sea-turtle": "Crosses whole oceans between feeding grounds and the beaches where it nests."
+		}
 	}
 }

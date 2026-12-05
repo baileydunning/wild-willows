@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { makeWorld, appearance, type Db } from './harness';
+import { stationYard } from '../../src/structures';
 
 // Stations (src/stations.ts): Tier 1 stands as soon as its biome is open, and
 // UpgradeStation buys Tiers 2 and 3 against the station's own biome.
@@ -65,9 +66,8 @@ describe('UpgradeStation', () => {
 		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
 	});
 
-	it('refuses a biome with no station, or one not built yet', async () => {
+	it('refuses a biome with no station', async () => {
 		await expect(upgrade('meadow')).rejects.toMatchObject({ code: 'server.err.unknownStation' });
-		await expect(upgrade('desert')).rejects.toMatchObject({ code: 'server.err.unknownStation' });
 	});
 
 	it('refuses Tier 2 below 45% forest health', async () => {
@@ -129,5 +129,86 @@ describe('stepping inside', () => {
 		await expect(
 			post('PlaceObject', { playerId: pid, objectId: 'home-bed', area: 'station-forest', x: 14, y: 9 }),
 		).rejects.toMatchObject({ code: 'server.err.unknownArea' });
+	});
+});
+
+/** Open `biome` at a health and returned count, and hand over `inventory`. */
+async function biomeAt(biome: string, health: number, returnedCount: number, extra: Record<string, any> = {}) {
+	await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', biome], ...extra });
+	await holder.db.BiomeState.put({
+		id: `${pid}:${biome}`,
+		worldId: pid,
+		playerId: pid,
+		biomeId: biome,
+		unlocked: true,
+		health,
+		returnedCount,
+	});
+}
+
+async function placementsOf(objectId: string) {
+	const out: any[] = [];
+	for await (const p of holder.db.Placement.search()) if (p.worldId === pid && p.objectId === objectId) out.push(p);
+	return out;
+}
+
+describe('what a station builds for itself', () => {
+	it('alpine Tier 2 puts gear lockers in the Gear Room, as a chest', async () => {
+		await biomeAt('alpine', 50, 0, { inventory: { stones: 22, moss: 10, branches: 12 } });
+		await upgrade('alpine');
+		const [lockers, ...more] = await placementsOf('gear-lockers');
+		expect(more).toHaveLength(0);
+		expect(lockers.area).toBe('station-alpine');
+		const chest = await holder.db.Chest.get(lockers.id);
+		expect(chest).toMatchObject({ area: 'station-alpine', capacity: 250 });
+	});
+
+	it('coastal Tier 3 puts the Wrack Rack in the yard, once', async () => {
+		await biomeAt('coastal', 80, 15, {
+			stations: { coastal: 2 },
+			inventory: { driftwood: 26, 'sea-glass': 10, shells: 16, kelp: 10 },
+		});
+		await upgrade('coastal');
+		const racks = await placementsOf('wrack-rack');
+		expect(racks).toHaveLength(1);
+		expect(racks[0]).toMatchObject({ area: 'coastal', ...stationYard('coastal') });
+	});
+
+	it('will not move or remove a station-made thing', async () => {
+		await biomeAt('alpine', 50, 0, { inventory: { stones: 22, moss: 10, branches: 12 } });
+		await upgrade('alpine');
+		const [lockers] = await placementsOf('gear-lockers');
+		await expect(post('MoveObject', { playerId: pid, placementId: lockers.id, x: 3, y: 3 })).rejects.toMatchObject({
+			code: 'server.err.stationMadeStays',
+		});
+		await expect(post('RemoveObject', { playerId: pid, placementId: lockers.id })).rejects.toMatchObject({
+			code: 'server.err.stationMadeStays',
+		});
+	});
+});
+
+describe('the Seed Library', () => {
+	const bed = async (x: number, y: number) =>
+		holder.db.TerrainTile.put({ id: `${pid}:desert:${x}:${y}`, worldId: pid, area: 'desert', x, y, type: 'watered' });
+
+	it('charges no seeds for a desert native at Tier 3, and refunds only what was paid', async () => {
+		await biomeAt('desert', 80, 15, { stations: { desert: 3 }, inventory: { sand: 1 } });
+		await bed(5, 5);
+		await post('Plant', { playerId: pid, area: 'desert', x: 5, y: 5, plantId: 'palo-verde-tree' });
+		const [tree] = await placementsOf('palo-verde-tree');
+		expect(tree.plantCostPaid).toEqual({ sand: 1 });
+		expect((await holder.db.Player.get(pid)).inventory.seeds || 0).toBe(0);
+		await post('RemoveObject', { playerId: pid, placementId: tree.id });
+		const inv = (await holder.db.Player.get(pid)).inventory;
+		expect(inv.sand).toBe(1);
+		expect(inv.seeds || 0).toBe(0);
+	});
+
+	it('still charges seeds below Tier 3', async () => {
+		await biomeAt('desert', 80, 15, { stations: { desert: 2 }, inventory: { sand: 1 } });
+		await bed(6, 6);
+		await expect(
+			post('Plant', { playerId: pid, area: 'desert', x: 6, y: 6, plantId: 'palo-verde-tree' }),
+		).rejects.toMatchObject({ code: 'server.err.notEnough' });
 	});
 });

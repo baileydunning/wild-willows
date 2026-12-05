@@ -7,8 +7,17 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
-import { onReservedTile, specimenById } from '../src/structures';
-import { gateMet, isLiveStation, stationAreaBiome, stationTier, tierDef } from '../src/stations';
+import { onReservedTile, specimenById, stationYard } from '../src/structures';
+import {
+	gateMet,
+	isLiveStation,
+	plantCostFor,
+	stationArea,
+	stationAreaBiome,
+	stationTier,
+	tierDef,
+} from '../src/stations';
+import { layoutOf } from '../src/homePlan';
 import { buildStamp } from './pages';
 import {
 	DAY_MS,
@@ -99,6 +108,8 @@ import {
 	weatherTimeFromPlay,
 } from './metrics';
 import {
+	GRID_H,
+	GRID_W,
 	STARTING_TERRAIN,
 	areaGrid,
 	blocksGateTrail,
@@ -1955,7 +1966,9 @@ export class Plant extends PublicEndpoint {
 			throw new GameError(tr('server.err.plantIntoWatered'), 400, 'server.err.plantIntoWatered');
 		}
 
-		const { usedFrom, inventory } = await consumeMaterials(player, def.plantCost || {}, wid);
+		// The plant's own cost, less any seeds the Seed Library provides (src/stations.ts).
+		const plantCostPaid = plantCostFor(def, player, area);
+		const { usedFrom, inventory } = await consumeMaterials(player, plantCostPaid, wid);
 
 		await t.TerrainTile.delete(bed.id); // the bed becomes the plant
 
@@ -1977,6 +1990,8 @@ export class Plant extends PublicEndpoint {
 			y: ty,
 			placedAt: now - Math.round(matureMs(def) * headStart),
 			plantedAt: now - Math.round((def.growSeconds || 0) * 1000 * headStart),
+			// what was actually spent, so digging it back up refunds that and no more
+			plantCostPaid,
 		};
 		await t.Placement.put(placement);
 		// Same as PlaceObject above — and it matters more here, because planting is
@@ -2166,6 +2181,9 @@ export class MoveObject extends PublicEndpoint {
 			throw new GameError(tr('server.err.workbenchStays'), 400, 'server.err.workbenchStays');
 
 		const dGrid = await defs();
+		// Things a station built for itself stay where the station put them.
+		if (dGrid.object.get(placement.objectId)?.stationMade)
+			throw new GameError(tr('server.err.stationMadeStays'), 400, 'server.err.stationMadeStays');
 		const grid = areaGrid(dGrid, placement.area);
 		let tx = Math.round(Number(x));
 		let ty = Math.round(Number(y));
@@ -2286,6 +2304,9 @@ export class RemoveObject extends PublicEndpoint {
 			if (placement.objectId === 'workbench') {
 				throw new GameError(tr('server.err.workbenchStays'), 400, 'server.err.workbenchStays');
 			}
+			if ((await defs()).object.get(placement.objectId)?.stationMade) {
+				throw new GameError(tr('server.err.stationMadeStays'), 400, 'server.err.stationMadeStays');
+			}
 
 			const chest = await findInWorld(t.Chest, wid, placementId);
 			if (chest && sumValues(chest.contents) > 0) {
@@ -2326,8 +2347,11 @@ export class RemoveObject extends PublicEndpoint {
 			const craftedItems = { ...(player.craftedItems || {}) };
 			const inventory = { ...(player.inventory || {}) };
 			const chestUpdates = new Map<string, Record<string, number>>();
-			if (def?.plantable && placement.plantedAt && Object.keys(def.plantCost || {}).length) {
-				refunded = { ...def.plantCost };
+			// Refund what was paid: a planting from before plantCostPaid existed paid
+			// the plant's full cost.
+			const paid: Record<string, number> = placement.plantCostPaid || def?.plantCost || {};
+			if (def?.plantable && placement.plantedAt && Object.keys(paid).length) {
+				refunded = { ...paid };
 				const chests = (await byWorld(t.Chest, wid)).filter((c) => c.id !== placementId);
 				for (const [resId, qty] of Object.entries(refunded!)) {
 					let remaining = qty as number;
@@ -2799,6 +2823,62 @@ export class ObserveAnimal extends PublicEndpoint {
 }
 
 /**
+ * Write the things a station builds for itself at `tier` (TierDef.builds): the
+ * alpine Gear Room's lockers inside, the Meltwater Cistern and the Wrack Rack out
+ * in the yard. Each is an ordinary Placement (and, for a chest, its Chest row),
+ * so collectors, chests and the world drawing all work on them unchanged.
+ *
+ * Ids are fixed per world and object, so running this twice writes nothing the
+ * second time.
+ */
+async function buildStationExtras(wid: string, playerId: string, biome: any, tier: number, d: any) {
+	const t = db();
+	const td = tierDef(biome, tier);
+	for (const b of td.builds || []) {
+		const def = d.object.get(b.objectId);
+		if (!def) continue;
+		let area: string;
+		let x: number;
+		let y: number;
+		if (b.where === 'inside') {
+			area = stationArea(biome);
+			const room = layoutOf(td.plan, GRID_W, GRID_H).rooms.find((r) => r.id === b.room);
+			if (!room) continue;
+			x = room.x0 + (b.dx || 0);
+			y = room.y0 + (b.dy || 0);
+		} else {
+			area = biome;
+			({ x, y } = stationYard(biome));
+		}
+		const id = placementKey(wid, area, `station-${b.objectId}`);
+		if (await findInWorld(t.Placement, wid, id)) continue;
+		await t.Placement.put({
+			id,
+			worldId: wid,
+			playerId,
+			objectId: b.objectId,
+			area,
+			x,
+			y,
+			placedAt: Date.now(),
+			rotation: 0,
+		});
+		if (def.isChest)
+			await t.Chest.put({
+				id,
+				worldId: wid,
+				playerId,
+				area,
+				x,
+				y,
+				size: b.objectId,
+				capacity: def.chestCapacity || 60,
+				contents: {},
+			});
+	}
+}
+
+/**
  * POST /UpgradeStation/ {playerId, biome} — build the next tier of a biome's
  * station (src/stations.ts).
  *
@@ -2851,6 +2931,7 @@ export class UpgradeStation extends PublicEndpoint {
 				[biome]: { ...(player.stationHistory?.[biome] || {}), [tier + 1]: Date.now() },
 			};
 			await patchPlayer(playerId, { stations, stationHistory });
+			await buildStationExtras(wid, playerId, biome, tier + 1, d);
 			const chests = await byWorld(t.Chest, wid);
 			await awardAchievements(playerId);
 			await bumpMetrics(player, { stationUpgrades: 1 });

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { api } from './api';
+import { plantCostFor } from './stations';
 import {
 	applyAudioPrefs,
 	bindGameAudio,
@@ -246,7 +247,9 @@ function PlantMenu({ bed, onClose }: { bed: ClickedBed; onClose: () => void }) {
 	const flowers = plantables.filter((o) => (o.growSeconds || 0) < 80);
 
 	const row = (o: (typeof plantables)[number]) => {
-		const canAfford = Object.entries(o.plantCost || {}).every(([id, q]) => avail(id) >= q);
+		// Quoted with the same function the server charges with (Seed Library, src/stations.ts).
+		const cost = plantCostFor(o, state.player, bed.area);
+		const canAfford = Object.entries(cost).every(([id, q]) => avail(id) >= q);
 		/* How many of this plant are STANDING in this area — the Crafting menu's
 		 * "crafted ×n" tag answers the neighboring question for things you make.
 		 *
@@ -276,7 +279,7 @@ function PlantMenu({ bed, onClose }: { bed: ClickedBed; onClose: () => void }) {
 					)}
 					<div className="muted small">{content('habitatObject', o.id, 'description', o.description || '')}</div>
 					<div className="mats">
-						{Object.entries(o.plantCost || {}).map(([id, q]) => {
+						{Object.entries(cost).map(([id, q]) => {
 							const r = data.resources.find((rr) => rr.id === id);
 							return (
 								<span key={id} className={`mat ${avail(id) >= q ? 'mat-ok' : 'mat-no'}`}>

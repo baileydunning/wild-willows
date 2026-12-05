@@ -7,6 +7,10 @@
 // its base along the bottom edge, so the world can anchor it at the footprint's
 // south side and let the roof rise behind.
 //
+// The other four stations follow the same three steps in their own building
+// traditions: boards on stilts over the marsh, adobe under ramada shade, a stone
+// refuge with a steep roof, painted clapboard on pilings above the sand.
+//
 // Rasterized on first use (makeStationTexture), not at boot: five stations at
 // three tiers is fifteen large textures, and a player only ever needs the one in
 // front of them.
@@ -23,6 +27,17 @@ const ROOF = '#4e5f3a';
 const ROOF_DARK = '#3d4a2d';
 const GLASS = '#cfe6f2';
 const STONE = '#8d877c';
+const WEATHERED = '#8e8a7a';
+const MARSH_ROOF = '#3f6b62';
+const MARSH_ROOF_DARK = '#2e524b';
+const ADOBE = '#c99a6b';
+const ADOBE_DARK = '#a5764c';
+const SLATE = '#5a5f6b';
+const SLATE_DARK = '#454954';
+const SHORE_WHITE = '#e8ebe6';
+const SHORE_BLUE = '#3d6a8c';
+const SHORE_BLUE_DARK = '#2c5170';
+const WATER = '#6fa3b8';
 
 /** A plank wall: a filled box with horizontal board lines. */
 function planks(g: G, x: number, y: number, w: number, h: number, fill = WOOD) {
@@ -40,10 +55,61 @@ function railing(g: G, x0: number, x1: number, y: number, h = 9) {
 }
 
 /** A gable roof over [x0, x1], eaves at `eave`, ridge at `ridge`. */
-function gable(g: G, x0: number, x1: number, eave: number, ridge: number) {
+function gable(g: G, x0: number, x1: number, eave: number, ridge: number, roof = ROOF, dark = ROOF_DARK) {
 	const mid = (x0 + x1) / 2;
-	g.fillStyle(C(ROOF), 1).fillTriangle(x0 - 4, eave, mid, ridge, x1 + 4, eave);
-	g.fillStyle(C(ROOF_DARK), 1).fillTriangle(mid, ridge, x1 + 4, eave, mid + (x1 - mid) * 0.35, eave);
+	g.fillStyle(C(roof), 1).fillTriangle(x0 - 4, eave, mid, ridge, x1 + 4, eave);
+	g.fillStyle(C(dark), 1).fillTriangle(mid, ridge, x1 + 4, eave, mid + (x1 - mid) * 0.35, eave);
+}
+
+/** A stone wall: a filled box with staggered courses. */
+function stones(g: G, x: number, y: number, w: number, h: number, fill = STONE) {
+	g.fillStyle(C(fill), 1).fillRect(x, y, w, h);
+	g.lineStyle(1, C('#5f5a52'), 0.6);
+	let row = 0;
+	for (let yy = y + 6; yy < y + h; yy += 6, row++) {
+		g.lineBetween(x, yy, x + w, yy);
+		for (let xx = x + (row % 2 ? 5 : 10); xx < x + w; xx += 10) g.lineBetween(xx, yy - 6, xx, yy);
+	}
+	g.lineStyle(1.4, C('#4e4a44'), 0.9).strokeRect(x, y, w, h);
+}
+
+/** An adobe block: smooth plaster, a darker parapet and viga ends under the roofline. */
+function adobe(g: G, x: number, y: number, w: number, h: number) {
+	g.fillStyle(C(ADOBE), 1).fillRect(x, y, w, h);
+	g.fillStyle(C(ADOBE_DARK), 1).fillRect(x - 2, y - 4, w + 4, 5);
+	g.fillStyle(C(WOOD_DARK), 1);
+	for (let xx = x + 6; xx < x + w - 2; xx += 12) g.fillCircle(xx, y + 5, 1.8);
+	g.lineStyle(1.2, C(ADOBE_DARK), 0.9).strokeRect(x, y, w, h);
+}
+
+/** A ramada: a shade roof of poles and laid sticks on posts. */
+function ramada(g: G, x0: number, x1: number, top: number, ground: number) {
+	g.fillStyle(C(WOOD_DARK), 1)
+		.fillRect(x0, top, 4, ground - top)
+		.fillRect(x1 - 4, top, 4, ground - top);
+	g.fillStyle(C(WOOD), 1).fillRect(x0 - 4, top - 4, x1 - x0 + 8, 5);
+	g.lineStyle(1.2, C(WOOD_LIGHT), 1);
+	for (let x = x0 - 2; x < x1 + 4; x += 4) g.lineBetween(x, top - 6, x + 2, top - 3);
+}
+
+/** Pilings under a raised floor, down to `ground`. */
+function pilings(g: G, x0: number, x1: number, top: number, ground: number, step = 22) {
+	g.fillStyle(C(WOOD_DARK), 1);
+	for (let x = x0; x <= x1; x += step) g.fillRect(x, top, 4, ground - top);
+}
+
+/** A clapboard wall in paint, for the coast. */
+function clapboard(g: G, x: number, y: number, w: number, h: number, fill = SHORE_WHITE) {
+	g.fillStyle(C(fill), 1).fillRect(x, y, w, h);
+	g.lineStyle(1, C('#9aa5ad'), 0.6);
+	for (let yy = y + 4; yy < y + h; yy += 4) g.lineBetween(x, yy, x + w, yy);
+	g.lineStyle(1.4, C('#5c6870'), 0.9).strokeRect(x, y, w, h);
+}
+
+/** A door with a knob. */
+function door(g: G, x: number, y: number, w = 14, h = 26, fill = WOOD_DARK) {
+	g.fillStyle(C(fill), 1).fillRect(x, y, w, h);
+	g.fillStyle(C('#c9a15e'), 1).fillCircle(x + w - 3, y + h / 2, 1.4);
 }
 
 /** A small window with a frame. */
@@ -148,6 +214,186 @@ export const STATION_SPRITES: SpriteSet = {
 		scope(g, 90, 40);
 		gable(g, 6, 104, 46, 8);
 		nestBox(g, 16, 140);
+	}),
+
+	// ── Wetland Research Station: weathered boards on stilts over the marsh ──
+	// Tier 1: a stilt hut at the end of a boardwalk.
+	'station-wetland-1': def(76, 96, (g) => {
+		g.fillStyle(C(WATER), 0.35).fillEllipse(38, 90, 72, 12);
+		pilings(g, 10, 62, 60, 92, 17);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(4, 58, 68, 5);
+		planks(g, 14, 32, 48, 26, WEATHERED);
+		door(g, 31, 36, 13, 22);
+		gable(g, 12, 64, 34, 12, MARSH_ROOF, MARSH_ROOF_DARK);
+		g.lineStyle(2, C(WOOD), 1).lineBetween(34, 63, 34, 92).lineBetween(42, 63, 42, 92); // boardwalk steps
+		g.lineStyle(1.5, C('#6f8f45'), 1);
+		for (const x of [4, 8, 66, 70]) g.lineBetween(x, 92, x + 1, 74);
+	}),
+	// Tier 2: the station proper, a long room on stilts with a deck and sample rack.
+	'station-wetland-2': def(140, 150, (g) => {
+		g.fillStyle(C(WATER), 0.35).fillEllipse(70, 144, 136, 14);
+		pilings(g, 8, 128, 100, 146);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(2, 98, 136, 7);
+		railing(g, 4, 34, 98, 10);
+		planks(g, 36, 50, 96, 48, WEATHERED);
+		door(g, 76, 70, 14, 28);
+		window(g, 46, 62, 12, 10);
+		window(g, 106, 62, 12, 10);
+		gable(g, 34, 134, 52, 18, MARSH_ROOF, MARSH_ROOF_DARK);
+		g.fillStyle(C(GLASS), 1).fillRect(10, 84, 4, 8).fillRect(17, 84, 4, 8).fillRect(24, 84, 4, 8); // jars
+		g.lineStyle(1.5, C('#6f8f45'), 1);
+		for (const x of [4, 10, 128, 134]) g.lineBetween(x, 146, x + 1, 122);
+	}),
+	// Tier 3: a lab wing joined by a covered walkway, solar panels and a dock.
+	'station-wetland-3': def(210, 172, (g) => {
+		g.fillStyle(C(WATER), 0.35).fillEllipse(105, 166, 206, 14);
+		pilings(g, 8, 198, 122, 168);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(2, 120, 206, 7);
+		planks(g, 8, 70, 92, 50, WEATHERED);
+		door(g, 46, 92, 14, 28);
+		window(g, 18, 84, 12, 10);
+		window(g, 76, 84, 12, 10);
+		gable(g, 6, 102, 72, 36, MARSH_ROOF, MARSH_ROOF_DARK);
+		planks(g, 128, 76, 76, 44, WOOD_LIGHT);
+		window(g, 140, 88, 12, 10);
+		window(g, 176, 88, 12, 10);
+		g.fillStyle(C(MARSH_ROOF_DARK), 1).fillRect(124, 70, 84, 7);
+		g.fillStyle(C('#2a3550'), 1).fillRect(134, 58, 30, 10).fillRect(168, 58, 30, 10); // solar
+		g.lineStyle(1, C('#8fa3c8'), 1).strokeRect(134, 58, 30, 10).strokeRect(168, 58, 30, 10);
+		planks(g, 100, 96, 28, 24, WEATHERED); // walkway
+		g.fillStyle(C(MARSH_ROOF), 1).fillRect(98, 92, 32, 5);
+		railing(g, 4, 206, 120, 0);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(170, 150, 38, 5); // dock
+		g.lineStyle(1.5, C('#6f8f45'), 1);
+		for (const x of [4, 10, 16, 112, 118]) g.lineBetween(x, 168, x + 1, 142);
+	}),
+
+	// ── Desert Field Station: adobe and ramada shade ──
+	// Tier 1: a ramada with a bench and a water jar, where fieldwork starts.
+	'station-desert-1': def(76, 96, (g) => {
+		g.fillStyle(C('#3a2a18'), 0.18).fillEllipse(38, 92, 70, 9);
+		g.fillStyle(C('#3a2a18'), 0.14).fillRect(6, 74, 64, 16); // its shade
+		ramada(g, 8, 68, 40, 92);
+		g.fillStyle(C(WOOD), 1).fillRect(18, 76, 34, 4);
+		g.fillStyle(C(WOOD_DARK), 1).fillRect(20, 80, 3, 10).fillRect(47, 80, 3, 10);
+		g.fillStyle(C(ADOBE_DARK), 1).fillEllipse(58, 84, 10, 12);
+		g.fillStyle(C(ADOBE), 1).fillRect(55, 76, 6, 3);
+	}),
+	// Tier 2: an adobe room with a ramada porch along its front.
+	'station-desert-2': def(140, 150, (g) => {
+		g.fillStyle(C('#3a2a18'), 0.18).fillEllipse(70, 146, 132, 11);
+		adobe(g, 14, 68, 112, 76);
+		door(g, 62, 110, 16, 34);
+		window(g, 28, 92, 12, 12);
+		window(g, 100, 92, 12, 12);
+		ramada(g, 10, 130, 104, 146);
+		g.fillStyle(C('#3a2a18'), 0.12).fillRect(8, 104, 124, 40);
+		g.fillStyle(C('#4f7a3a'), 1).fillRect(122, 128, 6, 16).fillRect(118, 132, 4, 3).fillRect(128, 126, 4, 3); // cactus
+	}),
+	// Tier 3: two adobe blocks, a higher one with the Seed Library's round window,
+	// a long ramada between them and a rain barrel at the corner.
+	'station-desert-3': def(210, 172, (g) => {
+		g.fillStyle(C('#3a2a18'), 0.18).fillEllipse(105, 168, 200, 12);
+		adobe(g, 8, 90, 92, 76);
+		door(g, 44, 132, 16, 34);
+		window(g, 18, 110, 12, 12);
+		window(g, 74, 110, 12, 12);
+		adobe(g, 126, 70, 76, 96);
+		g.fillStyle(C(GLASS), 1).fillCircle(164, 98, 9);
+		g.lineStyle(1.4, C(WOOD_DARK), 1).strokeCircle(164, 98, 9);
+		door(g, 156, 132, 16, 34);
+		ramada(g, 98, 130, 116, 168);
+		g.fillStyle(C('#3a2a18'), 0.12).fillRect(96, 116, 36, 50);
+		g.fillStyle(C(WOOD), 1).fillRect(110, 146, 12, 18); // barrel
+		g.lineStyle(1, C(WOOD_DARK), 1).lineBetween(110, 151, 122, 151).lineBetween(110, 158, 122, 158);
+		g.fillStyle(C('#4f7a3a'), 1).fillRect(196, 146, 5, 20).fillRect(192, 150, 4, 3);
+	}),
+
+	// ── Alpine Refuge: stone walls, steep slate roofs ──
+	// Tier 1: a one-room stone hut, low and heavy against the wind.
+	'station-alpine-1': def(76, 96, (g) => {
+		g.fillStyle(C('#202630'), 0.18).fillEllipse(38, 92, 70, 9);
+		stones(g, 10, 54, 56, 38);
+		door(g, 31, 64, 14, 28);
+		gable(g, 8, 68, 56, 18, SLATE, SLATE_DARK);
+		g.fillStyle(C('#f4f7fa'), 1).fillRect(10, 52, 26, 3); // snow on the eave
+	}),
+	// Tier 2: a bigger hut with a chimney, two windows and a covered porch.
+	'station-alpine-2': def(140, 150, (g) => {
+		g.fillStyle(C('#202630'), 0.18).fillEllipse(70, 146, 132, 11);
+		stones(g, 16, 82, 108, 62);
+		door(g, 62, 112, 16, 32);
+		window(g, 28, 98, 12, 12);
+		window(g, 100, 98, 12, 12);
+		stones(g, 96, 22, 12, 30); // chimney
+		gable(g, 12, 128, 84, 24, SLATE, SLATE_DARK);
+		g.fillStyle(C('#f4f7fa'), 1).fillTriangle(40, 62, 70, 30, 70, 44).fillRect(14, 82, 50, 3);
+		g.fillStyle(C(WOOD_DARK), 1).fillRect(52, 106, 3, 38).fillRect(85, 106, 3, 38);
+		g.fillStyle(C(SLATE), 1).fillRect(48, 102, 44, 5);
+	}),
+	// Tier 3: the hut with a gear wing at the side and a weather mast on the roof.
+	'station-alpine-3': def(210, 172, (g) => {
+		g.fillStyle(C('#202630'), 0.18).fillEllipse(105, 168, 200, 12);
+		stones(g, 132, 104, 72, 62);
+		window(g, 160, 118, 12, 10);
+		gable(g, 130, 206, 106, 74, SLATE, SLATE_DARK);
+		stones(g, 10, 86, 120, 80);
+		door(g, 62, 134, 16, 32);
+		window(g, 24, 106, 12, 12);
+		window(g, 100, 106, 12, 12);
+		stones(g, 98, 26, 12, 34);
+		gable(g, 6, 134, 88, 22, SLATE, SLATE_DARK);
+		g.fillStyle(C('#f4f7fa'), 1).fillTriangle(30, 70, 70, 28, 70, 44).fillRect(132, 102, 34, 3);
+		g.lineStyle(1.6, C('#3a3a3a'), 1).lineBetween(40, 54, 40, 14); // mast
+		g.lineStyle(1.2, C('#3a3a3a'), 1).lineBetween(34, 18, 46, 18);
+		g.fillStyle(C('#3a3a3a'), 1).fillCircle(34, 18, 2).fillCircle(46, 18, 2);
+		g.fillStyle(C('#d6493a'), 1).fillTriangle(40, 14, 52, 16, 40, 19); // wind flag
+	}),
+
+	// ── Coastal Discovery Center: painted clapboard on pilings above the sand ──
+	// Tier 1: a beach shack with a bench and a shell bucket.
+	'station-coastal-1': def(76, 96, (g) => {
+		g.fillStyle(C('#2a3540'), 0.16).fillEllipse(38, 92, 70, 9);
+		pilings(g, 12, 60, 70, 92, 16);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(6, 68, 64, 5);
+		clapboard(g, 14, 38, 48, 30);
+		door(g, 31, 42, 13, 26, SHORE_BLUE);
+		gable(g, 12, 64, 40, 16, SHORE_BLUE, SHORE_BLUE_DARK);
+		g.lineStyle(2, C(WOOD), 1).lineBetween(32, 73, 32, 92).lineBetween(44, 73, 44, 92);
+	}),
+	// Tier 2: the center, with big front windows and a lookout cupola on the ridge.
+	'station-coastal-2': def(140, 150, (g) => {
+		g.fillStyle(C('#2a3540'), 0.16).fillEllipse(70, 146, 132, 11);
+		pilings(g, 12, 124, 128, 146, 28);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(6, 126, 128, 5);
+		clapboard(g, 14, 72, 112, 54);
+		door(g, 62, 96, 16, 30, SHORE_BLUE);
+		window(g, 24, 86, 28, 16);
+		window(g, 92, 86, 22, 16);
+		gable(g, 10, 130, 74, 30, SHORE_BLUE, SHORE_BLUE_DARK);
+		clapboard(g, 58, 18, 24, 20); // lookout cupola
+		window(g, 62, 23, 16, 10);
+		g.fillStyle(C(SHORE_BLUE_DARK), 1).fillTriangle(54, 18, 70, 4, 86, 18);
+	}),
+	// Tier 3: a second wing and a round lookout tower with a lantern-room roof.
+	'station-coastal-3': def(210, 172, (g) => {
+		g.fillStyle(C('#2a3540'), 0.16).fillEllipse(105, 168, 200, 12);
+		pilings(g, 8, 200, 150, 168, 32);
+		g.fillStyle(C(WOOD_LIGHT), 1).fillRect(2, 148, 206, 5);
+		clapboard(g, 8, 94, 110, 54);
+		door(g, 56, 118, 16, 30, SHORE_BLUE);
+		window(g, 18, 108, 26, 16);
+		window(g, 86, 108, 22, 16);
+		gable(g, 6, 120, 96, 60, SHORE_BLUE, SHORE_BLUE_DARK);
+		clapboard(g, 120, 104, 54, 44, '#d9e2e6');
+		window(g, 134, 116, 26, 14);
+		gable(g, 118, 176, 106, 84, SHORE_BLUE, SHORE_BLUE_DARK);
+		clapboard(g, 178, 40, 26, 108); // tower
+		g.fillStyle(C('#c84a3a'), 1).fillRect(178, 70, 26, 8).fillRect(178, 110, 26, 8);
+		g.fillStyle(C(GLASS), 1).fillRect(180, 24, 22, 16);
+		g.lineStyle(1.2, C('#5c6870'), 1).strokeRect(180, 24, 22, 16);
+		g.fillStyle(C(SHORE_BLUE_DARK), 1).fillTriangle(176, 24, 191, 8, 206, 24);
+		window(g, 186, 88, 10, 12);
 	}),
 };
 
