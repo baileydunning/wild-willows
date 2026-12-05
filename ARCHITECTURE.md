@@ -1,6 +1,6 @@
 # Architecture
 
-*Last updated: 2026-08-20*
+*Last updated: 2026-12-05*
 
 Why Wild Willows is built the way it is.
 
@@ -1131,3 +1131,16 @@ actual hits, not assumed), and ones that are deliberate style here.
 | `harper` pinned exactly | Tests must exercise the encoding and auth model production runs | The cluster is upgraded |
 | `harper` is dev-only | Solo needs no server; keeps native trees out of every packaged app | Hosted play ships in the desktop build |
 | Coverage floor, not target | Protects against erosion without rewarding tests-for-lines | — |
+| Biomes grow east, never west | Saved ids embed x,y (`${wid}:${biome}:${x}:${y}`); appending columns keeps every save valid, shifting would mean re-keying every row | — |
+| Pre-shaped terrain in new zones is `scenery` | Seeded water must not satisfy animal requirements, or an update would hand out returns nobody earned | — |
+| Station Tier 1 is derived, not stored | `player.stations[biome]` absent means Tier 1 once the biome is open, so existing saves get their stations with no migration (same rule as home abilities) | — |
+| The home is not a tiered station | Its four 7-level tracks already work; it is listed first under Stations and opens its own panel | — |
+| Stations, dogs, flora and lessons live on the Player row | Every save is a world of one today, and the home already lives there | Shared or classroom worlds return |
+| Dog powers are derived from owned dogs and stack | A power is a fact about the save, so retuning one needs no migration; owning is what earns it | — |
+| One dog per biome, chosen once | The pair is where the choice lives; meeting both still teaches both breeds | — |
+| Dogs never chase or approach wildlife | A preserve that teaches conservation cannot show dogs flushing birds; the coast teaches leash rules near nests | — |
+| Lessons never gate progress and never grade | Learning is the reward; `CompleteActivity` checks the station tier, never the answers | — |
+| The journal grows sections, not a second journal | One panel, one key, one history; Animals stays the default so the stand, the tutorial and the tests are unchanged | — |
+| The Board of Finds stays out of the journal | It answers questions the journal cannot (who came last, what sign to look for) | — |
+| Dog names never leave the device | They are free text the player wrote; metrics carry breed ids only | — |
+| The achievement set stays at exactly 50 | New badges replace retired ones; saves keep retired ids and the tracker ignores them | — |
