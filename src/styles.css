@@ -9635,3 +9635,32 @@ button.journal-card:focus-visible {
 	flex: 1;
 	min-width: 0;
 }
+
+/* Journal: Dogs section */
+.dog-journal-art {
+	width: 32px;
+	height: 32px;
+	image-rendering: pixelated;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+.dog-journal-art-big {
+	width: 72px;
+	height: 72px;
+	margin-right: 0;
+}
+.dog-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 12px;
+	margin: 12px 0;
+}
+.dog-facts dt {
+	font-weight: 600;
+}
+.dog-facts dd {
+	margin: 0;
+}
+.dog-sources {
+	padding-left: 18px;
+}

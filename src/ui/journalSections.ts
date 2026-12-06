@@ -6,8 +6,8 @@
  * Animals is first and is where the journal opens, so the field journal stands,
  * the tutorial and everything that opens the journal on a biome are unchanged.
  *
- * A section is listed here before its content exists (dogs, flora, lessons
- * arrive in later updates) so the order is decided in one place, but only the
+ * A section is listed here before its content exists so the order is decided
+ * in one place, but only the
  * sections in LIVE_JOURNAL_SECTIONS are shown. A section goes live in the same
  * change that gives it something to read.
  *
@@ -18,6 +18,7 @@
 import { SPECIMENS } from '../structures';
 import { LIVE_STATIONS, stationTier } from '../stations';
 import { LESSONS } from '../lessons';
+import { DOG_BIOMES } from '../dogs';
 
 export const JOURNAL_SECTIONS = ['animals', 'stations', 'dogs', 'flora', 'lessons', 'notebook'] as const;
 export type JournalSectionId = (typeof JOURNAL_SECTIONS)[number];
@@ -26,6 +27,7 @@ export type JournalSectionId = (typeof JOURNAL_SECTIONS)[number];
 export const LIVE_JOURNAL_SECTIONS: readonly JournalSectionId[] = [
 	'animals',
 	'stations',
+	'dogs',
 	'flora',
 	'lessons',
 	'notebook',
@@ -56,6 +58,7 @@ export interface TallySave {
 		stations?: Partial<Record<string, number>>;
 		found?: { specimens?: string[]; flora?: Record<string, number> };
 		lessons?: { done?: Record<string, number> };
+		dogs?: Partial<Record<string, { breed: string }>>;
 	};
 	discoveries?: { animalId: string }[];
 }
@@ -66,6 +69,7 @@ export interface TallySave {
  * - animals: animals returned, of all animals.
  * - stations: tiers standing, of every tier of every station. A station in a
  *   locked biome counts 0; Tier 1 counts as soon as its biome is open.
+ * - dogs: dogs adopted, of one per biome.
  * - flora: plant species grown at least once, of every plantable species.
  * - lessons: lessons finished, of every lesson written so far.
  * - notebook: specimens sketched, of all specimens.
@@ -81,6 +85,10 @@ export function sectionTally(
 	switch (id) {
 		case 'animals':
 			return { done: save.discoveries?.length || 0, total: totals.animals };
+		case 'dogs': {
+			const dogs = save.player.dogs || {};
+			return { done: DOG_BIOMES.filter((b) => dogs[b]).length, total: DOG_BIOMES.length };
+		}
 		case 'flora': {
 			const grown = save.player.found?.flora || {};
 			return { done: totals.plants.filter((p) => grown[p]).length, total: totals.plants.length };

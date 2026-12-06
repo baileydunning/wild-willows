@@ -1343,51 +1343,87 @@
 		"breeds": {
 			"great-pyrenees": {
 				"name": "Great Pyrenees",
-				"bredFor": "Bred to guard flocks of sheep on the mountain slopes of the Pyrenees, between France and Spain. Calm, patient and watchful."
+				"bredFor": "Bred to guard flocks of sheep on the mountain slopes of the Pyrenees, between France and Spain. Calm, patient and watchful.",
+				"origin": "The Pyrenees Mountains, between France and Spain",
+				"size": "25 to 32 inches tall at the shoulder, about 85 to 100 pounds or more",
+				"fact": "Wolves and other predators usually came at night, so the breed grew watchful after dark, and many Great Pyrenees still are."
 			},
 			"border-collie": {
 				"name": "Border Collie",
-				"bredFor": "Bred on the border of Scotland and England to herd sheep, steering a flock with a steady stare and quick, careful moves."
+				"bredFor": "Bred on the border of Scotland and England to herd sheep, steering a flock with a steady stare and quick, careful moves.",
+				"origin": "The border country between Scotland and England",
+				"size": "18 to 22 inches tall, 30 to 55 pounds",
+				"fact": "Most Border Collies today trace back to one sheepdog, Old Hemp, born in the 1890s. \"Collie\" is a Scottish word for a sheepdog."
 			},
 			"australian-shepherd": {
 				"name": "Australian Shepherd",
-				"bredFor": "Despite the name, the breed was developed on ranches in the western United States, gathering and moving livestock all day."
+				"bredFor": "Despite the name, the breed was developed on ranches in the western United States, gathering and moving livestock all day.",
+				"origin": "The western United States, despite its name",
+				"size": "18 to 23 inches tall, 40 to 65 pounds",
+				"fact": "Its other names include California Shepherd and New Mexican Shepherd, closer to where the breed really comes from."
 			},
 			"german-shepherd": {
 				"name": "German Shepherd",
-				"bredFor": "Bred in Germany to herd sheep, and now one of the most common search and rescue and detection dogs, thanks to its keen nose."
+				"bredFor": "Bred in Germany to herd sheep, and now just as well known for guide, police and military work.",
+				"origin": "Germany",
+				"size": "22 to 26 inches tall, 50 to 90 pounds",
+				"fact": "In 1990 a German Shepherd guide dog named Orient helped Bill Irwin become the first blind hiker to complete the Appalachian Trail."
 			},
 			"portuguese-water-dog": {
 				"name": "Portuguese Water Dog",
-				"bredFor": "Worked on fishing boats off the coast of Portugal, swimming to herd fish into nets, fetch lost gear and carry messages between boats."
+				"bredFor": "Worked on fishing boats off the coast of Portugal, swimming to herd fish into nets, fetch lost gear and carry messages between boats.",
+				"origin": "Portugal's coast, especially the Algarve",
+				"size": "17 to 23 inches tall, 35 to 60 pounds",
+				"fact": "In Portuguese the breed is called cão de água, which means \"dog of water.\" Fishermen relied on it to swim and dive in and out of the water all day."
 			},
 			"chesapeake-bay-retriever": {
 				"name": "Chesapeake Bay Retriever",
-				"bredFor": "Bred around Chesapeake Bay to retrieve from rough, icy water. Its oily, wavy coat sheds water and keeps it warm."
+				"bredFor": "Bred around Chesapeake Bay to retrieve from rough, icy water. Its oily, wavy coat sheds water and keeps it warm.",
+				"origin": "Chesapeake Bay, in Maryland, United States",
+				"size": "21 to 26 inches tall, 55 to 80 pounds",
+				"fact": "The breed traces back to two puppies rescued from a shipwreck off the coast of Maryland in 1807. Today it is Maryland's state dog."
 			},
 			"australian-cattle-dog": {
 				"name": "Australian Cattle Dog",
-				"bredFor": "Bred in Australia to drive cattle over long distances in the heat. Tough, tireless and always ready to work."
+				"bredFor": "Bred in Australia to drive cattle over long distances in the hard conditions of the Outback. Tough, tireless and always ready to work.",
+				"origin": "Australia",
+				"size": "17 to 20 inches tall, 35 to 45 pounds",
+				"fact": "It is called a heeler because it moves cattle by nipping at their heels, a habit that came from the dingo in its family tree."
 			},
 			"dalmatian": {
 				"name": "Dalmatian",
-				"bredFor": "Ran for miles beside horse-drawn carriages and fire wagons, guarding the horses and clearing the way ahead."
+				"bredFor": "Ran for miles beside horse-drawn carriages and fire wagons, guarding the horses and clearing the way ahead.",
+				"origin": "Uncertain. The name points to Dalmatia, on the coast of Croatia",
+				"size": "19 to 23 inches tall, 45 to 70 pounds",
+				"fact": "Dalmatian puppies are born completely white. Their spots appear as they grow."
 			},
 			"siberian-husky": {
 				"name": "Siberian Husky",
-				"bredFor": "Bred by the Chukchi people of Siberia to pull light sleds over long distances in deep cold."
+				"bredFor": "Bred by the Chukchi people of Siberia to pull light sleds over long distances in deep cold.",
+				"origin": "Northeastern Siberia, where the Chukchi people bred it",
+				"size": "20 to 23½ inches tall, 35 to 60 pounds",
+				"fact": "In 1925, sled dog teams relayed medicine 674 miles to Nome, Alaska, during a diphtheria outbreak. A Siberian Husky named Togo led his team across the longest and most dangerous stretch."
 			},
 			"saint-bernard": {
 				"name": "Saint Bernard",
-				"bredFor": "Kept by the monks of the Great St Bernard Pass in the Alps, who worked with these dogs to find travelers lost in snow and storms."
+				"bredFor": "Kept by the monks of the Great St Bernard Pass in the Alps, who worked with these dogs to find travelers lost in snow and storms.",
+				"origin": "The Great St Bernard Pass, in the Alps between Switzerland and Italy",
+				"size": "Males at least 27½ inches tall and females at least 25½, most weighing 120 to 180 pounds",
+				"fact": "A hospice dog named Barry, who worked at the pass in the early 1800s, is credited with saving at least 40 people."
 			},
 			"newfoundland": {
 				"name": "Newfoundland",
-				"bredFor": "Worked with fishermen in Newfoundland, hauling nets and pulling people from the water. Webbed feet make it a powerful swimmer."
+				"bredFor": "Worked with fishermen in Newfoundland, hauling nets and pulling people from the water. Webbed feet make it a powerful swimmer.",
+				"origin": "The island of Newfoundland, Canada",
+				"size": "26 to 28 inches tall, 100 to 150 pounds",
+				"fact": "Webbed feet, a water-resistant double coat and great strength made it a famous water rescue dog, able to pull a grown person to shore. It still does this work around the world."
 			},
 			"nova-scotia-duck-tolling-retriever": {
 				"name": "Nova Scotia Duck Tolling Retriever",
-				"bredFor": "Bred in Nova Scotia to \"toll\": its playful running and splashing along the shore draws curious ducks in for a closer look."
+				"bredFor": "Bred in Nova Scotia to \"toll\": its playful running and splashing along the shore draws curious ducks in for a closer look.",
+				"origin": "Yarmouth County, Nova Scotia, Canada",
+				"size": "17 to 21 inches tall, 35 to 50 pounds",
+				"fact": "It is the smallest of the retrievers, and one of only two breeds used to lure ducks. It is also Nova Scotia's provincial dog."
 			}
 		},
 		"powers": {
@@ -1473,5 +1509,24 @@
 		"goHome": "Go home",
 		"howTo": "Tap interact beside a dog to pet it.",
 		"swap": "{other} will head home. One dog comes along at a time."
+	},
+	"journalDogs": {
+		"intro": "The twelve breeds of the preserve, two for each biome. Meet a pair to read about both, even the one you do not adopt.",
+		"origin": "From",
+		"bredFor": "Bred for",
+		"size": "Size",
+		"fact": "Did you know?",
+		"power": "Its power",
+		"yours": "Your dog: {name}, since {date}",
+		"milestoneHouse": "You will meet them once you build your house.",
+		"milestoneStation": "You will meet them when the {station} reaches Tier 2.",
+		"waiting": "Waiting to meet you.",
+		"lives": "{name} lives at the {place}.",
+		"openMenu": "Open {name}'s menu",
+		"all": "All dogs",
+		"sizeNote": "Height at the shoulder, from the breed standard.",
+		"sources": "Sources",
+		"yourDog": "your dog",
+		"yoursNoDate": "Your dog: {name}"
 	}
 }

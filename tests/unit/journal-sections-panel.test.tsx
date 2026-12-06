@@ -60,6 +60,8 @@ const game: any = {
 			found: { specimens: [sketched.id], flora: { 'berry-bush': Date.UTC(2026, 9, 1) } },
 			tools: {},
 			home: { style: 'cabin', space: 2, comfort: 1, decor: 1, light: 1, styleLocked: true },
+			id: 'p1',
+			dogs: { forest: { breed: 'german-shepherd', adoptedAt: Date.UTC(2026, 10, 2) } },
 		},
 		discoveries: [{ animalId: 'bluebird' }],
 		biomeStates: [],
@@ -67,6 +69,8 @@ const game: any = {
 	},
 	setPanel: vi.fn(),
 	setAnimalCardId: vi.fn(),
+	openDogMenu: vi.fn(),
+	openDogAdoption: vi.fn(),
 };
 vi.mock('../../src/state', () => ({ useGame: () => game }));
 
@@ -159,6 +163,44 @@ describe('the journal sections', () => {
 		expect(host.textContent).toContain('Bluebird'); // back, so named
 		expect(host.textContent).toContain('1 animal not back yet'); // the bear, not named
 		expect(host.textContent).not.toContain('Black Bear');
+	});
+
+	it('Dogs shows the pairs met, a hint for the rest, and a breed page with its sources', async () => {
+		await render();
+		click(sectionButton('Dogs'));
+		// The house is built and the forest station is at Tier 2: both pairs are met.
+		expect(host.textContent).toContain('Great Pyrenees');
+		expect(host.textContent).toContain('Australian Shepherd');
+		expect(host.textContent).toContain('German Shepherd · your dog'); // no name set on this device
+		expect(host.textContent).toContain('Waiting to meet you.'); // the meadow pair, not adopted
+		expect(host.textContent).toContain('when the'); // a later pair's milestone
+		expect(host.textContent).not.toContain('Siberian Husky');
+
+		const link = Array.from(host.querySelectorAll<HTMLButtonElement>('.journal-section button.link')).find(
+			(b) => b.textContent === 'Australian Shepherd',
+		)!;
+		click(link);
+		expect(host.textContent).toContain('The western United States, despite its name');
+		expect(host.textContent).toContain('Round-Up');
+		expect(host.textContent).not.toContain('Your dog'); // the other one of the pair
+		const sources = Array.from(host.querySelectorAll<HTMLAnchorElement>('.dog-sources a'));
+		expect(sources.length).toBeGreaterThan(0);
+		expect(sources.every((a) => a.href.startsWith('https://'))).toBe(true);
+	});
+
+	it("the adopted dog's page opens its menu", async () => {
+		await render();
+		click(sectionButton('Dogs'));
+		click(
+			Array.from(host.querySelectorAll<HTMLButtonElement>('.journal-section button.link')).find(
+				(b) => b.textContent === 'German Shepherd',
+			)!,
+		);
+		expect(host.textContent).toContain('Your dog: German Shepherd');
+		click(
+			Array.from(host.querySelectorAll<HTMLButtonElement>('button.btn')).find((b) => b.textContent?.includes('menu'))!,
+		);
+		expect(game.openDogMenu).toHaveBeenCalledWith('forest');
 	});
 
 	it('reopens on the section it was closed on', async () => {

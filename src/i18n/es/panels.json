@@ -1341,51 +1341,87 @@
 		"breeds": {
 			"great-pyrenees": {
 				"name": "Perro de montaña de los Pirineos",
-				"bredFor": "Criado para cuidar rebaños de ovejas en las laderas de los Pirineos, entre Francia y España. Tranquilo, paciente y vigilante."
+				"bredFor": "Criado para cuidar rebaños de ovejas en las laderas de los Pirineos, entre Francia y España. Tranquilo, paciente y vigilante.",
+				"origin": "Los montes Pirineos, entre Francia y España",
+				"size": "De 64 a 81 cm a la cruz, unos 39 a 45 kg o más",
+				"fact": "Los lobos y otros depredadores solían atacar de noche, así que la raza aprendió a vigilar en la oscuridad, y muchos aún lo hacen."
 			},
 			"border-collie": {
 				"name": "Border collie",
-				"bredFor": "Criado en la frontera entre Escocia e Inglaterra para pastorear ovejas, guiando el rebaño con una mirada fija y movimientos rápidos y precisos."
+				"bredFor": "Criado en la frontera entre Escocia e Inglaterra para pastorear ovejas, guiando el rebaño con una mirada fija y movimientos rápidos y precisos.",
+				"origin": "La zona fronteriza entre Escocia e Inglaterra",
+				"size": "De 46 a 56 cm, de 14 a 25 kg",
+				"fact": "La mayoría de los border collies de hoy descienden de un solo perro pastor, Old Hemp, nacido en la década de 1890. \"Collie\" es una palabra escocesa para un perro pastor."
 			},
 			"australian-shepherd": {
 				"name": "Pastor australiano",
-				"bredFor": "A pesar del nombre, la raza se desarrolló en ranchos del oeste de Estados Unidos, reuniendo y moviendo ganado todo el día."
+				"bredFor": "A pesar del nombre, la raza se desarrolló en ranchos del oeste de Estados Unidos, reuniendo y moviendo ganado todo el día.",
+				"origin": "El oeste de Estados Unidos, a pesar de su nombre",
+				"size": "De 46 a 58 cm, de 18 a 29 kg",
+				"fact": "Entre sus otros nombres están pastor de California y pastor de Nuevo México, más cerca del lugar de donde viene la raza."
 			},
 			"german-shepherd": {
 				"name": "Pastor alemán",
-				"bredFor": "Criado en Alemania para pastorear ovejas, y hoy uno de los perros de búsqueda, rescate y detección más comunes, gracias a su gran olfato."
+				"bredFor": "Criado en Alemania para pastorear ovejas, y hoy igual de conocido como perro guía, policial y militar.",
+				"origin": "Alemania",
+				"size": "De 56 a 66 cm, de 23 a 41 kg",
+				"fact": "En 1990, un perro guía pastor alemán llamado Orient ayudó a Bill Irwin a ser el primer excursionista ciego en recorrer completo el sendero de los Apalaches."
 			},
 			"portuguese-water-dog": {
 				"name": "Perro de agua portugués",
-				"bredFor": "Trabajaba en barcos pesqueros frente a la costa de Portugal, nadando para llevar peces hacia las redes, recuperar aparejos perdidos y llevar mensajes entre barcos."
+				"bredFor": "Trabajaba en barcos pesqueros frente a la costa de Portugal, nadando para llevar peces hacia las redes, recuperar aparejos perdidos y llevar mensajes entre barcos.",
+				"origin": "La costa de Portugal, sobre todo el Algarve",
+				"size": "De 43 a 58 cm, de 16 a 27 kg",
+				"fact": "En portugués la raza se llama cão de água, \"perro de agua\". Los pescadores contaban con él para nadar y bucear, dentro y fuera del agua, todo el día."
 			},
 			"chesapeake-bay-retriever": {
 				"name": "Retriever de la bahía de Chesapeake",
-				"bredFor": "Criado en la bahía de Chesapeake para cobrar piezas en aguas agitadas y heladas. Su pelaje aceitoso y ondulado repele el agua y lo mantiene caliente."
+				"bredFor": "Criado en la bahía de Chesapeake para cobrar piezas en aguas agitadas y heladas. Su pelaje aceitoso y ondulado repele el agua y lo mantiene caliente.",
+				"origin": "La bahía de Chesapeake, en Maryland, Estados Unidos",
+				"size": "De 53 a 66 cm, de 25 a 36 kg",
+				"fact": "La raza desciende de dos cachorros rescatados de un naufragio frente a la costa de Maryland en 1807. Hoy es el perro oficial del estado de Maryland."
 			},
 			"australian-cattle-dog": {
 				"name": "Boyero australiano",
-				"bredFor": "Criado en Australia para conducir ganado a lo largo de grandes distancias con calor. Fuerte, incansable y siempre listo para trabajar."
+				"bredFor": "Criado en Australia para conducir ganado a lo largo de grandes distancias, en las duras condiciones del interior del país. Fuerte, incansable y siempre listo para trabajar.",
+				"origin": "Australia",
+				"size": "De 43 a 51 cm, de 16 a 20 kg",
+				"fact": "En inglés lo llaman heeler, \"taloneador\", porque mueve el ganado mordisqueándole los talones, una costumbre que le viene del dingo que tiene entre sus antepasados."
 			},
 			"dalmatian": {
 				"name": "Dálmata",
-				"bredFor": "Corría kilómetros junto a carruajes y carros de bomberos tirados por caballos, cuidando a los caballos y abriendo paso."
+				"bredFor": "Corría kilómetros junto a carruajes y carros de bomberos tirados por caballos, cuidando a los caballos y abriendo paso.",
+				"origin": "Incierto. El nombre remite a Dalmacia, en la costa de Croacia",
+				"size": "De 48 a 58 cm, de 20 a 32 kg",
+				"fact": "Los cachorros de dálmata nacen completamente blancos. Las manchas les aparecen a medida que crecen."
 			},
 			"siberian-husky": {
 				"name": "Husky siberiano",
-				"bredFor": "Criado por el pueblo chukchi de Siberia para tirar de trineos ligeros a lo largo de grandes distancias con mucho frío."
+				"bredFor": "Criado por el pueblo chukchi de Siberia para tirar de trineos ligeros a lo largo de grandes distancias con mucho frío.",
+				"origin": "El noreste de Siberia, donde lo crio el pueblo chukchi",
+				"size": "De 51 a 60 cm, de 16 a 27 kg",
+				"fact": "En 1925, equipos de perros de trineo llevaron medicinas por relevos a lo largo de 1.085 km hasta Nome, en Alaska, durante un brote de difteria. Un husky siberiano llamado Togo guio a su equipo por el tramo más largo y peligroso."
 			},
 			"saint-bernard": {
 				"name": "San Bernardo",
-				"bredFor": "Criado por los monjes del paso del Gran San Bernardo, en los Alpes, que trabajaban con estos perros para encontrar a viajeros perdidos en la nieve y las tormentas."
+				"bredFor": "Criado por los monjes del paso del Gran San Bernardo, en los Alpes, que trabajaban con estos perros para encontrar a viajeros perdidos en la nieve y las tormentas.",
+				"origin": "El paso del Gran San Bernardo, en los Alpes entre Suiza e Italia",
+				"size": "Machos de al menos 70 cm y hembras de al menos 65 cm, la mayoría de 54 a 82 kg",
+				"fact": "A un perro del hospicio llamado Barry, que trabajó en el paso a principios del siglo XIX, se le atribuye haber salvado al menos a 40 personas."
 			},
 			"newfoundland": {
 				"name": "Terranova",
-				"bredFor": "Trabajaba con pescadores en Terranova, arrastrando redes y sacando a personas del agua. Sus patas palmeadas lo hacen un nadador muy fuerte."
+				"bredFor": "Trabajaba con pescadores en Terranova, arrastrando redes y sacando a personas del agua. Sus patas palmeadas lo hacen un nadador muy fuerte.",
+				"origin": "La isla de Terranova, en Canadá",
+				"size": "De 66 a 71 cm, de 45 a 68 kg",
+				"fact": "Sus patas palmeadas, su doble pelaje que repele el agua y su gran fuerza lo hicieron un famoso perro de rescate acuático, capaz de llevar a un adulto hasta la orilla. Todavía hace este trabajo en todo el mundo."
 			},
 			"nova-scotia-duck-tolling-retriever": {
 				"name": "Retriever de Nueva Escocia",
-				"bredFor": "Criado en Nueva Escocia para atraer: sus carreras y chapoteos juguetones por la orilla hacen que los patos curiosos se acerquen a mirar."
+				"bredFor": "Criado en Nueva Escocia para atraer: sus carreras y chapoteos juguetones por la orilla hacen que los patos curiosos se acerquen a mirar.",
+				"origin": "El condado de Yarmouth, Nueva Escocia, Canadá",
+				"size": "De 43 a 53 cm, de 16 a 23 kg",
+				"fact": "Es el más pequeño de los retrievers y una de las dos únicas razas que se usan para atraer patos. También es el perro oficial de la provincia de Nueva Escocia."
 			}
 		},
 		"powers": {
@@ -1471,5 +1507,24 @@
 		"goHome": "A casa",
 		"howTo": "Pulsa interactuar junto a un perro para acariciarlo.",
 		"swap": "{other} volverá a casa. Solo te acompaña un perro a la vez."
+	},
+	"journalDogs": {
+		"intro": "Las doce razas de la reserva, dos por cada bioma. Conoce a una pareja para leer sobre las dos, incluso la que no adoptes.",
+		"origin": "Origen",
+		"bredFor": "Criado para",
+		"size": "Tamaño",
+		"fact": "¿Sabías que...?",
+		"power": "Su poder",
+		"yours": "Tu perro: {name}, desde el {date}",
+		"milestoneHouse": "Los conocerás cuando construyas tu casa.",
+		"milestoneStation": "Los conocerás cuando esta estación llegue al nivel 2: {station}.",
+		"waiting": "Te esperan para conocerte.",
+		"lives": "{name} vive en: {place}.",
+		"openMenu": "Abrir el menú de {name}",
+		"all": "Todos los perros",
+		"sizeNote": "Altura a la cruz, según el estándar de la raza.",
+		"sources": "Fuentes",
+		"yourDog": "tu perro",
+		"yoursNoDate": "Tu perro: {name}"
 	}
 }

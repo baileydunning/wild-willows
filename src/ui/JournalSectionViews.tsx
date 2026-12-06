@@ -2,13 +2,15 @@ import { useGame } from '../state';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
 import { TierPips } from './Station';
-import { stationSpriteDataUri } from '../game/sprites';
 import { STATION_BIOMES, SPECIMENS, specimenById, type StationBiome } from '../structures';
 import { LIVE_STATIONS, STATIONS, fixturesAddedAt, stationTier } from '../stations';
 import type { GameData } from '../types';
 import { LESSONS, lessonTier, lessonsDone } from '../lessons';
 import { LessonRunner } from './Lesson';
 import { useState } from 'react';
+import { DOG_BIOMES, DOG_SOURCES, breedById, breedsIn, dogsUnlocked, type DogBreedDef } from '../dogs';
+import { dogSpriteDataUri, stationSpriteDataUri } from '../game/sprites';
+import { getDogName } from '../dogNames';
 
 // The journal's sections other than Animals (src/ui/journalSections.ts lists
 // them). Each one is a list, and picking an entry opens it in place; the open
@@ -453,6 +455,171 @@ export function FloraSection({ item, open }: { item?: string; open: (item?: stri
 					</div>
 				);
 			})}
+		</div>
+	);
+}
+
+/** Where a biome's pair of dogs waits to be met: the house for the meadow, its station otherwise. */
+function dogPlace(t: (k: string, v?: any) => string, biome: string) {
+	return biome === 'meadow' ? t('panels.dogAdopt.atHouse') : stationName(t, biome);
+}
+
+/**
+ * Dogs: the twelve breeds in biome pairs. A pair can be read about once it has
+ * been met, whichever of the two the player took home, so the journal teaches
+ * both. Each breed's entry is checked against the pages in DOG_SOURCES and
+ * lists them.
+ */
+export function DogsSection({ item, open }: { item?: string; open: (item?: string) => void }) {
+	const { data, state, openDogMenu, openDogAdoption } = useGame();
+	const { t, content } = useI18n();
+	if (!data || !state) return null;
+	const player = state.player;
+	const pid = player.id || '';
+	const owned = player.dogs || {};
+
+	const picked = item ? breedById(item) : undefined;
+	if (picked && dogsUnlocked(player, picked.biome)) {
+		return (
+			<DogRecord
+				breed={picked}
+				mine={owned[picked.biome]?.breed === picked.id ? owned[picked.biome] : undefined}
+				name={getDogName(pid, picked.biome)}
+				back={() => open()}
+				openMenu={() => openDogMenu(picked.biome)}
+			/>
+		);
+	}
+
+	return (
+		<div className="journal-section">
+			<p className="muted small">{t('panels.journalDogs.intro')}</p>
+			{DOG_BIOMES.map((biome) => {
+				const pair = breedsIn(biome);
+				const met = dogsUnlocked(player, biome);
+				const mine = owned[biome];
+				return (
+					<div key={biome}>
+						<h3>{biomeName(data, content, biome)}</h3>
+						{!met ? (
+							<p className="muted small">
+								<Icon name="lock" size={11} />{' '}
+								{biome === 'meadow'
+									? t('panels.journalDogs.milestoneHouse')
+									: t('panels.journalDogs.milestoneStation', { station: stationName(t, biome) })}
+							</p>
+						) : (
+							<>
+								<ul className="station-fixtures">
+									{pair.map((b) => (
+										<li key={b.id}>
+											<img className="dog-journal-art" src={dogSpriteDataUri(b.id) || ''} alt="" />
+											<button className="link" onClick={() => open(b.id)}>
+												{t(`panels.dogs.breeds.${b.id}.name`)}
+											</button>
+											{mine?.breed === b.id && (
+												<span className="muted small">
+													{' · '}
+													{getDogName(pid, biome) || t('panels.journalDogs.yourDog')}
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+								{!mine && (
+									<p className="small">
+										{t('panels.journalDogs.waiting')}{' '}
+										<button className="link" onClick={() => openDogAdoption(biome)}>
+											{t('panels.dogAdopt.meetButton')}
+										</button>
+									</p>
+								)}
+							</>
+						)}
+					</div>
+				);
+			})}
+		</div>
+	);
+}
+
+function DogRecord({
+	breed,
+	mine,
+	name,
+	back,
+	openMenu,
+}: {
+	breed: DogBreedDef;
+	mine?: { breed: string; adoptedAt?: number };
+	name: string | null;
+	back: () => void;
+	openMenu: () => void;
+}) {
+	const { t } = useI18n();
+	const k = `panels.dogs.breeds.${breed.id}`;
+	const breedName = t(`${k}.name`);
+	const shown = name || breedName;
+	return (
+		<div className="journal-section">
+			<button className="link" onClick={back}>
+				← {t('panels.journalDogs.all')}
+			</button>
+			<div className="station-head">
+				<img className="dog-journal-art dog-journal-art-big" src={dogSpriteDataUri(breed.id) || ''} alt="" />
+				<div>
+					<h3 className="station-tier">{breedName}</h3>
+					{mine ? (
+						<div className="small">
+							{mine.adoptedAt
+								? t('panels.journalDogs.yours', {
+										name: shown,
+										date: new Date(mine.adoptedAt).toLocaleDateString(),
+									})
+								: t('panels.journalDogs.yoursNoDate', { name: shown })}
+						</div>
+					) : null}
+					<div className="muted small">
+						{t('panels.journalDogs.lives', { name: mine ? shown : breedName, place: dogPlace(t, breed.biome) })}
+					</div>
+				</div>
+			</div>
+			<dl className="dog-facts">
+				<dt>{t('panels.journalDogs.origin')}</dt>
+				<dd>{t(`${k}.origin`)}</dd>
+				<dt>{t('panels.journalDogs.bredFor')}</dt>
+				<dd>{t(`${k}.bredFor`)}</dd>
+				<dt>{t('panels.journalDogs.size')}</dt>
+				<dd>
+					{t(`${k}.size`)}
+					<div className="muted small">{t('panels.journalDogs.sizeNote')}</div>
+				</dd>
+				<dt>{t('panels.journalDogs.fact')}</dt>
+				<dd>{t(`${k}.fact`)}</dd>
+			</dl>
+			<div className="dog-power">
+				<strong>
+					{t('panels.journalDogs.power')}: {t(`panels.dogs.powers.${breed.power}.name`)}
+				</strong>
+				<p className="small">{t(`panels.dogs.powers.${breed.power}.blurb`)}</p>
+			</div>
+			{mine && (
+				<p>
+					<button className="btn" onClick={openMenu}>
+						{t('panels.journalDogs.openMenu', { name: shown })}
+					</button>
+				</p>
+			)}
+			<h3>{t('panels.journalDogs.sources')}</h3>
+			<ul className="dog-sources small">
+				{(DOG_SOURCES[breed.id] || []).map((src) => (
+					<li key={src.url}>
+						<a href={src.url} target="_blank" rel="noopener noreferrer">
+							{src.name}
+						</a>
+					</li>
+				))}
+			</ul>
 		</div>
 	);
 }

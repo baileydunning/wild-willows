@@ -42,7 +42,8 @@ describe('the section list', () => {
 		expect(isLiveSection('stations')).toBe(true);
 		expect(isLiveSection('notebook')).toBe(true);
 		expect(isLiveSection('flora')).toBe(true);
-		expect(isLiveSection('dogs')).toBe(false);
+		expect(isLiveSection('dogs')).toBe(true);
+		expect(isLiveSection('lessons')).toBe(true);
 		expect(isLiveSection('nonsense')).toBe(false);
 	});
 });
@@ -86,8 +87,15 @@ describe('sectionTally', () => {
 		});
 	});
 
-	it('has nothing to count for a section that is not live yet', () => {
-		expect(sectionTally('dogs', save({}), NONE)).toBeNull();
+	it('counts dogs adopted, of one per biome', () => {
+		expect(sectionTally('dogs', save({}), NONE)).toEqual({ done: 0, total: 6 });
+		expect(
+			sectionTally(
+				'dogs',
+				save({ dogs: { meadow: { breed: 'border-collie' }, forest: { breed: 'german-shepherd' } } }),
+				NONE,
+			),
+		).toEqual({ done: 2, total: 6 });
 	});
 });
 

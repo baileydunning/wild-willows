@@ -3,6 +3,7 @@ import {
 	DOG_BIOMES,
 	DOG_BREEDS,
 	DOG_POWERS,
+	DOG_SOURCES,
 	breedsIn,
 	dogPower,
 	dogPowersOf,
@@ -66,14 +67,27 @@ describe('the breeds', () => {
 		const missing: string[] = [];
 		for (const [lang, cat] of Object.entries({ en, es }) as [string, any][]) {
 			for (const b of DOG_BREEDS)
-				for (const k of ['name', 'bredFor'])
+				for (const k of ['name', 'bredFor', 'origin', 'size', 'fact'])
 					if (typeof cat.dogs?.breeds?.[b.id]?.[k] !== 'string') missing.push(`${lang} ${b.id}.${k}`);
 			for (const p of Object.keys(DOG_POWERS))
 				for (const k of ['name', 'blurb'])
 					if (typeof cat.dogs?.powers?.[p]?.[k] !== 'string') missing.push(`${lang} ${p}.${k}`);
 			expect(JSON.stringify(cat.dogs)).not.toContain('—');
+			expect(JSON.stringify(cat.journalDogs)).not.toContain('—');
 		}
 		expect(missing).toEqual([]);
+	});
+
+	it('lists where every breed entry was checked, as real https links', () => {
+		for (const b of DOG_BREEDS) {
+			const sources = DOG_SOURCES[b.id] || [];
+			expect(sources.length, b.id).toBeGreaterThan(0);
+			for (const s of sources) {
+				expect(s.name, b.id).toBeTruthy();
+				expect(new URL(s.url).protocol, s.url).toBe('https:');
+			}
+		}
+		expect(Object.keys(DOG_SOURCES).sort()).toEqual(DOG_BREEDS.map((b) => b.id).sort());
 	});
 });
 
