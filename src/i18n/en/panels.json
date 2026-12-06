@@ -459,7 +459,7 @@
 			"plants": "Plants grown",
 			"tools": "Tools at top tier",
 			"guides": "Field guides",
-			"lessons": "Lessons finished",
+			"lessons": "Lessons completed",
 			"home": "Home upgrades",
 			"dogs": "Dogs adopted",
 			"achievements": "Achievements",
@@ -1028,7 +1028,7 @@
 		"meadow": {
 			"name": "Meadow Ecology Center",
 			"tiers": {
-				"1": "A trailhead kiosk with a map board and a bench, under a roof where wildflowers grow.",
+				"1": "A small cedar field hut on a stone footing, with a window, a door and a roof where wildflowers grow.",
 				"2": "A cedar nature center on a stone base, with a wall of windows, a seed room and a living roof.",
 				"3": "The center with solar panels and a weather mast on its roof, joined to a glass greenhouse of seedlings."
 			}
@@ -1586,8 +1586,8 @@
 		}
 	},
 	"dogAdopt": {
-		"title": "Meet your dogs",
-		"intro": "Two dogs are ready to meet you, and you can adopt one of them.",
+		"title": "Adopt a dog",
+		"intro": "Two dogs are ready for a home, and you can adopt one of them.",
 		"howTitle": "How dogs work",
 		"howHome": "Your dog roams the whole preserve. You will come across it as you explore.",
 		"howCome": "Hold interact beside it and it follows you everywhere. Hold again to let it roam.",
@@ -1595,7 +1595,7 @@
 		"howPower": "Its power is yours for good, and it adds to every other dog's power.",
 		"howWildlife": "Dogs stay close to you and never chase wildlife.",
 		"oneOfTwo": "You choose one of the two, and the choice is for good. You will still learn about both in the journal.",
-		"meet": "Meet them",
+		"meet": "See the dogs",
 		"later": "Choose later",
 		"choose": "Choose the {breed}",
 		"nameLabel": "Name your {breed}",
@@ -1603,10 +1603,10 @@
 		"forGood": "Adopting the {breed} is for good.",
 		"adopt": "Adopt {name}",
 		"doneTitle": "{name} is home",
-		"doneHome": "{name} is walking with you for now.",
-		"doneHow": "Hold interact beside {name} to let it roam the preserve, and again when you meet it to bring it along.",
-		"waiting": "Two dogs are waiting to meet you.",
-		"meetButton": "Meet the dogs"
+		"doneHome": "{name} is out exploring the preserve. You will come across it as you explore.",
+		"doneHow": "Hold interact beside {name} to have it follow you, and again to let it roam.",
+		"waiting": "Two dogs are ready for a home.",
+		"meetButton": "Adopt a dog"
 	},
 	"dogMenu": {
 		"nameLabel": "Name",

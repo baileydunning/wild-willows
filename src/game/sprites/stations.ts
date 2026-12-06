@@ -180,18 +180,6 @@ function bigWindow(g: G, x: number, y: number, w: number, h: number) {
 	for (let xx = x + w / 3; xx < x + w - 1; xx += w / 3) g.lineBetween(xx, y, xx, y + h);
 }
 
-/** A trail sign: a board on two legs with a little map on it. */
-function trailSign(g: G, x: number, y: number, w: number, h: number, ground: number) {
-	g.fillStyle(C(WOOD_DARK), 1)
-		.fillRect(x + 3, y + h, 3, ground - y - h)
-		.fillRect(x + w - 6, y + h, 3, ground - y - h);
-	g.fillStyle(C(CEDAR), 1).fillRect(x, y, w, h);
-	g.fillStyle(C('#efe6cf'), 1).fillRect(x + 3, y + 3, w - 6, h - 6);
-	g.fillStyle(C('#9cc46a'), 1).fillCircle(x + w * 0.35, y + h * 0.45, h * 0.18);
-	g.lineStyle(1.4, C(WATER), 1).lineBetween(x + 5, y + h - 6, x + w - 5, y + 6);
-	g.fillStyle(C('#d9604c'), 1).fillCircle(x + w * 0.65, y + h * 0.6, 1.6);
-}
-
 /** Solar panels on a roof. */
 function solar(g: G, x: number, y: number, n: number) {
 	for (let i = 0; i < n; i++) {
@@ -218,16 +206,25 @@ function beehive(g: G, x: number, y: number) {
 
 export const STATION_SPRITES: SpriteSet = {
 	// ── Meadow Ecology Center: cedar and glass under a living roof ──
-	// Tier 1: a trailhead kiosk: two posts, a roof growing meadow, a map board and a bench.
+	// Tier 1: a small cedar field hut on a stone footing, with a window, a door
+	// under a leaf plaque, and the living roof the later center keeps.
 	'station-meadow-1': def(76, 96, (g) => {
 		g.fillStyle(C('#1a2012'), 0.16).fillEllipse(38, 92, 70, 9);
-		g.fillStyle(C(WOOD_DARK), 1).fillRect(10, 44, 4, 48).fillRect(62, 44, 4, 48);
-		livingRoof(g, 4, 72, 40);
-		trailSign(g, 22, 52, 32, 22, 90);
-		g.fillStyle(C(CEDAR), 1).fillRect(56, 80, 14, 3);
-		g.fillStyle(C(WOOD_DARK), 1).fillRect(57, 83, 2, 7).fillRect(67, 83, 2, 7);
-		flowerBed(g, 2, 20, 94);
-		flowerBed(g, 40, 74, 94);
+		stones(g, 8, 84, 60, 8);
+		cedar(g, 10, 48, 56, 36);
+		bigWindow(g, 15, 56, 20, 16);
+		// the door: boards with a small window
+		g.fillStyle(C(WOOD), 1).fillRect(41, 60, 15, 24);
+		g.fillStyle(C(GLASS), 1).fillRect(44, 63, 9, 7);
+		g.lineStyle(1.4, C(WOOD_DARK), 1).strokeRect(41, 60, 15, 24).strokeRect(44, 63, 9, 7);
+		g.fillStyle(C(WOOD_DARK), 1).fillCircle(53, 73, 1.1);
+		livingRoof(g, 4, 72, 44);
+		// a round plaque over the door with a leaf on it
+		g.fillStyle(C('#efe6cf'), 1).fillCircle(48.5, 55, 3.6);
+		g.lineStyle(1, C(WOOD_DARK), 1).strokeCircle(48.5, 55, 3.6);
+		g.fillStyle(C('#5d8a3a'), 1).fillEllipse(48.5, 55, 2.6, 4.6);
+		flowerBed(g, 4, 38, 94);
+		flowerBed(g, 58, 74, 94);
 	}),
 	// Tier 2: the center itself: cedar walls on a stone base, a wall of windows,
 	// a living roof, a bird feeder and wildflower beds.

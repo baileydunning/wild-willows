@@ -458,7 +458,7 @@
 			"plants": "Plantas cultivadas",
 			"tools": "Herramientas al máximo",
 			"guides": "Guías de campo",
-			"lessons": "Lecciones terminadas",
+			"lessons": "Lecciones completadas",
 			"home": "Mejoras del hogar",
 			"dogs": "Perros adoptados",
 			"achievements": "Logros",
@@ -1026,7 +1026,7 @@
 		"meadow": {
 			"name": "Centro de Ecología de la Pradera",
 			"tiers": {
-				"1": "Un quiosco de inicio de sendero con un tablero de mapas y un banco, bajo un tejado donde crecen flores silvestres.",
+				"1": "Una pequeña caseta de campo de cedro sobre una base de piedra, con una ventana, una puerta y un tejado donde crecen flores silvestres.",
 				"2": "Un centro de naturaleza de cedro sobre una base de piedra, con una pared de ventanas, un cuarto de semillas y un tejado vivo.",
 				"3": "El centro con paneles solares y un mástil meteorológico en el tejado, unido a un invernadero de cristal con plantones."
 			}
@@ -1584,8 +1584,8 @@
 		}
 	},
 	"dogAdopt": {
-		"title": "Conoce a tus perros",
-		"intro": "Dos perros están listos para conocerte, y puedes adoptar a uno de ellos.",
+		"title": "Adopta un perro",
+		"intro": "Dos perros están listos para un hogar, y puedes adoptar a uno de ellos.",
 		"howTitle": "Cómo funcionan los perros",
 		"howHome": "Tu perro recorre toda la reserva. Te lo irás encontrando mientras exploras.",
 		"howCome": "Mantén pulsado interactuar junto a él y te seguirá a todas partes. Mantén otra vez para dejarlo explorar.",
@@ -1593,7 +1593,7 @@
 		"howPower": "Su poder es tuyo para siempre y se suma al de todos tus otros perros.",
 		"howWildlife": "Los perros se quedan cerca de ti y nunca persiguen a los animales silvestres.",
 		"oneOfTwo": "Eliges uno de los dos, y la elección es para siempre. Aun así aprenderás sobre los dos en el diario.",
-		"meet": "Conocerlos",
+		"meet": "Ver los perros",
 		"later": "Elegir más tarde",
 		"choose": "Elegir: {breed}",
 		"nameLabel": "Ponle nombre a tu {breed}",
@@ -1601,10 +1601,10 @@
 		"forGood": "Adoptar a tu {breed} es para siempre.",
 		"adopt": "Adoptar a {name}",
 		"doneTitle": "{name} ya está en casa",
-		"doneHome": "{name} camina contigo por ahora.",
-		"doneHow": "Mantén pulsado interactuar junto a {name} para dejarlo recorrer la reserva, y otra vez cuando lo encuentres para que vuelva contigo.",
-		"waiting": "Dos perros esperan para conocerte.",
-		"meetButton": "Conocer a los perros"
+		"doneHome": "{name} está explorando la reserva. Te lo irás encontrando mientras exploras.",
+		"doneHow": "Mantén pulsado interactuar junto a {name} para que te siga, y otra vez para dejarlo recorrer la reserva.",
+		"waiting": "Dos perros están listos para un hogar.",
+		"meetButton": "Adopta un perro"
 	},
 	"dogMenu": {
 		"nameLabel": "Nombre",

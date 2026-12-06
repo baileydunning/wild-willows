@@ -17,7 +17,7 @@ import {
 	exportDemoSave,
 	type SaveMode,
 } from './api';
-import { setCompanion, setDogName } from './dogNames';
+import { setDogName } from './dogNames';
 import { DEMO, DEMO_FOREST_BIOME } from './demo';
 import { DEMO_BUDGET_MS, readDemoBudgetMs, watchDemoBudget } from './demoBudget';
 import { watchDemoNudge } from './demoNudge';
@@ -1831,10 +1831,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					// The name never leaves the device (src/dogNames.ts).
 					const named = playerId ? setDogName(playerId, biome, name) : null;
 					toast(t('app.toast.dogAdopted', { name: named || t(`panels.dogs.breeds.${breed}.name`) }), 'unlock');
-					// A new dog walks with you first, so you see it straight away; hold
-					// interact beside it to let it roam. Emitted after the save has the
-					// dog, so the world draws it.
-					if (ok && playerId) setCompanion(playerId, biome);
+					// A new dog starts out roaming the preserve; hold interact beside it
+					// to bring it along. Emitted after the save has the dog, so the world
+					// draws it.
 					setTimeout(() => {
 						bridge.emit('dogs-changed');
 						bridge.emit('dog-companion-changed');

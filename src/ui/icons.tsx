@@ -503,6 +503,9 @@ export function ObjectIcon({
 }
 
 /** Cute SVG portrait that mirrors the in-game procedural sprite. */
+/** Where the flower crown's blooms sit along its curve (0 is one side, 1 the other). */
+const CROWN_T = [0.08, 0.29, 0.5, 0.71, 0.92];
+
 export function CharacterPreview({ appearance, size = 150 }: { appearance: Appearance; size?: number }) {
 	const { skin, hair, outfit, hat, hatColor, hairstyle = 'short', beard = 'none', body = 'slim' } = appearance;
 	const bw = body === 'round' ? 8 : 0; // extra body width
@@ -511,7 +514,14 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 	// Halos, headphones and the visor sit above/beside the hair rather than
 	// covering it, so
 	// the bare-head hair volume (and a top bun) still draws underneath them.
-	const bareHead = hat === 'none' || hat === 'halo' || hat === 'headphones' || hat === 'visor' || hat === 'cat-ears';
+	// A flower crown rests on the hair rather than covering the head (see sprites/player).
+	const bareHead =
+		hat === 'none' ||
+		hat === 'halo' ||
+		hat === 'headphones' ||
+		hat === 'visor' ||
+		hat === 'cat-ears' ||
+		hat === 'flower';
 	return (
 		<svg width={size} height={size * 1.13} viewBox="0 0 100 113" aria-label="Your character">
 			<ellipse cx="50" cy="104" rx={26 + bw / 2} ry="7" fill="#000" opacity="0.12" />
@@ -551,7 +561,8 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<ellipse cx="76" cy="42" rx="4.2" ry="3" fill="#c9913f" />
 				</>
 			)}
-			{hairstyle === 'afro' && <circle cx="50" cy="33" r="28" fill={hair} />}
+			{hairstyle === 'afro' &&
+				(bareHead ? <circle cx="50" cy="33" r="28" fill={hair} /> : <circle cx="50" cy="40" r="25" fill={hair} />)}
 			{hairstyle === 'bob' && (
 				<g fill={hair}>
 					<ellipse cx="30" cy="42" rx="8" ry="14" />
@@ -653,7 +664,18 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<circle cx="71" cy="40" r="7" />
 				</g>
 			)}
-			{hairstyle === 'afro' && (
+			{/* Under a covering hat the afro starts below the brim and fills out at the
+			    sides, so the hat sits on the hair instead of sinking into it. */}
+			{hairstyle === 'afro' && !bareHead && (
+				<g fill={hair}>
+					<path d="M30 33 Q31 22 50 21 Q69 22 70 33 Z" />
+					<circle cx="29" cy="31" r="8" />
+					<circle cx="71" cy="31" r="8" />
+					<circle cx="27" cy="40" r="9" />
+					<circle cx="73" cy="40" r="9" />
+				</g>
+			)}
+			{hairstyle === 'afro' && bareHead && (
 				<g fill={hair}>
 					<circle cx="33" cy="26" r="11" />
 					<circle cx="45" cy="18" r="12" />
@@ -663,8 +685,11 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<circle cx="72" cy="39" r="9" />
 				</g>
 			)}
-			{hairstyle === 'mohawk' && <path d="M43 24 L46 5 L49 21 L52 3 L55 21 L58 6 L60 24 Q52 19 43 24 Z" fill={hair} />}
-			{hairstyle === 'spiky' && (
+			{hairstyle === 'mohawk' && bareHead && (
+				<path d="M43 24 L46 5 L49 21 L52 3 L55 21 L58 6 L60 24 Q52 19 43 24 Z" fill={hair} />
+			)}
+			{hairstyle === 'spiky' && !bareHead && <path d="M30 33 Q31 22 50 21 Q69 22 70 33 Z" fill={hair} />}
+			{hairstyle === 'spiky' && bareHead && (
 				<path
 					d="M30 33 L33 15 L38 19 L41 10 L46 16 L50 8 L54 16 L59 10 L62 19 L67 15 L70 33 Q60 25 50 24.5 Q40 25 30 33 Z"
 					fill={hair}
@@ -696,12 +721,17 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 			{hairstyle === 'dreads' && (
 				<g fill={hair}>
 					<path d="M30 34 Q31 18 50 17 Q69 18 70 34 Q66 26 50 25.5 Q34 26 30 34 Z" />
-					<rect x="31.5" y="17" width="4.8" height="11" rx="2.4" />
-					<rect x="38" y="13" width="4.8" height="14" rx="2.4" />
-					<rect x="44.5" y="11" width="4.8" height="15" rx="2.4" />
-					<rect x="51" y="12" width="4.8" height="14" rx="2.4" />
-					<rect x="57.5" y="14.5" width="4.8" height="13" rx="2.4" />
-					<rect x="63.8" y="18" width="4.8" height="10" rx="2.4" />
+					{/* the tops of the locks, only where no hat covers them */}
+					{bareHead && (
+						<>
+							<rect x="31.5" y="17" width="4.8" height="11" rx="2.4" />
+							<rect x="38" y="13" width="4.8" height="14" rx="2.4" />
+							<rect x="44.5" y="11" width="4.8" height="15" rx="2.4" />
+							<rect x="51" y="12" width="4.8" height="14" rx="2.4" />
+							<rect x="57.5" y="14.5" width="4.8" height="13" rx="2.4" />
+							<rect x="63.8" y="18" width="4.8" height="10" rx="2.4" />
+						</>
+					)}
 				</g>
 			)}
 			{/* 'bald' draws no hair at all */}
@@ -825,19 +855,6 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<path d="M35 23 Q35 10 50 10 Q65 10 65 23 Z" fill={hp.a} />
 					<path d="M27 22 L73 22 Q70 30 50 31 Q30 30 27 22 Z" fill={hp.b} />
 					<path d="M35 23 L65 23 L65 25 Q50 27 35 25 Z" fill={hp.b} />
-				</g>
-			)}
-			{hat === 'flower' && (
-				<g>
-					<path d="M29 25 Q50 31 71 25" stroke="#5d8a4a" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-					{[32, 43, 54, 65].map((x, i) => (
-						<g key={i}>
-							{[0, 1.26, 2.51, 3.77, 5.03].map((ang, j) => (
-								<circle key={j} cx={x + Math.cos(ang) * 3.4} cy={24 + Math.sin(ang) * 3.4} r="2.4" fill={flowers[i]} />
-							))}
-							<circle cx={x} cy="24" r="1.7" fill="#fff3c4" />
-						</g>
-					))}
 				</g>
 			)}
 			{hat === 'party' && (
@@ -1024,6 +1041,31 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 					<ellipse cx="50" cy="9" rx="16" ry="4.6" fill="none" stroke={hp.a} strokeWidth="3.6" />
 					<ellipse cx="50" cy="9" rx="16" ry="4.6" fill="none" stroke={hp.b} strokeWidth="1.3" />
 					<circle cx="63" cy="6.5" r="1.5" fill="#fff3c4" />
+				</g>
+			)}
+			{/* The flower crown goes on last, over the hair: a wreath following the
+			    curve of the head from side to side, with the blooms along it. */}
+			{hat === 'flower' && (
+				<g>
+					<path d="M30 31 Q50 15 70 31" stroke="#5d8a4a" strokeWidth="4" fill="none" strokeLinecap="round" />
+					{CROWN_T.map((tt, i) => {
+						const x = (1 - tt) * (1 - tt) * 30 + 2 * (1 - tt) * tt * 50 + tt * tt * 70;
+						const y = (1 - tt) * (1 - tt) * 31 + 2 * (1 - tt) * tt * 15 + tt * tt * 31;
+						return (
+							<g key={i}>
+								{[0, 1.26, 2.51, 3.77, 5.03].map((ang, j) => (
+									<circle
+										key={j}
+										cx={x + Math.cos(ang) * 2.9}
+										cy={y + Math.sin(ang) * 2.9}
+										r="2.1"
+										fill={flowers[i % flowers.length]}
+									/>
+								))}
+								<circle cx={x} cy={y} r="1.5" fill="#fff3c4" />
+							</g>
+						);
+					})}
 				</g>
 			)}
 			{hat === 'headphones' && (

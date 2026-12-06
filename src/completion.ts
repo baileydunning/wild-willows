@@ -193,15 +193,15 @@ export function completionTracks(data: CompletionData, state: CompletionState): 
 		},
 		{ id: 'home', group: 'structures', cur: homeLevels, target: homeTarget },
 		{ id: 'stations', group: 'structures', ...stationTiers(player) },
+		// The lessons are the stations' activities, so they count with the stations.
+		{ id: 'lessons', group: 'structures', ...lessonsFinished(player) },
 		{ id: 'recipes', group: 'making', cur: recipesCrafted, target: data.recipes.length },
 		{ id: 'habitat', group: 'making', cur: standing.size, target: placeable.length },
 		{ id: 'tools', group: 'kit', cur: handToolsMaxed, target: HAND_TOOLS.length },
 		{ id: 'guides', group: 'kit', cur: guideDone, target: areas.length },
 		{ id: 'plants', group: 'journal', cur: grown.size, target: plantable.length },
-		// The field journal group follows the journal's own sections: the plants grown
-		// (Flora), the lessons finished, and your dogs. Stations sit under Structures,
-		// animals under the preserve.
-		{ id: 'lessons', group: 'journal', ...lessonsFinished(player) },
+		// The field journal group: the plants grown (Flora) and your dogs. Stations
+		// and their lessons sit under Structures, animals under the preserve.
 		{ id: 'dogs', group: 'journal', ...dogsAdopted(player) },
 		{ id: 'achievements', group: 'honors', cur: earned.size, target: achievements.length },
 	];

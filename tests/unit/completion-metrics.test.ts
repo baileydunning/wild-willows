@@ -103,12 +103,12 @@ const EXPECTED_TRACKS: Array<[string, string]> = [
 	['restored', 'preserve'],
 	['home', 'structures'],
 	['stations', 'structures'],
+	['lessons', 'structures'],
 	['recipes', 'making'],
 	['habitat', 'making'],
 	['tools', 'kit'],
 	['guides', 'kit'],
 	['plants', 'journal'],
-	['lessons', 'journal'],
 	['dogs', 'journal'],
 	['achievements', 'honors'],
 ];

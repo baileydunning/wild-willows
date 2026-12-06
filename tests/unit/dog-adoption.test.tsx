@@ -57,7 +57,7 @@ describe('meeting the dogs', () => {
 
 	it('shows both breeds with what they were bred for and their powers', async () => {
 		await render();
-		click(byText('Meet them'));
+		click(byText('See the dogs'));
 		const cards = Array.from(host.querySelectorAll('.dog-card'));
 		expect(cards).toHaveLength(2);
 		expect(cards[0].textContent).toContain('Round-Up');
@@ -68,7 +68,7 @@ describe('meeting the dogs', () => {
 
 	it('takes a name and adopts the chosen breed, then welcomes it home', async () => {
 		await render();
-		click(byText('Meet them'));
+		click(byText('See the dogs'));
 		click(byText('Choose the Australian Shepherd'));
 		const input = host.querySelector('input')!;
 		act(() => {
@@ -86,7 +86,7 @@ describe('meeting the dogs', () => {
 
 	it('uses the breed name when no name is given', async () => {
 		await render();
-		click(byText('Meet them'));
+		click(byText('See the dogs'));
 		click(byText('Choose the German Shepherd'));
 		expect(byText('Adopt').textContent).toBe('Adopt German Shepherd');
 	});

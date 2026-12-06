@@ -54,8 +54,15 @@ export function makePlayerTexture(
 		const hp = hatPalette(a.hat, a.hatColor); // classic or custom-tinted hat tones
 		const bw = a.body === 'round' ? 21 : 17; // body width by build
 		// visor, halo and headphones sit above/beside the hair instead of covering it
+		// A flower crown rests on the hair rather than covering the head, so the hair
+		// keeps its full shape under it (a covering hat would leave the top bare).
 		const bareHead =
-			a.hat === 'none' || a.hat === 'halo' || a.hat === 'headphones' || a.hat === 'visor' || a.hat === 'cat-ears';
+			a.hat === 'none' ||
+			a.hat === 'halo' ||
+			a.hat === 'headphones' ||
+			a.hat === 'visor' ||
+			a.hat === 'cat-ears' ||
+			a.hat === 'flower';
 		// long styles fall behind the body
 		if (a.hairstyle === 'long') {
 			g.fillStyle(hair, 1).fillEllipse(16, 18, 20, 22);
@@ -75,7 +82,9 @@ export function makePlayerTexture(
 				.fillEllipse(26, 19, 6, 12);
 		}
 		if (a.hairstyle === 'afro') {
-			g.fillStyle(hair, 1).fillCircle(16, 11, 11.5);
+			// under a covering hat it sits lower, so the hat rests on top of it
+			if (bareHead) g.fillStyle(hair, 1).fillCircle(16, 11, 11.5);
+			else g.fillStyle(hair, 1).fillCircle(16, 13.5, 10.5);
 		}
 		if (a.hairstyle === 'bob') {
 			g.fillStyle(hair, 1).fillEllipse(9.5, 14, 6.5, 11).fillEllipse(22.5, 14, 6.5, 11);
@@ -152,16 +161,24 @@ export function makePlayerTexture(
 			g.fillCircle(8, 13.5, 3).fillCircle(24, 13.5, 3);
 		} else if (a.hairstyle === 'curly' || a.hairstyle === 'curly-long') {
 			g.fillCircle(10, 8, 4).fillCircle(15, 6, 4.4).fillCircle(21, 8, 4).fillCircle(8, 12, 3).fillCircle(24, 12, 3);
+		} else if (a.hairstyle === 'afro' && !bareHead) {
+			// below the brim, full at the sides
+			g.fillEllipse(16, 9, 15, 6).fillCircle(8, 10, 3.2).fillCircle(24, 10, 3.2);
+			g.fillCircle(7, 13.5, 3.4).fillCircle(25, 13.5, 3.4);
 		} else if (a.hairstyle === 'afro') {
 			g.fillCircle(10, 7, 4.4)
 				.fillCircle(15, 5, 4.8)
 				.fillCircle(21, 7, 4.4)
 				.fillCircle(7, 12, 3.4)
 				.fillCircle(25, 12, 3.4);
+		} else if (a.hairstyle === 'mohawk' && !bareHead) {
+			// the crest is under the hat
 		} else if (a.hairstyle === 'mohawk') {
 			g.fillTriangle(12.5, 9, 14, 1.5, 15.5, 9);
 			g.fillTriangle(15, 9, 16, 0, 17, 9);
 			g.fillTriangle(16.5, 9, 18, 1.5, 19.5, 9);
+		} else if (a.hairstyle === 'spiky' && !bareHead) {
+			g.fillEllipse(16, 7.4, 15, 7); // the spikes are under the hat
 		} else if (a.hairstyle === 'spiky') {
 			g.fillEllipse(16, 7, 15, 6.4);
 			g.fillTriangle(9.5, 6, 11.2, 1.6, 13, 6);
@@ -188,11 +205,13 @@ export function makePlayerTexture(
 			g.fillRect(8, 7, 16, 2);
 		} else if (a.hairstyle === 'dreads') {
 			g.fillEllipse(16, 7.4, 15, 7);
-			g.fillRoundedRect(9.4, 3.4, 2, 5, 1)
-				.fillRoundedRect(12.4, 2.2, 2, 6, 1)
-				.fillRoundedRect(15.4, 1.8, 2, 6.4, 1)
-				.fillRoundedRect(18.4, 2.4, 2, 6, 1)
-				.fillRoundedRect(21.2, 3.6, 2, 5, 1);
+			// the tops of the locks, only where no hat covers them
+			if (bareHead)
+				g.fillRoundedRect(9.4, 3.4, 2, 5, 1)
+					.fillRoundedRect(12.4, 2.2, 2, 6, 1)
+					.fillRoundedRect(15.4, 1.8, 2, 6.4, 1)
+					.fillRoundedRect(18.4, 2.4, 2, 6, 1)
+					.fillRoundedRect(21.2, 3.6, 2, 5, 1);
 		} else if (a.hairstyle === 'bald') {
 			// no hair at all
 		} else {
@@ -262,11 +281,22 @@ export function makePlayerTexture(
 			g.fillStyle(C(hp.a), 1).fillEllipse(16, 6, 15, 10);
 			g.fillStyle(C(hp.b), 1).fillEllipse(16, 9.2, 20, 4);
 		} else if (a.hat === 'flower') {
-			g.lineStyle(2, C('#5d8a4a'), 1).lineBetween(9, 7.6, 23, 7.6);
+			// a wreath over the hair, following the curve of the head side to side
+			const at = (tt: number) => ({
+				x: (1 - tt) * (1 - tt) * 8.2 + 2 * (1 - tt) * tt * 16 + tt * tt * 23.8,
+				y: (1 - tt) * (1 - tt) * 10.4 + 2 * (1 - tt) * tt * 1.6 + tt * tt * 10.4,
+			});
+			g.lineStyle(1.8, C('#5d8a4a'), 1);
+			for (let i = 0; i < 8; i++) {
+				const p = at(i / 8),
+					q = at((i + 1) / 8);
+				g.lineBetween(p.x, p.y, q.x, q.y);
+			}
 			const fc = flowerPalette(a.hatColor); // blooms hue-rotate together
-			[10, 16, 22].forEach((x, i) => {
-				g.fillStyle(C(fc[i]), 1).fillCircle(x, 6.6, 1.9);
-				g.fillStyle(C('#fff3c4'), 1).fillCircle(x, 6.6, 0.8);
+			[0.1, 0.37, 0.63, 0.9].forEach((tt, i) => {
+				const p = at(tt);
+				g.fillStyle(C(fc[i % fc.length]), 1).fillCircle(p.x, p.y, 1.8);
+				g.fillStyle(C('#fff3c4'), 1).fillCircle(p.x, p.y, 0.75);
 			});
 		} else if (a.hat === 'party') {
 			g.fillStyle(C(hp.a), 1).fillTriangle(16, -0.5, 11.5, 8.5, 20.5, 8.5);

@@ -101,9 +101,9 @@ test('the first dog: announced, adopted, read about, and counted', async ({ page
 	await dev(page, 'Stations up one tier');
 
 	// The Meadow Ecology Center's first upgrade opens the meadow pair, and the card announces it.
-	await expect(page.getByRole('heading', { name: 'Meet your dogs' })).toBeVisible({ timeout: 20_000 });
+	await expect(page.getByRole('heading', { name: 'Adopt a dog' })).toBeVisible({ timeout: 20_000 });
 	await shot(page, '01-adopt-intro');
-	await page.getByRole('button', { name: 'Meet them' }).click();
+	await page.getByRole('button', { name: 'See the dogs' }).click();
 	await shot(page, '02-adopt-choose');
 	await page.getByRole('button', { name: 'Choose the Great Pyrenees' }).click();
 	await page.getByLabel('Name your Great Pyrenees').fill('Juniper');
@@ -138,9 +138,9 @@ test('the first dog: announced, adopted, read about, and counted', async ({ page
 		.evaluate((el) => el.scrollTo(0, el.scrollHeight));
 	await shot(page, '05b-journal-pyrenees-more');
 
-	// Its menu, from the journal, lets it roam: a new dog walks with you first.
+	// Its menu, from the journal, can bring it along: a new dog starts out roaming.
 	await page.getByRole('button', { name: "Open Juniper's menu" }).click();
-	await expect(page.getByRole('button', { name: 'Let it roam' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Come along' })).toBeVisible();
 	await page.locator('.panel-head button[aria-label="Close"]').first().click();
 	await expect(page.locator('.panel')).toHaveCount(0);
 	await page.waitForTimeout(1500);
@@ -188,8 +188,8 @@ test('every journal section opens, and fits, with the stations raised', async ({
 test('the Dogs section reads in Spanish', async ({ page }) => {
 	await newSolo(page, 'es');
 	await dev(page, 'Stations up one tier');
-	await expect(page.getByRole('heading', { name: 'Conoce a tus perros' })).toBeVisible({ timeout: 20_000 });
-	await page.getByRole('button', { name: 'Conocerlos' }).click();
+	await expect(page.getByRole('heading', { name: 'Adopta un perro' })).toBeVisible({ timeout: 20_000 });
+	await page.getByRole('button', { name: 'Ver los perros' }).click();
 	await page.getByRole('button', { name: 'Elegir: Perro de montaña de los Pirineos' }).click();
 	await page.getByLabel('Ponle nombre a tu Perro de montaña de los Pirineos').fill('Nieve');
 	await page.getByRole('button', { name: 'Adoptar a Nieve' }).click();

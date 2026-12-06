@@ -126,7 +126,7 @@ const OBSERVATORY_T3 = [
 const oneRoom = (w: number, h: number): PlanDef => ({ inner: { w, h } });
 
 export const STATIONS: Record<StationBiome, StationDef> = {
-	// The Meadow Ecology Center: a trailhead kiosk, then a cedar nature center under
+	// The Meadow Ecology Center: a small cedar field hut, then a cedar nature center under
 	// a living roof, then the center with solar panels and a glass greenhouse.
 	meadow: station(
 		'meadow',
