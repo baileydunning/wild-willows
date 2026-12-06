@@ -887,13 +887,14 @@ export interface HearthAbilities {
 	openHearth?: boolean;
 	hearthsong?: boolean;
 	emberWatch?: boolean;
+	/** Tolling (src/dogs.ts): this many more animals may come over. */
+	tolling?: number;
 }
 
 /** How many animals may be on their way over at once, for this house. */
 export function approachMaxFor(h: HearthAbilities = {}): number {
-	if (h.emberWatch) return APPROACH_MAX_EMBERWATCH;
-	if (h.hearthsong) return APPROACH_MAX_HEARTHSONG;
-	return APPROACH_MAX;
+	const base = h.emberWatch ? APPROACH_MAX_EMBERWATCH : h.hearthsong ? APPROACH_MAX_HEARTHSONG : APPROACH_MAX;
+	return base + (h.tolling || 0);
 }
 
 /**
@@ -990,4 +991,34 @@ export function approachLeg(
 	const step = Math.min(d, d * (0.4 + rng() * 0.35));
 	const angle = Math.atan2(toY - fromY, toX - fromX) + (rng() - 0.5) * 0.7;
 	return { x: fromX + Math.cos(angle) * step, y: fromY + Math.sin(angle) * step };
+}
+
+/**
+ * Round-Up's pick (src/dogs.ts): the first ready gathering spot right beside the
+ * caretaker's tile that the basket has room for and that was not just asked for.
+ * Water the player dug (`dip-` nodes) is never picked: walking a stream would
+ * fill the basket with it. Null when there is nothing to round up.
+ */
+export function roundUpPick<N extends { id: string; tx: number; ty: number; resourceId: string }>(
+	nodes: readonly N[],
+	at: { tx: number; ty: number },
+	opts: {
+		reach: number;
+		ready: (node: N) => boolean;
+		/** When each spot was last asked for, so a slow reply is not asked twice. */
+		askedAt: ReadonlyMap<string, number>;
+		now: number;
+		/** Basket room left, and what one of a material weighs against it. */
+		room: number;
+		weight: (resourceId: string) => number;
+	},
+): N | null {
+	for (const node of nodes) {
+		if (node.id.startsWith('dip-')) continue;
+		if (Math.abs(node.tx - at.tx) > opts.reach || Math.abs(node.ty - at.ty) > opts.reach) continue;
+		if (opts.now - (opts.askedAt.get(node.id) ?? -Infinity) < 3000) continue;
+		if (opts.room < opts.weight(node.resourceId) || !opts.ready(node)) continue;
+		return node;
+	}
+	return null;
 }

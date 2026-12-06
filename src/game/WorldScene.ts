@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { bridge } from './bridge';
 import { DogWalker, DOG_HOLD_MS } from './dogWalk';
 import { getCompanion, getDogName } from '../dogNames';
+import { DOG_POWERS, dogPower, regrowScaleFor, ridesLight, walkScale } from '../dogs';
 import {
 	canPaintClick,
 	stepPress,
@@ -113,6 +114,7 @@ import {
 	spawnFor as spawnPointFor,
 	clampSpawn,
 	nodeReady,
+	roundUpPick,
 	nodeStateKey,
 	computeNodeLayout,
 	animalGait as gaitFor,
@@ -1057,6 +1059,99 @@ export class WorldScene extends Phaser.Scene {
 		this.dogWalker.sync(this.area, dogs, this.player);
 	}
 
+	/**
+	 * Round-Up (src/dogs.ts): walking past a ready gathering spot collects it, as
+	 * long as it is right beside your path and the basket has room. One spot at a
+	 * time, a few times a second, and only while you are actually walking, so it
+	 * picks up what you pass rather than emptying the map around you. Water you
+	 * dug is never rounded up: you would fill the basket walking along a stream.
+	 */
+	private roundUpAt = 0;
+	private roundUpFrom = { x: 0, y: 0 };
+	private roundUpAsked = new Map<string, number>();
+	private roundUp() {
+		if (this.frameTime - this.roundUpAt < 250) return;
+		this.roundUpAt = this.frameTime;
+		const st = bridge.shared.state;
+		const data = bridge.shared.data;
+		const moved = Math.hypot(this.player.x - this.roundUpFrom.x, this.player.y - this.roundUpFrom.y) > 3;
+		this.roundUpFrom = { x: this.player.x, y: this.player.y };
+		if (!st || !data || !moved || this.isIndoors || this.sitting || this.sleeping) return;
+		if (this.placementObjectId || this.movingPlacementId || bridge.shared.uiBlocking) return;
+		if (!dogPower(st.player, 'roundUp')) return;
+		const reach = DOG_POWERS.roundUp.amount;
+		const ptx = Math.floor(this.player.x / TILE);
+		const pty = Math.floor((this.player.y + 12) / TILE);
+		// Room in the basket, counted the cautious way: by each material's own
+		// weight, so a pass never asks for more than the server will give.
+		const weight = (id: string) =>
+			ridesLight(st.player, id) ? 1 : data.resources.find((r) => r.id === id)?.weight || 1;
+		const carried = Object.entries(st.player.inventory || {}).reduce((n, [id, q]) => n + (q || 0) * weight(id), 0);
+		const room = st.inventoryCapacity - carried;
+		const now = Date.now();
+		const node = roundUpPick(
+			this.nodes,
+			{ tx: ptx, ty: pty },
+			{
+				reach,
+				ready: (n) => this.nodeAvailable(n),
+				askedAt: this.roundUpAsked,
+				now,
+				room,
+				weight,
+			},
+		);
+		if (!node) return;
+		this.roundUpAsked.set(node.id, now);
+		bridge.emit('collect-node', { biomeId: this.area, nodeId: node.id, resourceId: node.resourceId, alsoNodeIds: [] });
+	}
+
+	/**
+	 * Keen Nose (src/dogs.ts): a small mark over every ready gathering spot and
+	 * every specimen not yet sketched within a few tiles. Refreshed a couple of
+	 * times a second; the marks are cheap text glyphs kept in a map by id.
+	 */
+	private noseAt = 0;
+	private noseMarks = new Map<string, Phaser.GameObjects.Text>();
+	private keenNose() {
+		if (this.frameTime - this.noseAt < 400) return;
+		this.noseAt = this.frameTime;
+		const st = bridge.shared.state;
+		const want = new Map<string, { x: number; y: number }>();
+		if (st && !this.isIndoors && dogPower(st.player, 'keenNose')) {
+			const r = DOG_POWERS.keenNose.amount * TILE;
+			const near = (x: number, y: number) => Math.hypot(x - this.player.x, y - this.player.y) <= r;
+			for (const node of this.nodes) {
+				if (node.id.startsWith('dip-')) continue;
+				const x = node.tx * TILE + 16;
+				const y = node.ty * TILE + 16;
+				if (near(x, y) && this.nodeAvailable(node)) want.set(`n:${node.id}`, { x, y: y - 24 });
+			}
+			const sketched = new Set(st.player.found?.specimens || []);
+			for (const sp of specimensIn(this.area)) {
+				if (sketched.has(sp.id)) continue;
+				const x = sp.x * TILE + 16;
+				const y = sp.y * TILE + 16;
+				if (near(x, y)) want.set(`s:${sp.id}`, { x, y: y - 26 });
+			}
+		}
+		for (const [id, mark] of this.noseMarks)
+			if (!want.has(id) || !mark.active) {
+				mark.destroy();
+				this.noseMarks.delete(id);
+			}
+		for (const [id, at] of want) {
+			if (this.noseMarks.has(id)) continue;
+			const mark = this.add
+				.text(at.x, at.y, '✦', { fontFamily: 'sans-serif', fontSize: '13px', color: '#f2d06b' })
+				.setOrigin(0.5)
+				.setAlpha(0.9)
+				.setDepth(at.y + 60);
+			mark.setStroke('#3a2e14', 3);
+			this.noseMarks.set(id, mark);
+		}
+	}
+
 	private petDog(biome: string) {
 		this.dogWalker?.pet(biome);
 		bridge.emit('audio-sfx', { id: 'pickup' });
@@ -1537,6 +1632,10 @@ export class WorldScene extends Phaser.Scene {
 		this.alive = false;
 		this.dogWalker?.destroy();
 		this.dogWalker = null;
+		// The scene's own objects go with it; forget the references so a restart
+		// does not hold dead marks.
+		this.noseMarks.clear();
+		this.roundUpAsked.clear();
 		this.holdIt = null;
 		this.setWalkAudio(false);
 		this.setFireAudio(0); // a torn-down scene must not leave a fire burning in the mixer
@@ -4772,6 +4871,7 @@ export class WorldScene extends Phaser.Scene {
 			openHearth: hasHomeAbility(home, tracks, 'openHearth'),
 			hearthsong: hasHomeAbility(home, tracks, 'hearthsong'),
 			emberWatch: hasHomeAbility(home, tracks, 'emberWatch'),
+			tolling: dogPower(st?.player, 'tolling'), // src/dogs.ts
 		};
 	}
 
@@ -5252,11 +5352,15 @@ export class WorldScene extends Phaser.Scene {
 		const growing = growMs > 0 && age < growMs;
 		let ready = 0;
 		if (def?.yield && (p.plantedAt || !def.plantable) && !growing) {
-			const at = harvestReadyAt(def, {
-				plantedAt: p.plantedAt,
-				placedAt: p.placedAt,
-				lastHarvestAt: p.lastHarvestAt,
-			});
+			const at = harvestReadyAt(
+				def,
+				{
+					plantedAt: p.plantedAt,
+					placedAt: p.placedAt,
+					lastHarvestAt: p.lastHarvestAt,
+				},
+				regrowScaleFor(bridge.shared.state?.player, def),
+			);
 			// The sky is in the key, not in harvestReadyAt: a rain basin's glint has to
 			// come and go with the weather, and this key is what triggers the repaint.
 			ready = at != null && Date.now() >= at && harvestWeatherOk(def, this.currentWeatherType()) ? 1 : 0;
@@ -5471,11 +5575,15 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private regrowState(p: any, def: HabitatObjectDef, stillGrowing: boolean): { from: number; readyAt: number } | null {
 		if (!def.yield || stillGrowing || !p.lastHarvestAt) return null;
-		const readyAt = harvestReadyAt(def, {
-			plantedAt: p.plantedAt,
-			placedAt: p.placedAt,
-			lastHarvestAt: p.lastHarvestAt,
-		});
+		const readyAt = harvestReadyAt(
+			def,
+			{
+				plantedAt: p.plantedAt,
+				placedAt: p.placedAt,
+				lastHarvestAt: p.lastHarvestAt,
+			},
+			regrowScaleFor(bridge.shared.state?.player, def),
+		);
 		if (readyAt == null || readyAt <= p.lastHarvestAt || Date.now() >= readyAt) return null;
 		return { from: p.lastHarvestAt, readyAt };
 	}
@@ -5521,11 +5629,15 @@ export class WorldScene extends Phaser.Scene {
 		// become ready later (regrowing after a harvest), nudge a repaint then so
 		// the glint appears on its own.
 		if (def.yield && (p.plantedAt || !def.plantable) && !stillGrowing) {
-			const readyAt = harvestReadyAt(def, {
-				plantedAt: p.plantedAt,
-				placedAt: (p as any).placedAt,
-				lastHarvestAt: (p as any).lastHarvestAt,
-			});
+			const readyAt = harvestReadyAt(
+				def,
+				{
+					plantedAt: p.plantedAt,
+					placedAt: (p as any).placedAt,
+					lastHarvestAt: (p as any).lastHarvestAt,
+				},
+				regrowScaleFor(bridge.shared.state?.player, def),
+			);
 			const now = Date.now();
 			if (readyAt != null && now >= readyAt && harvestWeatherOk(def, this.currentWeatherType())) {
 				// A single small, dim star that twinkles occasionally above the plant —
@@ -6886,6 +6998,8 @@ export class WorldScene extends Phaser.Scene {
 		}
 		this.handleGhost();
 		this.dogWalker?.update(dt, this.player);
+		this.roundUp();
+		this.keenNose();
 		this.handleInteraction();
 		this.publishForPad();
 		this.publishTutorialPoint();
@@ -7085,7 +7199,12 @@ export class WorldScene extends Phaser.Scene {
 		// Three separate things you did to go faster, multiplied rather than
 		// ranked: the boots you crafted, the night you slept in a room you made
 		// comfortable, and (Comfort 7) the house that keeps you on your feet.
-		const speed = 160 * (this.hasBoots() ? 1.2 : 1) * this.restedBoost() * this.briskStep();
+		const speed =
+			160 *
+			(this.hasBoots() ? 1.2 : 1) *
+			this.restedBoost() *
+			this.briskStep() *
+			walkScale(bridge.shared.state?.player); // Coach Dog (src/dogs.ts)
 		let nx = this.player.x + (vx / len) * speed * dt;
 		let ny = this.player.y + (vy / len) * speed * dt;
 

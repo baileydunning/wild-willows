@@ -7,6 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { SCENERY_WATER, isStationBiome } from '../src/structures';
+import { capacityWithDogs, comfortFloor, nodeRegenSecondsFor, ridesLight } from '../src/dogs';
 import { stationTier } from '../src/stations';
 import { t as tr } from '../src/i18n/server';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
@@ -333,7 +334,7 @@ export async function freshSnapshot(created: any) {
 		}),
 		customGoals: created.player.customGoals || [],
 		goalLimit: goalLimitFor(created.player, d),
-		nodeRegenSeconds: NODE_REGEN_SECONDS,
+		nodeRegenSeconds: nodeRegenSecondsFor(created.player, NODE_REGEN_SECONDS),
 		inventoryCapacity: inventoryCapacity(created.player),
 	};
 }
@@ -345,7 +346,8 @@ export function inventoryCapacity(player: any): number {
 	// silent downgrade to 200.
 	const table = CAPACITY_BY_BASKET[tier] ?? Math.max(...Object.values(CAPACITY_BY_BASKET));
 	// home upgrades add a flat carry bonus on top of the basket tier (functional perk)
-	return table + homeCarryBonus(player);
+	// Hard Worker (src/dogs.ts) on top of everything else.
+	return capacityWithDogs(player, table + homeCarryBonus(player));
 }
 
 /**
@@ -366,6 +368,8 @@ export function itemWeight(resourceId: string, d: any, player: any): number {
 	// Packed Well — you have finally worked out how to load the thing. Either
 	// one is enough; owning both is not worth twice as much.
 	if ((player.tools?.basket || 1) >= BASKET_FRAME_TIER) return 1;
+	// Sled Team does the same for stone, clay and sand (src/dogs.ts).
+	if (ridesLight(player, resourceId)) return 1;
 	return homeHas(player, 'lightLoad') ? 1 : w;
 }
 
@@ -820,10 +824,10 @@ function meetsRequirements(
  * rarely seen (but is never gone). Recomputed on every biome recalc, so it
  * always reflects what's actually standing in the world.
  */
-function computeComfort(animal: any, counts: Record<string, number>): number {
+export function computeComfort(animal: any, counts: Record<string, number>, floor = 0): number {
 	const req = animal.requirements?.objects || {};
 	const liked = Object.keys(req);
-	if (!liked.length) return 70; // nothing in particular it needs — content by default
+	if (!liked.length) return Math.max(70, floor); // nothing in particular it needs — content by default
 	let comfort = 30;
 	let missing = 0;
 	let extras = 0;
@@ -839,7 +843,9 @@ function computeComfort(animal: any, counts: Record<string, number>): number {
 	// every extra liked thing helps, with diminishing returns (up to +40)
 	comfort += Math.round(40 * (1 - Math.exp(-extras / 6)));
 	comfort -= missing * 25;
-	return clamp(comfort, 5, 100);
+	// Steady Guardian (src/dogs.ts): with a guardian around, no animal that has
+	// come back falls below Settled, whatever has been moved or taken away.
+	return clamp(Math.max(comfort, floor), 5, 100);
 }
 
 export function whyReturnedText(animal: any, d: any): string {
@@ -1060,7 +1066,7 @@ export async function recalcBiome(
 				playerId,
 				animalId: animal.id,
 				biomeId,
-				comfort: computeComfort(animal, counts),
+				comfort: computeComfort(animal, counts, comfortFloor(actor)),
 				timesObserved: 0,
 				firstObservedAt: Date.now(),
 				whyReturned: whyReturnedText(animal, d),
@@ -1082,7 +1088,7 @@ export async function recalcBiome(
 		if (disc.biomeId !== biomeId) continue;
 		const animal = d.animal.get(disc.animalId);
 		if (!animal) continue;
-		const comfort = computeComfort(animal, counts);
+		const comfort = computeComfort(animal, counts, comfortFloor(actor));
 		if (comfort !== disc.comfort) await t.Discovery.patch(disc.id, { comfort });
 	}
 

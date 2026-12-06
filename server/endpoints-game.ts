@@ -9,7 +9,15 @@
 import { t as tr } from '../src/i18n/server';
 import { onReservedTile, specimenById, stationYard } from '../src/structures';
 import { lessonById, lessonOpen } from '../src/lessons';
-import { breedById, dogsUnlocked, isDogBiome } from '../src/dogs';
+import {
+	breedById,
+	dogsUnlocked,
+	gatherExtra,
+	harvestExtra,
+	isDogBiome,
+	nodeRegenSecondsFor,
+	regrowScaleFor,
+} from '../src/dogs';
 import {
 	gateMet,
 	isLiveStation,
@@ -1313,7 +1321,8 @@ export class CollectResource extends PublicEndpoint {
 					continue;
 				}
 				const st = await t.NodeState.get(`${wid}:${biomeId}:${id}`);
-				if (st && now - st.harvestedAt < NODE_REGEN_SECONDS * 1000) continue;
+				// Work Drive (src/dogs.ts) brings a spot back a little sooner.
+				if (st && now - st.harvestedAt < nodeRegenSecondsFor(player, NODE_REGEN_SECONDS) * 1000) continue;
 				ready.push(id);
 			}
 			// The clicked spot is the one the player asked for: if THAT is regrowing the
@@ -1338,7 +1347,10 @@ export class CollectResource extends PublicEndpoint {
 			// material on every gather. The chance grows with every home upgrade.
 			const perk = homePerk(player);
 			const perkBonus = perk?.id === 'forage' && Math.random() < perk.strength ? 1 : 0;
-			const picked = toolTier * ready.length + perkBonus;
+			// Water Work and Net Hauler (src/dogs.ts): sometimes one more, for the
+			// materials those dogs work with. Once per gather, not per spot swept.
+			const dogBonus = gatherExtra(player, resourceId, Math.random());
+			const picked = toolTier * ready.length + perkBonus + dogBonus;
 
 			const toBasket = Math.min(picked, roomFor(resourceId, inventory, d, player));
 			if (toBasket > 0) inventory[resourceId] = (inventory[resourceId] || 0) + toBasket;
@@ -1410,6 +1422,7 @@ export class CollectResource extends PublicEndpoint {
 				// it credits a gather-counting goal on the same frame (actionPatch.ts).
 				resourceId,
 				perkBonus: perkBonus || undefined,
+				dogBonus: dogBonus || undefined,
 				inventory,
 				nodeId,
 				// Every spot this pass cleared (just `nodeId` below the sweep tier), and
@@ -2058,10 +2071,10 @@ export class Plant extends PublicEndpoint {
  * HarvestPlacement). Folding the sky in here would make a shower that ends
  * mid-refill look like the basin had been emptied.
  */
-function harvestReadyAt(def: any, placement: any): number | null {
+function harvestReadyAt(def: any, placement: any, regrowScale = 1): number | null {
 	const y = def?.yield;
 	if (!y || !placement) return null;
-	const regrowMs = (y.regrowSeconds || 60) * 1000;
+	const regrowMs = (y.regrowSeconds || 60) * 1000 * regrowScale;
 	if (placement.lastHarvestAt) return placement.lastHarvestAt + regrowMs;
 	if (def.plantable) return placement.plantedAt ? placement.plantedAt + (def.growSeconds || 0) * 1000 : null;
 	return placement.placedAt ?? null;
@@ -2092,7 +2105,8 @@ export class HarvestPlacement extends PublicEndpoint {
 			const def = d.object.get(placement.objectId);
 			const y = def?.yield;
 			if (!y) throw new GameError(tr('server.err.notHarvestable'), 400, 'server.err.notHarvestable');
-			const readyAt = harvestReadyAt(def, placement);
+			// Storm Steady (src/dogs.ts) refills weather collectors a little sooner.
+			const readyAt = harvestReadyAt(def, placement, regrowScaleFor(player, def));
 			if (readyAt == null || now < readyAt)
 				throw new GameError(tr('server.err.notReadyYet'), 400, 'server.err.notReadyYet');
 
@@ -2146,7 +2160,9 @@ export class HarvestPlacement extends PublicEndpoint {
 					gained[pick] = (gained[pick] || 0) + 1;
 				}
 			} else {
-				const n = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+				// Retrieve (src/dogs.ts): sometimes one more from a grown plant.
+				const extra = harvestExtra(player, !!def.plantable, Math.random());
+				const n = Math.min((y.qty || 1) + extra, roomFor(y.resourceId, inventory, d, player));
 				if (n > 0) {
 					inventory[y.resourceId] = (inventory[y.resourceId] || 0) + n;
 					gained[y.resourceId] = n;

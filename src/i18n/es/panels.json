@@ -1391,11 +1391,11 @@
 		"powers": {
 			"steadyGuardian": {
 				"name": "Guardián sereno",
-				"blurb": "Los animales que han vuelto se asientan y se sienten cómodos un 25 % más rápido."
+				"blurb": "Los animales que han vuelto se sienten seguros con un guardián cerca: ninguno baja de Asentado, aunque se mueva o se quite algo de lo que depende."
 			},
 			"workDrive": {
 				"name": "Ganas de trabajar",
-				"blurb": "Los puntos de recolección que has usado vuelven un 25 % antes."
+				"blurb": "Los puntos de recolección que has usado vuelven un 15 % antes."
 			},
 			"roundUp": {
 				"name": "Reunir",
@@ -1403,39 +1403,39 @@
 			},
 			"keenNose": {
 				"name": "Buen olfato",
-				"blurb": "Los puntos de recolección listos y los especímenes que aún no has dibujado se marcan en la zona donde estás."
+				"blurb": "Los puntos de recolección listos y los especímenes que aún no has dibujado se marcan cerca de ti."
 			},
 			"waterWork": {
 				"name": "Trabajo en el agua",
-				"blurb": "Uno más cada vez que recoges juncos, lodo, arcilla o agua."
+				"blurb": "Recoger juncos, lodo, arcilla o agua a veces trae uno más."
 			},
 			"retrieve": {
 				"name": "Cobrar",
-				"blurb": "Uno más cada vez que cosechas una planta crecida."
+				"blurb": "Cosechar una planta crecida a veces trae uno más."
 			},
 			"hardWorker": {
 				"name": "Incansable",
-				"blurb": "Tu cesta lleva un 15 % más."
+				"blurb": "Tu cesta lleva un 10 % más."
 			},
 			"coachDog": {
 				"name": "Perro de carruaje",
-				"blurb": "Caminas un 10 % más rápido en todas partes."
+				"blurb": "Caminas un 8 % más rápido en todas partes."
 			},
 			"sledTeam": {
 				"name": "Tiro de trineo",
-				"blurb": "Las piedras, la arcilla y la arena pesan la mitad en tu cesta."
+				"blurb": "Las piedras, la arcilla y la arena pesan poco en tu cesta, como las semillas."
 			},
 			"stormSteady": {
 				"name": "Firme en la tormenta",
-				"blurb": "Las piletas de lluvia, los atrapanieblas, los pararrayos, la cisterna de deshielo y el secadero de algas se rellenan un 30 % antes."
+				"blurb": "Las piletas de lluvia, los atrapanieblas, los pararrayos, la cisterna de deshielo y el secadero de algas se rellenan un 20 % antes."
 			},
 			"netHauler": {
 				"name": "Arrastrar redes",
-				"blurb": "Uno más cada vez que recoges kelp, conchas, madera de deriva o vidrio de mar."
+				"blurb": "Recoger kelp, conchas, madera de deriva o vidrio de mar a veces trae uno más."
 			},
 			"tolling": {
 				"name": "Atraer",
-				"blurb": "Dos animales más se acomodan a tu alrededor cuando te quedas quieto."
+				"blurb": "Un animal más se acomoda a tu alrededor cuando te quedas quieto."
 			}
 		}
 	},

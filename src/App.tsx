@@ -37,7 +37,7 @@ import { MobileControls } from './ui/MobileControls';
 import { MirrorPanel, SettingsPanel } from './ui/Settings';
 import { ActivityLog, FeedPanel, Toolbelt } from './ui/Toolbelt';
 import { Tutorial, tutorialActive } from './ui/Tutorial';
-import { dogsToAnnounce } from './dogs';
+import { dogsToAnnounce, regrowScaleFor } from './dogs';
 import { CoachTips, dismissCoachTip } from './ui/CoachTips';
 import { ConfirmHost, confirmAsync } from './ui/ConfirmDialog';
 import { GamepadLayer } from './gamepad/GamepadLayer';
@@ -335,11 +335,15 @@ function PlacementMenu({ item, onClose }: { item: ClickedPlacement; onClose: () 
 	const { t, content } = useI18n();
 	const def = data?.habitatObjects.find((o) => o.id === item.objectId);
 	const planted = !!(def?.plantable && item.plantedAt);
-	const readyAt = harvestReadyAt(def, {
-		plantedAt: item.plantedAt,
-		placedAt: item.placedAt,
-		lastHarvestAt: item.lastHarvestAt,
-	});
+	const readyAt = harvestReadyAt(
+		def,
+		{
+			plantedAt: item.plantedAt,
+			placedAt: item.placedAt,
+			lastHarvestAt: item.lastHarvestAt,
+		},
+		regrowScaleFor(bridge.shared.state?.player, def), // Storm Steady (src/dogs.ts)
+	);
 	// A rain basin can be full and still refuse to be emptied: it wants rain
 	// falling. Offer the action only when the server would honor it, so the menu
 	// never dangles a harvest that comes back as an error.

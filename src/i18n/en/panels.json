@@ -1393,11 +1393,11 @@
 		"powers": {
 			"steadyGuardian": {
 				"name": "Steady Guardian",
-				"blurb": "Animals that have come back settle in and grow comfortable a quarter faster."
+				"blurb": "Animals that have come back feel safe with a guardian around: none of them drops below Settled, even when something it relies on is moved or taken away."
 			},
 			"workDrive": {
 				"name": "Work Drive",
-				"blurb": "Gathering spots you have used come back a quarter sooner."
+				"blurb": "Gathering spots you have used come back 15 percent sooner."
 			},
 			"roundUp": {
 				"name": "Round-Up",
@@ -1405,39 +1405,39 @@
 			},
 			"keenNose": {
 				"name": "Keen Nose",
-				"blurb": "Ready gathering spots and specimens you have not sketched yet are marked in the area you are in."
+				"blurb": "Ready gathering spots and specimens you have not sketched yet are marked nearby."
 			},
 			"waterWork": {
 				"name": "Water Work",
-				"blurb": "One extra every time you gather reeds, mud, clay or water."
+				"blurb": "Gathering reeds, mud, clay or water sometimes brings one extra."
 			},
 			"retrieve": {
 				"name": "Retrieve",
-				"blurb": "One extra every time you harvest a grown plant."
+				"blurb": "Harvesting a grown plant sometimes brings one extra."
 			},
 			"hardWorker": {
 				"name": "Hard Worker",
-				"blurb": "Your basket holds 15 percent more."
+				"blurb": "Your basket holds 10 percent more."
 			},
 			"coachDog": {
 				"name": "Coach Dog",
-				"blurb": "You walk 10 percent faster everywhere."
+				"blurb": "You walk 8 percent faster everywhere."
 			},
 			"sledTeam": {
 				"name": "Sled Team",
-				"blurb": "Stones, clay and sand weigh half as much in your basket."
+				"blurb": "Stones, clay and sand ride light in your basket, like seeds do."
 			},
 			"stormSteady": {
 				"name": "Storm Steady",
-				"blurb": "Rain basins, fog nets, lightning rods, the cistern and the wrack rack refill 30 percent sooner."
+				"blurb": "Rain basins, fog nets, lightning rods, the cistern and the wrack rack refill 20 percent sooner."
 			},
 			"netHauler": {
 				"name": "Net Hauler",
-				"blurb": "One extra every time you gather kelp, shells, driftwood or sea glass."
+				"blurb": "Gathering kelp, shells, driftwood or sea glass sometimes brings one extra."
 			},
 			"tolling": {
 				"name": "Tolling",
-				"blurb": "Two more animals settle around you when you sit still."
+				"blurb": "One more animal settles around you when you sit still."
 			}
 		}
 	},

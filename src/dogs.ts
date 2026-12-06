@@ -44,36 +44,50 @@ export interface DogPowerDef {
 	amount: number;
 	/** For powers that apply to some resources only. */
 	resources?: string[];
+	/** For the extra-item powers: the chance of the extra, per gather or harvest. */
+	chance?: number;
 }
 
 export const DOG_POWERS: Record<DogPowerId, DogPowerDef> = {
-	/** Returned animals grow comfortable faster (Discovery comfort), by this fraction. */
-	steadyGuardian: { id: 'steadyGuardian', amount: 0.25 },
+	/** A guardian with the flock: no returned animal's comfort falls below this
+	 *  (Settled starts at 50), however its habitat changes. */
+	steadyGuardian: { id: 'steadyGuardian', amount: 50 },
 	/** Gathering spots come back this much sooner after you use them. */
-	workDrive: { id: 'workDrive', amount: 0.25 },
+	workDrive: { id: 'workDrive', amount: 0.15 },
 	/** As you walk, ready gathering spots right beside your path are collected for
 	 *  you, within the basket's room. `amount` is the reach, in tiles. */
 	roundUp: { id: 'roundUp', amount: 1 },
 	/** Ready gathering spots and unsketched specimens in your area are marked, out
 	 *  to this many tiles. */
-	keenNose: { id: 'keenNose', amount: 12 },
-	/** One extra from gathering at the water's edge. */
-	waterWork: { id: 'waterWork', amount: 1, resources: ['reeds', 'mud', 'clay', 'clean-water', 'water'] },
-	/** One extra when harvesting a grown plant. */
-	retrieve: { id: 'retrieve', amount: 1 },
+	keenNose: { id: 'keenNose', amount: 8 },
+	/** Sometimes one extra from gathering at the water's edge. */
+	waterWork: {
+		id: 'waterWork',
+		amount: 1,
+		chance: 1 / 3,
+		resources: ['reeds', 'mud', 'clay', 'clean-water', 'water'],
+	},
+	/** Sometimes one extra when harvesting a grown plant. */
+	retrieve: { id: 'retrieve', amount: 1, chance: 1 / 3 },
 	/** The basket holds this much more. */
-	hardWorker: { id: 'hardWorker', amount: 0.15 },
+	hardWorker: { id: 'hardWorker', amount: 0.1 },
 	/** You walk this much faster everywhere. */
-	coachDog: { id: 'coachDog', amount: 0.1 },
-	/** Stone, clay and sand weigh this much less in the basket. */
-	sledTeam: { id: 'sledTeam', amount: 0.5, resources: ['stones', 'clay', 'sand'] },
+	coachDog: { id: 'coachDog', amount: 0.08 },
+	/** Stone, clay and sand ride light in the basket: they weigh what a seed
+	 *  weighs. The same thing a house's Packed Well does, for three materials. */
+	sledTeam: { id: 'sledTeam', amount: 1, resources: ['stones', 'clay', 'sand'] },
 	/** Weather collectors (rain basin, fog net, lightning rod, cistern, wrack rack)
 	 *  refill this much sooner. */
-	stormSteady: { id: 'stormSteady', amount: 0.3 },
-	/** One extra from gathering along the shore. */
-	netHauler: { id: 'netHauler', amount: 1, resources: ['kelp', 'shells', 'driftwood', 'sea-glass'] },
+	stormSteady: { id: 'stormSteady', amount: 0.2 },
+	/** Sometimes one extra from gathering along the shore. */
+	netHauler: {
+		id: 'netHauler',
+		amount: 1,
+		chance: 1 / 3,
+		resources: ['kelp', 'shells', 'driftwood', 'sea-glass'],
+	},
 	/** This many more animals settle around you when you sit still. */
-	tolling: { id: 'tolling', amount: 2 },
+	tolling: { id: 'tolling', amount: 1 },
 };
 
 export interface DogBreedDef {
@@ -175,4 +189,61 @@ export function dogPowersOf(save: DogSave | null | undefined): Set<DogPowerId> {
 /** The power's amount if this save has it, else 0: the form the systems read. */
 export function dogPower(save: DogSave | null | undefined, id: DogPowerId): number {
 	return dogPowersOf(save).has(id) ? DOG_POWERS[id].amount : 0;
+}
+
+// ─── what each system asks ───
+// One small question per system, so the server and the client read every power
+// the same way. Each is a no-op for a save without the dog.
+
+/** Seconds before a gathering spot is ready again (Work Drive). */
+export function nodeRegenSecondsFor(save: DogSave | null | undefined, base: number): number {
+	return base * (1 - dogPower(save, 'workDrive'));
+}
+
+/** Basket capacity with Hard Worker. Rounded down, so it is always a whole number. */
+export function capacityWithDogs(save: DogSave | null | undefined, base: number): number {
+	return Math.floor(base * (1 + dogPower(save, 'hardWorker')));
+}
+
+/** True if Sled Team makes this resource ride light. */
+export function ridesLight(save: DogSave | null | undefined, resourceId: string): boolean {
+	return dogPower(save, 'sledTeam') > 0 && !!DOG_POWERS.sledTeam.resources?.includes(resourceId);
+}
+
+/** The lowest a returned animal's comfort can fall (Steady Guardian), or 0. */
+export function comfortFloor(save: DogSave | null | undefined): number {
+	return dogPower(save, 'steadyGuardian');
+}
+
+/** How much of a collector's usual refill time it takes (Storm Steady): 1 for
+ *  anything that is not a weather collector. */
+export function regrowScaleFor(
+	save: DogSave | null | undefined,
+	def: { harvestWeather?: string[] } | undefined,
+): number {
+	return def?.harvestWeather?.length ? 1 - dogPower(save, 'stormSteady') : 1;
+}
+
+/** Walking speed multiplier (Coach Dog). */
+export function walkScale(save: DogSave | null | undefined): number {
+	return 1 + dogPower(save, 'coachDog');
+}
+
+/**
+ * The extra a gather earns from Water Work or Net Hauler: 1 on a lucky roll for
+ * a resource the dog works with, else 0. `roll` is a number in [0, 1), passed in
+ * so the server rolls and tests can choose.
+ */
+export function gatherExtra(save: DogSave | null | undefined, resourceId: string, roll: number): number {
+	for (const id of ['waterWork', 'netHauler'] as const) {
+		const p = DOG_POWERS[id];
+		if (dogPower(save, id) && p.resources?.includes(resourceId) && roll < (p.chance ?? 1)) return p.amount;
+	}
+	return 0;
+}
+
+/** The extra a harvest earns from Retrieve: 1 on a lucky roll for a grown plant. */
+export function harvestExtra(save: DogSave | null | undefined, plantable: boolean, roll: number): number {
+	const p = DOG_POWERS.retrieve;
+	return plantable && dogPower(save, 'retrieve') && roll < (p.chance ?? 1) ? p.amount : 0;
 }

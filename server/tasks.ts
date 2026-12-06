@@ -7,6 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
+import { nodeRegenSecondsFor } from '../src/dogs';
 import { isWeatherGatheredResource, weatherSnapshot } from './weather';
 
 import { FEED_CAP, FIRST_ANIMAL_ID, NODE_REGEN_SECONDS, db, hash32, readFeed, seededRng } from './core';
@@ -1438,7 +1439,7 @@ export async function snapshot(playerId: string, opts: { worldId?: string } = {}
 		}),
 		customGoals: player?.customGoals || [],
 		goalLimit: goalLimitFor(player, d),
-		nodeRegenSeconds: NODE_REGEN_SECONDS,
+		nodeRegenSeconds: nodeRegenSecondsFor(player, NODE_REGEN_SECONDS),
 		inventoryCapacity: inventoryCapacity(player),
 	};
 }

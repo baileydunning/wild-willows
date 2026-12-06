@@ -123,6 +123,8 @@ export interface ResourceDef {
 	name: string;
 	tool: string;
 	color: string;
+	/** Basket weight per unit; absent means 1 (data/resources.json). */
+	weight?: number;
 }
 
 /**
@@ -385,10 +387,12 @@ export function harvestWeatherOk(def: HabitatObjectDef | undefined, weatherType:
 export function harvestReadyAt(
 	def: HabitatObjectDef | undefined,
 	p: { plantedAt?: number; lastHarvestAt?: number; placedAt?: number } | undefined,
+	/** Storm Steady's share of the usual refill time (regrowScaleFor in src/dogs.ts). */
+	regrowScale = 1,
 ): number | null {
 	const y = def?.yield;
 	if (!y || !p) return null;
-	const regrowMs = (y.regrowSeconds || 60) * 1000;
+	const regrowMs = (y.regrowSeconds || 60) * 1000 * regrowScale;
 	if (p.lastHarvestAt) return p.lastHarvestAt + regrowMs;
 	if (def?.plantable) return p.plantedAt ? p.plantedAt + (def.growSeconds || 0) * 1000 : null;
 	return p.placedAt ?? null;

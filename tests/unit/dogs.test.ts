@@ -9,7 +9,17 @@ import {
 	dogsToAnnounce,
 	dogsUnlocked,
 	dogsWaiting,
+	capacityWithDogs,
+	comfortFloor,
+	gatherExtra,
+	harvestExtra,
+	nodeRegenSecondsFor,
+	regrowScaleFor,
+	ridesLight,
+	walkScale,
 } from '../../src/dogs';
+import { approachMaxFor, roundUpPick } from '../../src/game/worldRules';
+import { harvestReadyAt } from '../../src/types';
 import { DOG_NAME_MAX, cleanDogName, getDogName, setDogName } from '../../src/dogNames';
 import resources from '../../data/resources.json';
 import en from '../../src/i18n/en/panels.json';
@@ -125,5 +135,94 @@ describe('dog names stay on the device', () => {
 		expect(localStorage.getItem('wild-willows:dog-name:p1:meadow')).toBe('Willow');
 		setDogName('p1', 'meadow', '   ');
 		expect(getDogName('p1', 'meadow')).toBeNull();
+	});
+});
+
+describe('what each power changes', () => {
+	const owns = (biome: string, breed: string) => ({ dogs: { [biome]: { breed, adoptedAt: 1 } } });
+	const none = { dogs: {} };
+
+	it('changes nothing for a save without the dog', () => {
+		expect(nodeRegenSecondsFor(none, 60)).toBe(60);
+		expect(capacityWithDogs(none, 200)).toBe(200);
+		expect(ridesLight(none, 'stones')).toBe(false);
+		expect(comfortFloor(none)).toBe(0);
+		expect(regrowScaleFor(none, { harvestWeather: ['rain'] })).toBe(1);
+		expect(walkScale(none)).toBe(1);
+		expect(gatherExtra(none, 'reeds', 0)).toBe(0);
+		expect(harvestExtra(none, true, 0)).toBe(0);
+		expect(approachMaxFor({})).toBe(approachMaxFor({ tolling: 0 }));
+	});
+
+	it('changes only its own system, a little, for a save with the dog', () => {
+		expect(nodeRegenSecondsFor(owns('meadow', 'border-collie'), 60)).toBeCloseTo(51);
+		expect(capacityWithDogs(owns('desert', 'australian-cattle-dog'), 200)).toBe(220);
+		expect(ridesLight(owns('alpine', 'siberian-husky'), 'clay')).toBe(true);
+		expect(ridesLight(owns('alpine', 'siberian-husky'), 'mud')).toBe(false);
+		expect(comfortFloor(owns('meadow', 'great-pyrenees'))).toBe(50);
+		const storm = owns('alpine', 'saint-bernard');
+		expect(regrowScaleFor(storm, { harvestWeather: ['snow'] })).toBeCloseTo(0.8);
+		expect(regrowScaleFor(storm, {})).toBe(1); // not a weather collector
+		expect(walkScale(owns('desert', 'dalmatian'))).toBeCloseTo(1.08);
+		expect(approachMaxFor({ tolling: 1 })).toBe(approachMaxFor({}) + 1);
+	});
+
+	it('gives the extra-item powers on a lucky roll, for their own materials only', () => {
+		const water = owns('wetland', 'portuguese-water-dog');
+		expect(gatherExtra(water, 'reeds', 0.2)).toBe(1);
+		expect(gatherExtra(water, 'reeds', 0.5)).toBe(0);
+		expect(gatherExtra(water, 'kelp', 0.2)).toBe(0);
+		expect(gatherExtra(owns('coastal', 'newfoundland'), 'kelp', 0.2)).toBe(1);
+		const retriever = owns('wetland', 'chesapeake-bay-retriever');
+		expect(harvestExtra(retriever, true, 0.2)).toBe(1);
+		expect(harvestExtra(retriever, false, 0.2)).toBe(0); // a collector, not a plant
+	});
+
+	it('Storm Steady shortens a collector refill on the client the same way', () => {
+		const def: any = { yield: { regrowSeconds: 100 }, harvestWeather: ['rain'] };
+		expect(harvestReadyAt(def, { lastHarvestAt: 1000 }, 0.8)).toBe(1000 + 80_000);
+		expect(harvestReadyAt(def, { lastHarvestAt: 1000 })).toBe(1000 + 100_000);
+	});
+
+	it('stays modest: no power more than a fifth, no extra more than a one-in-three chance', () => {
+		const chancy = Object.values(DOG_POWERS).filter((p) => p.chance !== undefined);
+		expect(chancy.map((p) => p.id).sort()).toEqual(['netHauler', 'retrieve', 'waterWork']);
+		expect(chancy.every((p) => (p.chance ?? 0) <= 1 / 3 + 1e-9 && p.amount === 1)).toBe(true);
+		for (const id of ['workDrive', 'hardWorker', 'coachDog', 'stormSteady'] as const)
+			expect(DOG_POWERS[id].amount, id).toBeLessThanOrEqual(0.2);
+		expect(DOG_POWERS.steadyGuardian.amount).toBeLessThanOrEqual(50); // a floor at Settled, never a lift to Thriving
+		expect(DOG_POWERS.tolling.amount).toBeLessThanOrEqual(1);
+		expect(DOG_POWERS.roundUp.amount).toBeLessThanOrEqual(1);
+		expect(DOG_POWERS.keenNose.amount).toBeLessThanOrEqual(8);
+	});
+});
+
+describe('Round-Up', () => {
+	const nodes = [
+		{ id: 'far', tx: 10, ty: 10, resourceId: 'seeds' },
+		{ id: 'dip-3-4', tx: 3, ty: 4, resourceId: 'water' },
+		{ id: 'side', tx: 4, ty: 5, resourceId: 'stones' },
+		{ id: 'beside', tx: 3, ty: 5, resourceId: 'seeds' },
+	];
+	const opts = (over: Partial<Parameters<typeof roundUpPick>[2]> = {}) => ({
+		reach: 1,
+		ready: () => true,
+		askedAt: new Map<string, number>(),
+		now: 10_000,
+		room: 10,
+		weight: (id: string) => (id === 'stones' ? 2 : 1),
+		...over,
+	});
+
+	it('picks a ready spot right beside you, never dug water, never far away', () => {
+		expect(roundUpPick(nodes, { tx: 3, ty: 4 }, opts())?.id).toBe('side');
+		expect(roundUpPick(nodes, { tx: 20, ty: 20 }, opts())).toBeNull();
+	});
+
+	it('skips a spot it just asked for, one still regrowing, or one the basket has no room for', () => {
+		expect(roundUpPick(nodes, { tx: 3, ty: 4 }, opts({ askedAt: new Map([['side', 9000]]) }))?.id).toBe('beside');
+		expect(roundUpPick(nodes, { tx: 3, ty: 4 }, opts({ ready: (n) => n.id !== 'side' }))?.id).toBe('beside');
+		expect(roundUpPick(nodes, { tx: 3, ty: 4 }, opts({ room: 1 }))?.id).toBe('beside'); // stones weigh 2
+		expect(roundUpPick(nodes, { tx: 3, ty: 4 }, opts({ room: 0 }))).toBeNull();
 	});
 });
