@@ -48,3 +48,34 @@ export function setDogName(playerId: string, biome: string, raw: string): string
 	}
 	return name || null;
 }
+
+/**
+ * Which dog is walking with the caretaker, if any. Like the name, this is a
+ * detail of play on this device rather than part of the save: nothing about the
+ * game depends on it (a dog's power is the same at home or with you), and a
+ * second device simply starts with every dog at home.
+ */
+const companionKey = (playerId: string) => `wild-willows:dog-companion:${playerId}`;
+const companions = new Map<string, string | null>();
+
+export function getCompanion(playerId: string): string | null {
+	if (companions.has(playerId)) return companions.get(playerId) ?? null;
+	try {
+		const v = localStorage.getItem(companionKey(playerId));
+		companions.set(playerId, v || null);
+		return v || null;
+	} catch {
+		return null;
+	}
+}
+
+/** Bring a dog along (its biome), or send whichever dog is along home (null). */
+export function setCompanion(playerId: string, biome: string | null) {
+	companions.set(playerId, biome);
+	try {
+		if (biome) localStorage.setItem(companionKey(playerId), biome);
+		else localStorage.removeItem(companionKey(playerId));
+	} catch {
+		/* memory still has it for this session */
+	}
+}

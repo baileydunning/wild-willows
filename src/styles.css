@@ -9627,3 +9627,11 @@ button.journal-card:focus-visible {
 	background: var(--cream);
 	color: var(--ink);
 }
+.dog-name-row {
+	display: flex;
+	gap: 8px;
+}
+.dog-name-row input {
+	flex: 1;
+	min-width: 0;
+}

@@ -872,6 +872,7 @@ export interface CustomGoal {
 
 export type PanelId =
 	| 'dogAdopt'
+	| 'dogMenu'
 	| 'discovery'
 	| 'station'
 	| 'stationFixture'

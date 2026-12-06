@@ -55,7 +55,8 @@
 		"sketch": "Sketch what you found",
 		"viewSketch": "Your sketch: {name}",
 		"enterStation": "Step inside the {name}",
-		"readStationSign": "Read the {name} sign"
+		"readStationSign": "Read the {name} sign",
+		"dog": "Pet {name} · hold for its menu"
 	},
 	"gate": {
 		"locked": "{name} isn't open yet.",

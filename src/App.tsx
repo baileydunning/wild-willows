@@ -149,6 +149,7 @@ const DiscoveryPanel = lazyPanel(() => import('./ui/Discovery').then((m) => m.Di
 const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
 const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
 const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
+const DogMenuPanel = lazyPanel(() => import('./ui/DogMenu').then((m) => m.DogMenuPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
 const AchievementsPanel = lazyPanel(() => import('./ui/Achievements').then((m) => m.AchievementsPanel));
@@ -492,6 +493,8 @@ function GameScreen() {
 			bridge.on('open-discovery', (p: any) => game.openDiscovery(p.id)),
 			// a station's sign (its menu) and the things inside it
 			bridge.on('open-station', (p: any) => game.openStation(p.biome)),
+			// holding interact beside a dog
+			bridge.on('open-dog-menu', (p: any) => game.openDogMenu(p.biome)),
 			bridge.on('open-station-fixture', (p: any) => game.openStationFixture(p.biome, p.id)),
 			bridge.on('open-stories', () => setPanel('stories')),
 			bridge.on('open-telescope', () => setPanel('telescope')),
@@ -705,6 +708,7 @@ function GameScreen() {
 				{panel === 'station' && <StationPanel />}
 				{panel === 'stationFixture' && <StationFixturePanel />}
 				{panel === 'dogAdopt' && <DogAdoptionPanel />}
+				{panel === 'dogMenu' && <DogMenuPanel key={game.dogMenuBiome || ''} />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}
 				{panel === 'weather' && <WeatherPanel />}

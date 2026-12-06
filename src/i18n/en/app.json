@@ -108,7 +108,9 @@
 		"bedReadyPad": "Bed ready. Walk up and press {a} to plant.",
 		"stationUpgraded": "The {name} is now Tier {tier}.",
 		"dogAdopted": "{name} is part of the preserve now.",
-		"dogLater": "The dogs will wait for you. Meet them any time at the {place}."
+		"dogLater": "The dogs will wait for you. Meet them any time at the {place}.",
+		"dogComing": "{name} is coming along.",
+		"dogHome": "{name} is heading home to the {place}."
 	},
 	"feed": {
 		"demoNudgeIdle": "The preserve waited quietly while you were away.",

@@ -1464,5 +1464,14 @@
 		"atHouse": "house",
 		"waiting": "Two dogs are waiting to meet you.",
 		"meetButton": "Meet the dogs"
+	},
+	"dogMenu": {
+		"livesAt": "Lives at the {place}",
+		"nameLabel": "Name",
+		"saveName": "Save",
+		"comeAlong": "Come along",
+		"goHome": "Go home",
+		"howTo": "Tap interact beside a dog to pet it.",
+		"swap": "{other} will head home. One dog comes along at a time."
 	}
 }

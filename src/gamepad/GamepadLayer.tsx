@@ -440,6 +440,8 @@ export function GamepadLayer() {
 			}
 
 			if (f.pressed.has(BTN.A)) bridge.emit('pad-interact');
+			// A hold (a dog's menu) needs to know when A comes back up.
+			if (f.released.has(BTN.A)) bridge.emit('pad-interact-up');
 			if (f.pressed.has(BTN.B)) {
 				if (placing) bridge.emit('pad-cancel');
 				else pressKey('Escape');

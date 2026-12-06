@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
+import { DogWalker, DOG_HOLD_MS } from './dogWalk';
+import { getCompanion, getDogName } from '../dogNames';
 import {
 	canPaintClick,
+	stepPress,
 	isSleepable,
 	isLit,
 	blocksDoorway,
@@ -220,6 +223,13 @@ interface Interactable {
 	 *  the sprout already says it is coming back. Clicking one directly still
 	 *  runs `action`, which is what explains the wait. */
 	available?: () => boolean;
+	/** Optional second action for holding the interact key (or A) rather than
+	 *  tapping it: a dog is petted with a tap and opens its menu with a hold. With
+	 *  this set, a tap's `action` waits for the release. */
+	holdAction?: () => void;
+	/** A stable identity for something that moves (a dog), so the focus ring can
+	 *  follow it without treating every step as a new target. */
+	key?: string;
 }
 
 /** One placement mid-construction: the sprite so far, the tracker that ties
@@ -359,6 +369,16 @@ export class WorldScene extends Phaser.Scene {
 	// A controller's A press, queued by the 'pad-interact' bridge event and spent
 	// by the next handleInteraction() — the same frame-edge a JustDown key gives.
 	private padInteract = false;
+	/** A controller's A is down right now (pad-interact until pad-interact-up). */
+	private padInteractHeld = false;
+	/** An interact press on something with a hold action, waiting to see whether
+	 *  it is a tap or a hold. */
+	private holdIt: Interactable | null = null;
+	private holdAt = 0;
+	/** The dogs in this area, and the one walking with you (src/game/dogWalk.ts). */
+	private dogWalker: DogWalker | null = null;
+	/** Re-used each frame for the dog nearest the caretaker. */
+	private dogIt: Interactable | null = null;
 	// Controller aiming. A controller has no pointer to wave around, so world
 	// actions land on a TILE beside the caretaker: the one they face, nudged up
 	// to AIM_REACH tiles with the right stick. Walking snaps it back in front.
@@ -820,6 +840,7 @@ export class WorldScene extends Phaser.Scene {
 		this.installBridgeEvents();
 		this.installClocks();
 		this.installPointer();
+		this.installDogs();
 		this.events.once('shutdown', () => this.shutdown());
 	}
 
@@ -997,11 +1018,60 @@ export class WorldScene extends Phaser.Scene {
 		preview?.setRotation(Phaser.Math.DegToRad(this.placeRotation));
 	}
 
+	/**
+	 * The dogs (src/dogs.ts, src/game/dogWalk.ts). Each lives at its station, or
+	 * by the house; the one you asked along follows you. A tap pets, a hold opens
+	 * its menu, by key, A or a press on the dog itself.
+	 */
+	private installDogs() {
+		this.dogWalker = new DogWalker(this, {
+			tap: (biome) => this.petDog(biome),
+			hold: (biome) => bridge.emit('open-dog-menu', { biome }),
+			allowed: () => !bridge.shared.uiBlocking && !this.placementObjectId && !this.movingPlacementId,
+		});
+		this.syncDogs();
+		this.unsubs.push(
+			bridge.on('dogs-changed', () => this.syncDogs()),
+			bridge.on('dog-companion-changed', () => this.syncDogs()),
+		);
+	}
+
+	/** Bring the dogs in line with the save, this area and who is walking with you. */
+	private syncDogs() {
+		const st = bridge.shared.state;
+		if (!this.dogWalker || !st) return;
+		const pid = st.player.id;
+		const along = getCompanion(pid);
+		const dogs = Object.entries(st.player.dogs || {}).flatMap(([biome, owned]) =>
+			owned
+				? [
+						{
+							biome,
+							breed: owned.breed,
+							name: getDogName(pid, biome) || t(`panels.dogs.breeds.${owned.breed}.name`),
+							companion: along === biome,
+						},
+					]
+				: [],
+		);
+		this.dogWalker.sync(this.area, dogs, this.player);
+	}
+
+	private petDog(biome: string) {
+		this.dogWalker?.pet(biome);
+		bridge.emit('audio-sfx', { id: 'pickup' });
+		bridge.emit('dog-petted', { biome });
+	}
+
 	/** Controller events from src/gamepad/GamepadLayer.tsx. */
 	private installPad() {
 		this.unsubs.push(
 			bridge.on('pad-interact', () => {
 				this.padInteract = true;
+				this.padInteractHeld = true;
+			}),
+			bridge.on('pad-interact-up', () => {
+				this.padInteractHeld = false;
 			}),
 			bridge.on('pad-cancel', () => {
 				if (this.placementObjectId || this.movingPlacementId) bridge.emit('placement-exited');
@@ -1465,6 +1535,9 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private shutdown() {
 		this.alive = false;
+		this.dogWalker?.destroy();
+		this.dogWalker = null;
+		this.holdIt = null;
 		this.setWalkAudio(false);
 		this.setFireAudio(0); // a torn-down scene must not leave a fire burning in the mixer
 		this.unsubs.forEach((u) => u());
@@ -6812,6 +6885,7 @@ export class WorldScene extends Phaser.Scene {
 			this.playerShadow.setPosition(this.player.x, shadowY);
 		}
 		this.handleGhost();
+		this.dogWalker?.update(dt, this.player);
 		this.handleInteraction();
 		this.publishForPad();
 		this.publishTutorialPoint();
@@ -7291,6 +7365,19 @@ export class WorldScene extends Phaser.Scene {
 			best = it;
 			bestD2 = d2;
 		}
+		const dog = this.dogWalker?.nearest(px, py, Math.sqrt(bestD2));
+		if (dog) {
+			const name = dog.name;
+			this.dogIt = {
+				key: `dog:${dog.biome}`,
+				x: dog.x,
+				y: dog.y,
+				label: t('game.label.dog', { name }),
+				action: () => this.petDog(dog.biome),
+				holdAction: () => bridge.emit('open-dog-menu', { biome: dog.biome }),
+			};
+			return this.dogIt;
+		}
 		return best;
 	}
 
@@ -7316,9 +7403,10 @@ export class WorldScene extends Phaser.Scene {
 		// every frame. The hover SFX is reserved for true "in range" focus only.
 		// Was a template literal rebuilt every frame purely to detect change. Same
 		// comparison, four scalar reads, no allocation.
-		const fx = focus ? focus.x : Infinity;
-		const fy = focus ? focus.y : Infinity;
-		const flabel = focus ? focus.label : null;
+		// Something that moves (a dog) is the same target wherever it walks.
+		const fx = focus ? (focus.key ? 0 : focus.x) : Infinity;
+		const fy = focus ? (focus.key ? 0 : focus.y) : Infinity;
+		const flabel = focus ? (focus.key ? `${focus.key}|${focus.label}` : focus.label) : null;
 		const targetChanged = fx !== this.lastFocusX || fy !== this.lastFocusY || flabel !== this.lastFocusLabel;
 		if (targetChanged || focusSource !== this.lastFocusSource) {
 			this.lastFocusX = fx;
@@ -7479,6 +7567,23 @@ export class WorldScene extends Phaser.Scene {
 		this.padInteract = false;
 		for (const key of this.moveKeys.interact) {
 			if (Phaser.Input.Keyboard.JustDown(key)) interactPressed = true;
+		}
+		// A press on something that can also be held (a dog) waits for its release
+		// or for DOG_HOLD_MS: a tap pets, a hold opens its menu (stepPress).
+		if (this.holdIt || (interactPressed && near?.holdAction && !(onPad && (busy || padTool)))) {
+			const r = stepPress(this.holdIt ? { target: this.holdIt, at: this.holdAt } : null, {
+				pressed: interactPressed,
+				down: this.padInteractHeld || this.moveKeys.interact.some((k) => k.isDown),
+				now: this.frameTime,
+				target: near,
+				holdable: true,
+				holdMs: DOG_HOLD_MS,
+			});
+			this.holdIt = r.pending?.target ?? null;
+			this.holdAt = r.pending?.at ?? 0;
+			if (r.fire === 'tap') r.target?.action();
+			if (r.fire === 'hold') r.target?.holdAction?.();
+			return;
 		}
 		if (!interactPressed) return;
 		// A on a controller with a tool or an object in hand, or aimed at a placed

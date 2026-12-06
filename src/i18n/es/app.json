@@ -108,7 +108,9 @@
 		"bedReadyPad": "Bancal listo. Acércate y pulsa {a} para plantar.",
 		"stationUpgraded": "{name} ya está en el nivel {tier}.",
 		"dogAdopted": "{name} ya forma parte de la reserva.",
-		"dogLater": "Los perros te esperarán. Conócelos cuando quieras en: {place}."
+		"dogLater": "Los perros te esperarán. Conócelos cuando quieras en: {place}.",
+		"dogComing": "{name} viene contigo.",
+		"dogHome": "{name} vuelve a casa: {place}."
 	},
 	"feed": {
 		"demoNudgeIdle": "La reserva esperó en silencio mientras no estabas.",

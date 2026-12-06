@@ -1462,5 +1462,14 @@
 		"atHouse": "tu casa",
 		"waiting": "Dos perros esperan para conocerte.",
 		"meetButton": "Conocer a los perros"
+	},
+	"dogMenu": {
+		"livesAt": "Vive en: {place}",
+		"nameLabel": "Nombre",
+		"saveName": "Guardar",
+		"comeAlong": "Ven conmigo",
+		"goHome": "A casa",
+		"howTo": "Pulsa interactuar junto a un perro para acariciarlo.",
+		"swap": "{other} volverá a casa. Solo te acompaña un perro a la vez."
 	}
 }

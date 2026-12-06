@@ -115,6 +115,10 @@ interface Ctx {
 	adoptDog: (biome: string, breed: string, name: string) => Promise<boolean>;
 	/** Put a biome's dogs off until later (DeferDog). */
 	deferDog: (biome: string) => Promise<void>;
+	/** The dog whose own menu is open (src/ui/DogMenu.tsx). */
+	dogMenuBiome: string | null;
+	/** Open a dog's menu: what holding interact beside it does. */
+	openDogMenu: (biome: string) => void;
 	/** The station whose menu (or one of whose fixtures) is open, if any. */
 	stationView: { biome: string; fixture: string | null } | null;
 	openStation: (biome: string) => void;
@@ -1818,6 +1822,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	// Dogs (src/dogs.ts). The adoption card is a panel; which biome it is
 	// showing lives here, like the station view.
 	const [dogAdoptBiome, setDogAdoptBiome] = useState<string | null>(null);
+	const [dogMenuBiome, setDogMenuBiome] = useState<string | null>(null);
+	const openDogMenu = useCallback(
+		(biome: string) => {
+			setDogMenuBiome(biome);
+			setPanel('dogMenu');
+		},
+		[setPanel],
+	);
 	const openDogAdoption = useCallback(
 		(biome: string) => {
 			setDogAdoptBiome(biome);
@@ -2142,6 +2154,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			openDogAdoption,
 			adoptDog,
 			deferDog,
+			dogMenuBiome,
+			openDogMenu,
 			stationView,
 			openStation,
 			openStationFixture,
@@ -2213,6 +2227,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			openDogAdoption,
 			adoptDog,
 			deferDog,
+			dogMenuBiome,
+			openDogMenu,
 			stationView,
 			openStation,
 			openStationFixture,
