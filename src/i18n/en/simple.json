@@ -1293,27 +1293,11 @@
 			"well-stocked": {
 				"flavor": "A thousand fallen things gathered. You stopped scraping by long ago. This is a real store."
 			},
-			"master-builder": {
-				"hint": "Place homes until the whole preserve shows your hand."
-			},
 			"master-gardener": {
 				"flavor": "Seventy-five living things put in the ground, one sprout at a time. This work is mostly just showing up with a watering can."
 			},
-			"landscaper": {
-				"hint": "Shape soil and water across the preserve, over and over."
-			},
-			"fully-equipped": {
-				"hint": "Take your basket, shovel, and watering can to the top."
-			},
 			"naturalist": {
 				"flavor": "Every guide filled in. Every animal known. You do not just host wildlife now. You understand it."
-			},
-			"recipe-collector": {
-				"flavor": "Seventy-five different things, each built at least once. You have used almost every tool on the bench.",
-				"hint": "Build a little of almost everything on the bench."
-			},
-			"field-notes": {
-				"hint": "Watch your wild neighbors, again and again, all over."
 			},
 			"three-restored": {
 				"flavor": "Three broken places, brought most of the way home. The preserve is tipping from healing to healed."

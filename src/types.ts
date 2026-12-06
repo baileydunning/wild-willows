@@ -312,9 +312,11 @@ export interface AchievementDef {
 /** Machine-readable achievement criteria (kept in sync with server triggers). */
 export type AchievementReq =
 	| {
-			t: 'collect' | 'craft' | 'craftDistinct' | 'plant' | 'terraform' | 'place' | 'observe' | 'unlocked' | 'total';
+			t: 'collect' | 'craft' | 'plant' | 'terraform' | 'unlocked' | 'total' | 'dogs' | 'flora';
 			n: number;
 	  }
+	/** `n` live field stations at `tier` or higher. */
+	| { t: 'stations'; tier: number; n: number }
 	| { t: 'returned' | 'health' | 'lake'; biome: string; n: number }
 	| { t: 'kindReturned'; biome: string; kind: string; n: number }
 	| { t: 'tools'; n: number }

@@ -406,11 +406,8 @@
 		"req": {
 			"collect": "Recolecta {n} materiales en total.",
 			"craft": "Fabrica {n} objetos.",
-			"craftDistinct": "Fabrica {n} recetas diferentes.",
 			"plant": "Planta {n} seres vivos.",
 			"terraform": "Cava o riega la tierra {n} veces.",
-			"place": "Coloca {n} piezas de hábitat.",
-			"observe": "Observa animales {n} veces.",
 			"returned": "Da la bienvenida a {n} animales en {biome}.",
 			"kindReturned": "Da la bienvenida a {n} {kind} en {biome}.",
 			"health": "Sube {biome} al {n}% de salud.",
@@ -425,7 +422,12 @@
 			"animalAll": "Trae de vuelta a {animals}.",
 			"animalAny": "Trae de vuelta a {animals}.",
 			"animalChain": "Trae de vuelta a {first}, y a uno de: {any}.",
-			"journals": "Redacta la guía de campo de cada zona y la edición ampliada de cada una."
+			"journals": "Redacta la guía de campo de cada zona y la edición ampliada de cada una.",
+			"stationsOne": "Sube una estación de campo al nivel {tier}.",
+			"stationsAll": "Sube las {n} estaciones de campo al nivel {tier}.",
+			"dogsOne": "Adopta tu primer perro.",
+			"dogsAll": "Adopta un perro en cada uno de los {n} biomas.",
+			"flora": "Cultiva {n} clases distintas de plantas."
 		},
 		"progress": "Progreso: {value}"
 	},

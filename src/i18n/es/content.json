@@ -1,6 +1,11 @@
 {
 	"content": {
 		"achievement": {
+			"all-dogs": {
+				"flavor": "Un perro de cada bioma. Seis razas con seis oficios antiguos, todas viviendo ahora en la reserva.",
+				"hint": "Adopta un perro en cada bioma.",
+				"name": "La Manada Completa"
+			},
 			"alpine-crown": {
 				"flavor": "Cuando el águila sobrevuela la cresta, las marmotas silban y toda la ladera escucha. La cima de la red trófica ha vuelto a casa.",
 				"hint": "Corona la cordillera con su cazador más alto.",
@@ -81,10 +86,15 @@
 				"hint": "Lleva el Matorral de Piedra Roja casi de vuelta a su estado.",
 				"name": "Matorral Restaurado"
 			},
-			"field-notes": {
-				"flavor": "Página tras página de observaciones. No solo traes animales de vuelta: te sientas con ellos lo suficiente para aprender quiénes son.",
-				"hint": "Observa a tus vecinos salvajes, una y otra vez, por toda la reserva.",
-				"name": "Notas de Campo"
+			"first-dog": {
+				"flavor": "Un perro propio, con nombre y con oficio. El trabajo se hace un poco más fácil con alguien al lado.",
+				"hint": "Construye tu casa y conoce a los perros que te esperan allí.",
+				"name": "Buena Compañía"
+			},
+			"first-upgrade": {
+				"flavor": "Una estación de campo subida a su segundo nivel. Más espacio para trabajar y una mejor vista del lugar que cuida.",
+				"hint": "Sube un nivel una de las estaciones de campo.",
+				"name": "Crecer"
 			},
 			"forager": {
 				"flavor": "Un centenar de cosas caídas recogidas y puestas a buen uso. Has dejado de rebuscar y empezado a acumular reservas.",
@@ -116,30 +126,15 @@
 				"hint": "Reconstruye el suelo del bosque, capa por capa.",
 				"name": "El Sotobosque Regresa"
 			},
-			"fully-equipped": {
-				"flavor": "Equipo de primera para trabajo de primera. No queda nada en la reserva que no puedas cargar, cavar o regar.",
-				"hint": "Lleva tu cesta, pala y regadera a su punto máximo.",
-				"name": "Totalmente Equipado"
-			},
 			"green-thumb": {
 				"flavor": "Diez seres vivos en suelo que preparaste tú mismo. La mitad de la restauración es solo paciencia con una regadera.",
 				"hint": "Echa raíces: planta, y planta de nuevo.",
 				"name": "Mano Verde"
 			},
-			"landscaper": {
-				"flavor": "No encuentras la tierra correcta: la moldeas. Bancales, orillas, estanques, lagos y ríos, todo a propósito.",
-				"hint": "Moldea suelo y agua por toda la reserva, sin descanso.",
-				"name": "Paisajista"
-			},
 			"makers-hands": {
 				"flavor": "Diez cosas construidas a mano. El hábitat no se encuentra: se hace, pieza por pieza.",
 				"hint": "Sigue fabricando; un solo objeto no restaurará una pradera.",
 				"name": "Manos que Crean"
-			},
-			"master-builder": {
-				"flavor": "Ciento cincuenta piezas de hábitat, colocadas a mano. Toda la reserva lleva tus huellas dactilares.",
-				"hint": "Coloca hábitat hasta que toda la reserva lleve tu mano.",
-				"name": "Maestra Constructora"
 			},
 			"master-gardener": {
 				"flavor": "Setenta y cinco seres vivos puestos en la tierra, brote a paciente brote. La restauración es sobre todo presentarse con una regadera.",
@@ -181,10 +176,15 @@
 				"hint": "Sana un bioma lo suficiente para abrir el siguiente sendero.",
 				"name": "Camino Abierto"
 			},
-			"recipe-collector": {
-				"flavor": "Setenta y cinco cosas distintas, cada una construida al menos una vez. Has usado casi todas las herramientas del banco.",
-				"hint": "Construye un poco de casi todo lo del banco.",
-				"name": "Coleccionista de Recetas"
+			"seed-library": {
+				"flavor": "Veinte plantas distintas cultivadas en la reserva. Cada una alimenta, da refugio o sujeta el suelo para alguien más.",
+				"hint": "Cultiva muchas clases distintas de plantas.",
+				"name": "Banco de Semillas"
+			},
+			"stations-complete": {
+				"flavor": "Las cinco estaciones de campo en su nivel más alto. Cada rincón de la reserva tiene un lugar desde donde trabajar.",
+				"hint": "Sube todas las estaciones de campo a su nivel más alto.",
+				"name": "Todas las Estaciones"
 			},
 			"steady-hand": {
 				"flavor": "Ningún bioma quedó languideciendo mientras favorecías a otro. Cada lugar que has abierto goza de buena salud a la vez.",

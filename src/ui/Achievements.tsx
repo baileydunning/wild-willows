@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { LIVE_STATIONS, stationTier } from '../stations';
+import { DOG_BIOMES } from '../dogs';
 import { useGame } from '../state';
 import type { AchievementDef } from '../types';
 import { useI18n } from '../i18n/react';
@@ -39,14 +41,18 @@ export function AchievementsPanel() {
 		switch (req.t) {
 			case 'collect':
 			case 'craft':
-			case 'craftDistinct':
 			case 'plant':
 			case 'terraform':
-			case 'place':
-			case 'observe':
 			case 'unlocked':
 			case 'total':
+			case 'flora':
 				return t(`panels.achievements.req.${req.t}`, { n: req.n });
+			case 'stations':
+				return req.n === 1
+					? t('panels.achievements.req.stationsOne', { tier: req.tier })
+					: t('panels.achievements.req.stationsAll', { n: req.n, tier: req.tier });
+			case 'dogs':
+				return req.n === 1 ? t('panels.achievements.req.dogsOne') : t('panels.achievements.req.dogsAll', { n: req.n });
 			case 'returned':
 			case 'health':
 			case 'lake':
@@ -92,7 +98,6 @@ export function AchievementsPanel() {
 	// Cumulative action counts ride along on the player's metrics; the rest we
 	// derive from discoveries, biome health, tools, and unlocks. null → not shown.
 	const counts: Record<string, number> = (state.player as any).metrics?.counts || {};
-	const craftedEver: Record<string, number> = (state.player as any).craftedEver || {};
 	const tools: Record<string, number> = state.player.tools || {};
 	const bs = state.biomeStates || [];
 	const unlocked = state.player.unlockedBiomes || ['meadow'];
@@ -113,12 +118,20 @@ export function AchievementsPanel() {
 				return { cur: counts.plantsPlanted || 0, target: req.n };
 			case 'terraform':
 				return { cur: counts.terraformActions || 0, target: req.n };
-			case 'place':
-				return { cur: counts.objectsPlaced || 0, target: req.n };
-			case 'observe':
-				return { cur: counts.animalsObserved || 0, target: req.n };
-			case 'craftDistinct':
-				return { cur: Object.keys(craftedEver).length, target: req.n };
+			case 'stations':
+				return {
+					cur: LIVE_STATIONS.filter((b) => stationTier(state.player, b) >= req.tier).length,
+					target: req.n,
+				};
+			case 'dogs':
+				return { cur: DOG_BIOMES.filter((b) => state.player.dogs?.[b]).length, target: req.n };
+			case 'flora': {
+				const grown = state.player.found?.flora || {};
+				return {
+					cur: data.habitatObjects.filter((o) => o.plantable && grown[o.id]).length,
+					target: req.n,
+				};
+			}
 			case 'unlocked':
 				return { cur: unlocked.length, target: req.n };
 			case 'total':

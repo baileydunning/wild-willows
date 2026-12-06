@@ -407,11 +407,8 @@
 		"req": {
 			"collect": "Gather {n} materials in all.",
 			"craft": "Craft {n} items.",
-			"craftDistinct": "Craft {n} different recipes.",
 			"plant": "Plant {n} living things.",
 			"terraform": "Dig or water the land {n} times.",
-			"place": "Place {n} pieces of habitat.",
-			"observe": "Observe animals {n} times.",
 			"returned": "Welcome {n} animals to {biome}.",
 			"kindReturned": "Welcome {n} {kind} to {biome}.",
 			"health": "Raise {biome} to {n}% health.",
@@ -426,7 +423,12 @@
 			"animalAll": "Bring back the {animals}.",
 			"animalAny": "Bring back the {animals}.",
 			"animalChain": "Bring back the {first}, plus one of: {any}.",
-			"journals": "Write up every area's field guide, and the expanded edition of each."
+			"journals": "Write up every area's field guide, and the expanded edition of each.",
+			"stationsOne": "Raise a field station to Tier {tier}.",
+			"stationsAll": "Raise all {n} field stations to Tier {tier}.",
+			"dogsOne": "Adopt your first dog.",
+			"dogsAll": "Adopt a dog in each of the {n} biomes.",
+			"flora": "Grow {n} different kinds of plants."
 		},
 		"progress": "Progress: {value}"
 	},

@@ -634,27 +634,11 @@
       }
     },
     {
-      "id": "master-builder",
-      "name": "Master Builder",
-      "biome": "preserve",
-      "category": "mastery",
-      "order": 37,
-      "points": 25,
-      "hidden": false,
-      "icon": "ach-blueprint",
-      "flavor": "A hundred and fifty pieces of habitat, placed by hand. The whole preserve has your fingerprints on it.",
-      "hint": "Place habitat until the whole preserve bears your hand.",
-      "req": {
-        "t": "place",
-        "n": 150
-      }
-    },
-    {
       "id": "master-gardener",
       "name": "Master Gardener",
       "biome": "preserve",
       "category": "mastery",
-      "order": 38,
+      "order": 37,
       "points": 25,
       "hidden": false,
       "icon": "ach-watering-can",
@@ -666,35 +650,19 @@
       }
     },
     {
-      "id": "landscaper",
-      "name": "Landscaper",
+      "id": "seed-library",
+      "name": "Seed Library",
       "biome": "preserve",
       "category": "mastery",
-      "order": 39,
-      "points": 25,
-      "hidden": false,
-      "icon": "ach-spade-water",
-      "flavor": "You don't find the right land — you shape it. Beds, banks, ponds, lakes, and rivers, all on purpose.",
-      "hint": "Shape soil and water across the preserve, tirelessly.",
-      "req": {
-        "t": "terraform",
-        "n": 150
-      }
-    },
-    {
-      "id": "fully-equipped",
-      "name": "Fully Equipped",
-      "biome": "preserve",
-      "category": "mastery",
-      "order": 40,
+      "order": 38,
       "points": 30,
       "hidden": false,
-      "icon": "ach-toolbelt",
-      "flavor": "Top-tier gear for top-tier work. There's nothing left in the preserve you can't carry, dig, or water.",
-      "hint": "Carry your basket, shovel, and watering can to their peak.",
+      "icon": "ach-flora",
+      "flavor": "Twenty different plants grown in the preserve. Each one feeds, shelters or holds the soil for something.",
+      "hint": "Grow many different kinds of plants.",
       "req": {
-        "t": "tools",
-        "n": 4
+        "t": "flora",
+        "n": 20
       }
     },
     {
@@ -702,7 +670,7 @@
       "name": "Perfectly Equipped",
       "biome": "preserve",
       "category": "mastery",
-      "order": 41,
+      "order": 39,
       "points": 50,
       "hidden": false,
       "icon": "ach-toolbelt",
@@ -718,7 +686,7 @@
       "name": "Naturalist",
       "biome": "preserve",
       "category": "mastery",
-      "order": 42,
+      "order": 40,
       "points": 30,
       "hidden": false,
       "icon": "ach-open-book",
@@ -729,19 +697,20 @@
       }
     },
     {
-      "id": "recipe-collector",
-      "name": "Recipe Collector",
+      "id": "stations-complete",
+      "name": "Every Station Built",
       "biome": "preserve",
       "category": "mastery",
-      "order": 43,
-      "points": 30,
+      "order": 41,
+      "points": 40,
       "hidden": false,
-      "icon": "ach-recipe-stack",
-      "flavor": "Seventy-five different things, each built at least once. You've used nearly every tool on the bench.",
-      "hint": "Build a little of almost everything on the bench.",
+      "icon": "ach-stations",
+      "flavor": "All five field stations at their top tier. Every corner of the preserve has a place to work from.",
+      "hint": "Raise every field station to its top tier.",
       "req": {
-        "t": "craftDistinct",
-        "n": 75
+        "t": "stations",
+        "tier": 3,
+        "n": 5
       }
     },
     {
@@ -749,7 +718,7 @@
       "name": "Open Road",
       "biome": "preserve",
       "category": "preserve",
-      "order": 44,
+      "order": 42,
       "points": 20,
       "hidden": false,
       "icon": "ach-trail-gate",
@@ -761,11 +730,60 @@
       }
     },
     {
+      "id": "first-upgrade",
+      "name": "Building Up",
+      "biome": "preserve",
+      "category": "preserve",
+      "order": 43,
+      "points": 15,
+      "hidden": false,
+      "icon": "ach-station",
+      "flavor": "One field station raised to its second tier. More room to work, and a better look at the place it watches over.",
+      "hint": "Raise one of the field stations a tier.",
+      "req": {
+        "t": "stations",
+        "tier": 2,
+        "n": 1
+      }
+    },
+    {
+      "id": "first-dog",
+      "name": "Good Company",
+      "biome": "preserve",
+      "category": "preserve",
+      "order": 44,
+      "points": 15,
+      "hidden": false,
+      "icon": "ach-dog",
+      "flavor": "A dog of your own, with a name and a job. The work goes a little easier with someone along.",
+      "hint": "Build your house, then meet the dogs waiting there.",
+      "req": {
+        "t": "dogs",
+        "n": 1
+      }
+    },
+    {
+      "id": "all-dogs",
+      "name": "The Whole Pack",
+      "biome": "preserve",
+      "category": "preserve",
+      "order": 45,
+      "points": 35,
+      "hidden": false,
+      "icon": "ach-dogs",
+      "flavor": "One dog from every biome. Six breeds with six old jobs, all living in the preserve now.",
+      "hint": "Adopt a dog in every biome.",
+      "req": {
+        "t": "dogs",
+        "n": 6
+      }
+    },
+    {
       "id": "welcoming-committee",
       "name": "Welcoming Committee",
       "biome": "preserve",
       "category": "preserve",
-      "order": 45,
+      "order": 46,
       "points": 30,
       "hidden": false,
       "icon": "ach-paws-fifty",
@@ -774,22 +792,6 @@
       "req": {
         "t": "total",
         "n": 50
-      }
-    },
-    {
-      "id": "field-notes",
-      "name": "Field Notes",
-      "biome": "preserve",
-      "category": "preserve",
-      "order": 46,
-      "points": 25,
-      "hidden": false,
-      "icon": "ach-binoculars",
-      "flavor": "Page after page of observations. You don't just bring animals back — you sit with them long enough to learn who they are.",
-      "hint": "Observe your wild neighbors, again and again, all over the preserve.",
-      "req": {
-        "t": "observe",
-        "n": 100
       }
     },
     {

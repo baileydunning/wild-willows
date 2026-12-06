@@ -2046,6 +2046,7 @@ export class Plant extends PublicEndpoint {
 			addDiscoveries: recalc.newAnimals,
 			freshBiomeStates: [recalc.biomeState],
 			discoveries,
+			player: found ? { ...live, found } : live,
 		});
 		return {
 			ok: true,
@@ -2970,7 +2971,7 @@ export class UpgradeStation extends PublicEndpoint {
 			await patchPlayer(playerId, { stations, stationHistory });
 			await buildStationExtras(wid, playerId, biome, tier + 1, d);
 			const chests = await byWorld(t.Chest, wid);
-			await awardAchievements(playerId);
+			await awardAchievements(playerId, { player: { ...player, stations, stationHistory } });
 			await bumpMetrics(player, { stationUpgrades: 1 });
 			return { ok: true, stations, stationHistory, inventory, chests, usedFrom, upgraded: { biome, tier: tier + 1 } };
 		});
@@ -3084,7 +3085,7 @@ export class AdoptDog extends PublicEndpoint {
 			const dogs = { ...player.dogs, [biome]: { breed: def.id, adoptedAt: Date.now() } };
 			const dogsLater = (player.dogsLater || []).filter((b: string) => b !== biome);
 			await patchPlayer(playerId, { dogs, dogsLater });
-			await awardAchievements(playerId);
+			await awardAchievements(playerId, { player: { ...player, dogs, dogsLater } });
 			await bumpMetrics(player, { dogsAdopted: 1, [`dog:${def.id}`]: 1 });
 			return { ok: true, dogs, dogsLater, adopted: { biome, breed: def.id } };
 		});

@@ -1293,27 +1293,11 @@
 			"well-stocked": {
 				"flavor": "Mil cosas caídas, recogidas. Hace mucho que dejaste de apenas arreglártelas. Esto ya es una despensa."
 			},
-			"master-builder": {
-				"hint": "Pon hogares hasta que toda la reserva lleve tu mano."
-			},
 			"master-gardener": {
 				"flavor": "Setenta y cinco seres vivos plantados, brote a brote. Este trabajo es sobre todo aparecer con una regadera."
 			},
-			"landscaper": {
-				"hint": "Da forma al suelo y al agua por toda la reserva, sin parar."
-			},
-			"fully-equipped": {
-				"hint": "Lleva tu cesta, tu pala y tu regadera hasta el tope."
-			},
 			"naturalist": {
 				"flavor": "Cada guía llena. Cada animal conocido. Ya no solo alojas fauna. La entiendes."
-			},
-			"recipe-collector": {
-				"flavor": "Setenta y cinco cosas distintas, cada una hecha al menos una vez. Has usado casi todo el banco.",
-				"hint": "Construye un poco de casi todo lo del banco."
-			},
-			"field-notes": {
-				"hint": "Observa a tus vecinos salvajes, una y otra vez, por todas partes."
 			},
 			"three-restored": {
 				"flavor": "Tres sitios rotos, casi del todo en casa. La reserva pasa de curarse a estar curada."
