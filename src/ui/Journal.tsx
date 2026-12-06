@@ -15,7 +15,7 @@ import {
 	type JournalSectionId,
 } from './journalSections';
 import { DogsSection, FloraSection, LessonsSection, StationsSection } from './JournalSectionViews';
-import { DOG_BIOMES, dogsUnlocked } from '../dogs';
+import { DOG_BIOMES } from '../dogs';
 
 /** Sections whose title shows no done/total count, so what is to come stays a surprise. */
 const SURPRISE_SECTIONS = new Set<JournalSectionId>(['stations', 'dogs', 'lessons']);
@@ -837,9 +837,9 @@ export function JournalPanel() {
 	// the entry open in it. Animals is the original journal: the biome tabs, the
 	// food web and the animal cards. It is where the journal opens unless you
 	// closed it on another section.
-	// The Dogs section stays out of sight until the first pair is met: the dogs
-	// are a surprise, and a tab named after them would give it away.
-	const dogsMet = DOG_BIOMES.some((b) => dogsUnlocked(state?.player, b));
+	// The Dogs section stays out of sight until you have a dog of your own: the
+	// dogs are a surprise, and a tab named after them would give it away.
+	const dogsMet = DOG_BIOMES.some((b) => !!state?.player.dogs?.[b]);
 	const shownSection = (s: unknown): s is JournalSectionId => isLiveSection(s) && (s !== 'dogs' || dogsMet);
 	const sections = LIVE_JOURNAL_SECTIONS.filter((id) => id !== 'dogs' || dogsMet);
 	const [section, setSection] = useState<JournalSectionId>(() => {

@@ -1,9 +1,9 @@
 // Wild Willows — stations (shared definitions)
 //
-// Each of the five biomes past the meadow has a station: an existing, basic
-// building the caretaker finds already standing when the biome opens, and grows
-// over three tiers. (The meadow's is the home, which keeps its own four tracks in
-// server/home.ts and is deliberately not a tiered station.)
+// Every biome has a station: an existing, basic building the caretaker finds
+// already standing when the biome opens, and grows over three tiers. The meadow's
+// is the Meadow Ecology Center, in the rows the meadow grew south. (The home is
+// not a station: it keeps its own four tracks in server/home.ts.)
 //
 // This module is the one description of what each station IS at each tier: the
 // interior floor plan, the things inside it to use, and what the next tier costs.
@@ -87,7 +87,7 @@ export interface StationDef {
  * its definition and its reserved grounds but not appear in the world, nor be
  * entered or upgraded: the switch a station that is not ready yet sits behind.
  */
-export const LIVE_STATIONS: readonly StationBiome[] = ['forest', 'wetland', 'desert', 'alpine', 'coastal'];
+export const LIVE_STATIONS: readonly StationBiome[] = ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal'];
 
 export const isLiveStation = (biome: string): biome is StationBiome =>
 	(LIVE_STATIONS as readonly string[]).includes(biome);
@@ -126,6 +126,29 @@ const OBSERVATORY_T3 = [
 const oneRoom = (w: number, h: number): PlanDef => ({ inner: { w, h } });
 
 export const STATIONS: Record<StationBiome, StationDef> = {
+	// The Meadow Ecology Center: a red garden shed, then a small barn with a seed
+	// room, then the barn and a glass greenhouse.
+	meadow: station(
+		'meadow',
+		{ floor: '#c8a170', wall: '#7a4a36', accent: '#e0b54a', rug: '#9cae5a' },
+		['seeds', 'Seed Room'],
+		['greenhouse', 'Greenhouse'],
+		{
+			t1: [fx('pollinator-board', 'main', 1, 1, 'pressedflowers'), fx('seed-table', 'main', 5, 1, 'logtable')],
+			t2: [
+				fx('soil-core', 'main', 3, 3, 'sandgarden'),
+				fx('grassland-food-web', 'main', 6, 4, 'findsboard'),
+				fx('bee-hotel', 'seeds', 2, 0, 'insecthotel'),
+			],
+			t3: [
+				fx('monarch-map', 'greenhouse', 1, 1, 'paperbutterflies'),
+				fx('fire-model', 'greenhouse', 4, 1, 'table'),
+				fx('burrow-diorama', 'greenhouse', 2, 3, 'marshterrarium'),
+			],
+			m2: { branches: 18, fiber: 14, wildflowers: 10 },
+			m3: { stones: 20, branches: 16, fiber: 16, seeds: 14 },
+		},
+	),
 	forest: {
 		biome: 'forest',
 		paint: { floor: '#b48a5a', wall: '#5c4630', accent: '#7aa05a', rug: '#6f8f4e' },

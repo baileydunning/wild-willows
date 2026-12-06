@@ -10,7 +10,8 @@ import { ObjectIcon } from './icons';
  *   a:<animal id>   the animal's own sprite, as the journal draws it
  *   o:<object id>   a habitat object (or a sprite shape) as the build menu draws it
  *   g:<glyph>       one of the small pictures below, for ideas no sprite shows:
- *                   warmer and colder, rain, the moon, a trail, a food web
+ *                   warmer and colder, rain, the moon, a trail, a food web,
+ *                   and the prints the track plate is about
  *
  * Every glyph is drawn on the same 48 by 48 grid in the same few colors, so a
  * row of choices reads as one set whichever kinds it mixes.
@@ -107,7 +108,119 @@ const arrow = (up: boolean, color = '#6f9cc4') => (
 	/>
 );
 
+/** Tracks pressed into mud: a square of wet earth with the print darker in it. */
+const MUD = '#c9a77c';
+const PRESS = '#5b4330';
+const mud = (body: ReactNode) => (
+	<>
+		<rect x="2" y="2" width="44" height="44" rx="10" fill={MUD} />
+		<circle cx="9" cy="40" r="1.2" fill={PRESS} opacity="0.25" />
+		<circle cx="40" cy="8" r="1.2" fill={PRESS} opacity="0.25" />
+		<g fill={PRESS}>{body}</g>
+	</>
+);
+const toe = (x: number, y: number, rx = 3, ry = 4, r = 0) => (
+	<ellipse key={`${x},${y}`} cx={x} cy={y} rx={rx} ry={ry} transform={r ? `rotate(${r} ${x} ${y})` : undefined} />
+);
+
+const PRINT_GLYPHS: Record<string, () => ReactNode> = {
+	// A cat: four toes round a wide pad with three lobes behind, and no claw marks.
+	'print-cat': () =>
+		mud(
+			<>
+				<path d="M14 31 q0 -8 10 -8 q10 0 10 8 q0 6 -3.5 7 q-2.5 0.5 -3.5 -1.5 q-3 3 -6 0 q-1 2 -3.5 1.5 q-3.5 -1 -3.5 -7 z" />
+				{toe(13, 20, 3.2, 4.2, -20)}
+				{toe(20, 14.5, 3.2, 4.4)}
+				{toe(28, 14.5, 3.2, 4.4)}
+				{toe(35, 20, 3.2, 4.2, 20)}
+			</>,
+		),
+	// A dog or fox: four toes, and a claw mark in front of each one.
+	'print-claws': () =>
+		mud(
+			<>
+				<path d="M17 32 q7 -9 14 0 q2 6 -7 7 q-9 -1 -7 -7 z" />
+				{toe(16, 23, 2.8, 3.8, -15)}
+				{toe(21, 17, 2.8, 4)}
+				{toe(27, 17, 2.8, 4)}
+				{toe(32, 23, 2.8, 3.8, 15)}
+				<circle cx="14" cy="17" r="1.3" />
+				<circle cx="20.5" cy="10.5" r="1.3" />
+				<circle cx="27.5" cy="10.5" r="1.3" />
+				<circle cx="34" cy="17" r="1.3" />
+			</>,
+		),
+	// A raccoon: five long toes spread from a small palm, like a hand.
+	'print-raccoon': () =>
+		mud(
+			<>
+				<path d="M15 30 q9 -8 18 0 q1 8 -9 9 q-10 -1 -9 -9 z" />
+				<g stroke={PRESS} strokeWidth="3.6" strokeLinecap="round">
+					<line x1="16" y1="28" x2="9" y2="20" />
+					<line x1="20" y1="25" x2="16" y2="12" />
+					<line x1="24" y1="24" x2="24" y2="9" />
+					<line x1="28" y1="25" x2="32" y2="12" />
+					<line x1="32" y1="28" x2="39" y2="20" />
+				</g>
+			</>,
+		),
+	// A bear: five toes in a row over a broad pad, the claws marked in front.
+	'print-bear': () =>
+		mud(
+			<>
+				<path d="M9 30 q15 -6 30 0 q1 8 -15 10 q-16 -2 -15 -10 z" />
+				{toe(10, 21, 2.8, 3.6, -15)}
+				{toe(16.5, 18, 3, 3.8)}
+				{toe(24, 17, 3, 3.8)}
+				{toe(31.5, 18, 3, 3.8)}
+				{toe(38, 21, 2.8, 3.6, 15)}
+				{[9, 16, 24, 32, 39].map((x, i) => (
+					<circle key={x} cx={x} cy={[14, 11, 10, 11, 14][i]} r="1.3" />
+				))}
+			</>,
+		),
+	// A bounding trail: two groups of four, the long back feet landing ahead.
+	'trail-bound': () =>
+		mud(
+			<>
+				{[6, 26].map((y) => (
+					<g key={y}>
+						{toe(18, y + 4, 2.6, 4.5)}
+						{toe(30, y + 4, 2.6, 4.5)}
+						{toe(21, y + 13, 1.8, 2.4)}
+						{toe(27, y + 13, 1.8, 2.4)}
+					</g>
+				))}
+			</>,
+		),
+	// A walking trail: one print after another, left and right.
+	'trail-walk': () =>
+		mud(
+			<>
+				{toe(18, 39, 3.6, 4.4)}
+				{toe(30, 30, 3.6, 4.4)}
+				{toe(18, 21, 3.6, 4.4)}
+				{toe(30, 12, 3.6, 4.4)}
+			</>,
+		),
+	// A frog: two long, splayed back feet and two small front ones.
+	'print-frog': () =>
+		mud(
+			<>
+				<g stroke={PRESS} strokeWidth="2.2" strokeLinecap="round" fill="none">
+					<path d="M18 32 L9 16 M18 32 L13 13 M18 32 L18 12 M18 32 L22 15" />
+					<path d="M30 32 L39 16 M30 32 L35 13 M30 32 L30 12 M30 32 L26 15" />
+				</g>
+				{toe(18, 33, 2.4, 3)}
+				{toe(30, 33, 2.4, 3)}
+				<circle cx="20" cy="41" r="2" />
+				<circle cx="28" cy="41" r="2" />
+			</>,
+		),
+};
+
 const GLYPHS: Record<string, () => ReactNode> = {
+	...PRINT_GLYPHS,
 	sun: () => (
 		<>
 			{Array.from({ length: 8 }, (_, i) => {

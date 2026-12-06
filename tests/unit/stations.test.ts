@@ -35,8 +35,8 @@ describe('stationTier', () => {
 		expect(stationTier({ unlockedBiomes: open, stations: { forest: 2 } }, 'forest')).toBe(2);
 		expect(stationTier({ unlockedBiomes: open, stations: { forest: 9 } }, 'forest')).toBe(3);
 	});
-	it('is 0 for the meadow and for anything that is not a station biome', () => {
-		expect(stationTier({ unlockedBiomes: ['meadow'] }, 'meadow')).toBe(0);
+	it('is 1 for the meadow from the start, and 0 for anything that is not a station biome', () => {
+		expect(stationTier({ unlockedBiomes: ['meadow'] }, 'meadow')).toBe(1);
 		expect(stationTier({ unlockedBiomes: ['meadow'] }, 'home')).toBe(0);
 	});
 });
@@ -118,7 +118,8 @@ describe('interiors', () => {
 	it('station areas are interiors, and round-trip with their biome', () => {
 		expect(stationArea('forest')).toBe('station-forest');
 		expect(stationAreaBiome('station-forest')).toBe('forest');
-		expect(stationAreaBiome('station-meadow')).toBeNull();
+		expect(stationAreaBiome('station-meadow')).toBe('meadow');
+		expect(stationAreaBiome('station-home')).toBeNull();
 		expect(stationAreaBiome('forest')).toBeNull();
 		expect(isIndoorArea('station-forest')).toBe(true);
 	});

@@ -705,7 +705,7 @@
       "points": 40,
       "hidden": false,
       "icon": "ach-stations",
-      "flavor": "All five field stations at their top tier. Every corner of the preserve has a place to work from.",
+      "flavor": "All six field stations at their top tier. Every corner of the preserve has a place to work from.",
       "hint": "Raise every field station to its top tier.",
       "req": {
         "t": "stations",

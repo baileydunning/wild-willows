@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 // The stations, dogs and journal update, played in the offline build: adopting
-// the first dog from the card that announces it, reading both breeds in the
+// the first dog from the card that announces it, reading its breed in the
 // journal, the badge it earns and the completion row it moves, and every new
 // journal section opening without spilling out of the panel.
 //
@@ -112,32 +112,31 @@ test('the first dog: announced, adopted, read about, and counted', async ({ page
 	await shot(page, '03-adopt-done');
 	await page.keyboard.press('Escape');
 
-	// The journal's Dogs section: both breeds readable, yours named.
+	// The journal's Dogs section: only your own dog, and a full page on its breed.
 	await page.keyboard.press('j');
 	await journalSection(page, 'Dogs').click();
-	const tile = (name: string) =>
-		page.locator('.journal-section .journal-tile', { has: page.locator('.journal-tile-name', { hasText: name }) });
-	await expect(page.locator('.dog-faces')).toContainText('Juniper'); // your dogs, faces first
-	await expect(tile('Great Pyrenees')).toContainText('Juniper');
-	await expect(tile('Border Collie')).toBeVisible();
+	await expect(page.locator('.dog-faces')).toContainText('Juniper');
+	await expect(page.locator('.journal-section')).not.toContainText('Border Collie'); // the other of the pair
+	await expect(page.locator('.journal-section .journal-tile')).toHaveCount(0);
 	await noSpill(page);
 	await shot(page, '04-journal-dogs');
-	await tile('Border Collie').click();
-	await expect(page.locator('.journal-section')).toContainText('The border country between Scotland and England');
-	await expect(page.locator('.journal-section')).not.toContainText('Your dog');
-	// The one of the pair you did not take is not anywhere: no home, no wait.
-	await expect(page.locator('.journal-section')).not.toContainText('lives at');
-	await expect(page.locator('.journal-section')).not.toContainText('Waiting to meet you');
-	await page.locator('.journal-section button.link', { hasText: 'All dogs' }).click();
-	await tile('Great Pyrenees').click();
-	await expect(page.locator('.journal-section')).toContainText('The Pyrenees Mountains, between France and Spain');
-	await expect(page.locator('.journal-section')).toContainText('Your dog: Juniper');
+	await page.locator('.dog-face', { hasText: 'Juniper' }).click();
+	const pageText = page.locator('.journal-section');
+	await expect(pageText).toContainText('Your dog: Juniper');
+	await expect(pageText).toContainText('The Pyrenees Mountains, between France and Spain');
+	for (const part of ['Working Group', '10 to 12 years', 'History', 'Temperament', 'Care', 'Learn more'])
+		await expect(pageText).toContainText(part);
 	const links = page.locator('.dog-sources a');
-	expect(await links.count()).toBeGreaterThan(0);
+	expect(await links.count()).toBeGreaterThan(2);
 	for (const href of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))
 		expect(href).toMatch(/^https:\/\//);
 	await noSpill(page);
 	await shot(page, '05-journal-pyrenees');
+	await page
+		.locator('.journal-body, .panel-body')
+		.first()
+		.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+	await shot(page, '05b-journal-pyrenees-more');
 
 	// Its menu, from the journal, lets it roam: a new dog walks with you first.
 	await page.getByRole('button', { name: "Open Juniper's menu" }).click();
@@ -173,7 +172,6 @@ test('every journal section opens, and fits, with the stations raised', async ({
 	await page.keyboard.press('j');
 	for (const [name, file] of [
 		['Stations', '10-stations'],
-		['Dogs', '11-dogs-all-met'],
 		['Flora', '12-flora'],
 		['Lessons', '13-lessons'],
 	] as const) {
@@ -183,31 +181,25 @@ test('every journal section opens, and fits, with the stations raised', async ({
 		await noSpill(page);
 		await shot(page, file);
 	}
-	// Every pair is met: nothing in the Dogs section is still locked.
-	await journalSection(page, 'Dogs').click();
-	await expect(page.locator('.journal-section')).not.toContainText('You will meet them');
-	await expect(page.locator('.journal-section')).toContainText('Nova Scotia Duck Tolling Retriever');
-	await page
-		.locator('.journal-section .journal-tile', {
-			has: page.locator('.journal-tile-name', { hasText: 'Nova Scotia Duck Tolling Retriever' }),
-		})
-		.click();
-	await expect(page.locator('.journal-section')).toContainText('Waiting to meet you at the Coastal Discovery Center.');
-	await noSpill(page);
-	await shot(page, '15-journal-toller');
+	// Every pair is met but none is adopted: the Dogs section waits for a dog of your own.
+	await expect(journalSection(page, 'Dogs')).toHaveCount(0);
 });
 
 test('the Dogs section reads in Spanish', async ({ page }) => {
 	await newSolo(page, 'es');
 	await dev(page, 'Build: Log Cabin');
-	await dismissDogCards(page, 'Elegir más tarde');
+	await expect(page.getByRole('heading', { name: 'Conoce a tus perros' })).toBeVisible({ timeout: 20_000 });
+	await page.getByRole('button', { name: 'Conocerlos' }).click();
+	await page.getByRole('button', { name: 'Elegir: Perro de montaña de los Pirineos' }).click();
+	await page.getByLabel('Ponle nombre a tu Perro de montaña de los Pirineos').fill('Nieve');
+	await page.getByRole('button', { name: 'Adoptar a Nieve' }).click();
+	await expect(page.getByRole('heading', { name: 'Nieve ya está en casa' })).toBeVisible();
+	await page.keyboard.press('Escape');
 	await page.keyboard.press('j');
 	await journalSection(page, 'Perros').click();
-	await page
-		.locator('.journal-section .journal-tile', {
-			has: page.locator('.journal-tile-name', { hasText: 'Perro de montaña de los Pirineos' }),
-		})
-		.click();
+	await page.locator('.dog-face', { hasText: 'Nieve' }).click();
+	await expect(page.locator('.journal-section')).toContainText('Grupo de trabajo');
+	await expect(page.locator('.journal-section')).toContainText('Para saber más');
 	await expect(page.locator('.journal-section')).toContainText('Los montes Pirineos');
 	await noSpill(page);
 	await shot(page, '20-es-pyrenees');

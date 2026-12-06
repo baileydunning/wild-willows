@@ -66,8 +66,12 @@ describe('UpgradeStation', () => {
 		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
 	});
 
-	it('refuses a biome with no station', async () => {
-		await expect(upgrade('meadow')).rejects.toMatchObject({ code: 'server.err.unknownStation' });
+	it('refuses an area with no station', async () => {
+		await expect(upgrade('home')).rejects.toMatchObject({ code: 'server.err.unknownStation' });
+	});
+
+	it('the meadow has a station of its own, gated by the meadow', async () => {
+		await expect(upgrade('meadow')).rejects.toMatchObject({ code: 'server.err.stationGateHealth' });
 	});
 
 	it('refuses Tier 2 below 45% forest health', async () => {

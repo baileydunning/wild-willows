@@ -3464,6 +3464,349 @@
 				}
 			},
 			"takeaway": "From dunes to kelp, each part of the coast holds up the next, and a single animal can change it all."
+		},
+		"pollinator-board": {
+			"steps": {
+				"intro": {
+					"title": "Busy flowers",
+					"text": "Many animals visit flowers, but not all of them come for nectar. Some carry pollen from bloom to bloom. Others come to hunt, or to eat the plant itself."
+				},
+				"visitors": {
+					"q": "Why is each one on the flower?",
+					"bins": {
+						"pollen": "Carries pollen",
+						"hunt": "Hunts aphids",
+						"leaves": "Eats the leaves"
+					},
+					"items": {
+						"bee": "A bumblebee dusted with yellow pollen",
+						"monarch": "A monarch sipping nectar",
+						"ladybug": "A ladybug on a milkweed stem",
+						"grasshopper": "A grasshopper chewing a leaf"
+					}
+				},
+				"milkweed": {
+					"text": "Monarch caterpillars are picky eaters.",
+					"q": "Which plant do they need?",
+					"opts": {
+						"milkweed": {
+							"label": "Milkweed",
+							"why": "Monarch caterpillars eat only milkweed. Without it, monarchs cannot raise a new generation."
+						},
+						"clover": {
+							"label": "Clover",
+							"why": "Adult monarchs may sip nectar from clover, but their caterpillars cannot eat it."
+						},
+						"grass": {
+							"label": "Grass",
+							"why": "Grass feeds grasshoppers and voles, not monarch caterpillars."
+						}
+					}
+				}
+			},
+			"takeaway": "A meadow full of different flowers feeds pollinators, and milkweed is what monarchs need to raise their young."
+		},
+		"seed-table": {
+			"steps": {
+				"intro": {
+					"title": "Seeds on the move",
+					"text": "A plant cannot walk, so its seeds have to travel. Some float on the wind, some hitch a ride, and some get eaten and dropped somewhere new."
+				},
+				"travel": {
+					"q": "How does each seed get around?",
+					"bins": {
+						"wind": "On the wind",
+						"fur": "Stuck to fur",
+						"eaten": "Eaten by birds"
+					},
+					"items": {
+						"dandelion": "Dandelion fluff",
+						"burdock": "A burr covered in tiny hooks",
+						"berries": "A ripe red berry",
+						"milkweed": "A milkweed seed with silky hairs"
+					}
+				},
+				"native": {
+					"q": "Why plant seeds of native wildflowers?",
+					"opts": {
+						"local": {
+							"label": "Local insects grew up with them",
+							"why": "Native plants and native insects have lived together for a very long time, and many insects can feed only on certain native plants."
+						},
+						"faster": {
+							"label": "They grow fastest anywhere",
+							"why": "Native plants suit their own region. Somewhere else, they may not grow well at all."
+						},
+						"water": {
+							"label": "They never need water",
+							"why": "Every plant needs water. Native plants are suited to the rain their region gets."
+						}
+					}
+				}
+			},
+			"takeaway": "Seeds travel by wind, fur and birds, and native seed feeds the insects that belong here."
+		},
+		"soil-core": {
+			"steps": {
+				"intro": {
+					"title": "Under the grass",
+					"text": "Most of a prairie plant is underground. Its roots hold the soil together, store food for winter and reach water far below the surface."
+				},
+				"roots": {
+					"q": "Compared with how tall the grass grows, how deep can prairie roots reach?",
+					"opts": {
+						"deeper": {
+							"label": "Much deeper than the grass is tall",
+							"why": "Many prairie plants grow roots several times longer than their stems, down to water the surface never sees."
+						},
+						"shallow": {
+							"label": "Just an inch or two",
+							"why": "Shallow roots belong to lawn grass. Prairie plants dig much deeper."
+						},
+						"same": {
+							"label": "About as deep as the grass is tall",
+							"why": "Prairie roots usually go far deeper than that."
+						}
+					}
+				},
+				"squirrel": {
+					"text": "A ground squirrel digs tunnels all through the soil.",
+					"q": "What does its digging do for the meadow?",
+					"opts": {
+						"mixes": {
+							"label": "Mixes the soil and lets air and water in",
+							"why": "Burrowing animals turn soil over and open paths for air and rain to reach the roots."
+						},
+						"ruins": {
+							"label": "It ruins the soil",
+							"why": "A few holes can be a nuisance, but digging animals help keep soil loose and healthy."
+						},
+						"nothing": {
+							"label": "Nothing at all",
+							"why": "Over time, digging moves a lot of soil, and the meadow plants benefit."
+						}
+					}
+				}
+			},
+			"takeaway": "Much of a meadow lives underground: deep roots and digging animals keep its soil alive."
+		},
+		"grassland-food-web": {
+			"steps": {
+				"intro": {
+					"title": "Who eats whom",
+					"text": "Grass catches sunlight. Grasshoppers and voles eat the grass, and meadowlarks, foxes and hawks eat them. Each link passes energy along."
+				},
+				"chain": {
+					"text": "Grass, then a grasshopper, then...",
+					"q": "Who most likely eats the grasshopper?",
+					"opts": {
+						"meadowlark": {
+							"label": "Western meadowlark",
+							"why": "Meadowlarks walk through the grass picking off insects, and grasshoppers are a big part of their summer food."
+						},
+						"deer": {
+							"label": "Mule deer",
+							"why": "Deer eat plants, not insects."
+						},
+						"monarch": {
+							"label": "Monarch butterfly",
+							"why": "Adult monarchs drink nectar. They do not eat other insects."
+						}
+					}
+				},
+				"voles": {
+					"text": "A long drought makes prairie voles scarce.",
+					"q": "What happens to the red-tailed hawks?",
+					"opts": {
+						"less": {
+							"label": "They have less to eat",
+							"why": "Voles and other rodents are a main food for red-tailed hawks, so fewer voles means harder hunting."
+						},
+						"more": {
+							"label": "They have more to eat",
+							"why": "Losing a food leaves hawks with less, not more."
+						},
+						"nothing": {
+							"label": "Nothing changes",
+							"why": "Everything in a food web is linked, so a change in one place spreads."
+						}
+					}
+				}
+			},
+			"takeaway": "In a food web every link matters: change one, and the animals around it feel it."
+		},
+		"bee-hotel": {
+			"steps": {
+				"intro": {
+					"title": "Bees on their own",
+					"text": "Most native bees do not live in hives. Each female builds her own small nest and stocks it with pollen for her young."
+				},
+				"nest": {
+					"q": "Where do most native bees nest?",
+					"opts": {
+						"ground": {
+							"label": "In the ground",
+							"why": "About 70 percent of native bee species dig their nests in bare, sunny soil."
+						},
+						"hive": {
+							"label": "In a hive",
+							"why": "Hives belong to honey bees, which came from Europe. Most native bees live alone."
+						},
+						"birdhouse": {
+							"label": "In birdhouses",
+							"why": "Some bees use old tunnels in wood or hollow stems, but not birdhouses."
+						}
+					}
+				},
+				"stems": {
+					"text": "Fall comes and the wildflowers dry out.",
+					"q": "Why leave some old stems standing?",
+					"opts": {
+						"nests": {
+							"label": "Some bees nest inside them",
+							"why": "Small bees lay eggs in hollow and pithy stems, and their young spend the winter there."
+						},
+						"tidy": {
+							"label": "They make the meadow tidy",
+							"why": "Standing stems look a little messy, but they are homes."
+						},
+						"nothing": {
+							"label": "No reason",
+							"why": "Old stems shelter bees and other insects through the winter."
+						}
+					}
+				}
+			},
+			"takeaway": "Most native bees nest alone in bare ground or hollow stems, so a little bare soil and some old stems help them."
+		},
+		"monarch-map": {
+			"steps": {
+				"intro": {
+					"title": "A long way to fly",
+					"text": "Every fall, monarchs from across eastern North America fly south to the same few mountain forests. In spring they head north again, laying eggs on milkweed as they go."
+				},
+				"winter": {
+					"q": "Where do eastern monarchs spend the winter?",
+					"opts": {
+						"mexico": {
+							"label": "Mountain forests in central Mexico",
+							"why": "Millions of monarchs cluster on fir trees in the mountains of central Mexico, where it stays cool but not freezing."
+						},
+						"canada": {
+							"label": "Canada",
+							"why": "Many monarchs spend the summer there. Winter in Canada is far too cold for them."
+						},
+						"underground": {
+							"label": "Underground",
+							"why": "Monarchs do not burrow. They fly south to wait out the cold."
+						}
+					}
+				},
+				"generations": {
+					"text": "The trip north takes the whole spring and summer.",
+					"q": "Who makes the trip back north?",
+					"opts": {
+						"several": {
+							"label": "Several generations, one after another",
+							"why": "The monarchs that leave Mexico lay eggs along the way, and their children and grandchildren carry on north."
+						},
+						"same": {
+							"label": "The same butterflies that flew south",
+							"why": "They start the trip north, but they do not live to finish it."
+						},
+						"none": {
+							"label": "Nobody, they stay in Mexico",
+							"why": "Monarchs spread north each spring, following the milkweed."
+						}
+					}
+				}
+			},
+			"takeaway": "The monarch's journey takes several generations, and milkweed along the way keeps it going."
+		},
+		"fire-model": {
+			"steps": {
+				"intro": {
+					"title": "Fire and hooves",
+					"text": "Prairies grew up with fire and with big grazers like bison. Both keep trees and shrubs from taking over and give new grass room to grow."
+				},
+				"burn": {
+					"text": "A spring fire blackens the meadow.",
+					"q": "What happens a few weeks later?",
+					"opts": {
+						"green": {
+							"label": "New green grass comes up",
+							"why": "The roots survive underground, and with the old dead grass burned off, new shoots get plenty of sun."
+						},
+						"gone": {
+							"label": "The meadow is gone for good",
+							"why": "Prairie plants keep their growing parts below ground, safe from the flames."
+						},
+						"trees": {
+							"label": "Trees take over",
+							"why": "Fire does the opposite: it kills young trees and shrubs that try to move in."
+						}
+					}
+				},
+				"nofire": {
+					"text": "Years pass with no fire and no grazing.",
+					"q": "What slowly moves into the meadow?",
+					"opts": {
+						"shrubs": {
+							"label": "Shrubs and trees",
+							"why": "Without fire or grazing, woody plants spread and shade out the grasses and wildflowers."
+						},
+						"grass": {
+							"label": "More grass",
+							"why": "Grass loses ground when nothing keeps shrubs and trees back."
+						},
+						"sand": {
+							"label": "Sand",
+							"why": "The soil stays. It is the plants on it that change."
+						}
+					}
+				}
+			},
+			"takeaway": "Fire and grazing are part of a healthy prairie: they clear the way for grass and wildflowers."
+		},
+		"burrow-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Above and below",
+					"text": "A meadow looks empty from a distance, but it is full of homes: tunnels underground and hidden nests in the grass."
+				},
+				"homes": {
+					"q": "Where does each one make its home?",
+					"bins": {
+						"under": "Under the ground",
+						"grass": "Hidden in the grass"
+					},
+					"items": {
+						"squirrel": "Ground squirrel",
+						"meadowlark": "Western meadowlark",
+						"snake": "Garter snake, in winter",
+						"rabbit": "A cottontail nest of fur and grass"
+					}
+				},
+				"runways": {
+					"text": "Look closely and you find little paths worn through the grass.",
+					"q": "Why do prairie voles make these runways?",
+					"opts": {
+						"hidden": {
+							"label": "To move around hidden from hawks",
+							"why": "Covered runways let voles travel between food and burrows out of sight of hawks and owls."
+						},
+						"water": {
+							"label": "To carry water",
+							"why": "The paths are for getting around, not for water."
+						},
+						"warm": {
+							"label": "To bask in the sun",
+							"why": "Voles stay under cover. Out in the open, they would be easy to spot."
+						}
+					}
+				}
+			},
+			"takeaway": "Much of a meadow's life is hidden: in burrows below, and in nests and runways in the grass."
 		}
 	}
 }

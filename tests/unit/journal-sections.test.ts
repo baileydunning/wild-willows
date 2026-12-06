@@ -61,12 +61,13 @@ describe('sectionTally', () => {
 	});
 
 	it('counts station tiers standing: none while locked, Tier 1 once a biome is open', () => {
-		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow'] }), NONE)).toEqual({ done: 0, total: 15 });
-		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest'] }), NONE)?.done).toBe(1);
+		// the meadow's station stands at Tier 1 from the start
+		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow'] }), NONE)).toEqual({ done: 1, total: 18 });
+		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest'] }), NONE)?.done).toBe(2);
 		expect(
 			sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest', 'desert'], stations: { forest: 3 } }), NONE)
 				?.done,
-		).toBe(4);
+		).toBe(5);
 	});
 
 	it('counts plant species grown at least once, of every plant', () => {

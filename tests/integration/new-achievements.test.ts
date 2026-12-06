@@ -54,13 +54,13 @@ describe('station achievements', () => {
 		expect(ids).not.toContain('stations-complete');
 
 		await holder.db.Player.patch(pid, {
-			stations: { forest: 3, wetland: 3, desert: 3, alpine: 3, coastal: 2 },
+			stations: { meadow: 3, forest: 3, wetland: 3, desert: 3, alpine: 3, coastal: 2 },
 		});
 		await m.ach.awardAchievements(pid);
 		expect(await earned()).not.toContain('stations-complete');
 
 		await holder.db.Player.patch(pid, {
-			stations: { forest: 3, wetland: 3, desert: 3, alpine: 3, coastal: 3 },
+			stations: { meadow: 3, forest: 3, wetland: 3, desert: 3, alpine: 3, coastal: 3 },
 		});
 		await m.ach.awardAchievements(pid);
 		ids = await earned();

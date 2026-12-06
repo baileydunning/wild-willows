@@ -28,7 +28,9 @@ export interface BiomeDef {
 	canFlood?: boolean;
 	/** Playable grid size (tiles). Biomes are different sizes — the meadow is the
 	 * biggest. Alpine's mountain band / coastal's ocean band are added on top. */
-	grid?: { cols: number; rows: number };
+	/** `gateRows`, when given, is the height the trail gates are centered on: the
+	 *  meadow grew 8 rows south for its station and kept its gates where they were. */
+	grid?: { cols: number; rows: number; gateRows?: number };
 }
 
 export interface AnimalSource {

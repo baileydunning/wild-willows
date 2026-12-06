@@ -79,7 +79,7 @@ test('every station, inside, at every tier', async ({ page }) => {
 	await dismissDogCards(page);
 	for (const tier of [1, 2, 3]) {
 		if (tier > 1) await dev(page, 'Stations up one tier');
-		for (const b of ['forest', 'wetland', 'desert', 'alpine', 'coastal']) {
+		for (const b of ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal']) {
 			await goInside(page, b);
 			await page.waitForTimeout(600);
 			await shot(page, `inside-${b}-${tier}`);

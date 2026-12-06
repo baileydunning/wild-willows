@@ -17,11 +17,11 @@
 // planted, dug or flooded on station grounds at any tier, and gather nodes
 // keep clear of them.
 //
-// All of it sits east of column 30. The five smaller biomes grew eastward to
-// Willow Meadow's 44 columns (see data/biomes.json and the decision log in
-// ARCHITECTURE.md), so every tile a player could have built on before the
-// expansion is west of every reserved tile here. Nothing in an existing save
-// can be standing on station grounds.
+// All of it sits on land added after saves already existed, so nothing in an
+// existing save can be standing on station grounds. The five smaller biomes grew
+// eastward to Willow Meadow's 44 columns (see data/biomes.json and the decision
+// log in ARCHITECTURE.md), and their stations sit east of column 30. The meadow
+// grew 8 rows south, and its station sits in those new rows, below row 25.
 //
 // PURE MODULE — no imports from the game, no database, no Phaser.
 
@@ -33,9 +33,9 @@ export interface TileRect {
 	y1: number;
 }
 
-/** The areas that have a station. The meadow's is the home, which keeps its own
- *  geometry (CAMP in worldRules.ts) and is deliberately not listed here. */
-export const STATION_BIOMES = ['forest', 'wetland', 'desert', 'alpine', 'coastal'] as const;
+/** The areas that have a station. The meadow's is the Meadow Ecology Center; the
+ *  home is something else, with its own geometry (CAMP in worldRules.ts). */
+export const STATION_BIOMES = ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal'] as const;
 export type StationBiome = (typeof STATION_BIOMES)[number];
 
 export const STATION_TIERS = [1, 2, 3] as const;
@@ -64,6 +64,9 @@ export interface StationSite {
  * the land — Pelican Shore's 44 land columns end at 43, the ocean beyond.
  */
 export const STATION_SITES: Record<StationBiome, StationSite> = {
+	// In the middle of the meadow's new southern rows, below everything an older
+	// save could have built (the meadow's rows ran to 25 before it grew).
+	meadow: site(18, 26, 25, 32),
 	// On a rise in the north-east, looking south over a clearing.
 	forest: site(34, 3, 41, 9),
 	// North of the new marsh, so its boardwalk can run south toward the water.
@@ -111,7 +114,7 @@ export function stationDoor(biome: StationBiome, tier: number): { x: number; y: 
 	return { x: s.door.x, y: fp.y1 + 1 };
 }
 
-/** True if `area` is one of the five areas with a station. */
+/** True if `area` is one of the areas with a station. */
 export const isStationBiome = (area: string): area is StationBiome =>
 	(STATION_BIOMES as readonly string[]).includes(area);
 

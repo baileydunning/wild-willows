@@ -31,7 +31,8 @@
       },
       "grid": {
         "cols": 44,
-        "rows": 26
+        "rows": 34,
+        "gateRows": 26
       }
     },
     {

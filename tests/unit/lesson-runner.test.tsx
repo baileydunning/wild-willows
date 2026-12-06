@@ -38,7 +38,10 @@ describe('LessonRunner', () => {
 		click(byText('Next'));
 		expect(byText('Next').disabled).toBe(true);
 		expect(host.querySelectorAll('.lesson-tile').length).toBe(3);
+		expect(host.querySelector('.lesson-hero svg')).not.toBeNull(); // the print in the plate
 		click(byText('Raccoon')); // not the best fit, and that is fine
+		// the choices are the animals, never their prints: the print is the question
+		expect(host.querySelectorAll('.lesson-tile svg').length).toBe(0);
 		expect(byText('Next').disabled).toBe(false);
 		expect(host.textContent).toContain('Not quite.');
 		expect(host.textContent).toContain('small human hand'); // why the raccoon does not fit

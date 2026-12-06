@@ -146,8 +146,9 @@ describe('completion tracker', () => {
 		const groups = completionGroups(data, onlyRecipes, tr);
 		const trackCount = groups.reduce((n, g) => n + g.rows.length, 0);
 		expect(overallCompletion(groups)).toBeCloseTo(
-			// recipes finished, plus the one area a new save has open
-			1 / trackCount + 1 / explorable.length / trackCount,
+			// recipes finished, plus the one area a new save has open, and that
+			// area's station, standing at Tier 1 from the start
+			1 / trackCount + 1 / explorable.length / trackCount + 1 / (LIVE_STATIONS.length * 3) / trackCount,
 			5,
 		);
 	});
@@ -164,7 +165,7 @@ describe('completion tracker', () => {
 			},
 		} as unknown as GameState;
 		const r = rows(some);
-		expect(r.get('stations')).toMatchObject({ cur: 4, target: LIVE_STATIONS.length * 3 }); // forest 3, wetland 1
+		expect(r.get('stations')).toMatchObject({ cur: 5, target: LIVE_STATIONS.length * 3 }); // meadow 1, forest 3, wetland 1
 		expect(r.get('dogs')).toMatchObject({ cur: 1, target: 6 });
 		expect(r.get('lessons')).toMatchObject({ cur: 1, target: LESSONS.length });
 	});

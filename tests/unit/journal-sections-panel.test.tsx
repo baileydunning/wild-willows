@@ -121,12 +121,13 @@ describe('the journal sections', () => {
 		expect(heading()).not.toMatch(/\(\d+\/\d+\)/); // no count of tiers still to build
 		expect(host.querySelector('.tabs')).toBeNull(); // the biome tabs belong to Animals
 		const cards = Array.from(host.querySelectorAll('.journal-card')).map((c) => c.textContent || '');
-		expect(cards).toHaveLength(2); // the house and the one open station; nothing locked is named
+		expect(cards).toHaveLength(3); // the house and the two open stations; nothing locked is named
 		expect(cards[0]).toContain('Cabin');
 		expect(cards[0]).toContain('Space 2'); // the level it is at, not how high it goes
 		expect(cards[0]).not.toMatch(/\d\/\d/);
 		expect(host.querySelector('.journal-section button.journal-card')?.textContent).not.toContain('Cabin'); // the house is not a door to its menu
-		expect(cards[1]).toContain('Wildlife Observatory');
+		expect(cards[1]).toContain('Meadow Ecology Center');
+		expect(cards[2]).toContain('Wildlife Observatory');
 		expect(host.textContent).not.toContain('Open the home menu');
 		expect(host.textContent).not.toContain('Opens when');
 	});
@@ -146,7 +147,7 @@ describe('the journal sections', () => {
 			journalNav.back();
 		});
 		expect(host.textContent).not.toContain('Tier 2 built'); // the list again
-		expect(host.querySelectorAll('.journal-card').length).toBe(2); // the house and the open station
+		expect(host.querySelectorAll('.journal-card').length).toBe(3); // the house and the open stations
 	});
 
 	it('Flora shows a grid: grown plants named, the rest silhouettes with no name', async () => {
@@ -163,49 +164,52 @@ describe('the journal sections', () => {
 		expect(host.textContent).not.toContain('Black Bear');
 	});
 
-	it('Dogs shows only the pairs met, faces first, and a breed page with its sources', async () => {
+	it('Dogs shows only your own dogs', async () => {
 		await render();
 		click(sectionButton('Dogs'));
 		expect(heading()).not.toMatch(/\(\d+\/\d+\)/); // how many dogs there are is a surprise
-		// The house is built and the forest station is at Tier 2: both pairs are met.
 		expect(host.textContent).toContain('Your dogs');
 		expect(host.querySelectorAll('.dog-faces .dog-portrait')).toHaveLength(1);
-		expect(host.textContent).toContain('Great Pyrenees');
-		expect(host.textContent).toContain('Australian Shepherd');
-		expect(tile('German Shepherd').textContent).toContain('your dog'); // no name set on this device
-		expect(host.textContent).toContain('Waiting to meet you.'); // the meadow pair, not adopted
-		expect(host.textContent).not.toContain('You will meet them'); // nothing about pairs to come
-		expect(host.textContent).not.toContain('Siberian Husky');
-		expect(host.textContent).not.toContain('twelve');
-
-		click(tile('Australian Shepherd'));
-		expect(host.textContent).toContain('The western United States, despite its name');
-		expect(host.textContent).toContain('Round-Up');
-		expect(host.textContent).not.toContain('Your dog'); // the other one of the pair
-		const sources = Array.from(host.querySelectorAll<HTMLAnchorElement>('.dog-sources a'));
-		expect(sources.length).toBeGreaterThan(0);
-		expect(sources.every((a) => a.href.startsWith('https://'))).toBe(true);
+		expect(host.textContent).toContain('German Shepherd');
+		// The house is built and the forest station is at Tier 2, so both pairs are met,
+		// but neither the other breed of a pair nor a pair not adopted is listed.
+		expect(host.textContent).not.toContain('Australian Shepherd');
+		expect(host.textContent).not.toContain('Great Pyrenees');
+		expect(host.textContent).not.toContain('Waiting to meet you');
+		expect(host.querySelectorAll('.journal-tile')).toHaveLength(0);
 	});
 
-	it("the adopted dog's page opens its menu", async () => {
+	it("your dog's breed page: the facts, its history, temperament and care, and where to learn more", async () => {
 		await render();
 		click(sectionButton('Dogs'));
-		click(tile('German Shepherd'));
+		click(host.querySelector<HTMLButtonElement>('.dog-face')!);
 		expect(host.textContent).toContain('Your dog: German Shepherd');
+		for (const part of [
+			'AKC group',
+			'Herding Group',
+			'Life span',
+			'7 to 10 years',
+			'Coat',
+			'History',
+			'Temperament',
+			'Care',
+		])
+			expect(host.textContent).toContain(part);
+		expect(host.textContent).toContain('Developed in Germany in the late 1800s');
+		expect(host.textContent).toContain('Learn more');
+		const sources = Array.from(host.querySelectorAll<HTMLAnchorElement>('.dog-sources a'));
+		expect(sources.length).toBeGreaterThan(1);
+		expect(sources.every((a) => a.href.startsWith('https://'))).toBe(true);
 		click(
 			Array.from(host.querySelectorAll<HTMLButtonElement>('button.btn')).find((b) => b.textContent?.includes('menu'))!,
 		);
 		expect(game.openDogMenu).toHaveBeenCalledWith('forest');
 	});
 
-	it('keeps the Dogs section out of sight until the first pair is met', async () => {
+	it('keeps the Dogs section out of sight until you have a dog', async () => {
 		const before = { ...game.state.player };
-		game.state.player = {
-			...before,
-			home: { ...before.home, styleLocked: false },
-			stations: {},
-			dogs: {},
-		};
+		// every pair met, none adopted yet
+		game.state.player = { ...before, dogs: {} };
 		try {
 			await render();
 			const names = Array.from(host.querySelectorAll('[data-pad-sections] button')).map((b) => b.textContent || '');

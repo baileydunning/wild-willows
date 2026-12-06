@@ -7,7 +7,7 @@ import type { GameData } from '../types';
 import { LESSONS, lessonTier, lessonsDone } from '../lessons';
 import { LessonRunner } from './Lesson';
 import { useState, type ReactNode } from 'react';
-import { DOG_BIOMES, DOG_SOURCES, breedById, breedsIn, dogsUnlocked, type DogBreedDef } from '../dogs';
+import { DOG_BIOMES, DOG_SOURCES, breedById, type DogBreedDef } from '../dogs';
 import { dogPortraitDataUri, dogSpriteDataUri, stationSpriteDataUri } from '../game/sprites';
 import { getDogName } from '../dogNames';
 
@@ -406,32 +406,27 @@ export function FloraSection({ item, open }: { item?: string; open: (item?: stri
 	);
 }
 
-/** Where a biome's pair of dogs waits to be met: the house for the meadow, its station otherwise. */
-function dogPlace(t: (k: string, v?: any) => string, biome: string) {
-	return biome === 'meadow' ? t('panels.dogAdopt.atHouse') : stationName(t, biome);
-}
-
 /**
- * Dogs: the twelve breeds in biome pairs. A pair can be read about once it has
- * been met, whichever of the two the player took home, so the journal teaches
- * both. Each breed's entry is checked against the pages in DOG_SOURCES and
- * lists them.
+ * Dogs: your own dogs, and nothing else. The other breed of a pair, and the
+ * pairs still to meet, stay out of the journal: the dogs are a surprise, and
+ * this section is about the ones you live with. Each opens to a full page on
+ * its breed, checked against the pages in DOG_SOURCES and linking to them.
  */
 export function DogsSection({ item, open }: { item?: string; open: (item?: string) => void }) {
-	const { data, state, openDogMenu, openDogAdoption } = useGame();
-	const { t, content } = useI18n();
-	if (!data || !state) return null;
+	const { state, openDogMenu } = useGame();
+	const { t } = useI18n();
+	if (!state) return null;
 	const player = state.player;
 	const pid = player.id || '';
 	const owned = player.dogs || {};
 
 	const picked = item ? breedById(item) : undefined;
-	if (picked && dogsUnlocked(player, picked.biome)) {
+	const mine = picked && owned[picked.biome]?.breed === picked.id ? owned[picked.biome] : undefined;
+	if (picked && mine) {
 		return (
 			<DogRecord
 				breed={picked}
-				mine={owned[picked.biome]?.breed === picked.id ? owned[picked.biome] : undefined}
-				pairTaken={!!owned[picked.biome]}
+				mine={mine}
 				name={getDogName(pid, picked.biome)}
 				back={() => open()}
 				openMenu={() => openDogMenu(picked.biome)}
@@ -439,7 +434,6 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 		);
 	}
 
-	// The dogs you have, face first: the quickest answer to "which dogs are mine?"
 	const yours = DOG_BIOMES.flatMap((biome) => {
 		const b = owned[biome] && breedById(owned[biome].breed);
 		return b ? [{ biome, breed: b, name: getDogName(pid, biome) || t(`panels.dogs.breeds.${b.id}.name`) }] : [];
@@ -448,51 +442,18 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 	return (
 		<div className="journal-section">
 			<p className="muted small">{t('panels.journalDogs.intro')}</p>
-			{yours.length > 0 && (
-				<>
-					<h3>{t('panels.journalDogs.yourDogs')}</h3>
-					<ul className="dog-faces">
-						{yours.map((d) => (
-							<li key={d.biome}>
-								<button className="dog-face" onClick={() => open(d.breed.id)}>
-									<img className="dog-portrait" src={dogPortraitDataUri(d.breed.id) || ''} alt="" />
-									<span className="dog-face-name">{d.name}</span>
-									<span className="muted small">{t(`panels.dogs.breeds.${d.breed.id}.name`)}</span>
-								</button>
-							</li>
-						))}
-					</ul>
-				</>
-			)}
-			{DOG_BIOMES.filter((biome) => dogsUnlocked(player, biome)).map((biome) => {
-				const pair = breedsIn(biome);
-				const mine = owned[biome];
-				return (
-					<div key={biome}>
-						<h3>{biomeName(data, content, biome)}</h3>
-						<ul className="journal-grid">
-							{pair.map((b) => (
-								<Tile
-									key={b.id}
-									art={<img className="dog-portrait" src={dogPortraitDataUri(b.id) || ''} alt="" />}
-									name={t(`panels.dogs.breeds.${b.id}.name`)}
-									sub={mine?.breed === b.id ? getDogName(pid, biome) || t('panels.journalDogs.yourDog') : undefined}
-									badge={mine?.breed === b.id ? <Icon name="paw" size={12} /> : undefined}
-									onClick={() => open(b.id)}
-								/>
-							))}
-						</ul>
-						{!mine && (
-							<p className="small">
-								{t('panels.journalDogs.waiting')}{' '}
-								<button className="link" onClick={() => openDogAdoption(biome)}>
-									{t('panels.dogAdopt.meetButton')}
-								</button>
-							</p>
-						)}
-					</div>
-				);
-			})}
+			<h3>{t('panels.journalDogs.yourDogs')}</h3>
+			<ul className="dog-faces">
+				{yours.map((d) => (
+					<li key={d.biome}>
+						<button className="dog-face" onClick={() => open(d.breed.id)}>
+							<img className="dog-portrait" src={dogPortraitDataUri(d.breed.id) || ''} alt="" />
+							<span className="dog-face-name">{d.name}</span>
+							<span className="muted small">{t(`panels.dogs.breeds.${d.breed.id}.name`)}</span>
+						</button>
+					</li>
+				))}
+			</ul>
 		</div>
 	);
 }
@@ -500,15 +461,12 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 function DogRecord({
 	breed,
 	mine,
-	pairTaken,
 	name,
 	back,
 	openMenu,
 }: {
 	breed: DogBreedDef;
-	mine?: { breed: string; adoptedAt?: number };
-	/** A dog of this pair has been adopted, this one or the other. */
-	pairTaken?: boolean;
+	mine: { breed: string; adoptedAt?: number };
 	name: string | null;
 	back: () => void;
 	openMenu: () => void;
@@ -518,7 +476,7 @@ function DogRecord({
 	const breedName = t(`${k}.name`);
 	const shown = name || breedName;
 	return (
-		<div className="journal-section">
+		<div className="journal-section dog-page">
 			<button className="link" onClick={back}>
 				← {t('panels.journalDogs.all')}
 			</button>
@@ -526,55 +484,54 @@ function DogRecord({
 				<img className="dog-portrait dog-portrait-big" src={dogPortraitDataUri(breed.id) || ''} alt="" />
 				<div>
 					<h3 className="station-tier">{breedName}</h3>
-					{mine ? (
-						<div className="small">
-							{mine.adoptedAt
-								? t('panels.journalDogs.yours', {
-										name: shown,
-										date: new Date(mine.adoptedAt).toLocaleDateString(),
-									})
-								: t('panels.journalDogs.yoursNoDate', { name: shown })}
-						</div>
-					) : null}
-					{/* Where it is: yours lives at the house or station; one still to choose
-					    waits there; the one of a pair you did not take is not anywhere. */}
-					{mine ? (
-						<div className="muted small">
-							{t('panels.journalDogs.lives', { name: shown, place: dogPlace(t, breed.biome) })}
-						</div>
-					) : !pairTaken ? (
-						<div className="muted small">{t('panels.journalDogs.waitsAt', { place: dogPlace(t, breed.biome) })}</div>
-					) : null}
+					<div className="small">
+						{mine.adoptedAt
+							? t('panels.journalDogs.yours', { name: shown, date: new Date(mine.adoptedAt).toLocaleDateString() })
+							: t('panels.journalDogs.yoursNoDate', { name: shown })}
+					</div>
+					<div className="muted small">{t('panels.journalDogs.lives', { name: shown })}</div>
 				</div>
 			</div>
 			<img className="dog-side" src={dogSpriteDataUri(breed.id) || ''} alt="" />
 			<dl className="dog-facts">
 				<dt>{t('panels.journalDogs.origin')}</dt>
 				<dd>{t(`${k}.origin`)}</dd>
-				<dt>{t('panels.journalDogs.bredFor')}</dt>
-				<dd>{t(`${k}.bredFor`)}</dd>
+				<dt>{t('panels.journalDogs.group')}</dt>
+				<dd>{t(`${k}.group`)}</dd>
 				<dt>{t('panels.journalDogs.size')}</dt>
 				<dd>
 					{t(`${k}.size`)}
 					<div className="muted small">{t('panels.journalDogs.sizeNote')}</div>
 				</dd>
-				<dt>{t('panels.journalDogs.fact')}</dt>
-				<dd>{t(`${k}.fact`)}</dd>
+				<dt>{t('panels.journalDogs.lifespan')}</dt>
+				<dd>{t(`${k}.lifespan`)}</dd>
+				<dt>{t('panels.journalDogs.coat')}</dt>
+				<dd>{t(`${k}.coat`)}</dd>
 			</dl>
+			<h3>{t('panels.journalDogs.bredFor')}</h3>
+			<p>{t(`${k}.bredFor`)}</p>
+			<h3>{t('panels.journalDogs.history')}</h3>
+			<p>{t(`${k}.history`)}</p>
+			<h3>{t('panels.journalDogs.temperament')}</h3>
+			<p>{t(`${k}.temperament`)}</p>
+			<h3>{t('panels.journalDogs.care')}</h3>
+			<p>{t(`${k}.care`)}</p>
+			<div className="dog-fact-card">
+				<strong>{t('panels.journalDogs.fact')}</strong>
+				<p>{t(`${k}.fact`)}</p>
+			</div>
 			<div className="dog-power">
 				<strong>
 					{t('panels.journalDogs.power')}: {t(`panels.dogs.powers.${breed.power}.name`)}
 				</strong>
 				<p className="small">{t(`panels.dogs.powers.${breed.power}.blurb`)}</p>
 			</div>
-			{mine && (
-				<p>
-					<button className="btn" onClick={openMenu}>
-						{t('panels.journalDogs.openMenu', { name: shown })}
-					</button>
-				</p>
-			)}
-			<h3>{t('panels.journalDogs.sources')}</h3>
+			<p>
+				<button className="btn" onClick={openMenu}>
+					{t('panels.journalDogs.openMenu', { name: shown })}
+				</button>
+			</p>
+			<h3>{t('panels.journalDogs.learnMore')}</h3>
 			<ul className="dog-sources small">
 				{(DOG_SOURCES[breed.id] || []).map((src) => (
 					<li key={src.url}>

@@ -3463,6 +3463,349 @@
 				}
 			},
 			"takeaway": "De las dunas a las algas, cada parte de la costa sostiene a la siguiente, y un solo animal puede cambiarlo todo."
+		},
+		"pollinator-board": {
+			"steps": {
+				"intro": {
+					"title": "Flores con mucho movimiento",
+					"text": "Muchos animales visitan las flores, pero no todos buscan néctar. Algunos llevan polen de flor en flor. Otros vienen a cazar, o a comerse la planta."
+				},
+				"visitors": {
+					"q": "¿Por qué está cada uno en la flor?",
+					"bins": {
+						"pollen": "Lleva polen",
+						"hunt": "Caza pulgones",
+						"leaves": "Come las hojas"
+					},
+					"items": {
+						"bee": "Un abejorro cubierto de polen amarillo",
+						"monarch": "Una monarca bebiendo néctar",
+						"ladybug": "Una mariquita en un tallo de algodoncillo",
+						"grasshopper": "Un saltamontes mordiendo una hoja"
+					}
+				},
+				"milkweed": {
+					"text": "Las orugas de la monarca son muy exigentes con la comida.",
+					"q": "¿Qué planta necesitan?",
+					"opts": {
+						"milkweed": {
+							"label": "Algodoncillo",
+							"why": "Las orugas de la monarca solo comen algodoncillo. Sin él, las monarcas no pueden criar una nueva generación."
+						},
+						"clover": {
+							"label": "Trébol",
+							"why": "Las monarcas adultas pueden beber néctar del trébol, pero sus orugas no pueden comerlo."
+						},
+						"grass": {
+							"label": "Hierba",
+							"why": "La hierba alimenta a saltamontes y topillos, no a las orugas de la monarca."
+						}
+					}
+				}
+			},
+			"takeaway": "Una pradera con muchas flores distintas alimenta a los polinizadores, y el algodoncillo es lo que las monarcas necesitan para criar."
+		},
+		"seed-table": {
+			"steps": {
+				"intro": {
+					"title": "Semillas de viaje",
+					"text": "Una planta no puede caminar, así que sus semillas tienen que viajar. Algunas flotan en el viento, otras se suben a otro animal y otras se las comen y acaban en un lugar nuevo."
+				},
+				"travel": {
+					"q": "¿Cómo viaja cada semilla?",
+					"bins": {
+						"wind": "Con el viento",
+						"fur": "Pegada al pelo",
+						"eaten": "Comida por pájaros"
+					},
+					"items": {
+						"dandelion": "Pelusa de diente de león",
+						"burdock": "Un abrojo lleno de ganchitos",
+						"berries": "Una baya roja madura",
+						"milkweed": "Una semilla de algodoncillo con pelos sedosos"
+					}
+				},
+				"native": {
+					"q": "¿Por qué sembrar flores silvestres nativas?",
+					"opts": {
+						"local": {
+							"label": "Los insectos de aquí crecieron con ellas",
+							"why": "Las plantas y los insectos nativos llevan muchísimo tiempo juntos, y muchos insectos solo pueden comer ciertas plantas nativas."
+						},
+						"faster": {
+							"label": "Crecen más rápido en cualquier sitio",
+							"why": "Las plantas nativas se adaptan a su propia región. En otro lugar puede que no crezcan bien."
+						},
+						"water": {
+							"label": "Nunca necesitan agua",
+							"why": "Toda planta necesita agua. Las nativas se adaptan a la lluvia de su región."
+						}
+					}
+				}
+			},
+			"takeaway": "Las semillas viajan con el viento, el pelo y los pájaros, y las semillas nativas alimentan a los insectos de aquí."
+		},
+		"soil-core": {
+			"steps": {
+				"intro": {
+					"title": "Bajo la hierba",
+					"text": "La mayor parte de una planta de pradera está bajo tierra. Sus raíces sujetan el suelo, guardan comida para el invierno y llegan al agua muy por debajo de la superficie."
+				},
+				"roots": {
+					"q": "Comparado con lo alta que crece la hierba, ¿hasta dónde llegan las raíces de la pradera?",
+					"opts": {
+						"deeper": {
+							"label": "Mucho más hondo de lo alta que es la hierba",
+							"why": "Muchas plantas de pradera tienen raíces varias veces más largas que sus tallos, hasta agua que la superficie nunca ve."
+						},
+						"shallow": {
+							"label": "Solo un par de centímetros",
+							"why": "Las raíces cortas son del césped. Las plantas de pradera llegan mucho más hondo."
+						},
+						"same": {
+							"label": "Tan hondo como alta es la hierba",
+							"why": "Las raíces de la pradera suelen llegar mucho más hondo."
+						}
+					}
+				},
+				"squirrel": {
+					"text": "Una ardilla de tierra cava túneles por todo el suelo.",
+					"q": "¿Qué hace su excavación por la pradera?",
+					"opts": {
+						"mixes": {
+							"label": "Mezcla el suelo y deja entrar aire y agua",
+							"why": "Los animales que cavan remueven el suelo y abren caminos para que el aire y la lluvia lleguen a las raíces."
+						},
+						"ruins": {
+							"label": "Estropea el suelo",
+							"why": "Unos agujeros pueden molestar, pero los animales que cavan ayudan a mantener el suelo suelto y sano."
+						},
+						"nothing": {
+							"label": "Nada de nada",
+							"why": "Con el tiempo, cavar mueve mucha tierra, y las plantas de la pradera se benefician."
+						}
+					}
+				}
+			},
+			"takeaway": "Gran parte de una pradera vive bajo tierra: raíces hondas y animales que cavan mantienen vivo su suelo."
+		},
+		"grassland-food-web": {
+			"steps": {
+				"intro": {
+					"title": "Quién se come a quién",
+					"text": "La hierba atrapa la luz del sol. Saltamontes y topillos comen hierba, y los turpiales, los zorros y los halcones se los comen a ellos. Cada eslabón pasa la energía."
+				},
+				"chain": {
+					"text": "Hierba, luego un saltamontes, luego...",
+					"q": "¿Quién se come probablemente al saltamontes?",
+					"opts": {
+						"meadowlark": {
+							"label": "Turpial occidental",
+							"why": "Los turpiales caminan por la hierba cazando insectos, y los saltamontes son gran parte de su comida en verano."
+						},
+						"deer": {
+							"label": "Ciervo mulo",
+							"why": "Los ciervos comen plantas, no insectos."
+						},
+						"monarch": {
+							"label": "Mariposa monarca",
+							"why": "Las monarcas adultas beben néctar. No comen otros insectos."
+						}
+					}
+				},
+				"voles": {
+					"text": "Una larga sequía deja pocos topillos de pradera.",
+					"q": "¿Qué les pasa a los halcones de cola roja?",
+					"opts": {
+						"less": {
+							"label": "Tienen menos comida",
+							"why": "Los topillos y otros roedores son una comida principal del halcón de cola roja, así que menos topillos significa cazar más difícil."
+						},
+						"more": {
+							"label": "Tienen más comida",
+							"why": "Perder una comida deja a los halcones con menos, no con más."
+						},
+						"nothing": {
+							"label": "No cambia nada",
+							"why": "En una red alimentaria todo está conectado, así que un cambio en un lugar se extiende."
+						}
+					}
+				}
+			},
+			"takeaway": "En una red alimentaria cada eslabón importa: cambia uno y los animales de alrededor lo notan."
+		},
+		"bee-hotel": {
+			"steps": {
+				"intro": {
+					"title": "Abejas por su cuenta",
+					"text": "La mayoría de las abejas nativas no viven en colmenas. Cada hembra construye su propio nido pequeño y lo llena de polen para sus crías."
+				},
+				"nest": {
+					"q": "¿Dónde anidan la mayoría de las abejas nativas?",
+					"opts": {
+						"ground": {
+							"label": "En el suelo",
+							"why": "Cerca del 70 por ciento de las especies de abejas nativas cavan sus nidos en suelo desnudo y soleado."
+						},
+						"hive": {
+							"label": "En una colmena",
+							"why": "Las colmenas son de la abeja de la miel, que vino de Europa. La mayoría de las abejas nativas viven solas."
+						},
+						"birdhouse": {
+							"label": "En casitas para pájaros",
+							"why": "Algunas abejas usan túneles viejos en la madera o tallos huecos, pero no casitas para pájaros."
+						}
+					}
+				},
+				"stems": {
+					"text": "Llega el otoño y las flores silvestres se secan.",
+					"q": "¿Por qué dejar en pie algunos tallos viejos?",
+					"opts": {
+						"nests": {
+							"label": "Algunas abejas anidan dentro",
+							"why": "Abejas pequeñas ponen huevos en tallos huecos o blandos por dentro, y sus crías pasan el invierno allí."
+						},
+						"tidy": {
+							"label": "Dejan la pradera ordenada",
+							"why": "Los tallos en pie parecen un poco desordenados, pero son hogares."
+						},
+						"nothing": {
+							"label": "Por nada",
+							"why": "Los tallos viejos protegen a abejas y otros insectos durante el invierno."
+						}
+					}
+				}
+			},
+			"takeaway": "La mayoría de las abejas nativas anidan solas en suelo desnudo o tallos huecos, así que un poco de tierra desnuda y algunos tallos viejos las ayudan."
+		},
+		"monarch-map": {
+			"steps": {
+				"intro": {
+					"title": "Un vuelo muy largo",
+					"text": "Cada otoño, las monarcas del este de Norteamérica vuelan al sur hasta los mismos pocos bosques de montaña. En primavera vuelven al norte y ponen huevos en el algodoncillo por el camino."
+				},
+				"winter": {
+					"q": "¿Dónde pasan el invierno las monarcas del este?",
+					"opts": {
+						"mexico": {
+							"label": "En bosques de montaña del centro de México",
+							"why": "Millones de monarcas se agrupan en oyameles de las montañas del centro de México, donde hace fresco pero no hiela."
+						},
+						"canada": {
+							"label": "En Canadá",
+							"why": "Muchas pasan allí el verano. El invierno en Canadá es demasiado frío para ellas."
+						},
+						"underground": {
+							"label": "Bajo tierra",
+							"why": "Las monarcas no hacen madrigueras. Vuelan al sur para esperar a que pase el frío."
+						}
+					}
+				},
+				"generations": {
+					"text": "El viaje al norte dura toda la primavera y el verano.",
+					"q": "¿Quién hace el viaje de vuelta al norte?",
+					"opts": {
+						"several": {
+							"label": "Varias generaciones, una tras otra",
+							"why": "Las monarcas que salen de México ponen huevos por el camino, y sus hijas y nietas siguen hacia el norte."
+						},
+						"same": {
+							"label": "Las mismas mariposas que volaron al sur",
+							"why": "Empiezan el viaje al norte, pero no viven para terminarlo."
+						},
+						"none": {
+							"label": "Ninguna, se quedan en México",
+							"why": "Cada primavera las monarcas se extienden hacia el norte, siguiendo al algodoncillo."
+						}
+					}
+				}
+			},
+			"takeaway": "El viaje de la monarca dura varias generaciones, y el algodoncillo del camino lo hace posible."
+		},
+		"fire-model": {
+			"steps": {
+				"intro": {
+					"title": "Fuego y pezuñas",
+					"text": "Las praderas crecieron con el fuego y con grandes herbívoros como el bisonte. Los dos impiden que árboles y arbustos se apoderen del terreno y dan espacio a la hierba nueva."
+				},
+				"burn": {
+					"text": "Un fuego de primavera ennegrece la pradera.",
+					"q": "¿Qué pasa unas semanas después?",
+					"opts": {
+						"green": {
+							"label": "Sale hierba verde nueva",
+							"why": "Las raíces sobreviven bajo tierra, y sin la hierba seca vieja, los brotes nuevos reciben mucho sol."
+						},
+						"gone": {
+							"label": "La pradera desaparece para siempre",
+							"why": "Las plantas de pradera guardan sus partes de crecimiento bajo tierra, a salvo de las llamas."
+						},
+						"trees": {
+							"label": "Los árboles se apoderan de ella",
+							"why": "El fuego hace lo contrario: mata los árboles y arbustos jóvenes que intentan entrar."
+						}
+					}
+				},
+				"nofire": {
+					"text": "Pasan años sin fuego y sin pastoreo.",
+					"q": "¿Qué va entrando poco a poco en la pradera?",
+					"opts": {
+						"shrubs": {
+							"label": "Arbustos y árboles",
+							"why": "Sin fuego ni pastoreo, las plantas leñosas se extienden y dan sombra a las hierbas y flores."
+						},
+						"grass": {
+							"label": "Más hierba",
+							"why": "La hierba pierde terreno cuando nada frena a arbustos y árboles."
+						},
+						"sand": {
+							"label": "Arena",
+							"why": "El suelo se queda. Lo que cambia son las plantas que crecen en él."
+						}
+					}
+				}
+			},
+			"takeaway": "El fuego y el pastoreo son parte de una pradera sana: abren paso a la hierba y las flores silvestres."
+		},
+		"burrow-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Arriba y abajo",
+					"text": "De lejos, una pradera parece vacía, pero está llena de hogares: túneles bajo tierra y nidos escondidos en la hierba."
+				},
+				"homes": {
+					"q": "¿Dónde hace su hogar cada uno?",
+					"bins": {
+						"under": "Bajo tierra",
+						"grass": "Escondido en la hierba"
+					},
+					"items": {
+						"squirrel": "Ardilla de tierra",
+						"meadowlark": "Turpial occidental",
+						"snake": "Culebra rayada, en invierno",
+						"rabbit": "Un nido de conejo de pelo y hierba"
+					}
+				},
+				"runways": {
+					"text": "Si miras de cerca, encuentras caminitos marcados en la hierba.",
+					"q": "¿Por qué hacen estos caminos los topillos de pradera?",
+					"opts": {
+						"hidden": {
+							"label": "Para moverse escondidos de los halcones",
+							"why": "Los caminos cubiertos dejan que los topillos vayan de la comida a la madriguera sin que los vean halcones ni búhos."
+						},
+						"water": {
+							"label": "Para llevar agua",
+							"why": "Los caminos son para moverse, no para el agua."
+						},
+						"warm": {
+							"label": "Para tomar el sol",
+							"why": "Los topillos se quedan a cubierto. Al descubierto serían fáciles de ver."
+						}
+					}
+				}
+			},
+			"takeaway": "Gran parte de la vida de una pradera está escondida: en madrigueras abajo y en nidos y caminos en la hierba."
 		}
 	}
 }

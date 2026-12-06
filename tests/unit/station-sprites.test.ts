@@ -21,6 +21,15 @@ describe('station sprites', () => {
 			}
 	});
 
+	it('every station sprite also draws as an SVG, for the menus and the journal', async () => {
+		// The SVG painter knows fewer shapes than Phaser does; a sprite that uses
+		// one it does not know throws here instead of on the player's screen.
+		const { stationSpriteDataUri } = await import('../../src/game/sprites/stations');
+		for (const b of LIVE_STATIONS)
+			for (const tier of [1, 2, 3])
+				expect(stationSpriteDataUri(`station-${b}-${tier}`), `station-${b}-${tier}`).toMatch(/^data:image\/svg/);
+	});
+
 	it('every fixture is drawn with an object sprite that exists', async () => {
 		const { OBJECT_SPRITES } = await import('../../src/game/sprites/objects');
 		for (const b of LIVE_STATIONS)

@@ -301,7 +301,7 @@ describe('DevTools for stations and dogs', () => {
 		await w.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest', 'wetland'], stations: { wetland: 2 } });
 		await w.post('DevTools', { playerId: pid, action: 'max-stations' });
 		const p = await w.db.Player.get(pid);
-		expect(p.stations).toEqual({ forest: 3, wetland: 3 });
+		expect(p.stations).toEqual({ meadow: 3, forest: 3, wetland: 3 });
 		expect(Object.keys(p.stationHistory.forest).sort()).toEqual(['2', '3']);
 		expect(Object.keys(p.stationHistory.wetland)).toEqual(['3']); // Tier 2 was already standing
 	});

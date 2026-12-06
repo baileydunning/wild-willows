@@ -9899,6 +9899,22 @@ button.journal-card:focus-visible {
 	height: 72px;
 	margin: 8px 0 0;
 }
+.dog-page h3 {
+	margin: 14px 0 4px;
+}
+.dog-page p {
+	margin: 0 0 6px;
+	line-height: 1.45;
+}
+.dog-fact-card {
+	margin: 12px 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--paper-2);
+}
+.dog-fact-card p {
+	margin: 4px 0 0;
+}
 .dog-facts {
 	display: grid;
 	grid-template-columns: max-content 1fr;

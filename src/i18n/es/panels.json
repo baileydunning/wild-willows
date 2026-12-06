@@ -544,7 +544,7 @@
 			"inPanel": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
 			"inPanelTouch": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
 			"inPanelPad": "La ficha de cada animal dice lo que necesita para volver. {b} cierra el diario.",
-			"done": "Ya sabes qué construir después."
+			"done": "Ya sabes qué construir después. El diario crece a medida que avanzas."
 		},
 		"tools": {
 			"title": "Herramientas y mejoras",
@@ -693,7 +693,7 @@
 			},
 			"record": {
 				"title": "Registra y crece",
-				"text": "Tu diario de campo se completa con cada regreso. Mejora herramientas para hábitats más difíciles."
+				"text": "Tu diario de campo se completa con cada regreso, y se abren secciones nuevas a medida que crece la reserva. Mejora herramientas para hábitats más difíciles."
 			},
 			"weather": {
 				"title": "Clima",
@@ -907,7 +907,7 @@
 	"coach": {
 		"label": "Consejo",
 		"home": "Bienvenida a casa: tu propio rincón acogedor. Decóralo con comodidades que fabricas y usa el letrero junto a tu tienda para construirlo y mejorarlo (un hogar más grande te deja llevar más). Se abren mejoras a medida que tus biomas se recuperan.",
-		"journal": "Diario de campo: cada animal que puede vivir en una zona y qué necesita para volver. Tu lista de qué construir.",
+		"journal": "Diario de campo: cada animal que puede vivir en una zona y qué necesita para volver. Tu lista de qué construir. Se abren más secciones a medida que crece la reserva.",
 		"achievements": "Logros: 50 estrellas por restaurar biomas, dominar herramientas y dar la bienvenida a la fauna por toda la reserva.",
 		"feed": "Registro de actividad: un historial de todo lo que ocurre, incluidos estos consejos. Desplázate para releerlos.",
 		"inventory": "Cesta: lo que llevas ahora mismo. Tiene un límite, así que guarda materiales de sobra en un cofre.",
@@ -1019,6 +1019,14 @@
 		"wholeCard": "Qué quiere decir eso"
 	},
 	"stations": {
+		"meadow": {
+			"name": "Centro de Ecología de la Pradera",
+			"tiers": {
+				"1": "Un cobertizo rojo de jardín con una jardinera en la ventana y una casita para pájaros en un poste.",
+				"2": "Un pequeño granero rojo con pajar, un cuarto de semillas junto a la sala principal y colmenas delante.",
+				"3": "El granero y un ala de invernadero de cristal llena de plantones, con una veleta en el tejado."
+			}
+		},
 		"forest": {
 			"name": "Observatorio de Fauna",
 			"tiers": {
@@ -1223,6 +1231,38 @@
 			"dune-to-sea-model": {
 				"name": "Maqueta de la duna al mar",
 				"blurb": "Un corte de costa desde la duna trasera hasta el bosque de algas."
+			},
+			"pollinator-board": {
+				"name": "Tablero de polinizadores",
+				"blurb": "Quién visita las flores de la pradera, y quién viene por otra cosa."
+			},
+			"seed-table": {
+				"name": "Mesa de semillas",
+				"blurb": "Cómo viajan las semillas y por qué importan las nativas."
+			},
+			"soil-core": {
+				"name": "Testigo de suelo",
+				"blurb": "Una columna alta de suelo de pradera, con raíces y todo."
+			},
+			"grassland-food-web": {
+				"name": "Red alimentaria de la pradera",
+				"blurb": "Quién se come a quién en la hierba."
+			},
+			"bee-hotel": {
+				"name": "Hotel de abejas",
+				"blurb": "Dónde crían las abejas nativas."
+			},
+			"monarch-map": {
+				"name": "Mapa de la migración de la monarca",
+				"blurb": "El largo viaje de la monarca, generación a generación."
+			},
+			"fire-model": {
+				"name": "Maqueta de fuego y pastoreo",
+				"blurb": "Cómo el fuego y el pastoreo mantienen una pradera."
+			},
+			"burrow-diorama": {
+				"name": "Diorama de madrigueras",
+				"blurb": "Quién vive bajo la hierba y quién se esconde en ella."
 			}
 		}
 	},
@@ -1338,84 +1378,156 @@
 				"bredFor": "Criado para cuidar rebaños de ovejas en las laderas de los Pirineos, entre Francia y España. Tranquilo, paciente y vigilante.",
 				"origin": "Los montes Pirineos, entre Francia y España",
 				"size": "De 64 a 81 cm a la cruz, unos 39 a 45 kg o más",
-				"fact": "Los lobos y otros depredadores solían atacar de noche, así que la raza aprendió a vigilar en la oscuridad, y muchos aún lo hacen."
+				"fact": "Los lobos y otros depredadores solían atacar de noche, así que la raza aprendió a vigilar en la oscuridad, y muchos aún lo hacen.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 10 a 12 años",
+				"coat": "Un pelaje doble y espeso: una capa interior suave bajo pelo exterior largo y liso. Casi siempre blanco, a veces con manchas grises, canela o rojizas.",
+				"temperament": "Tranquilo, amable y seguro. Protege a su familia y es reservado con los desconocidos. Piensa por sí mismo, así que educarlo pide paciencia, no fuerza.",
+				"care": "Bastan paseos diarios y tiempo para vigilar un patio cercado. Cepíllalo dos o tres veces por semana, y a diario en primavera y otoño, cuando muda mucho.",
+				"history": "La raza desciende de grandes perros guardianes de Asia Menor y tiene miles de años. Fue la favorita de la corte francesa en el siglo XVII, y el American Kennel Club la reconoció en 1933."
 			},
 			"border-collie": {
 				"name": "Border collie",
 				"bredFor": "Criado en la frontera entre Escocia e Inglaterra para pastorear ovejas, guiando el rebaño con una mirada fija y movimientos rápidos y precisos.",
 				"origin": "La zona fronteriza entre Escocia e Inglaterra",
 				"size": "De 46 a 56 cm, de 14 a 25 kg",
-				"fact": "La mayoría de los border collies de hoy descienden de un solo perro pastor, Old Hemp, nacido en la década de 1890. \"Collie\" es una palabra escocesa para un perro pastor."
+				"fact": "La mayoría de los border collies de hoy descienden de un solo perro pastor, Old Hemp, nacido en la década de 1890. \"Collie\" es una palabra escocesa para un perro pastor.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 15 años",
+				"coat": "Liso o áspero, de largo moderado. A menudo blanco y negro, aunque hay muchos colores.",
+				"temperament": "Muy listo, concentrado y con ganas de trabajar. Se une mucho a su gente y puede intentar arrear a niños, mascotas o cualquier cosa que se mueva.",
+				"care": "Necesita mucho ejercicio cada día y trabajo para la mente: entrenamiento, juegos y problemas que resolver. Cepillarlo a menudo evita los nudos.",
+				"history": "Los pastores lo criaron por lo bien que trabajaba, no por su aspecto. Las pruebas de perros pastores, donde un perro guía ovejas por un recorrido, siguen siendo donde se juzga a los mejores."
 			},
 			"australian-shepherd": {
 				"name": "Pastor australiano",
 				"bredFor": "A pesar del nombre, la raza se desarrolló en ranchos del oeste de Estados Unidos, reuniendo y moviendo ganado todo el día.",
 				"origin": "El oeste de Estados Unidos, a pesar de su nombre",
 				"size": "De 46 a 58 cm, de 18 a 29 kg",
-				"fact": "Entre sus otros nombres están pastor de California y pastor de Nuevo México, más cerca del lugar de donde viene la raza."
+				"fact": "Entre sus otros nombres están pastor de California y pastor de Nuevo México, más cerca del lugar de donde viene la raza.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 15 años",
+				"coat": "Un pelaje doble de largo medio, negro, rojo, azul mirlo o rojo mirlo, a menudo con marcas blancas o canela. El color de ojos varía, y muchos los tienen azules.",
+				"temperament": "Listo, enérgico y fiel a su familia. Puede ser reservado con los desconocidos, y su instinto de pastoreo a veces se nota en mordisquitos a los talones.",
+				"care": "Necesita ejercicio intenso cada día y una tarea, como correr, agility o juegos de entrenamiento. Cepíllalo a menudo, más cuando muda.",
+				"history": "Sus antepasados fueron perros pastores europeos que llegaron al oeste de Estados Unidos con rebaños de ovejas, algunos pasando por Australia. Los rancheros y los jinetes de rodeo lo hicieron famoso."
 			},
 			"german-shepherd": {
 				"name": "Pastor alemán",
 				"bredFor": "Criado en Alemania para pastorear ovejas, y hoy igual de conocido como perro guía, policial y militar.",
 				"origin": "Alemania",
 				"size": "De 56 a 66 cm, de 23 a 41 kg",
-				"fact": "En 1990, un perro guía pastor alemán llamado Orient ayudó a Bill Irwin a ser el primer excursionista ciego en recorrer completo el sendero de los Apalaches."
+				"fact": "En 1990, un perro guía pastor alemán llamado Orient ayudó a Bill Irwin a ser el primer excursionista ciego en recorrer completo el sendero de los Apalaches.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 7 a 10 años",
+				"coat": "Un pelaje doble de largo medio, liso o un poco ondulado. Lo más común es negro y fuego; también hay sable, negro y rojo.",
+				"temperament": "Inteligente, leal y seguro, muy unido a su familia. Al principio suele ser reservado con los desconocidos, y aprende muy rápido.",
+				"care": "Una hora o más de ejercicio al día, y trabajo mental como juegos de olfato y entrenamiento. Cepíllalo varias veces por semana, porque muda todo el año.",
+				"history": "Se desarrolló en Alemania a finales del siglo XIX como perro pastor. Su inteligencia pronto lo llevó a la guarda, el rastreo, la policía, el ejército y el rescate."
 			},
 			"portuguese-water-dog": {
 				"name": "Perro de agua portugués",
 				"bredFor": "Trabajaba en barcos pesqueros frente a la costa de Portugal, nadando para llevar peces hacia las redes, recuperar aparejos perdidos y llevar mensajes entre barcos.",
 				"origin": "La costa de Portugal, sobre todo el Algarve",
 				"size": "De 43 a 58 cm, de 16 a 27 kg",
-				"fact": "En portugués la raza se llama cão de água, \"perro de agua\". Los pescadores contaban con él para nadar y bucear, dentro y fuera del agua, todo el día."
+				"fact": "En portugués la raza se llama cão de água, \"perro de agua\". Los pescadores contaban con él para nadar y bucear, dentro y fuera del agua, todo el día.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 10 a 14 años",
+				"coat": "Una sola capa, sin capa interior, de rizos cerrados u ondas suaves. Negro o marrón, con o sin blanco. Casi no muda.",
+				"temperament": "Listo, juguetón y curioso, y quiere estar en todo. Protege su casa sin ser agresivo.",
+				"care": "Al menos una hora de actividad al día, y le encanta nadar. Cepíllalo y péinalo dos veces por semana, y recórtale el pelo de vez en cuando.",
+				"history": "Al cambiar la pesca, la raza casi desapareció de la costa portuguesa. Llegó a Inglaterra en 1954 y a Estados Unidos en 1958, y una cría cuidadosa la recuperó."
 			},
 			"chesapeake-bay-retriever": {
 				"name": "Retriever de la bahía de Chesapeake",
 				"bredFor": "Criado en la bahía de Chesapeake para cobrar piezas en aguas agitadas y heladas. Su pelaje aceitoso y ondulado repele el agua y lo mantiene caliente.",
 				"origin": "La bahía de Chesapeake, en Maryland, Estados Unidos",
 				"size": "De 53 a 66 cm, de 25 a 36 kg",
-				"fact": "La raza desciende de dos cachorros rescatados de un naufragio frente a la costa de Maryland en 1807. Hoy es el perro oficial del estado de Maryland."
+				"fact": "La raza desciende de dos cachorros rescatados de un naufragio frente a la costa de Maryland en 1807. Hoy es el perro oficial del estado de Maryland.",
+				"group": "Grupo deportivo",
+				"lifespan": "De 10 a 13 años",
+				"coat": "Una capa exterior corta y ondulada sobre una capa interior densa y aceitosa que repele el agua. Marrón, juncia o hierba seca, colores que se confunden con la hierba del pantano.",
+				"temperament": "Leal, seguro y listo, con un lado protector. Suele tener una persona favorita y es reservado con los desconocidos.",
+				"care": "Al menos una hora al día de nadar, traer cosas o jugar. Cepíllalo cada semana y báñalo solo cuando haga falta, para que el pelo conserve sus aceites impermeables.",
+				"history": "Los cazadores de la zona cruzaron a los cachorros del naufragio con otros perros de agua y sabuesos para crear un cobrador para la bahía. El AKC lo reconoció en 1878, una de las primeras razas que registró."
 			},
 			"australian-cattle-dog": {
 				"name": "Boyero australiano",
 				"bredFor": "Criado en Australia para conducir ganado a lo largo de grandes distancias, en las duras condiciones del interior del país. Fuerte, incansable y siempre listo para trabajar.",
 				"origin": "Australia",
 				"size": "De 43 a 51 cm, de 16 a 20 kg",
-				"fact": "En inglés lo llaman heeler, \"taloneador\", porque mueve el ganado mordisqueándole los talones, una costumbre que le viene del dingo que tiene entre sus antepasados."
+				"fact": "En inglés lo llaman heeler, \"taloneador\", porque mueve el ganado mordisqueándole los talones, una costumbre que le viene del dingo que tiene entre sus antepasados.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 16 años",
+				"coat": "Un pelaje doble, corto y resistente al clima, moteado azul o rojo.",
+				"temperament": "Inteligente, independiente y con mucho empuje. Fiel a su familia y a menudo desconfiado con los desconocidos.",
+				"care": "Necesita ejercicio intenso y trabajo mental cada día. El pelo corto solo pide un cepillado semanal y algún baño de vez en cuando.",
+				"history": "En el siglo XIX, los ganaderos cruzaron perros pastores británicos con dingos para tener un perro capaz de manejar ganado a grandes distancias, con calor y polvo."
 			},
 			"dalmatian": {
 				"name": "Dálmata",
 				"bredFor": "Corría kilómetros junto a carruajes y carros de bomberos tirados por caballos, cuidando a los caballos y abriendo paso.",
 				"origin": "Incierto. El nombre remite a Dalmacia, en la costa de Croacia",
 				"size": "De 48 a 58 cm, de 20 a 32 kg",
-				"fact": "Los cachorros de dálmata nacen completamente blancos. Las manchas les aparecen a medida que crecen."
+				"fact": "Los cachorros de dálmata nacen completamente blancos. Las manchas les aparecen a medida que crecen.",
+				"group": "Grupo no deportivo",
+				"lifespan": "De 11 a 13 años",
+				"coat": "Corto, denso y brillante, blanco con manchas negras o color hígado.",
+				"temperament": "Juguetón, cariñoso y leal, con mucha energía. Aprende mejor con un entrenamiento amable.",
+				"care": "Una hora o más de ejercicio al día, combinando carreras y juegos. Cepíllalo varias veces por semana con un guante de goma, porque muda todo el año.",
+				"history": "No se sabe dónde empezó la raza. En Inglaterra y luego en América se convirtió en el perro de carruaje preferido, y el AKC la reconoció en 1888."
 			},
 			"siberian-husky": {
 				"name": "Husky siberiano",
 				"bredFor": "Criado por el pueblo chukchi de Siberia para tirar de trineos ligeros a lo largo de grandes distancias con mucho frío.",
 				"origin": "El noreste de Siberia, donde lo crio el pueblo chukchi",
 				"size": "De 51 a 60 cm, de 16 a 27 kg",
-				"fact": "En 1925, equipos de perros de trineo llevaron medicinas por relevos a lo largo de 1.085 km hasta Nome, en Alaska, durante un brote de difteria. Un husky siberiano llamado Togo guio a su equipo por el tramo más largo y peligroso."
+				"fact": "En 1925, equipos de perros de trineo llevaron medicinas por relevos a lo largo de 1.085 km hasta Nome, en Alaska, durante un brote de difteria. Un husky siberiano llamado Togo guio a su equipo por el tramo más largo y peligroso.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 12 a 14 años",
+				"coat": "Un pelaje doble y denso de largo medio, suave por debajo y resistente al clima por encima. Los colores van del negro al blanco puro, a menudo combinados con blanco.",
+				"temperament": "Simpático, sociable e independiente. Le gustan las personas y otros perros, puede ser muy ruidoso y a menudo es terco para aprender.",
+				"care": "Al menos una hora de ejercicio al día y una buena cerca, porque a los huskies les encanta correr. Cepíllalo dos veces por semana; la capa interior muda mucho dos veces al año.",
+				"history": "Los huskies llegaron a Alaska a principios del siglo XX para las carreras de trineos. La carrera a Nome de 1925 los hizo famosos, y el AKC reconoció la raza en 1930."
 			},
 			"saint-bernard": {
 				"name": "San Bernardo",
 				"bredFor": "Criado por los monjes del paso del Gran San Bernardo, en los Alpes, que trabajaban con estos perros para encontrar a viajeros perdidos en la nieve y las tormentas.",
 				"origin": "El paso del Gran San Bernardo, en los Alpes entre Suiza e Italia",
 				"size": "Machos de al menos 70 cm y hembras de al menos 65 cm, la mayoría de 54 a 82 kg",
-				"fact": "A un perro del hospicio llamado Barry, que trabajó en el paso a principios del siglo XIX, se le atribuye haber salvado al menos a 40 personas."
+				"fact": "A un perro del hospicio llamado Barry, que trabajó en el paso a principios del siglo XIX, se le atribuye haber salvado al menos a 40 personas.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 8 a 10 años",
+				"coat": "Corto y liso, o largo. Rojo y blanco, o marrón y blanco.",
+				"temperament": "Amable, paciente y simpático, y suele hacerse amigo de los desconocidos enseguida. De adulto es tranquilo, y babea mucho.",
+				"care": "Los jóvenes necesitan jugar, pero a los adultos les bastan paseos cortos. Cepíllalo a menudo, porque muda mucho.",
+				"history": "El hospicio del paso se fundó hacia el año 1050, y sus monjes tuvieron estos perros durante siglos. No se criaron fuera del hospicio hasta 1855, y el AKC reconoció la raza en 1885."
 			},
 			"newfoundland": {
 				"name": "Terranova",
 				"bredFor": "Trabajaba con pescadores en Terranova, arrastrando redes y sacando a personas del agua. Sus patas palmeadas lo hacen un nadador muy fuerte.",
 				"origin": "La isla de Terranova, en Canadá",
 				"size": "De 66 a 71 cm, de 45 a 68 kg",
-				"fact": "Sus patas palmeadas, su doble pelaje que repele el agua y su gran fuerza lo hicieron un famoso perro de rescate acuático, capaz de llevar a un adulto hasta la orilla. Todavía hace este trabajo en todo el mundo."
+				"fact": "Sus patas palmeadas, su doble pelaje que repele el agua y su gran fuerza lo hicieron un famoso perro de rescate acuático, capaz de llevar a un adulto hasta la orilla. Todavía hace este trabajo en todo el mundo.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 8 a 10 años",
+				"coat": "Una capa exterior áspera y bastante larga sobre una capa interior suave y densa. Negro, marrón, gris, o blanco y negro.",
+				"temperament": "Dulce, paciente y fiel. Simpático con desconocidos y otros animales, y conocido por ser muy amable con los niños.",
+				"care": "Un paseo o un trote corto cada día, y nadar siempre que se pueda. Cepíllalo una o dos veces por semana, más cuando muda. Babea y lleva mal el calor.",
+				"history": "A los terranova blancos y negros se les llama Landseer. La raza casi desapareció de Inglaterra durante la Segunda Guerra Mundial, y perros de América ayudaron a recuperarla. El AKC la reconoció en 1886."
 			},
 			"nova-scotia-duck-tolling-retriever": {
 				"name": "Retriever de Nueva Escocia",
 				"bredFor": "Criado en Nueva Escocia para atraer: sus carreras y chapoteos juguetones por la orilla hacen que los patos curiosos se acerquen a mirar.",
 				"origin": "El condado de Yarmouth, Nueva Escocia, Canadá",
 				"size": "De 43 a 53 cm, de 16 a 23 kg",
-				"fact": "Es el más pequeño de los retrievers y una de las dos únicas razas que se usan para atraer patos. También es el perro oficial de la provincia de Nueva Escocia."
+				"fact": "Es el más pequeño de los retrievers y una de las dos únicas razas que se usan para atraer patos. También es el perro oficial de la provincia de Nueva Escocia.",
+				"group": "Grupo deportivo",
+				"lifespan": "De 12 a 14 años",
+				"coat": "Un pelaje doble de largo medio que repele el agua, en tonos rojos, a menudo con blanco en el pecho, las patas y la punta de la cola.",
+				"temperament": "Atento, entusiasta y rápido para aprender si el entrenamiento es variado. Simpático, y más feliz cuando tiene una tarea.",
+				"care": "Ejercicio intenso cada día y mucho tiempo al aire libre. Cepíllalo varias veces por semana, porque muda sin parar.",
+				"history": "Los cazadores del suroeste de Nueva Escocia lo desarrollaron en el siglo XIX. El Canadian Kennel Club lo reconoció en 1945, y el AKC en 2003."
 			}
 		},
 		"powers": {
@@ -1503,14 +1615,13 @@
 		"letRoam": "Déjalo explorar"
 	},
 	"journalDogs": {
-		"intro": "Los perros que has conocido, dos de cada lugar. Lee sobre los dos, incluso el que no te llevaste a casa.",
+		"intro": "Tus perros y todo sobre sus razas. Elige uno para leer su página completa.",
 		"origin": "Origen",
 		"bredFor": "Criado para",
 		"size": "Tamaño",
 		"fact": "¿Sabías que...?",
 		"power": "Su poder",
 		"yours": "Tu perro: {name}, desde el {date}",
-		"waiting": "Te están esperando.",
 		"lives": "{name} recorre la reserva.",
 		"openMenu": "Abrir el menú de {name}",
 		"all": "Todos los perros",
@@ -1518,7 +1629,13 @@
 		"sources": "Fuentes",
 		"yourDog": "tu perro",
 		"yoursNoDate": "Tu perro: {name}",
-		"waitsAt": "Te espera en {place}.",
-		"yourDogs": "Tus perros"
+		"yourDogs": "Tus perros",
+		"group": "Grupo del AKC",
+		"lifespan": "Esperanza de vida",
+		"coat": "Pelaje",
+		"history": "Historia",
+		"temperament": "Carácter",
+		"care": "Cuidados",
+		"learnMore": "Para saber más"
 	}
 }

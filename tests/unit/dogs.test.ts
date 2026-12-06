@@ -68,7 +68,19 @@ describe('the breeds', () => {
 		const missing: string[] = [];
 		for (const [lang, cat] of Object.entries({ en, es }) as [string, any][]) {
 			for (const b of DOG_BREEDS)
-				for (const k of ['name', 'bredFor', 'origin', 'size', 'fact'])
+				for (const k of [
+					'name',
+					'bredFor',
+					'origin',
+					'size',
+					'fact',
+					'group',
+					'lifespan',
+					'coat',
+					'history',
+					'temperament',
+					'care',
+				])
 					if (typeof cat.dogs?.breeds?.[b.id]?.[k] !== 'string') missing.push(`${lang} ${b.id}.${k}`);
 			for (const p of Object.keys(DOG_POWERS))
 				for (const k of ['name', 'blurb'])

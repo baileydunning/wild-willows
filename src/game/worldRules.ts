@@ -185,8 +185,9 @@ export function dimsOf(area: string, biomes?: BiomeDef[]): AreaDims {
 		// Same test as gateGeomOf() on the server: an area has an ocean band if the
 		// data gives it one. COAST_COLS only covers a definition that names no width.
 		landRight: ocean ? cols - ocean : cols,
-		// gates sit at the vertical middle of the playable band
-		gateY: mtn + baseRows / 2 - 0.2,
+		// gates sit at the vertical middle of the playable band, or of the rows the
+		// area had before it grew (the meadow: see `gateRows` in data/biomes.json)
+		gateY: mtn + (g?.gateRows || baseRows) / 2 - 0.2,
 	};
 }
 

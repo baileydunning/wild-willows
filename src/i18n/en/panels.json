@@ -545,7 +545,7 @@
 			"inPanel": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelTouch": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelPad": "Each animal's entry says what it needs to come back. {b} closes the journal.",
-			"done": "Now you know what to build next."
+			"done": "Now you know what to build next. The journal grows as you go."
 		},
 		"tools": {
 			"title": "Tools & upgrades",
@@ -694,7 +694,7 @@
 			},
 			"record": {
 				"title": "Record & grow",
-				"text": "Your field journal fills in with every return. Upgrade tools to reach harder habitats."
+				"text": "Your field journal fills in with every return, and new sections open as the preserve grows. Upgrade tools to reach harder habitats."
 			},
 			"weather": {
 				"title": "Weather",
@@ -908,7 +908,7 @@
 	"coach": {
 		"label": "Tip",
 		"home": "Welcome home — your own cozy space to make yours. Decorate it with comforts you craft, and use the sign by your tent to build and upgrade it (a bigger home even lets you carry more). New upgrades open as your biomes recover.",
-		"journal": "Field journal — every animal that can live in an area and what each needs to return. Your checklist for what to build.",
+		"journal": "Field journal: every animal that can live in an area and what each needs to return. Your checklist for what to build. More sections open as the preserve grows.",
 		"achievements": "Achievements — 50 stars to earn for restoring biomes, mastering tools, and welcoming wildlife across the preserve.",
 		"feed": "Activity feed — a running log of everything that happens, including these tips. Scroll back anytime.",
 		"inventory": "Basket — what you're carrying right now. It has a limit, so stash spare materials in a chest.",
@@ -1021,6 +1021,14 @@
 		"wholeCard": "What that means"
 	},
 	"stations": {
+		"meadow": {
+			"name": "Meadow Ecology Center",
+			"tiers": {
+				"1": "A red garden shed with a window box, and a birdhouse on a pole beside it.",
+				"2": "A small red barn with a hayloft, a seed room beside the main room, and beehives out front.",
+				"3": "The barn and a glass greenhouse wing full of seedlings, with a weather vane on the roof."
+			}
+		},
 		"forest": {
 			"name": "Wildlife Observatory",
 			"tiers": {
@@ -1225,6 +1233,38 @@
 			"dune-to-sea-model": {
 				"name": "Dune to Sea Model",
 				"blurb": "A slice of shore from the back dune out to the kelp."
+			},
+			"pollinator-board": {
+				"name": "Pollinator Board",
+				"blurb": "Who visits the meadow's flowers, and who comes for something else."
+			},
+			"seed-table": {
+				"name": "Seed Sorting Table",
+				"blurb": "How seeds travel, and why native seed matters."
+			},
+			"soil-core": {
+				"name": "Soil Core",
+				"blurb": "A tall slice of prairie soil, roots and all."
+			},
+			"grassland-food-web": {
+				"name": "Grassland Food Web",
+				"blurb": "Who eats whom in the grass."
+			},
+			"bee-hotel": {
+				"name": "Bee Hotel",
+				"blurb": "Where native bees raise their young."
+			},
+			"monarch-map": {
+				"name": "Monarch Migration Map",
+				"blurb": "The monarch's long trip, one generation at a time."
+			},
+			"fire-model": {
+				"name": "Fire and Grazing Model",
+				"blurb": "How fire and grazing keep a prairie a prairie."
+			},
+			"burrow-diorama": {
+				"name": "Burrow Diorama",
+				"blurb": "Who lives under the grass, and who hides in it."
 			}
 		}
 	},
@@ -1340,84 +1380,156 @@
 				"bredFor": "Bred to guard flocks of sheep on the mountain slopes of the Pyrenees, between France and Spain. Calm, patient and watchful.",
 				"origin": "The Pyrenees Mountains, between France and Spain",
 				"size": "25 to 32 inches tall at the shoulder, about 85 to 100 pounds or more",
-				"fact": "Wolves and other predators usually came at night, so the breed grew watchful after dark, and many Great Pyrenees still are."
+				"fact": "Wolves and other predators usually came at night, so the breed grew watchful after dark, and many Great Pyrenees still are.",
+				"group": "Working Group",
+				"lifespan": "10 to 12 years",
+				"coat": "A thick double coat: a soft undercoat under long, straight outer hair. Usually white, sometimes with gray, tan or reddish markings.",
+				"temperament": "Calm, gentle and confident. Protective of its family and reserved with strangers. It thinks for itself, so training takes patience rather than force.",
+				"care": "Daily walks and time to patrol a fenced yard are enough. Brush two or three times a week, and every day in spring and fall, when it sheds heavily.",
+				"history": "The breed descends from large guardian dogs of Asia Minor and is thousands of years old. It was a favorite at the French court in the 1600s, and the American Kennel Club recognized it in 1933."
 			},
 			"border-collie": {
 				"name": "Border Collie",
 				"bredFor": "Bred on the border of Scotland and England to herd sheep, steering a flock with a steady stare and quick, careful moves.",
 				"origin": "The border country between Scotland and England",
 				"size": "18 to 22 inches tall, 30 to 55 pounds",
-				"fact": "Most Border Collies today trace back to one sheepdog, Old Hemp, born in the 1890s. \"Collie\" is a Scottish word for a sheepdog."
+				"fact": "Most Border Collies today trace back to one sheepdog, Old Hemp, born in the 1890s. \"Collie\" is a Scottish word for a sheepdog.",
+				"group": "Herding Group",
+				"lifespan": "12 to 15 years",
+				"coat": "Smooth or rough, of moderate length. Often black and white, though many colors occur.",
+				"temperament": "Very bright, focused and eager to work. It bonds closely with its people and may try to herd children, pets or anything else that moves.",
+				"care": "Needs plenty of exercise every day, plus work for its mind: training, games and problems to solve. Regular brushing keeps the coat from matting.",
+				"history": "Shepherds bred it for how well it worked rather than how it looked. Sheepdog trials, where a dog moves sheep through a course, are still where the best are judged."
 			},
 			"australian-shepherd": {
 				"name": "Australian Shepherd",
 				"bredFor": "Despite the name, the breed was developed on ranches in the western United States, gathering and moving livestock all day.",
 				"origin": "The western United States, despite its name",
 				"size": "18 to 23 inches tall, 40 to 65 pounds",
-				"fact": "Its other names include California Shepherd and New Mexican Shepherd, closer to where the breed really comes from."
+				"fact": "Its other names include California Shepherd and New Mexican Shepherd, closer to where the breed really comes from.",
+				"group": "Herding Group",
+				"lifespan": "12 to 15 years",
+				"coat": "A medium-length double coat in black, red, blue merle or red merle, often with white or tan markings. Eye color varies, and many have blue eyes.",
+				"temperament": "Smart, energetic and devoted to its family. It can be reserved with strangers, and its herding habit may show as nipping at heels.",
+				"care": "Needs hard daily exercise and a job to do, like running, agility or training games. Brush regularly, more often when it sheds.",
+				"history": "Its ancestors were European herding dogs that came to the western United States with flocks of sheep, some by way of Australia. Ranchers and rodeo riders made it famous."
 			},
 			"german-shepherd": {
 				"name": "German Shepherd",
 				"bredFor": "Bred in Germany to herd sheep, and now just as well known for guide, police and military work.",
 				"origin": "Germany",
 				"size": "22 to 26 inches tall, 50 to 90 pounds",
-				"fact": "In 1990 a German Shepherd guide dog named Orient helped Bill Irwin become the first blind hiker to complete the Appalachian Trail."
+				"fact": "In 1990 a German Shepherd guide dog named Orient helped Bill Irwin become the first blind hiker to complete the Appalachian Trail.",
+				"group": "Herding Group",
+				"lifespan": "7 to 10 years",
+				"coat": "A medium-length double coat, straight or slightly wavy. Black and tan is most common; sable, black and red also occur.",
+				"temperament": "Intelligent, loyal and confident, with a strong bond to its family. Often reserved with strangers at first, and very quick to learn.",
+				"care": "An hour or more of exercise a day, plus mental work like scent games and training. Brush several times a week, since it sheds all year.",
+				"history": "Developed in Germany in the late 1800s as a herding dog. Its intelligence soon led it into guarding, tracking, police, military and search and rescue work."
 			},
 			"portuguese-water-dog": {
 				"name": "Portuguese Water Dog",
 				"bredFor": "Worked on fishing boats off the coast of Portugal, swimming to herd fish into nets, fetch lost gear and carry messages between boats.",
 				"origin": "Portugal's coast, especially the Algarve",
 				"size": "17 to 23 inches tall, 35 to 60 pounds",
-				"fact": "In Portuguese the breed is called cão de água, which means \"dog of water.\" Fishermen relied on it to swim and dive in and out of the water all day."
+				"fact": "In Portuguese the breed is called cão de água, which means \"dog of water.\" Fishermen relied on it to swim and dive in and out of the water all day.",
+				"group": "Working Group",
+				"lifespan": "10 to 14 years",
+				"coat": "A single coat with no undercoat, either tight curls or soft waves. Black or brown, with or without white. It sheds very little.",
+				"temperament": "Smart, playful and curious, and it wants to be part of everything. Protective of its home without being aggressive.",
+				"care": "At least an hour of activity a day, and it loves to swim. Brush and comb twice a week, and trim the coat every so often.",
+				"history": "As fishing changed, the breed nearly disappeared from the Portuguese coast. Dogs reached England in 1954 and the United States in 1958, and careful breeding brought it back."
 			},
 			"chesapeake-bay-retriever": {
 				"name": "Chesapeake Bay Retriever",
 				"bredFor": "Bred around Chesapeake Bay to retrieve from rough, icy water. Its oily, wavy coat sheds water and keeps it warm.",
 				"origin": "Chesapeake Bay, in Maryland, United States",
 				"size": "21 to 26 inches tall, 55 to 80 pounds",
-				"fact": "The breed traces back to two puppies rescued from a shipwreck off the coast of Maryland in 1807. Today it is Maryland's state dog."
+				"fact": "The breed traces back to two puppies rescued from a shipwreck off the coast of Maryland in 1807. Today it is Maryland's state dog.",
+				"group": "Sporting Group",
+				"lifespan": "10 to 13 years",
+				"coat": "A short, wavy outer coat over a dense, oily undercoat that sheds water. Brown, sedge or deadgrass, colors that blend into marsh grass.",
+				"temperament": "Loyal, confident and smart, with a protective streak. Often closest to one favorite person and reserved with strangers.",
+				"care": "At least an hour a day of swimming, fetching or play. Brush weekly, and bathe only when needed so the coat keeps its waterproof oils.",
+				"history": "Local hunters crossed the shipwrecked puppies with other water dogs and hounds to make a retriever for the bay. The AKC recognized it in 1878, one of the first breeds it registered."
 			},
 			"australian-cattle-dog": {
 				"name": "Australian Cattle Dog",
 				"bredFor": "Bred in Australia to drive cattle over long distances in the hard conditions of the Outback. Tough, tireless and always ready to work.",
 				"origin": "Australia",
 				"size": "17 to 20 inches tall, 35 to 45 pounds",
-				"fact": "It is called a heeler because it moves cattle by nipping at their heels, a habit that came from the dingo in its family tree."
+				"fact": "It is called a heeler because it moves cattle by nipping at their heels, a habit that came from the dingo in its family tree.",
+				"group": "Herding Group",
+				"lifespan": "12 to 16 years",
+				"coat": "A short, weatherproof double coat, blue or red speckled.",
+				"temperament": "Intelligent, independent and highly driven. Devoted to its family and often wary of strangers.",
+				"care": "Needs vigorous exercise and mental work every day. The short coat needs only a weekly brush and an occasional bath.",
+				"history": "Cattlemen in the 1800s crossed herding dogs from Britain with dingoes, looking for a dog that could handle cattle over huge distances in heat and dust."
 			},
 			"dalmatian": {
 				"name": "Dalmatian",
 				"bredFor": "Ran for miles beside horse-drawn carriages and fire wagons, guarding the horses and clearing the way ahead.",
 				"origin": "Uncertain. The name points to Dalmatia, on the coast of Croatia",
 				"size": "19 to 23 inches tall, 45 to 70 pounds",
-				"fact": "Dalmatian puppies are born completely white. Their spots appear as they grow."
+				"fact": "Dalmatian puppies are born completely white. Their spots appear as they grow.",
+				"group": "Non-Sporting Group",
+				"lifespan": "11 to 13 years",
+				"coat": "Short, dense and sleek, white with black or liver spots.",
+				"temperament": "Playful, affectionate and loyal, with lots of energy. It learns best with gentle training.",
+				"care": "An hour or more of exercise a day, mixing running with games. Brush a few times a week with a rubber mitt, since it sheds all year.",
+				"history": "Where the breed began is unknown. In England and then America it became the coach dog of choice, and the AKC recognized it in 1888."
 			},
 			"siberian-husky": {
 				"name": "Siberian Husky",
 				"bredFor": "Bred by the Chukchi people of Siberia to pull light sleds over long distances in deep cold.",
 				"origin": "Northeastern Siberia, where the Chukchi people bred it",
 				"size": "20 to 23½ inches tall, 35 to 60 pounds",
-				"fact": "In 1925, sled dog teams relayed medicine 674 miles to Nome, Alaska, during a diphtheria outbreak. A Siberian Husky named Togo led his team across the longest and most dangerous stretch."
+				"fact": "In 1925, sled dog teams relayed medicine 674 miles to Nome, Alaska, during a diphtheria outbreak. A Siberian Husky named Togo led his team across the longest and most dangerous stretch.",
+				"group": "Working Group",
+				"lifespan": "12 to 14 years",
+				"coat": "A dense double coat of medium length, soft underneath and weather resistant on top. Colors run from black to pure white, often in patterns with white.",
+				"temperament": "Friendly, social and independent. It likes people and other dogs, can be very vocal, and is often stubborn to train.",
+				"care": "At least an hour of exercise a day, and a secure fence, since huskies love to run. Brush twice a week; the undercoat sheds heavily twice a year.",
+				"history": "Huskies came to Alaska in the early 1900s for sled racing. The 1925 run to Nome made them famous, and the AKC recognized the breed in 1930."
 			},
 			"saint-bernard": {
 				"name": "Saint Bernard",
 				"bredFor": "Kept by the monks of the Great St Bernard Pass in the Alps, who worked with these dogs to find travelers lost in snow and storms.",
 				"origin": "The Great St Bernard Pass, in the Alps between Switzerland and Italy",
 				"size": "Males at least 27½ inches tall and females at least 25½, most weighing 120 to 180 pounds",
-				"fact": "A hospice dog named Barry, who worked at the pass in the early 1800s, is credited with saving at least 40 people."
+				"fact": "A hospice dog named Barry, who worked at the pass in the early 1800s, is credited with saving at least 40 people.",
+				"group": "Working Group",
+				"lifespan": "8 to 10 years",
+				"coat": "Short and smooth, or long. Red and white, or brown and white.",
+				"temperament": "Gentle, patient and friendly, often quick to warm to strangers. Calm as an adult, and it drools a lot.",
+				"care": "Young dogs need play, but adults are happy with short walks. Brush regularly, since it sheds heavily.",
+				"history": "The hospice on the pass was founded around 1050, and its monks kept these dogs for centuries. They were not bred outside the hospice until 1855, and the AKC recognized the breed in 1885."
 			},
 			"newfoundland": {
 				"name": "Newfoundland",
 				"bredFor": "Worked with fishermen in Newfoundland, hauling nets and pulling people from the water. Webbed feet make it a powerful swimmer.",
 				"origin": "The island of Newfoundland, Canada",
 				"size": "26 to 28 inches tall, 100 to 150 pounds",
-				"fact": "Webbed feet, a water-resistant double coat and great strength made it a famous water rescue dog, able to pull a grown person to shore. It still does this work around the world."
+				"fact": "Webbed feet, a water-resistant double coat and great strength made it a famous water rescue dog, able to pull a grown person to shore. It still does this work around the world.",
+				"group": "Working Group",
+				"lifespan": "8 to 10 years",
+				"coat": "A coarse, moderately long outer coat over a soft, dense undercoat. Black, brown, gray, or black and white.",
+				"temperament": "Sweet, patient and devoted. Friendly with strangers and other animals, and known for being gentle with children.",
+				"care": "A daily walk or short jog, and a swim whenever possible. Brush once or twice a week, more when it sheds. It drools and does poorly in heat.",
+				"history": "Black and white Newfoundlands are called Landseers. The breed almost vanished from England during World War II, and dogs from America helped restore it. The AKC recognized it in 1886."
 			},
 			"nova-scotia-duck-tolling-retriever": {
 				"name": "Nova Scotia Duck Tolling Retriever",
 				"bredFor": "Bred in Nova Scotia to \"toll\": its playful running and splashing along the shore draws curious ducks in for a closer look.",
 				"origin": "Yarmouth County, Nova Scotia, Canada",
 				"size": "17 to 21 inches tall, 35 to 50 pounds",
-				"fact": "It is the smallest of the retrievers, and one of only two breeds used to lure ducks. It is also Nova Scotia's provincial dog."
+				"fact": "It is the smallest of the retrievers, and one of only two breeds used to lure ducks. It is also Nova Scotia's provincial dog.",
+				"group": "Sporting Group",
+				"lifespan": "12 to 14 years",
+				"coat": "A medium-length, water-repellent double coat in shades of red, often with white on the chest, feet and tip of the tail.",
+				"temperament": "Alert, eager and quick to learn when training stays varied. Friendly, and happiest with a job to do.",
+				"care": "Vigorous exercise every day and plenty of time outdoors. Brush a few times a week, since it sheds steadily.",
+				"history": "Hunters in southwestern Nova Scotia developed it in the 1800s. The Canadian Kennel Club recognized it in 1945, and the AKC in 2003."
 			}
 		},
 		"powers": {
@@ -1505,14 +1617,13 @@
 		"letRoam": "Let it roam"
 	},
 	"journalDogs": {
-		"intro": "The dogs you have met, two from each place. Read about both, even the one you did not take home.",
+		"intro": "Your dogs, and everything about their breeds. Pick one to read its full page.",
 		"origin": "From",
 		"bredFor": "Bred for",
 		"size": "Size",
 		"fact": "Did you know?",
 		"power": "Its power",
 		"yours": "Your dog: {name}, since {date}",
-		"waiting": "Waiting to meet you.",
 		"lives": "{name} roams the preserve.",
 		"openMenu": "Open {name}'s menu",
 		"all": "All dogs",
@@ -1520,7 +1631,13 @@
 		"sources": "Sources",
 		"yourDog": "your dog",
 		"yoursNoDate": "Your dog: {name}",
-		"waitsAt": "Waiting to meet you at the {place}.",
-		"yourDogs": "Your dogs"
+		"yourDogs": "Your dogs",
+		"group": "AKC group",
+		"lifespan": "Life span",
+		"coat": "Coat",
+		"history": "History",
+		"temperament": "Temperament",
+		"care": "Care",
+		"learnMore": "Learn more"
 	}
 }

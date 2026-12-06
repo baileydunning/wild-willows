@@ -48,6 +48,7 @@ export interface StationDressing {
 }
 
 export const STATION_LOOKS: Record<StationBiome, StationLook> = {
+	meadow: { view: '#a6cf74', floor: 'boards' },
 	forest: { view: '#7fae6a', floor: 'planks' },
 	wetland: { view: '#79b8a8', floor: 'boards' },
 	desert: { view: '#f0b77a', floor: 'tile' },
@@ -66,6 +67,21 @@ export const LIGHT_SHAPES = new Set(['mushroomlamp', 'glowjar', 'lamp', 'lightho
 type Slot = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'W1' | 'W2' | 'W3' | 'W4';
 
 const THEMES: Record<StationBiome, Record<Slot, string>> = {
+	// A barn and greenhouse: straw wreaths, potted plants, a quilt-like hanging.
+	meadow: {
+		F1: 'potplant',
+		F2: 'stool',
+		F3: 'lamp',
+		F4: 'cushions',
+		F5: 'rockingchair',
+		F6: 'glowjar',
+		F7: 'potplant',
+		F8: 'cushions',
+		W1: 'strawwreath',
+		W2: 'birdflock',
+		W3: 'wallhanging',
+		W4: 'wallclock',
+	},
 	// A timber lookout: moss, mushrooms, firewood, a rocking chair by the window.
 	forest: {
 		F1: 'toadstool',

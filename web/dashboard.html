@@ -2364,7 +2364,6 @@
 				habitat: 'Habitat standing',
 				plants: 'Plant species grown',
 				stations: 'Station tiers built',
-				specimens: 'Specimens sketched',
 				lessons: 'Lessons finished',
 				dogs: 'Dogs adopted',
 				tools: 'Hand tools maxed',
@@ -2386,7 +2385,6 @@
 				plants: 'making',
 				tools: 'kit',
 				guides: 'kit',
-				specimens: 'journal',
 				lessons: 'journal',
 				home: 'honors',
 				dogs: 'honors',
@@ -2514,7 +2512,6 @@
 				restsTaken: 'Rests taken',
 				stationUpgrades: 'Station upgrades',
 				dogsAdopted: 'Dogs adopted',
-				specimensFound: 'Specimens sketched',
 				floraGrown: 'New plant species grown',
 				lessonsCompleted: 'Lessons finished',
 			};
@@ -5457,7 +5454,7 @@
 				 */
 				const feats = s.features || {};
 				if (Object.keys(feats).length) {
-					const FEATURE_ORDER = ['stationUpgrades', 'dogsAdopted', 'specimensFound', 'floraGrown', 'lessonsCompleted'];
+					const FEATURE_ORDER = ['stationUpgrades', 'dogsAdopted', 'floraGrown', 'lessonsCompleted'];
 					const breeds = s.dogBreeds || {};
 					const pairRows = DOG_PAIRS.map(([biome, pair]) => {
 						const total = pair.reduce((acc, [id]) => acc + n(breeds[id]), 0);

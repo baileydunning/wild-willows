@@ -135,37 +135,57 @@ const AKC = (title: string, path: string): DogSource => ({
 	name: `American Kennel Club, ${title}`,
 	url: `https://www.akc.org/${path}`,
 });
+const HILLS = (title: string, path: string): DogSource => ({
+	name: `Hill's Pet Nutrition, ${title} breed guide`,
+	url: `https://www.hillspet.com/dog-breeds/${path}`,
+});
+const VCA = (title: string, path: string): DogSource => ({
+	name: `VCA Animal Hospitals, ${title}`,
+	url: `https://vcahospitals.com/know-your-pet/${path}`,
+});
 const BRITANNICA = (title: string, path: string): DogSource => ({
 	name: `Encyclopaedia Britannica, ${title}`,
 	url: `https://www.britannica.com/animal/${path}`,
 });
 
 /**
- * The sources for each breed's journal entry (origin, original work, size and
- * the fact): the American Kennel Club's breed pages and histories,
- * Britannica, a breed club, a park service or a state archive. Every page was
+ * The sources for each breed's journal page (origin, original work, size, the
+ * fact, and its group, life span, coat, history, temperament and care): the
+ * American Kennel Club's breed pages and histories, Britannica, the breed guides
+ * of Hill's and VCA Animal Hospitals, a breed club, a park service or a state
+ * archive. Every page was
  * read while the entry was written; tests/unit/dogs.test.ts checks each breed
  * has at least one.
  */
 export const DOG_SOURCES: Record<string, DogSource[]> = {
 	'great-pyrenees': [
+		HILLS('Great Pyrenees', 'great-pyrenees'),
+		BRITANNICA('Great Pyrenees', 'Great-Pyrenees'),
 		AKC('Great Pyrenees', 'dog-breeds/great-pyrenees/'),
 		AKC('Great Pyrenees history', 'expert-advice/dog-breeds/great-pyrenees-history/'),
 	],
 	'border-collie': [
+		VCA('Border Collie', 'border-collie'),
 		AKC('Border Collie', 'dog-breeds/border-collie/'),
 		AKC('Border Collie history', 'expert-advice/dog-breeds/border-collie-history/'),
 	],
 	'australian-shepherd': [
+		VCA('Australian Shepherd', 'australian-shepherd'),
 		BRITANNICA('Australian Shepherd', 'Australian-shepherd'),
 		BRITANNICA('Herding dog', 'herding-dog'),
 	],
-	'german-shepherd': [BRITANNICA('German Shepherd', 'German-shepherd'), AKC('Herding Group', 'dog-breeds/herding/')],
+	'german-shepherd': [
+		BRITANNICA('German Shepherd', 'German-shepherd'),
+		AKC('Herding Group', 'dog-breeds/herding/'),
+		HILLS('German Shepherd', 'german-shepherd'),
+	],
 	'portuguese-water-dog': [
+		VCA('Portuguese Water Dog', 'portuguese-water-dog'),
 		AKC('Portuguese Water Dog', 'dog-breeds/portuguese-water-dog/'),
 		AKC('Portuguese Water Dog history', 'expert-advice/dog-breeds/portuguese-water-dog-history/'),
 	],
 	'chesapeake-bay-retriever': [
+		HILLS('Chesapeake Bay Retriever', 'chesapeake-bay-retriever'),
 		AKC('Chesapeake Bay Retriever history', 'expert-advice/dog-breeds/chesapeake-bay-retriever-history/'),
 		{
 			name: 'Maryland State Archives, Maryland State Dog',
@@ -173,6 +193,7 @@ export const DOG_SOURCES: Record<string, DogSource[]> = {
 		},
 	],
 	'australian-cattle-dog': [
+		VCA('Australian Cattle Dog', 'australian-cattle-dog'),
 		BRITANNICA('Australian Cattle Dog', 'Australian-cattle-dog'),
 		{
 			name: 'Encyclopaedia Britannica, What dog breed is closest to a dingo?',
@@ -180,11 +201,13 @@ export const DOG_SOURCES: Record<string, DogSource[]> = {
 		},
 	],
 	dalmatian: [
+		HILLS('Dalmatian', 'dalmatian'),
 		AKC('Dalmatian', 'dog-breeds/dalmatian/'),
 		AKC('Dalmatian history', 'expert-advice/dog-breeds/dalmatian-history/'),
 		AKC('Dalmatian facts', 'expert-advice/lifestyle/fun-facts-dalmation/'),
 	],
 	'siberian-husky': [
+		HILLS('Siberian Husky', 'siberian-husky'),
 		AKC('Siberian Husky', 'dog-breeds/siberian-husky/'),
 		{ name: 'National Park Service, Togo', url: 'https://www.nps.gov/people/togo.htm' },
 		{
@@ -194,14 +217,17 @@ export const DOG_SOURCES: Record<string, DogSource[]> = {
 		{ name: 'Siberian Husky Club of America, AKC standard', url: 'https://www.shca.org/siberian-husky-standard' },
 	],
 	'saint-bernard': [
+		HILLS('Saint Bernard', 'saint-bernard'),
 		AKC('Saint Bernard', 'dog-breeds/st-bernard/'),
 		AKC('Saint Bernard history', 'expert-advice/dog-breeds/saint-bernard-history-rescue-dogs-swiss/'),
 	],
 	newfoundland: [
+		VCA('Newfoundland', 'newfoundland'),
 		AKC('Newfoundland history', 'expert-advice/dog-breeds/newfoundland-history/'),
 		AKC('Newfoundland facts', 'expert-advice/lifestyle/facts-newfoundland/'),
 	],
 	'nova-scotia-duck-tolling-retriever': [
+		VCA('Nova Scotia Duck Tolling Retriever', 'nova-scotia-duck-tolling-retriever'),
 		AKC(
 			'Nova Scotia Duck Tolling Retriever facts',
 			'expert-advice/lifestyle/fun-facts-nova-scotia-duck-tolling-retriever/',

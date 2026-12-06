@@ -52,7 +52,8 @@ export interface LessonDef {
 	/** Where the facts were checked. */
 	sources: Source[];
 	/** The pictures: `<step>` for a step's own picture, `<step>.<choice or card
-	 *  or group>` for one of its cards (src/lessonArt.ts, drawn by
+	 *  or group>` for one of its cards, `<step>.<choice>.after` for what a choice
+	 *  shows once one is picked (src/lessonArt.ts, drawn by
 	 *  src/ui/lessonArt.tsx). */
 	art?: Record<string, string>;
 }
@@ -72,6 +73,103 @@ const sort = (id: string, bins: string[], items: Record<string, string>): Lesson
 });
 
 export const LESSONS: LessonDef[] = [
+	// ── Meadow Ecology Center, Willow Meadow ──
+	{
+		id: 'pollinator-board',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			sort('visitors', ['pollen', 'hunt', 'leaves'], {
+				bee: 'pollen',
+				monarch: 'pollen',
+				ladybug: 'hunt',
+				grasshopper: 'leaves',
+			}),
+			choice('milkweed', ['milkweed', 'clover', 'grass'], 'milkweed'),
+		],
+		sources: [FWS, USFS],
+	},
+	{
+		id: 'seed-table',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			sort('travel', ['wind', 'fur', 'eaten'], {
+				dandelion: 'wind',
+				burdock: 'fur',
+				berries: 'eaten',
+				milkweed: 'wind',
+			}),
+			choice('native', ['local', 'faster', 'water'], 'local'),
+		],
+		sources: [USFS, NPS],
+	},
+	{
+		id: 'soil-core',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			choice('roots', ['deeper', 'shallow', 'same'], 'deeper'),
+			choice('squirrel', ['mixes', 'ruins', 'nothing'], 'mixes'),
+		],
+		sources: [NPS, USFS],
+	},
+	{
+		id: 'grassland-food-web',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			choice('chain', ['meadowlark', 'deer', 'monarch'], 'meadowlark'),
+			choice('voles', ['less', 'more', 'nothing'], 'less'),
+		],
+		sources: [NPS, CORNELL],
+	},
+	{
+		id: 'bee-hotel',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			choice('nest', ['ground', 'hive', 'birdhouse'], 'ground'),
+			choice('stems', ['nests', 'tidy', 'nothing'], 'nests'),
+		],
+		sources: [USFS],
+	},
+	{
+		id: 'monarch-map',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			choice('winter', ['mexico', 'canada', 'underground'], 'mexico'),
+			choice('generations', ['several', 'same', 'none'], 'several'),
+		],
+		sources: [FWS, USFS],
+	},
+	{
+		id: 'fire-model',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			choice('burn', ['green', 'gone', 'trees'], 'green'),
+			choice('nofire', ['shrubs', 'grass', 'sand'], 'shrubs'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'burrow-diorama',
+		biome: 'meadow',
+		steps: [
+			read('intro'),
+			sort('homes', ['under', 'grass'], {
+				squirrel: 'under',
+				meadowlark: 'grass',
+				snake: 'under',
+				rabbit: 'grass',
+			}),
+			choice('runways', ['hidden', 'water', 'warm'], 'hidden'),
+		],
+		sources: [NPS, CORNELL],
+	},
+
 	// ── Wildlife Observatory, Old Hollow Forest ──
 	{
 		id: 'track-plate',

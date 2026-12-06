@@ -80,7 +80,7 @@ export function gateGeomOf(
 	const order = biome?.order || 1;
 	const last = Math.max(...d.biomes.map((b: any) => b.order || 1));
 	return {
-		gateY: playTop + baseRows / 2 - 0.2,
+		gateY: playTop + (g?.gateRows || baseRows) / 2 - 0.2,
 		landRight: biome?.oceanCols ? cols - biome.oceanCols : cols,
 		westGate: order > 1,
 		eastGate: order < last,
