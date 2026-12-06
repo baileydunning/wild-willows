@@ -11,24 +11,17 @@
  * sections in LIVE_JOURNAL_SECTIONS are shown. A section goes live in the same
  * change that gives it something to read.
  *
- * Pure: no React. The station, dog, notebook and lesson counts are the
+ * Pure: no React. The station, dog and lesson counts are the
  * completion tracker's own (src/completion.ts), so the two always agree.
  */
 
-import { dogsAdopted, lessonsFinished, specimensSketched, stationTiers } from '../completion';
+import { dogsAdopted, lessonsFinished, stationTiers } from '../completion';
 
-export const JOURNAL_SECTIONS = ['animals', 'stations', 'dogs', 'flora', 'lessons', 'notebook'] as const;
+export const JOURNAL_SECTIONS = ['animals', 'stations', 'dogs', 'flora', 'lessons'] as const;
 export type JournalSectionId = (typeof JOURNAL_SECTIONS)[number];
 
 /** The sections shown today, in JOURNAL_SECTIONS order. */
-export const LIVE_JOURNAL_SECTIONS: readonly JournalSectionId[] = [
-	'animals',
-	'stations',
-	'dogs',
-	'flora',
-	'lessons',
-	'notebook',
-];
+export const LIVE_JOURNAL_SECTIONS: readonly JournalSectionId[] = ['animals', 'stations', 'dogs', 'flora', 'lessons'];
 
 /** The icon on each section's button (names from src/ui/icons.tsx). */
 export const SECTION_ICON: Record<JournalSectionId, string> = {
@@ -37,7 +30,6 @@ export const SECTION_ICON: Record<JournalSectionId, string> = {
 	dogs: 'paw',
 	flora: 'leaf',
 	lessons: 'note',
-	notebook: 'pin',
 };
 
 export function isJournalSection(id: unknown): id is JournalSectionId {
@@ -53,7 +45,7 @@ export interface TallySave {
 	player: {
 		unlockedBiomes?: string[];
 		stations?: Partial<Record<string, number>>;
-		found?: { specimens?: string[]; flora?: Record<string, number> };
+		found?: { flora?: Record<string, number> };
 		lessons?: { done?: Record<string, number> };
 		dogs?: Partial<Record<string, { breed: string }>>;
 	};
@@ -69,7 +61,6 @@ export interface TallySave {
  * - dogs: dogs adopted, of one per biome.
  * - flora: plant species grown at least once, of every plantable species.
  * - lessons: lessons finished, of every lesson written so far.
- * - notebook: specimens sketched, of all specimens.
  *
  * The animal count and the plant list are passed in because they are game data
  * the client loads, not constants this module can import.
@@ -96,10 +87,6 @@ export function sectionTally(
 		}
 		case 'lessons': {
 			const r = lessonsFinished(save.player);
-			return { done: r.cur, total: r.target };
-		}
-		case 'notebook': {
-			const r = specimensSketched(save.player);
 			return { done: r.cur, total: r.target };
 		}
 		default:

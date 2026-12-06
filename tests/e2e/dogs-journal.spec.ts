@@ -176,7 +176,6 @@ test('every journal section opens, and fits, with the stations raised', async ({
 		['Dogs', '11-dogs-all-met'],
 		['Flora', '12-flora'],
 		['Lessons', '13-lessons'],
-		['Notebook', '14-notebook'],
 	] as const) {
 		await journalSection(page, name).click();
 		await expect(journalSection(page, name)).toHaveClass(/on/);

@@ -69,7 +69,6 @@
 		"wrongHabitat": "{name} no encaja en el hábitat de {biome}",
 		"openOcean": "Eso es mar abierto — construye en la orilla",
 		"reservedGround": "Ese lugar es parte del paisaje. Prueba un poco más allá",
-		"unknownFind": "Aquí no hay nada así que encontrar",
 		"sceneryTerrain": "Eso es parte del paisaje y se queda como está",
 		"placeRequiresTool": "Colocar {name} requiere una {tool} mejorada",
 		"spotTaken": "Ese lugar ya está ocupado",

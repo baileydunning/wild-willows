@@ -73,7 +73,6 @@ const TRACK_ICONS: Record<string, string> = {
 	stations: 'home',
 	tools: 'tools',
 	guides: 'journal',
-	specimens: 'pin',
 	lessons: 'note',
 	home: 'home',
 	dogs: 'paw',

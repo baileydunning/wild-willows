@@ -3,11 +3,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import biomes from '../../data/biomes.json';
 import tools from '../../data/tools.json';
-import { SPECIMENS } from '../../src/structures';
 import { journalNav } from '../../src/ui/journalNav';
 
 // The journal panel with its sections, rendered: the section row switches
-// between Animals, Stations and the Notebook in the one panel, an open entry is
+// between Animals, Stations and the rest in the one panel, an open entry is
 // a stop Back returns from, and Animals is untouched underneath.
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -17,7 +16,6 @@ vi.mock('phaser', () => ({
 	default: { Display: { Color: { HexStringToColor: (h: string) => ({ color: parseInt(h.slice(1), 16) }) } } },
 }));
 
-const sketched = SPECIMENS.find((s) => s.area === 'forest')!;
 const game: any = {
 	data: {
 		biomes: biomes.records,
@@ -57,7 +55,7 @@ const game: any = {
 			unlockedBiomes: ['meadow', 'forest'],
 			stations: { forest: 2 },
 			stationHistory: { forest: { 2: Date.UTC(2026, 10, 1) } },
-			found: { specimens: [sketched.id], flora: { 'berry-bush': Date.UTC(2026, 9, 1) } },
+			found: { flora: { 'berry-bush': Date.UTC(2026, 9, 1) } },
 			tools: {},
 			home: { style: 'cabin', space: 2, comfort: 1, decor: 1, light: 1, styleLocked: true },
 			id: 'p1',
@@ -151,16 +149,6 @@ describe('the journal sections', () => {
 		expect(host.querySelectorAll('.journal-card').length).toBe(2); // the house and the open station
 	});
 
-	it('the Notebook names only what was sketched; the rest are silhouettes', async () => {
-		await render();
-		click(sectionButton('Notebook'));
-		expect(heading()).toContain(`(1/${SPECIMENS.length})`);
-		expect(host.textContent).not.toContain('Not sketched yet');
-		expect(hiddenTiles()).toBeGreaterThan(0);
-		click(tile(''));
-		expect(host.querySelector('.finds-source')?.getAttribute('href')).toBe(sketched.source.url);
-	});
-
 	it('Flora shows a grid: grown plants named, the rest silhouettes with no name', async () => {
 		await render();
 		click(sectionButton('Flora'));
@@ -242,11 +230,11 @@ describe('the journal sections', () => {
 
 	it('reopens on the section it was closed on', async () => {
 		await render();
-		click(sectionButton('Notebook'));
+		click(sectionButton('Flora'));
 		act(() => root.unmount());
 		root = createRoot(host);
 		await render();
-		expect(sectionButton('Notebook').classList.contains('on')).toBe(true);
+		expect(sectionButton('Flora').classList.contains('on')).toBe(true);
 	});
 
 	it('a stand pointing the journal at a biome brings it back to Animals', async () => {

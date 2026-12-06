@@ -94,8 +94,6 @@ const MENU_PANELS = new Set([
 	'finds',
 	'telescope',
 	'tarot',
-	// A landmark's or specimen's note in an expanded east zone.
-	'discovery',
 	// A station's menu, and the things inside it to use.
 	'station',
 	'stationFixture',
@@ -1116,7 +1114,7 @@ async function metricsRollup(target?: any): Promise<{
 		 * saves have tried it, and how much they use it. `players` is the reach and
 		 * `perPlayer` the depth among those who tried, so a system everyone opens
 		 * once reads differently from one a few people use a lot. */
-		const FEATURE_COUNTERS = ['stationUpgrades', 'dogsAdopted', 'specimensFound', 'floraGrown', 'lessonsCompleted'];
+		const FEATURE_COUNTERS = ['stationUpgrades', 'dogsAdopted', 'floraGrown', 'lessonsCompleted'];
 		const features: Record<string, { players: number; pct: number; total: number; perPlayer: number }> = {};
 		for (const key of FEATURE_COUNTERS) {
 			const who = all.filter((v) => did(v, key));

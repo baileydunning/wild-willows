@@ -1,7 +1,7 @@
 import { useGame } from '../state';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
-import { STATION_BIOMES, SPECIMENS, specimenById, type StationBiome } from '../structures';
+import { STATION_BIOMES, type StationBiome } from '../structures';
 import { LIVE_STATIONS, STATIONS, fixturesAddedAt, stationTier } from '../stations';
 import type { GameData } from '../types';
 import { LESSONS, lessonTier, lessonsDone } from '../lessons';
@@ -16,8 +16,8 @@ import { getDogName } from '../dogNames';
 // entry is a stop on the journal's history trail, so Back returns to the list.
 //
 // Everything here is for reading. Stations are built at the sign beside their
-// door and the home from its own menu, and specimens are sketched by walking up
-// to them, so the journal shows the record and says where the doing happens.
+// door and the home from its own menu, so the journal shows the record and says
+// where the doing happens.
 
 const TRACK_ORDER = ['space', 'comfort', 'decor', 'light'];
 
@@ -200,85 +200,6 @@ function StationRecord({ biome, back }: { biome: StationBiome; back: () => void 
 				))}
 			</ul>
 			<p className="muted small">{t('panels.journalStations.buildAtSign')}</p>
-		</div>
-	);
-}
-
-/**
- * Notebook: the specimens sketched in the east zones, biome by biome. A
- * specimen not yet sketched keeps its name to itself (finding it is the point)
- * and says only which biome it is in. Picking a sketched one opens its note.
- */
-export function NotebookSection({ item, open }: { item?: string; open: (item?: string) => void }) {
-	const { data, state } = useGame();
-	const { t, content } = useI18n();
-	if (!data || !state) return null;
-	const sketched = new Set(state.player.found?.specimens || []);
-	const unlocked = state.player.unlockedBiomes || [];
-
-	const picked = item ? specimenById(item) : undefined;
-	if (picked && sketched.has(picked.id)) {
-		const base = `narrative.specimens.${picked.id}`;
-		return (
-			<div className="journal-section">
-				<button className="link" onClick={() => open()}>
-					← {t('panels.journalNotebook.all')}
-				</button>
-				<div className="finds-detail">
-					<Icon name="leaf" size={44} />
-					<h3 className="finds-detail-name">{t(`${base}.name`)}</h3>
-					<p className="finds-detail-meta">{biomeName(data, content, picked.area)}</p>
-					<div className="finds-fieldnote">
-						<p>{t(`${base}.text`)}</p>
-						<a className="finds-source" href={picked.source.url} target="_blank" rel="noopener noreferrer">
-							{t('panels.discovery.source')}: {picked.source.name}
-						</a>
-					</div>
-				</div>
-			</div>
-		);
-	}
-
-	const order = new Map(data.biomes.map((b) => [b.id, b.order]));
-	const areas = [...new Set(SPECIMENS.map((s) => s.area))].sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));
-	return (
-		<div className="journal-section">
-			<p className="muted small">{t('panels.journalNotebook.intro')}</p>
-			{areas.map((area) => {
-				const here = SPECIMENS.filter((s) => s.area === area);
-				const done = here.filter((s) => sketched.has(s.id)).length;
-				const where = biomeName(data, content, area);
-				return (
-					<div key={area}>
-						<h3>
-							{where}{' '}
-							<span className="guide-count">
-								({done}/{here.length})
-							</span>
-						</h3>
-						{!unlocked.includes(area) ? (
-							<p className="muted small">
-								<Icon name="lock" size={11} /> {t('panels.journalNotebook.locked', { biome: where })}
-							</p>
-						) : (
-							<ul className="journal-grid">
-								{here.map((s) =>
-									sketched.has(s.id) ? (
-										<Tile
-											key={s.id}
-											art={<Icon name="leaf" size={34} />}
-											name={t(`narrative.specimens.${s.id}.name`)}
-											onClick={() => open(s.id)}
-										/>
-									) : (
-										<Tile key={s.id} hidden art={<Icon name="leaf" size={34} />} />
-									),
-								)}
-							</ul>
-						)}
-					</div>
-				);
-			})}
 		</div>
 	);
 }

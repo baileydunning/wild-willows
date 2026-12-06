@@ -146,7 +146,6 @@ const StoriesPanel = lazyPanel(() => import('./ui/Panels').then((m) => m.Stories
 const JournalPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.JournalPanel));
 const AnimalCard = lazyPanel(() => import('./ui/Journal').then((m) => m.AnimalCard));
 const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.FindsBoardPanel));
-const DiscoveryPanel = lazyPanel(() => import('./ui/Discovery').then((m) => m.DiscoveryPanel));
 const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
 const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
 const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
@@ -187,7 +186,6 @@ const WARM_PANELS = [
 	JournalPanel,
 	AnimalCard,
 	FindsBoardPanel,
-	DiscoveryPanel,
 	StationPanel,
 	TelescopePanel,
 	TarotPanel,
@@ -494,8 +492,6 @@ function GameScreen() {
 			bridge.on('open-mirror', () => setPanel('mirror')),
 			// the pin board on the wall of the house: who has come back so far
 			bridge.on('open-finds', () => setPanel('finds')),
-			// a specimen out in an expanded zone: its note, and the sketch
-			bridge.on('open-discovery', (p: any) => game.openDiscovery(p.id)),
 			// a station's sign (its menu) and the things inside it
 			bridge.on('open-station', (p: any) => game.openStation(p.biome)),
 			// holding interact beside a dog
@@ -724,7 +720,6 @@ function GameScreen() {
 				{panel === 'settings' && <SettingsPanel />}
 				{panel === 'mirror' && <MirrorPanel />}
 				{panel === 'finds' && <FindsBoardPanel />}
-				{panel === 'discovery' && <DiscoveryPanel />}
 				{panel === 'station' && <StationPanel />}
 				{panel === 'stationFixture' && <StationFixturePanel />}
 				{panel === 'dogAdopt' && <DogAdoptionPanel />}

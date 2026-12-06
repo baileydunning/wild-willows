@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { useGame } from '../state';
 import { animalSpriteDataUri } from '../game/sprites';
+import { LIVE_STATIONS, stationArea } from '../stations';
 import { bridge } from '../game/bridge';
 import { Icon } from './icons';
 import { clearBrowserSaves } from '../solo/saves';
@@ -277,6 +278,15 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 									</button>
 								);
 							})}
+						{LIVE_STATIONS.filter((b) => state.player.unlockedBiomes.includes(b)).map((b) => (
+							<button
+								key={`station-${b}`}
+								disabled={!!busy || area === stationArea(b)}
+								onClick={() => void changeArea(stationArea(b)).then(onClose)}
+							>
+								{`Inside the ${b} station`}
+							</button>
+						))}
 					</div>
 
 					<h3>
@@ -298,6 +308,9 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 						</button>
 						<Btn label="Max all tools" action="max-tools" />
 						<Btn label="Reset tools to tier 1" action="reset-tools" />
+						<button disabled={!!busy} onClick={() => void run('Stations up one tier', 'stations-up')}>
+							{busy === 'stations-up' ? '…' : 'Stations up one tier'}
+						</button>
 						<button disabled={!!busy} onClick={() => void run('Stations to Tier 3', 'max-stations')}>
 							{busy === 'max-stations' ? '…' : 'Stations to Tier 3 (open biomes)'}
 						</button>

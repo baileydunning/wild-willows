@@ -145,37 +145,13 @@ export function stationBlocksAt(area: string, tier: number, px: number, py: numb
 	return inRect(fp, Math.floor(px / tile), Math.floor(py / tile));
 }
 
-// ------------------------------------------------------------------ specimens
+// ------------------------------------------------------------------ sources
 //
-// Small things to find on the ground in the new east zones: an owl pellet, a
-// shed antler, a crab molt. Fixed points, the same in every save, found once and
-// kept (player.found.specimens, see the RecordFind endpoint on the server).
-//
-// Specimens are SKETCHED, never picked up. The caretaker draws it into the
-// notebook and leaves it where it lay, which is what Leave No Trace asks of
-// anyone in a preserve and, for most wild bird feathers in the United States,
-// what the law asks too. So a specimen stays in the world after it is found;
-// only its marker dims.
-//
-// Every tile here is east of column 30, off the station grounds and clear of the
-// trail gates (tests/unit/structures.test.ts checks all of it, including that
-// every one can be walked up to from the west gate).
-//
-// The words live in the catalogs (narrative.specimens.<id>.*) so they translate
-// like every other line of prose; the source behind each one rides here beside
-// its position.
+// The references the station lessons cite (src/lessons.ts).
 
 export interface Source {
 	name: string;
 	url: string;
-}
-
-export interface SpecimenDef {
-	id: string;
-	area: StationBiome;
-	x: number;
-	y: number;
-	source: Source;
 }
 
 export const NPS: Source = { name: 'National Park Service', url: 'https://www.nps.gov/' };
@@ -187,44 +163,6 @@ export const CORNELL: Source = {
 };
 export const NOAA: Source = { name: 'NOAA Ocean Service', url: 'https://oceanservice.noaa.gov/' };
 export const BLM: Source = { name: 'Bureau of Land Management', url: 'https://www.blm.gov/' };
-
-export const SPECIMENS: SpecimenDef[] = [
-	// Old Hollow Forest
-	{ id: 'owl-pellet', area: 'forest', x: 35, y: 12, source: CORNELL },
-	{ id: 'shed-antler', area: 'forest', x: 39, y: 20, source: NPS },
-	{ id: 'snake-shed', area: 'forest', x: 32, y: 18, source: NPS },
-	{ id: 'beetle-gallery', area: 'forest', x: 30, y: 11, source: USFS },
-	{ id: 'buried-acorns', area: 'forest', x: 37, y: 15, source: CORNELL },
-	// Rushwater Wetland
-	{ id: 'dragonfly-shell', area: 'wetland', x: 35, y: 13, source: FWS },
-	{ id: 'crayfish-molt', area: 'wetland', x: 41, y: 23, source: FWS },
-	{ id: 'heron-feather', area: 'wetland', x: 30, y: 17, source: FWS },
-	{ id: 'mussel-shell', area: 'wetland', x: 33, y: 22, source: FWS },
-	{ id: 'beaver-stick', area: 'wetland', x: 32, y: 11, source: NPS },
-	// Redstone Scrubland
-	{ id: 'tortoise-scute', area: 'desert', x: 30, y: 12, source: FWS },
-	{ id: 'quail-feather', area: 'desert', x: 38, y: 23, source: CORNELL },
-	{ id: 'rattlesnake-shed', area: 'desert', x: 32, y: 9, source: NPS },
-	{ id: 'tarantula-molt', area: 'desert', x: 36, y: 18, source: NPS },
-	{ id: 'creosote-seed', area: 'desert', x: 39, y: 16, source: BLM },
-	// Graywind Heights
-	{ id: 'ptarmigan-feather', area: 'alpine', x: 33, y: 17, source: CORNELL },
-	{ id: 'goat-wool', area: 'alpine', x: 39, y: 17, source: NPS },
-	{ id: 'nutcracker-cone', area: 'alpine', x: 30, y: 30, source: CORNELL },
-	{ id: 'hare-fur', area: 'alpine', x: 41, y: 24, source: FWS },
-	{ id: 'ermine-tracks', area: 'alpine', x: 32, y: 22, source: NPS },
-	// Pelican Shore
-	{ id: 'sand-dollar', area: 'coastal', x: 37, y: 22, source: NOAA },
-	{ id: 'moon-snail-collar', area: 'coastal', x: 33, y: 12, source: NOAA },
-	{ id: 'crab-molt', area: 'coastal', x: 40, y: 17, source: NOAA },
-	{ id: 'kelp-holdfast', area: 'coastal', x: 42, y: 24, source: NOAA },
-	{ id: 'skate-egg-case', area: 'coastal', x: 30, y: 24, source: NOAA },
-];
-
-const SPECIMEN_BY_ID = new Map(SPECIMENS.map((s) => [s.id, s]));
-
-export const specimenById = (id: string): SpecimenDef | undefined => SPECIMEN_BY_ID.get(id);
-export const specimensIn = (area: string): SpecimenDef[] => SPECIMENS.filter((s) => s.area === area);
 
 // ------------------------------------------------------------ scenery terrain
 //
@@ -258,8 +196,7 @@ export function isSceneryWater(area: string, tx: number, ty: number): boolean {
 
 /**
  * True if nothing may be placed, planted, dug or flooded at (tx, ty) in `area`
- * because the world itself already has something there: station grounds or a
- * specimen lying on the ground.
+ * because the world itself already has something there: station grounds.
  *
  * The one question the server's PlaceObject, MoveObject and Terraform ask, and
  * the client's placement ghost and node scatter ask too. Scenery water is not
@@ -267,10 +204,7 @@ export function isSceneryWater(area: string, tx: number, ty: number): boolean {
  * takes bridges, and Terraform refuses `scenery` tiles).
  */
 export function onReservedTile(area: string, tx: number, ty: number): boolean {
-	if (onStationGrounds(area, tx, ty)) return true;
-	if (!isStationBiome(area)) return false;
-	for (const s of SPECIMENS) if (s.area === area && s.x === tx && s.y === ty) return true;
-	return false;
+	return onStationGrounds(area, tx, ty);
 }
 
 /**

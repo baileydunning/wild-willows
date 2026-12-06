@@ -361,8 +361,7 @@
 			"stations": "Estaciones",
 			"dogs": "Perros",
 			"flora": "Flora",
-			"lessons": "Lecciones",
-			"notebook": "Cuaderno"
+			"lessons": "Lecciones"
 		}
 	},
 	"finds": {
@@ -457,7 +456,6 @@
 			"plants": "Especies de plantas cultivadas",
 			"tools": "Herramientas al máximo",
 			"guides": "Guías de campo",
-			"specimens": "Ejemplares dibujados",
 			"lessons": "Lecciones terminadas",
 			"home": "Mejoras del hogar",
 			"dogs": "Perros adoptados",
@@ -1020,13 +1018,6 @@
 		"majorLabel": "Arcanos Mayores",
 		"wholeCard": "Qué quiere decir eso"
 	},
-	"discovery": {
-		"specimenTag": "Hallazgo",
-		"sketched": "Dibujado en tu cuaderno. Se queda donde lo encontraste.",
-		"source": "Fuente",
-		"tally": "{found} de {total} hallazgos dibujados en {area}",
-		"close": "Cerrar"
-	},
 	"stations": {
 		"forest": {
 			"name": "Observatorio de Fauna",
@@ -1194,8 +1185,8 @@
 				"blurb": "Las plantas y animales de cada franja de la montaña."
 			},
 			"survival-specimens": {
-				"name": "Especímenes de supervivencia",
-				"blurb": "Plantas en cojín, pelaje y plumas que guardan el calor en el aire frío y fino."
+				"name": "Supervivencia en invierno",
+				"blurb": "Cómo pasan el invierno de montaña las marmotas, los lagópodos, las liebres y las picas."
 			},
 			"warming-model": {
 				"name": "Maqueta del calentamiento",
@@ -1302,16 +1293,10 @@
 		"built": "Nivel {tier} construido el {date}",
 		"buildAtSign": "Una estación crece en el letrero junto a su puerta."
 	},
-	"journalNotebook": {
-		"intro": "Lo que has dibujado en el extremo de cada bioma. Acércate a algo y míralo de cerca para añadirlo.",
-		"all": "Cuaderno",
-		"locked": "Abre {biome} para empezar a buscar aquí."
-	},
 	"lesson": {
 		"step": "Paso {n} de {total}",
 		"next": "Siguiente",
 		"back": "Atrás",
-		"check": "Comprobar",
 		"done": "Listo",
 		"finish": "Terminar",
 		"fits": "La que mejor encaja",
@@ -1320,10 +1305,14 @@
 		"pick": "Elige una",
 		"takeawayTitle": "Para recordar",
 		"sources": "Comprobado con",
-		"sortHint": "Toca un grupo para cada elemento y luego comprueba.",
 		"again": "Repasar otra vez",
 		"finished": "Terminada el {date}",
-		"ofTotal": "{done} de {total} lecciones"
+		"ofTotal": "{done} de {total} lecciones",
+		"yes": "Eso es.",
+		"notQuite": "No exactamente.",
+		"card": "Tarjeta {n} de {total}",
+		"sorted": "Todo ordenado.",
+		"inJournal": "Guardado en tu diario, en Lecciones."
 	},
 	"journalLessons": {
 		"intro": "Actividades cortas en cada estación. Termina una para guardar aquí lo que aprendiste.",
@@ -1444,7 +1433,7 @@
 			},
 			"keenNose": {
 				"name": "Buen olfato",
-				"blurb": "Los puntos de recolección listos y los especímenes que aún no has dibujado se marcan cerca de ti."
+				"blurb": "Los lugares listos para recolectar cerca se marcan, así ves qué recoger."
 			},
 			"waterWork": {
 				"name": "Trabajo en el agua",

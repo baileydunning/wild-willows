@@ -361,8 +361,7 @@
 			"stations": "Stations",
 			"dogs": "Dogs",
 			"flora": "Flora",
-			"lessons": "Lessons",
-			"notebook": "Notebook"
+			"lessons": "Lessons"
 		}
 	},
 	"finds": {
@@ -458,7 +457,6 @@
 			"plants": "Plant species grown",
 			"tools": "Tools at top tier",
 			"guides": "Field guides",
-			"specimens": "Specimens sketched",
 			"lessons": "Lessons finished",
 			"home": "Home upgrades",
 			"dogs": "Dogs adopted",
@@ -1022,13 +1020,6 @@
 		"majorLabel": "Major Arcana",
 		"wholeCard": "What that means"
 	},
-	"discovery": {
-		"specimenTag": "Specimen",
-		"sketched": "Sketched into your notebook. It stays where you found it.",
-		"source": "Source",
-		"tally": "{found} of {total} specimens sketched in {area}",
-		"close": "Close"
-	},
 	"stations": {
 		"forest": {
 			"name": "Wildlife Observatory",
@@ -1196,8 +1187,8 @@
 				"blurb": "The plants and animals of each band up the mountain."
 			},
 			"survival-specimens": {
-				"name": "Survival Specimens",
-				"blurb": "Cushion plants, fur and feathers that hold heat in thin cold air."
+				"name": "Winter Survival",
+				"blurb": "How marmots, ptarmigan, hares and pikas get through a mountain winter."
 			},
 			"warming-model": {
 				"name": "Warming Model",
@@ -1304,16 +1295,10 @@
 		"built": "Tier {tier} built {date}",
 		"buildAtSign": "A station grows at the sign beside its door."
 	},
-	"journalNotebook": {
-		"intro": "Things you sketched in the far end of each biome. Walk up to one and look closely to add it.",
-		"all": "Notebook",
-		"locked": "Open {biome} to start looking here."
-	},
 	"lesson": {
 		"step": "Step {n} of {total}",
 		"next": "Next",
 		"back": "Back",
-		"check": "Check",
 		"done": "Done",
 		"finish": "Finish",
 		"fits": "Best fit",
@@ -1322,10 +1307,14 @@
 		"pick": "Pick one",
 		"takeawayTitle": "Remember",
 		"sources": "Checked against",
-		"sortHint": "Tap a group for each item, then check.",
 		"again": "Go through it again",
 		"finished": "Finished {date}",
-		"ofTotal": "{done} of {total} lessons"
+		"ofTotal": "{done} of {total} lessons",
+		"yes": "That's it.",
+		"notQuite": "Not quite.",
+		"card": "Card {n} of {total}",
+		"sorted": "All sorted.",
+		"inJournal": "Saved to your journal under Lessons."
 	},
 	"journalLessons": {
 		"intro": "Short activities at each station. Finish one to keep what you learned here.",
@@ -1446,7 +1435,7 @@
 			},
 			"keenNose": {
 				"name": "Keen Nose",
-				"blurb": "Ready gathering spots and specimens you have not sketched yet are marked nearby."
+				"blurb": "Ready gathering spots nearby are marked, so you see what to pick up."
 			},
 			"waterWork": {
 				"name": "Water Work",

@@ -509,11 +509,9 @@ export interface Player {
 	unlockedBiomes: string[];
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
-	/** Specimens sketched into the notebook (src/structures.ts, RecordFind), and
-	 *  plant species grown (the journal's Flora section). Absent on a save that has
-	 *  found nothing yet. */
+	/** Plant species grown (the journal's Flora section). Absent on a save that
+	 *  has grown nothing yet. */
 	found?: {
-		specimens?: string[];
 		/** Plant species grown, by habitat-object id, with when first planted
 		 *  (epoch ms). Written by Plant; backfilled by repairSave REV 11. */
 		flora?: Record<string, number>;
@@ -879,7 +877,6 @@ export interface CustomGoal {
 export type PanelId =
 	| 'dogAdopt'
 	| 'dogMenu'
-	| 'discovery'
 	| 'station'
 	| 'stationFixture'
 	| 'inventory'

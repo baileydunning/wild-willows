@@ -610,7 +610,6 @@ export const api = {
 	setPlacementLit: (placementId: string, lit: boolean) =>
 		session((playerId) => post<any>('/SetPlacementLit/', { playerId, placementId, lit })),
 	observe: (animalId: string) => session((playerId) => post<any>('/ObserveAnimal/', { playerId, animalId })),
-	recordFind: (id: string) => session((playerId) => post<any>('/RecordFind/', { playerId, id })),
 	completeActivity: (id: string) => session((playerId) => post<any>('/CompleteActivity/', { playerId, id })),
 	adoptDog: (biome: string, breed: string) =>
 		session((playerId) => post<any>('/AdoptDog/', { playerId, biome, breed })),

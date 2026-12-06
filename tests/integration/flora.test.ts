@@ -91,9 +91,9 @@ describe('backfillFlora', () => {
 		expect((await holder.db.Player.get(pid)).found.flora).toEqual({ 'wildflower-patch': 1000, 'berry-bush': 3000 });
 	});
 
-	it('keeps a date the save already has, and the specimens beside it', async () => {
+	it('keeps a date the save already has', async () => {
 		await holder.db.Player.patch(pid, {
-			found: { specimens: ['owl-pellet'], flora: { 'wildflower-patch': 500 } },
+			found: { flora: { 'wildflower-patch': 500 } },
 		});
 		await holder.db.Placement.put({
 			id: `${pid}:meadow:a`,
@@ -107,6 +107,6 @@ describe('backfillFlora', () => {
 		});
 		await m.worlds.backfillFlora(pid, pid, await m.worlds.defs());
 		const found = (await holder.db.Player.get(pid)).found;
-		expect(found).toEqual({ specimens: ['owl-pellet'], flora: { 'wildflower-patch': 500 } });
+		expect(found).toEqual({ flora: { 'wildflower-patch': 500 } });
 	});
 });

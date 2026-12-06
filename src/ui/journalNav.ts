@@ -11,7 +11,7 @@
  * A stop on the trail. `view` and `animal` are the Animals section (a biome's
  * list, food web or roles, and one animal's card). `section` is any other
  * section of the journal (src/ui/journalSections.ts), with the entry open in it
- * if there is one, so Back can step from an open station or specimen to the
+ * if there is one, so Back can step from an open station or lesson to the
  * section's list and on to wherever you were before.
  */
 export type JournalLoc =
@@ -77,8 +77,8 @@ export const journalNav = {
 	},
 	/**
 	 * Which section the journal should show when it opens: the section of the
-	 * current stop, so closing the journal on the Notebook and opening it again
-	 * finds the Notebook. Everything else (an animal card, a biome list, nothing
+	 * current stop, so closing the journal on Flora and opening it again
+	 * finds Flora. Everything else (an animal card, a biome list, nothing
 	 * yet) is Animals.
 	 */
 	currentSection(): string {

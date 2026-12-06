@@ -77,7 +77,6 @@ const PUBLIC = [
 	'HarvestPlacement',
 	'MoveObject',
 	'ObserveAnimal',
-	'RecordFind',
 	'CompleteActivity',
 	'AdoptDog',
 	'DeferDog',

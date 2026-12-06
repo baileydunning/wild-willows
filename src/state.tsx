@@ -99,10 +99,6 @@ interface Ctx {
 	openChest: (id: string) => void;
 	animalCardId: string | null;
 	setAnimalCardId: (id: string | null) => void;
-	/** The specimen whose note is open (src/structures.ts), if any. */
-	discovery: string | null;
-	/** Open a specimen's note, sketching it into the notebook the first time. */
-	openDiscovery: (id: string) => Promise<void>;
 	/** Record a station lesson as finished (CompleteActivity). Going through one
 	 *  again changes nothing. */
 	completeLesson: (id: string) => Promise<void>;
@@ -303,7 +299,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 	const [activeChestId, setActiveChestId] = useState<string | null>(null);
 	const [animalCardId, setAnimalCardId] = useState<string | null>(null);
-	const [discovery, setDiscovery] = useState<string | null>(null);
 	const [stationView, setStationView] = useState<{ biome: string; fixture: string | null } | null>(null);
 	const [placementObjectId, setPlacementObjectId] = useState<string | null>(null);
 	const [toasts, setToasts] = useState<Toast[]>([]);
@@ -1807,22 +1802,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		[refresh, markSaved],
 	);
 
-	// Walking up to a specimen and looking IS the find: the note opens at once,
-	// and the first time it is also sketched into the notebook (RecordFind).
-	// Patched in place: the reply carries the whole `found` list, which is all
-	// that changed.
-	const openDiscovery = useCallback(
-		async (id: string) => {
-			setDiscovery(id);
-			setPanel('discovery');
-			if (bridge.shared.state?.player.found?.specimens?.includes(id)) return;
-			await act(() => api.recordFind(id), undefined, {
-				apply: (r, prev) => (r?.found ? { ...prev, player: { ...prev.player, found: r.found } } : null),
-			});
-		},
-		[act, setPanel],
-	);
-
 	// Dogs (src/dogs.ts). The adoption card is a panel; which biome it is
 	// showing lives here, like the station view.
 	const [dogAdoptBiome, setDogAdoptBiome] = useState<string | null>(null);
@@ -2158,8 +2137,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			openChest,
 			animalCardId,
 			setAnimalCardId,
-			discovery,
-			openDiscovery,
 			completeLesson,
 			dogAdoptBiome,
 			openDogAdoption,
@@ -2231,8 +2208,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			helpOpen,
 			activeChestId,
 			animalCardId,
-			discovery,
-			openDiscovery,
 			completeLesson,
 			dogAdoptBiome,
 			openDogAdoption,

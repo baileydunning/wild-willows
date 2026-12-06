@@ -7,7 +7,6 @@ import {
 	sectionTally,
 } from '../../src/ui/journalSections';
 import { journalNav } from '../../src/ui/journalNav';
-import { SPECIMENS } from '../../src/structures';
 import en from '../../src/i18n/en/panels.json';
 import es from '../../src/i18n/es/panels.json';
 
@@ -40,7 +39,6 @@ describe('the section list', () => {
 
 	it('only shows sections that have something to read', () => {
 		expect(isLiveSection('stations')).toBe(true);
-		expect(isLiveSection('notebook')).toBe(true);
 		expect(isLiveSection('flora')).toBe(true);
 		expect(isLiveSection('dogs')).toBe(true);
 		expect(isLiveSection('lessons')).toBe(true);
@@ -71,14 +69,6 @@ describe('sectionTally', () => {
 		).toBe(4);
 	});
 
-	it('counts specimens sketched, ignoring ids that are not specimens', () => {
-		const ids = SPECIMENS.slice(0, 3).map((s) => s.id);
-		expect(sectionTally('notebook', save({ found: { specimens: [...ids, 'old-place'] } }), NONE)).toEqual({
-			done: 3,
-			total: SPECIMENS.length,
-		});
-	});
-
 	it('counts plant species grown at least once, of every plant', () => {
 		const totals = { animals: 0, plants: ['serviceberry', 'oak', 'fern'] };
 		expect(sectionTally('flora', save({ found: { flora: { oak: 1, retired: 2 } } }), totals)).toEqual({
@@ -103,8 +93,8 @@ describe('the history trail across sections', () => {
 	it('opens on Animals unless the journal was closed on another section', () => {
 		journalNav.visit({ kind: 'animal', id: 'great-horned-owl' });
 		expect(journalNav.currentSection()).toBe('animals');
-		journalNav.openSection('notebook');
-		expect(journalNav.currentSection()).toBe('notebook');
+		journalNav.openSection('flora');
+		expect(journalNav.currentSection()).toBe('flora');
 	});
 
 	it('steps back from an open entry to its section, then to Animals', () => {
@@ -117,14 +107,14 @@ describe('the history trail across sections', () => {
 	});
 
 	it('does not record the same section twice in a row', () => {
-		journalNav.openSection('notebook');
-		journalNav.openSection('notebook');
+		journalNav.openSection('flora');
+		journalNav.openSection('flora');
 		expect(journalNav.back()).toMatchObject({ kind: 'view' });
 	});
 
 	it('a field journal stand still lands on Animals, in the view last read there', () => {
 		journalNav.visit({ kind: 'view', tab: 'forest', view: 'web' });
-		journalNav.openSection('notebook');
+		journalNav.openSection('flora');
 		journalNav.openAt('wetland');
 		expect(journalNav.current()).toEqual({ kind: 'view', tab: 'wetland', view: 'web' });
 		expect(journalNav.currentSection()).toBe('animals');

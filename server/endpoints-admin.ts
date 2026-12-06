@@ -952,6 +952,7 @@ export function metricsListRow(r: any) {
  * 'populate-biome' (build a fully-restored showcase biome for screenshots/video),
  * 'set-weather' (force weather/season for filming; value {type?,season?} or clear),
  * 'max-stations' (every open biome's station to Tier 3, fixtures and all),
+ * 'stations-up' (every open biome's station up one tier, the same way),
  * 'reset-dogs' (forget every adopted and put-off dog, to retest adoption).
  */
 export class DevTools extends PublicEndpoint {
@@ -1176,25 +1177,29 @@ export class DevTools extends PublicEndpoint {
 				log.push('Home maxed on every track');
 				break;
 			}
-			case 'max-stations': {
-				// Every station whose biome is open, raised to Tier 3 the way an upgrade
-				// raises it: the tier, its date, and each tier's fixtures built in turn.
+			case 'max-stations':
+			case 'stations-up': {
+				// Every station whose biome is open, raised (to Tier 3, or one tier) the
+				// way an upgrade raises it: the tier, its date, and each tier's fixtures
+				// built in turn.
 				const open = new Set<string>(player.unlockedBiomes || ['meadow']);
 				const stations = { ...player.stations };
 				const stationHistory = { ...player.stationHistory };
 				const wid = worldOf(player);
 				const raised: string[] = [];
 				for (const b of LIVE_STATIONS) {
-					if (!open.has(b) || (stations[b] || 1) >= 3) continue;
-					for (let tier = Math.max(2, (stations[b] || 1) + 1); tier <= 3; tier++) {
+					const from = stations[b] || 1;
+					const to = action === 'stations-up' ? Math.min(3, from + 1) : 3;
+					if (!open.has(b) || from >= to) continue;
+					for (let tier = Math.max(2, from + 1); tier <= to; tier++) {
 						stationHistory[b] = { ...stationHistory[b], [tier]: Date.now() };
 						await buildStationExtras(wid, playerId, b, tier, d);
 					}
-					stations[b] = 3;
-					raised.push(b);
+					stations[b] = to;
+					raised.push(`${b} ${to}`);
 				}
 				await patchPlayer(playerId, { stations, stationHistory });
-				log.push(raised.length ? `Stations at Tier 3: ${raised.join(', ')}` : 'No open station below Tier 3');
+				log.push(raised.length ? `Stations raised: ${raised.join(', ')}` : 'No open station below Tier 3');
 				break;
 			}
 			case 'reset-dogs': {

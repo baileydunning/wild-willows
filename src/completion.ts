@@ -25,7 +25,6 @@
 import { guideToolId } from './types';
 import { LIVE_STATIONS, stationTier } from './stations';
 import { DOG_BIOMES } from './dogs';
-import { SPECIMENS } from './structures';
 import { LESSONS } from './lessons';
 
 /** One measurable track: `cur` of `target`. */
@@ -59,8 +58,8 @@ export interface CompletionState {
 		standing?: { placed?: Record<string, number> };
 		stations?: Partial<Record<string, number>>;
 		dogs?: Partial<Record<string, unknown>>;
-		/** Notebook sketches, and the first time each plant species was grown. */
-		found?: { specimens?: string[]; flora?: Record<string, number> };
+		/** The first time each plant species was grown. */
+		found?: { flora?: Record<string, number> };
 		lessons?: { done?: Record<string, number> };
 	};
 	biomeStates?: Array<{ biomeId: string; health?: number }>;
@@ -90,15 +89,6 @@ export function stationTiers(player: Player | null | undefined): { cur: number; 
 export function dogsAdopted(player: Player | null | undefined): { cur: number; target: number } {
 	const dogs = player?.dogs || {};
 	return { cur: DOG_BIOMES.filter((b) => dogs[b]).length, target: DOG_BIOMES.length };
-}
-
-/** Specimens sketched in the notebook, ignoring ids that are no longer specimens. */
-export function specimensSketched(player: Player | null | undefined): { cur: number; target: number } {
-	const ids = new Set(SPECIMENS.map((s) => s.id));
-	return {
-		cur: new Set((player?.found?.specimens || []).filter((s) => ids.has(s))).size,
-		target: SPECIMENS.length,
-	};
 }
 
 /** Lessons finished, of every lesson written so far. */
@@ -207,7 +197,6 @@ export function completionTracks(data: CompletionData, state: CompletionState): 
 		{ id: 'plants', group: 'making', cur: grown.size, target: plantable.length },
 		{ id: 'tools', group: 'kit', cur: handToolsMaxed, target: HAND_TOOLS.length },
 		{ id: 'guides', group: 'kit', cur: guideDone, target: areas.length },
-		{ id: 'specimens', group: 'journal', ...specimensSketched(player) },
 		{ id: 'lessons', group: 'journal', ...lessonsFinished(player) },
 		{ id: 'home', group: 'honors', cur: homeLevels, target: homeTarget },
 		{ id: 'dogs', group: 'honors', ...dogsAdopted(player) },

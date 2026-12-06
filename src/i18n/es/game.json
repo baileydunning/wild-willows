@@ -52,8 +52,6 @@
 			"windchime": "Hacer sonar el carillón (E)"
 		},
 		"readTarot": "Leer las cartas del tarot",
-		"sketch": "Dibujar lo que encontraste",
-		"viewSketch": "Tu dibujo: {name}",
 		"enterStation": "Entrar en {name}",
 		"readStationSign": "Leer el letrero de {name}",
 		"dog": "Acariciar a {name} · mantén para que te siga",

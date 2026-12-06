@@ -7,7 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
-import { onReservedTile, specimenById, stationYard } from '../src/structures';
+import { onReservedTile, stationYard } from '../src/structures';
 import { lessonById, lessonOpen } from '../src/lessons';
 import {
 	breedById,
@@ -1811,7 +1811,7 @@ export class PlaceObject extends PublicEndpoint {
 					throw new GameError(tr('server.err.openOcean'), 409, 'server.err.openOcean');
 				// ...nor on ground the world already holds: a station's grounds (held at
 				// their Tier 3 size from the start, so an upgrade never lands on something
-				// the player built), a solid landmark, or a specimen (src/structures.ts).
+				// the player built) or a solid landmark (src/structures.ts).
 				if (onReservedTile(area, tx, ty))
 					throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 			}
@@ -2974,48 +2974,6 @@ export class UpgradeStation extends PublicEndpoint {
 			await awardAchievements(playerId, { player: { ...player, stations, stationHistory } });
 			await bumpMetrics(player, { stationUpgrades: 1 });
 			return { ok: true, stations, stationHistory, inventory, chests, usedFrom, upgraded: { biome, tier: tier + 1 } };
-		});
-	}
-}
-
-/**
- * POST /RecordFind/ {playerId, id} — sketch a specimen into the caretaker's
- * notebook (src/structures.ts).
- *
- * Finding is one-way and idempotent: the first call adds the id to
- * `player.found.specimens` and counts it, every later call answers the same and
- * changes nothing, so walking back to look at a sketch costs a read and no write.
- *
- * Like ObserveAnimal, this does not check where the caretaker is standing. The
- * client only offers it beside the specimen itself, and the worst a forged call
- * can do is tick a notebook entry early: it grants no material, opens no gate
- * and moves no number anything else depends on. The area must be open, which
- * is the check that keeps a fresh save from sketching the coast on day one.
- */
-export class RecordFind extends PublicEndpoint {
-	async post(data: any) {
-		const { playerId, id } = await bodyOf(data, this);
-		return withPlayerLock(playerId, async () => {
-			const def = specimenById(String(id));
-			if (!def) throw new GameError(tr('server.err.unknownFind'), 400, 'server.err.unknownFind');
-			const { player } = await requirePlayer(playerId);
-			if (!(player.unlockedBiomes || []).includes(def.area)) {
-				const d = await defs();
-				const biome = d.biome.get(def.area);
-				throw new GameError(
-					tr('server.err.biomeLocked', { biome: biome?.name || def.area }),
-					403,
-					'server.err.biomeLocked',
-				);
-			}
-			const found = { specimens: [] as string[], ...(player.found || {}) };
-			const first = !found.specimens.includes(def.id);
-			if (first) {
-				found.specimens = [...found.specimens, def.id];
-				await patchPlayer(playerId, { found });
-				await bumpMetrics(player, { specimensFound: 1 });
-			}
-			return { ok: true, id: def.id, first, found };
 		});
 	}
 }

@@ -27,7 +27,7 @@ export default defineConfig({
 			// through with each input (tutorial.spec.ts), and the dogs and journal
 			// sections played end to end (dogs-journal.spec.ts) — all against the same
 			// hermetic, backend-free preview.
-			testMatch: /(solo|button-hover|journal-overflow|controller|tutorial|dogs-journal)\.spec\.ts/,
+			testMatch: /(solo|button-hover|journal-overflow|controller|tutorial|dogs-journal|stations-inside)\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], baseURL: PREVIEW_URL },
 		},
 		{

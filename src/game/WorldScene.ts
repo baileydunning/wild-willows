@@ -67,8 +67,9 @@ import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
 import { restedSpeed } from '../../server/cozy';
 import type { BiomeDef, HabitatObjectDef, Placement } from '../types';
-import { STATION_SITES, specimensIn, stationBlocksAt, stationDoor, type StationBiome } from '../structures';
+import { STATION_SITES, stationBlocksAt, stationDoor, type StationBiome } from '../structures';
 import { STATIONS, isLiveStation, stationArea, stationAreaBiome, stationTier, tierDef } from '../stations';
+import { LIGHT_SHAPES, STATION_LOOKS, stationDressing } from '../stationDecor';
 import {
 	type HomeLayout,
 	type PlanDef,
@@ -640,8 +641,10 @@ export class WorldScene extends Phaser.Scene {
 	}
 
 	/** A station's interior at its current tier: the tier's floor plan from
-	 *  src/stations.ts, in the station's own plank colors. Decor and light are
-	 *  pinned to 1 so drawHomeRoom skips the house-only flourishes. */
+	 *  src/stations.ts, in the station's own plank colors. Decor follows the tier,
+	 *  so the trim and the rugs arrive with the upgrades; light stays at 1 so
+	 *  drawHomeRoom skips the house's windows and hearth (a station's own windows
+	 *  and lamps are drawStationDressing's). */
 	private stationRoom(biome: StationBiome): RoomSpec {
 		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
 		const layout = layoutOf(tierDef(biome, tier).plan, OUT_W, OUT_H);
@@ -650,7 +653,7 @@ export class WorldScene extends Phaser.Scene {
 			...layout,
 			...paint,
 			paint: Object.fromEntries(layout.rooms.map((r) => [r.id, paint])),
-			decor: 1,
+			decor: tier,
 			light: 1,
 		};
 	}
@@ -1174,8 +1177,8 @@ export class WorldScene extends Phaser.Scene {
 	}
 
 	/**
-	 * Keen Nose (src/dogs.ts): a small mark over every ready gathering spot and
-	 * every specimen not yet sketched within a few tiles. Refreshed a couple of
+	 * Keen Nose (src/dogs.ts): a small mark over every ready gathering spot
+	 * within a few tiles. Refreshed a couple of
 	 * times a second; the marks are cheap text glyphs kept in a map by id.
 	 */
 	private noseAt = 0;
@@ -1193,13 +1196,6 @@ export class WorldScene extends Phaser.Scene {
 				const x = node.tx * TILE + 16;
 				const y = node.ty * TILE + 16;
 				if (near(x, y) && this.nodeAvailable(node)) want.set(`n:${node.id}`, { x, y: y - 24 });
-			}
-			const sketched = new Set(st.player.found?.specimens || []);
-			for (const sp of specimensIn(this.area)) {
-				if (sketched.has(sp.id)) continue;
-				const x = sp.x * TILE + 16;
-				const y = sp.y * TILE + 16;
-				if (near(x, y)) want.set(`s:${sp.id}`, { x, y: y - 26 });
 			}
 		}
 		for (const [id, mark] of this.noseMarks)
@@ -2190,6 +2186,8 @@ export class WorldScene extends Phaser.Scene {
 				);
 		}
 
+		if (this.stationBiome) this.drawStationFloor(r, this.stationBiome);
+
 		// ---- the ceiling edge: every wall tile with floor directly below it gets
 		// the shadow it always had, and (Furnishings) the accent trim line under it.
 		for (let y = r.y0 - 1; y <= r.y1 + 1; y++)
@@ -2309,7 +2307,10 @@ export class WorldScene extends Phaser.Scene {
 		this.drawHomeRoom(); // repaint floor/walls/rug so live recolors show immediately
 		this.drawPlacements();
 		const r = this.roomSpec();
-		if (this.stationBiome) this.drawStationFixtures(this.stationBiome, r);
+		if (this.stationBiome) {
+			this.drawStationDressing(this.stationBiome, r);
+			this.drawStationFixtures(this.stationBiome, r);
+		}
 		// the door back out, bottom-center: home → meadow, tent or station → its biome
 		const outside = this.tentBiome || this.stationBiome || 'meadow';
 		this.registerInteractable({
@@ -3180,13 +3181,9 @@ export class WorldScene extends Phaser.Scene {
 		const unlocked = (st.player?.unlockedBiomes || []).slice().sort().join(',');
 		const h: any = st.player?.home || {};
 		const home = `${h.style || ''}:${h.styleLocked ? 1 : 0}:${h.space || 0}:${h.comfort || 0}:${h.decor || 0}:${h.light || 0}`;
-		// Finds change how a specimen is drawn (the shimmer goes, the marker dims),
-		// so they are part of the signature too. A count is enough: the list only
-		// ever grows.
-		const finds = `${st.player?.found?.specimens?.length || 0}`;
 		// The station's tier decides which building stands here.
 		const station = isLiveStation(this.area) ? this.stationTierHere() : 0;
-		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#f${finds}#s${station}`;
+		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#s${station}`;
 	}
 
 	/** Flush keys are per-scene-instance so a restarted scene never inherits the
@@ -3840,7 +3837,6 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private drawStaticFeatures() {
 		const state = bridge.shared.state;
-		this.drawDiscoveries();
 		this.drawStation();
 		switch (this.area) {
 			case 'meadow':
@@ -3856,80 +3852,6 @@ export class WorldScene extends Phaser.Scene {
 			case 'coastal':
 				return this.drawCoastalFeatures(state);
 		}
-	}
-
-	/**
-	 * The specimens of this area's expanded east zone (src/structures.ts): small
-	 * markers on the ground, examined with interact, which opens the note
-	 * (DiscoveryPanel) and, the first time, sketches it into the notebook.
-	 *
-	 * Until a specimen is found it carries a slow shimmer, the same star the world
-	 * uses wherever it says "something here for you". A found one stays (specimens
-	 * are sketched, never taken) with its marker dimmed.
-	 */
-	private drawDiscoveries() {
-		const st = bridge.shared.state;
-		if (!st) return;
-		const found = st.player.found || {};
-		const specimens = specimensIn(this.area);
-		if (specimens.length) this.ensureSpecimenTexture();
-		for (const sp of specimens) {
-			const x = (sp.x + 0.5) * TILE;
-			const y = (sp.y + 0.5) * TILE;
-			const isFound = !!found.specimens?.includes(sp.id);
-			this.addDyn(
-				this.img(x, y, 'specimen-mark')
-					.setDepth(y)
-					.setAlpha(isFound ? 0.45 : 1),
-			);
-			if (!isFound) this.discoveryShimmer(x, y - 8);
-			const name = t(`narrative.specimens.${sp.id}.name`);
-			this.registerInteractable({
-				x,
-				y,
-				label: isFound ? t('game.label.viewSketch', { name }) : t('game.label.sketch'),
-				action: () => bridge.emit('open-discovery', { id: sp.id }),
-			});
-		}
-	}
-
-	/** A small field marker for a specimen: a thin stake with a pennant, the kind
-	 *  surveyors leave beside something worth a second look. */
-	private ensureSpecimenTexture() {
-		if (this.textures.exists('specimen-mark')) return;
-		const g = this.make.graphics({ x: 0, y: 0 }, false);
-		g.scaleCanvas(TEX_SCALE, TEX_SCALE);
-		g.fillStyle(0x1a2012, 0.18).fillEllipse(7, 17, 10, 3);
-		g.fillStyle(0x7a5a3a, 1).fillRect(5.5, 3, 1.4, 14);
-		g.fillStyle(0xe8a33d, 1).fillTriangle(6.9, 3, 13, 5.5, 6.9, 8);
-		g.lineStyle(0.8, 0x8a5a1c, 1).strokeTriangle(6.9, 3, 13, 5.5, 6.9, 8);
-		g.generateTexture('specimen-mark', 14 * TEX_SCALE, 19 * TEX_SCALE);
-		g.destroy();
-	}
-
-	/** One slow star over something not found yet. Still with reduce-motion on. */
-	private discoveryShimmer(x: number, y: number) {
-		this.ensureMoteTexture();
-		const star = this.addDyn(this.img(x, y, 'harvest-mote'))
-			.setDepth(y + 60)
-			.setTint(0xfff1b8) as Phaser.GameObjects.Image;
-		star.setBlendMode(Phaser.BlendModes.ADD);
-		if (getPrefs().reduceMotion) {
-			star.setAlpha(0.8).setScale(0.6 * INV_TEX_SCALE);
-			return;
-		}
-		star.setAlpha(0).setScale(0.3 * INV_TEX_SCALE);
-		this.tweens.add({
-			targets: star,
-			alpha: { from: 0, to: 0.9 },
-			scale: { from: 0.3 * INV_TEX_SCALE, to: 0.75 * INV_TEX_SCALE },
-			duration: 900,
-			hold: 200,
-			yoyo: true,
-			repeat: -1,
-			repeatDelay: 1400,
-			ease: 'Sine.easeInOut',
-		});
 	}
 
 	/** This area's station tier for the current save (0 when it has none). */
@@ -3985,6 +3907,148 @@ export class WorldScene extends Phaser.Scene {
 			label: t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) }),
 			action: () => bridge.emit('open-station', { biome }),
 		});
+	}
+
+	/**
+	 * A station's floor, laid the way its building is built (src/stationDecor.ts):
+	 * clay tile in the desert, flagstone on the mountain, long boards by the water.
+	 * The Observatory keeps the plank grid every room already has.
+	 */
+	private drawStationFloor(r: RoomSpec, biome: StationBiome) {
+		const look = STATION_LOOKS[biome].floor;
+		if (look === 'planks') return;
+		const g = this.addDyn(this.add.graphics().setDepth(0.215));
+		for (const room of r.rooms) {
+			for (let ty = room.y0; ty <= room.y1; ty++)
+				for (let tx = room.x0; tx <= room.x1; tx++) {
+					const x = tx * TILE,
+						y = ty * TILE;
+					const seed = ((tx * 73856093) ^ (ty * 19349663)) >>> 0;
+					if (look === 'tile') {
+						// four clay tiles a square, every other square a shade warmer
+						if ((tx + ty) % 2 === 0) g.fillStyle(0xffffff, 0.07).fillRect(x, y, TILE, TILE);
+						g.fillStyle(0x7a4a2a, 0.12)
+							.fillRect(x + TILE / 2 - 0.5, y, 1, TILE)
+							.fillRect(x, y + TILE / 2 - 0.5, TILE, 1);
+					} else if (look === 'stone') {
+						// two flagstones a tile, the joints staggered row to row
+						const off = ty % 2 ? 8 : 0;
+						g.fillStyle(0x000000, 0.08);
+						g.fillRoundedRect(x + 1 + off / 2, y + 1, 18 - (seed % 4), 13, 4);
+						g.fillRoundedRect(x + 20 - off / 4 - (seed % 3), y + 1, 11, 13, 3);
+						g.fillRoundedRect(x + 1, y + 17, 12 + (seed % 5), 13, 4);
+						g.fillRoundedRect(x + 16 + (seed % 3), y + 17, 15 - (seed % 3), 13, 4);
+						g.fillStyle(0xffffff, 0.06)
+							.fillRect(x + 3, y + 2, 10, 2)
+							.fillRect(x + 3, y + 18, 7, 2);
+					} else {
+						// long boards, a seam somewhere along each one
+						g.fillStyle(0x000000, 0.07);
+						for (let k = 1; k < 4; k++) g.fillRect(x, y + k * 8, TILE, 1);
+						g.fillStyle(0x000000, 0.06).fillRect(x + (seed % 24) + 4, y + 8 * (seed % 4), 1, 8);
+						g.fillStyle(0xffffff, 0.05).fillRect(x, y + 1, TILE, 2);
+					}
+				}
+		}
+	}
+
+	/**
+	 * What a station's rooms are dressed with at its tier (src/stationDecor.ts):
+	 * windows looking out on its own country, things on the walls and in the
+	 * corners, warm lamps from Tier 2 and a string of lights at Tier 3. None of it
+	 * is used; it is how an upgrade shows the moment you walk in.
+	 */
+	private drawStationDressing(biome: StationBiome, r: RoomSpec) {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		const d = stationDressing(biome, tier);
+		const view = C(STATION_LOOKS[biome].view);
+		const roomOf = (id: string) => r.rooms.find((rm) => rm.id === id);
+		const calm = getPrefs().reduceMotion;
+
+		for (const w of d.windows) {
+			const room = roomOf(w.room);
+			if (!room) continue;
+			const cx = (room.x0 + w.dx) * TILE + 16,
+				cy = (room.y0 - 1) * TILE + 15;
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.8, TILE * 0.7, C('#3b2c1e')).setDepth(0.14));
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.66, TILE * 0.56, view).setDepth(0.141));
+			// sky lighter at the top of the glass, and the frame's cross bars
+			this.addDyn(this.add.rectangle(cx, cy - TILE * 0.17, TILE * 0.66, TILE * 0.2, 0xffffff, 0.28).setDepth(0.142));
+			this.addDyn(this.add.rectangle(cx, cy, 2, TILE * 0.56, C('#3b2c1e')).setDepth(0.143));
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.66, 2, C('#3b2c1e')).setDepth(0.143));
+			this.addDyn(
+				this.add
+					.rectangle(cx, cy + TILE * 0.38, TILE * 0.9, 4, C(this.paintAt(r, room.x0, room.y0).accent))
+					.setDepth(0.144),
+			);
+		}
+
+		for (const p of d.pieces) {
+			const room = roomOf(p.room);
+			const key = `obj-${p.shape}`;
+			if (!room || !this.textures.exists(key)) continue;
+			const x = (room.x0 + p.dx) * TILE + 16;
+			if (p.dy < 0) {
+				this.addDyn(this.img(x, (room.y0 - 1) * TILE + 19, key).setDepth(0.16));
+				continue;
+			}
+			const y = (room.y0 + p.dy) * TILE + 16;
+			this.addDyn(this.img(x, y, key).setDepth(y));
+			if (d.lamps && LIGHT_SHAPES.has(p.shape)) {
+				const glow = this.addDyn(
+					this.img(x, y, 'glow')
+						.setTint(0xffcf80)
+						.setDepth(0.23)
+						.setScale(1.3 * INV_TEX_SCALE)
+						.setAlpha(0.42),
+				);
+				glow.setBlendMode(Phaser.BlendModes.ADD);
+				if (!calm)
+					this.tweens.add({
+						targets: glow,
+						alpha: { from: 0.42, to: 0.28 },
+						duration: 1600 + (p.dx % 3) * 300,
+						yoyo: true,
+						repeat: -1,
+						ease: 'Sine.easeInOut',
+					});
+			}
+		}
+
+		if (d.stringLights) {
+			const main = roomOf('main');
+			if (main) {
+				const y0 = (main.y0 - 1) * TILE + TILE - 5;
+				const span = (main.x1 - main.x0 + 1) * TILE;
+				const cord = this.addDyn(this.add.graphics().setDepth(0.17));
+				cord.lineStyle(1, 0x3a2e22, 0.7).beginPath();
+				const sag = (u: number) => y0 + Math.sin(u * Math.PI * 4) * 2.5;
+				for (let i = 0; i <= 48; i++) {
+					const u = i / 48;
+					const px = main.x0 * TILE + u * span;
+					if (i === 0) cord.moveTo(px, sag(u));
+					else cord.lineTo(px, sag(u));
+				}
+				cord.strokePath();
+				const colors = ['#ffd27a', '#ffb3a7', '#a8e0c8', '#bcd4ff'];
+				const bulbs = (main.x1 - main.x0 + 1) * 2;
+				for (let i = 0; i < bulbs; i++) {
+					const u = (i + 0.5) / bulbs;
+					const bulb = this.addDyn(
+						this.add.circle(main.x0 * TILE + u * span, sag(u) + 2, 2.2, C(colors[i % colors.length])).setDepth(0.171),
+					);
+					if (!calm && i % 3 === 0)
+						this.tweens.add({
+							targets: bulb,
+							alpha: { from: 1, to: 0.55 },
+							duration: 900 + i * 37,
+							yoyo: true,
+							repeat: -1,
+							ease: 'Sine.easeInOut',
+						});
+				}
+			}
+		}
 	}
 
 	/** The things inside a station to walk up to and use, for its current tier. */

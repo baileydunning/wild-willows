@@ -35,7 +35,7 @@ describe('dashboard coverage of the action counters', () => {
 	});
 
 	it('names the five new systems, and keeps the per-breed tally out of the action charts', () => {
-		for (const k of ['stationUpgrades', 'dogsAdopted', 'specimensFound', 'floraGrown', 'lessonsCompleted'])
+		for (const k of ['stationUpgrades', 'dogsAdopted', 'floraGrown', 'lessonsCompleted'])
 			expect(labels).toContain(`${k}:`);
 		expect(block('const HIDDEN_COUNTER_PREFIXES', ';')).toContain(`'dog:'`);
 	});

@@ -1,0 +1,149 @@
+import { test, expect, type Page } from '@playwright/test';
+
+// Inside the stations, played in the offline build: every station's rooms at
+// every tier, and one activity from the first card to the end, sort and all.
+//
+// The dev panel raises the stations and steps inside, so the save is
+// `bailey_test` (see DEV_SAVE in solo.spec.ts).
+
+const DEV_SAVE = 'bailey_test';
+const shots = process.env.QA_SHOTS || '';
+const shot = async (page: Page, name: string) => {
+	if (shots) await page.screenshot({ path: `${shots}/${name}.png` });
+};
+
+// The offline build behaves as the desktop app does: solo, no backend.
+test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() => {
+		(window as any).wildWillowsDesktop = { isDesktop: true };
+	});
+});
+
+async function newSolo(page: Page) {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'New Game' }).click();
+	await page.getByPlaceholder('Caretaker name').fill(DEV_SAVE);
+	await page.getByRole('button', { name: 'Begin restoring' }).click();
+	await page.getByRole('button', { name: /^Quick Start/ }).click();
+	await expect(page.locator('.game-screen')).toBeVisible({ timeout: 30_000 });
+	await expect(page.locator('canvas:not(.confetti-canvas)')).toBeVisible();
+}
+
+async function dev(page: Page, label: string) {
+	await page.keyboard.press('Control+Shift+Backspace');
+	await expect(page.locator('.panel-head h2', { hasText: 'Dev tools' })).toBeVisible();
+	await page.getByRole('button', { name: label }).click();
+	// Going inside closes the panel itself; the other tools leave it open.
+	await page.waitForTimeout(1200);
+	if (await page.locator('.panel-head h2', { hasText: 'Dev tools' }).count()) await page.keyboard.press('Escape');
+	await expect(page.locator('.panel-head h2', { hasText: 'Dev tools' })).toHaveCount(0);
+}
+
+/** Put off any dog card that announces itself, so the screen is free. */
+async function dismissDogCards(page: Page) {
+	for (let i = 0; i < 8; i++) {
+		const later = page.getByRole('button', { name: 'Choose later' });
+		if (!(await later.count())) {
+			await page.waitForTimeout(400);
+			if (!(await later.count())) return;
+		}
+		await later.first().click();
+	}
+}
+
+/** Step inside a station from the dev panel. A dog card can announce itself on
+ *  the way and keep the door from opening; put it off and go again. */
+async function goInside(page: Page, biome: string) {
+	for (let attempt = 0; attempt < 3; attempt++) {
+		await dismissDogCards(page);
+		await dev(page, `Inside the ${biome} station`);
+		await dismissDogCards(page);
+		if (await page.getByText('Step back outside').count()) return;
+		await page.waitForTimeout(1500);
+		if (await page.getByText('Step back outside').count()) return;
+	}
+	await expect(page.locator('body')).toContainText('Step back outside');
+}
+
+async function hold(page: Page, key: string, ms: number) {
+	await page.keyboard.down(key);
+	await page.waitForTimeout(ms);
+	await page.keyboard.up(key);
+	await page.waitForTimeout(150);
+}
+
+test('every station, inside, at every tier', async ({ page }) => {
+	test.setTimeout(240_000);
+	await newSolo(page);
+	await dev(page, 'Unlock all biomes');
+	await dismissDogCards(page);
+	for (const tier of [1, 2, 3]) {
+		if (tier > 1) await dev(page, 'Stations up one tier');
+		for (const b of ['forest', 'wetland', 'desert', 'alpine', 'coastal']) {
+			await goInside(page, b);
+			await page.waitForTimeout(600);
+			await shot(page, `inside-${b}-${tier}`);
+		}
+	}
+});
+
+test('an activity: picture cards, a dealt sort, and the card to keep', async ({ page }) => {
+	test.setTimeout(120_000);
+	await newSolo(page);
+	await dev(page, 'Unlock all biomes');
+	await dismissDogCards(page);
+	await goInside(page, 'forest');
+	// From the door up to the Forest Layers Poster (main room, column 5, row 1),
+	// in short steps until the prompt names it: a busy machine walks unevenly.
+	const poster = page.getByText(/E — Forest Layers Poster/);
+	await hold(page, 'ArrowUp', 600);
+	for (let i = 0; i < 16 && !(await poster.count()); i++)
+		await hold(page, ['ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowLeft'][i % 4], i % 4 === 3 ? 60 : 90);
+	await expect(poster).toBeVisible();
+	await page.keyboard.press('e');
+	const lesson = page.locator('.lesson');
+	await expect(lesson).toBeVisible();
+	await expect(lesson.locator('.lesson-hero')).toBeVisible();
+	await shot(page, 'activity-1-intro');
+
+	// The sort deals five cards, one at a time; every tap moves it on.
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(lesson).toContainText('Card 1 of 5');
+	await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
+	const groups = lesson.locator('.lesson-group');
+	await expect(groups).toHaveCount(5);
+	for (let i = 0; i < 5; i++) {
+		await groups.first().click();
+		if (i === 1) {
+			// the maples are not canopy: the right group lights up and the card goes there
+			await expect(lesson.locator('.lesson-card.miss')).toBeVisible();
+			await expect(lesson).toContainText('Belongs in: Understory');
+			await shot(page, 'activity-2-sort');
+		}
+		await expect(lesson.locator('.lesson-card.fits, .lesson-card.miss')).toHaveCount(0, { timeout: 3000 });
+	}
+	await expect(lesson).toContainText('All sorted.');
+	await expect(lesson.locator('.lesson-group-chip')).toHaveCount(5);
+
+	// A choice of picture cards; the reason shows at once.
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(lesson.locator('.lesson-tile')).toHaveCount(3);
+	await lesson.locator('.lesson-tile', { hasText: 'Forest floor' }).click();
+	await expect(lesson.locator('.lesson-tile.fits')).toContainText('Forest floor');
+	await expect(lesson.locator('.lesson-why')).toContainText("That's it.");
+	await shot(page, 'activity-3-choice');
+
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(lesson).toContainText('Saved to your journal under Lessons.');
+	await page.getByRole('button', { name: 'Finish' }).click();
+	await expect(page.getByRole('button', { name: 'Go through it again' })).toBeVisible();
+	await shot(page, 'activity-4-done');
+
+	// and the journal has it
+	await page.keyboard.press('Escape');
+	await page.keyboard.press('j');
+	await page.locator('[data-pad-sections] button', { hasText: 'Lessons' }).click();
+	await expect(
+		page.locator('.journal-tile', { hasText: 'Forest Layers Poster' }).locator('.journal-tile-badge'),
+	).toBeVisible();
+});

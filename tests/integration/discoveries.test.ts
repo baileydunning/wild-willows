@@ -2,8 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { makeWorld, appearance, type Db } from './harness';
 import { SCENERY_WATER } from '../../src/structures';
 
-// The specimens of the expanded east zones, and the scenery water laid
-// down with them (src/structures.ts).
+// The scenery water laid down with the expanded east zones (src/structures.ts).
 //
 // Imports the TS SOURCE directly, like bed-doorway.test.ts, so this is covered
 // without waiting on `npm run build:server`.
@@ -39,34 +38,10 @@ let m: NonNullable<typeof mods>;
 const post = (cls: string, body: any) => new m.endpoints[cls]().post(body);
 let pid: string;
 
-const find = (id: string) => post('RecordFind', { playerId: pid, id });
-
 beforeEach(async () => {
 	m = await loadTsServer();
 	holder.db = makeWorld();
 	pid = (await post('CreatePlayer', { name: 'Finder', passcode: '1234', appearance })).playerId;
-});
-
-describe('RecordFind', () => {
-	it('refuses a specimen in an area that is not open yet', async () => {
-		await expect(find('owl-pellet')).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
-	});
-
-	it('refuses an id it does not know', async () => {
-		await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest'] });
-		await expect(find('no-such-thing')).rejects.toMatchObject({ code: 'server.err.unknownFind' });
-	});
-
-	it('sketches a specimen once, and a second look changes nothing', async () => {
-		await holder.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest'] });
-		const first = await find('owl-pellet');
-		expect(first.first).toBe(true);
-		expect(first.found.specimens).toEqual(['owl-pellet']);
-		const again = await find('owl-pellet');
-		expect(again.first).toBe(false);
-		expect(again.found.specimens).toEqual(['owl-pellet']);
-		expect((await holder.db.Player.get(pid)).found).toEqual({ specimens: ['owl-pellet'] });
-	});
 });
 
 describe('scenery water', () => {

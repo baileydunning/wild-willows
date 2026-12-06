@@ -43,7 +43,7 @@ describe('new-system metrics', () => {
 		expect(s.features.stationUpgrades).toMatchObject({ players: 1, total: 3, perPlayer: 3 });
 		expect(s.features.lessonsCompleted.players).toBe(0);
 		expect(Object.keys(s.features).sort()).toEqual(
-			['dogsAdopted', 'floraGrown', 'lessonsCompleted', 'specimensFound', 'stationUpgrades'].sort(),
+			['dogsAdopted', 'floraGrown', 'lessonsCompleted', 'stationUpgrades'].sort(),
 		);
 		expect(s.dogBreeds).toEqual({ 'great-pyrenees': 1, newfoundland: 1, 'border-collie': 1 });
 		expect(s.funnel.adoptedDog).toBe(2);

@@ -61,8 +61,7 @@ export const DOG_POWERS: Record<DogPowerId, DogPowerDef> = {
 	/** As you walk, ready gathering spots right beside your path are collected for
 	 *  you, within the basket's room. `amount` is the reach, in tiles. */
 	roundUp: { id: 'roundUp', amount: 1 },
-	/** Ready gathering spots and unsketched specimens in your area are marked, out
-	 *  to this many tiles. */
+	/** Ready gathering spots in your area are marked, out to this many tiles. */
 	keenNose: { id: 'keenNose', amount: 8 },
 	/** Sometimes one extra from gathering at the water's edge. */
 	waterWork: {

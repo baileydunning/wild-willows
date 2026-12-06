@@ -69,7 +69,6 @@
 		"wrongHabitat": "{name} does not suit the {biome} habitat",
 		"openOcean": "That is open ocean — build on the shore",
 		"reservedGround": "That spot is part of the landscape. Try somewhere nearby",
-		"unknownFind": "There's nothing like that to find here",
 		"sceneryTerrain": "That is part of the landscape and stays as it is",
 		"placeRequiresTool": "Placing {name} requires an upgraded {tool}",
 		"spotTaken": "That spot is already taken",

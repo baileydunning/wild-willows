@@ -52,8 +52,6 @@
 			"windchime": "Set the chimes ringing (E)"
 		},
 		"readTarot": "Read the tarot cards",
-		"sketch": "Sketch what you found",
-		"viewSketch": "Your sketch: {name}",
 		"enterStation": "Step inside the {name}",
 		"readStationSign": "Read the {name} sign",
 		"dog": "Pet {name} · hold to come along",

@@ -14,7 +14,7 @@ import {
 	sectionTally,
 	type JournalSectionId,
 } from './journalSections';
-import { DogsSection, FloraSection, LessonsSection, NotebookSection, StationsSection } from './JournalSectionViews';
+import { DogsSection, FloraSection, LessonsSection, StationsSection } from './JournalSectionViews';
 import { DOG_BIOMES, dogsUnlocked } from '../dogs';
 
 /** Sections whose title shows no done/total count, so what is to come stays a surprise. */
@@ -998,10 +998,8 @@ export function JournalPanel() {
 							<LessonsSection item={item} open={openItem} />
 						) : section === 'dogs' ? (
 							<DogsSection item={item} open={openItem} />
-						) : section === 'flora' ? (
-							<FloraSection item={item} open={openItem} />
 						) : (
-							<NotebookSection item={item} open={openItem} />
+							<FloraSection item={item} open={openItem} />
 						)}
 					</div>
 				) : (

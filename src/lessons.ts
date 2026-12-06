@@ -34,6 +34,7 @@ const USGS: Source = {
 /** Wetland types, and how wetlands clean water. */
 const EPA: Source = { name: 'U.S. Environmental Protection Agency, Wetlands', url: 'https://www.epa.gov/wetlands' };
 import { STATIONS, stationTier, type StationBiome } from './stations';
+import { LESSON_ART } from './lessonArt';
 
 export type LessonStep =
 	| { kind: 'read'; id: string }
@@ -50,6 +51,10 @@ export interface LessonDef {
 	steps: LessonStep[];
 	/** Where the facts were checked. */
 	sources: Source[];
+	/** The pictures: `<step>` for a step's own picture, `<step>.<choice or card
+	 *  or group>` for one of its cards (src/lessonArt.ts, drawn by
+	 *  src/ui/lessonArt.tsx). */
+	art?: Record<string, string>;
 }
 
 const read = (id: string): LessonStep => ({ kind: 'read', id });
@@ -492,7 +497,19 @@ export const LESSONS: LessonDef[] = [
 	},
 ];
 
+for (const l of LESSONS) l.art = LESSON_ART[l.id];
+
 const BY_ID = new Map(LESSONS.map((l) => [l.id, l]));
+
+/** The sprite of the fixture a lesson is done at, for the activity's own picture. */
+export function lessonFixtureShape(id: string): string | undefined {
+	for (const station of Object.values(STATIONS))
+		for (const tier of station.tiers) {
+			const f = tier.fixtures.find((fx) => fx.id === id);
+			if (f) return f.shape;
+		}
+	return undefined;
+}
 
 export function lessonById(id: string): LessonDef | undefined {
 	return BY_ID.get(id);
