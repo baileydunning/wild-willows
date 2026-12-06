@@ -1142,5 +1142,6 @@ actual hits, not assumed), and ones that are deliberate style here.
 | Lessons never gate progress and never grade | Learning is the reward; `CompleteActivity` checks the station tier, never the answers | — |
 | The journal grows sections, not a second journal | One panel, one key, one history; Animals stays the default so the stand, the tutorial and the tests are unchanged | — |
 | The Board of Finds stays out of the journal | It answers questions the journal cannot (who came last, what sign to look for) | — |
-| Dog names never leave the device | They are free text the player wrote; metrics carry breed ids only | — |
+| Dog names never leave the device | They are free text the player wrote; metrics carry breed ids only. The save stores the breed and the client keeps the name (`src/dogNames.ts`), so a name does not follow a save to another device | — |
+| A biome's dogs open at a milestone: the house for the meadow, station Tier 2 elsewhere | A dog needs a home, and Tier 2 is the first tier the player works for; the adoption card announces it rather than a dog waiting at the station | — |
 | The achievement set stays at exactly 50 | New badges replace retired ones; saves keep retired ids and the tracker ignores them | — |

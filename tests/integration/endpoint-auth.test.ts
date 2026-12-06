@@ -79,6 +79,8 @@ const PUBLIC = [
 	'ObserveAnimal',
 	'RecordFind',
 	'CompleteActivity',
+	'AdoptDog',
+	'DeferDog',
 	'PlaceObject',
 	'Plant',
 	'RecalcBiome',

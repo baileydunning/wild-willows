@@ -158,7 +158,10 @@
 		"stationGateAnimals": "Restore {biome} to {health}% health with {animals} of its animals back first",
 		"stationMadeStays": "That belongs to the station and stays where it is",
 		"unknownLesson": "There is no lesson like that",
-		"lessonNotYet": "That station does not have this lesson yet"
+		"lessonNotYet": "That station does not have this lesson yet",
+		"unknownDog": "There is no dog like that here",
+		"dogAlreadyChosen": "You already have a dog from this biome",
+		"dogNotYet": "This biome's dogs are not ready to meet yet"
 	},
 	"starter": {
 		"seeds": "Gather {count} seeds",

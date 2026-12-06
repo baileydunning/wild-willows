@@ -612,6 +612,9 @@ export const api = {
 	observe: (animalId: string) => session((playerId) => post<any>('/ObserveAnimal/', { playerId, animalId })),
 	recordFind: (id: string) => session((playerId) => post<any>('/RecordFind/', { playerId, id })),
 	completeActivity: (id: string) => session((playerId) => post<any>('/CompleteActivity/', { playerId, id })),
+	adoptDog: (biome: string, breed: string) =>
+		session((playerId) => post<any>('/AdoptDog/', { playerId, biome, breed })),
+	deferDog: (biome: string) => session((playerId) => post<any>('/DeferDog/', { playerId, biome })),
 	claimTask: (taskId: string) => session((playerId) => post<any>('/ClaimTask/', { playerId, taskId })),
 	setGoals: (goals: any[]) => session((playerId) => post<any>('/SetGoals/', { playerId, goals })),
 	// `expect` is the tile type the click was decided against ('tilled', 'watered',

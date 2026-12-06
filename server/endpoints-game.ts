@@ -9,6 +9,7 @@
 import { t as tr } from '../src/i18n/server';
 import { onReservedTile, specimenById, stationYard } from '../src/structures';
 import { lessonById, lessonOpen } from '../src/lessons';
+import { breedById, dogsUnlocked, isDogBiome } from '../src/dogs';
 import {
 	gateMet,
 	isLiveStation,
@@ -3039,6 +3040,57 @@ export class CompleteActivity extends PublicEndpoint {
 				await bumpMetrics(player, { lessonsCompleted: 1 });
 			}
 			return { ok: true, id: lesson.id, first, lessons: { ...player.lessons, done } };
+		});
+	}
+}
+
+/**
+ * POST /AdoptDog/ {playerId, biome, breed} — adopt one of a biome's two dogs
+ * (src/dogs.ts).
+ *
+ * One dog per biome, chosen once: a second adoption in the same biome is
+ * refused, and so is a breed from another biome. The biome's dogs must be
+ * available (the meadow's once the house is built, the others' at station
+ * Tier 2). No name travels with this: names stay on the device
+ * (src/dogNames.ts), so the save and the metrics carry the breed alone.
+ */
+export class AdoptDog extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome, breed } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const def = breedById(String(breed));
+			if (!isDogBiome(biome) || !def || def.biome !== biome)
+				throw new GameError(tr('server.err.unknownDog'), 400, 'server.err.unknownDog');
+			const { player } = await requirePlayer(playerId);
+			if (player.dogs?.[biome])
+				throw new GameError(tr('server.err.dogAlreadyChosen'), 409, 'server.err.dogAlreadyChosen');
+			if (!dogsUnlocked(player, biome)) throw new GameError(tr('server.err.dogNotYet'), 403, 'server.err.dogNotYet');
+			const dogs = { ...player.dogs, [biome]: { breed: def.id, adoptedAt: Date.now() } };
+			const dogsLater = (player.dogsLater || []).filter((b: string) => b !== biome);
+			await patchPlayer(playerId, { dogs, dogsLater });
+			await awardAchievements(playerId);
+			await bumpMetrics(player, { dogsAdopted: 1, [`dog:${def.id}`]: 1 });
+			return { ok: true, dogs, dogsLater, adopted: { biome, breed: def.id } };
+		});
+	}
+}
+
+/**
+ * POST /DeferDog/ {playerId, biome} — put off choosing a biome's dog. The
+ * adoption card stops coming up on its own; the dogs wait, and the choice can be
+ * made any time from the journal or the station. Idempotent.
+ */
+export class DeferDog extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			if (!isDogBiome(biome)) throw new GameError(tr('server.err.unknownDog'), 400, 'server.err.unknownDog');
+			const { player } = await requirePlayer(playerId);
+			const later: string[] = player.dogsLater || [];
+			if (player.dogs?.[biome] || later.includes(biome)) return { ok: true, dogsLater: later };
+			const dogsLater = [...later, biome];
+			await patchPlayer(playerId, { dogsLater });
+			return { ok: true, dogsLater };
 		});
 	}
 }

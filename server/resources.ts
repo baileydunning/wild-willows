@@ -67,6 +67,8 @@ export {
 	RecalcBiome,
 	RecordFind,
 	CompleteActivity,
+	AdoptDog,
+	DeferDog,
 	RemoveObject,
 	Rest,
 	SetGoals,

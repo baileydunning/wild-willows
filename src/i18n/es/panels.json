@@ -1336,5 +1336,107 @@
 		},
 		"locked": "Abre {biome} para cultivar sus plantas.",
 		"notYet": "aún sin cultivar"
+	},
+	"dogs": {
+		"breeds": {
+			"great-pyrenees": {
+				"name": "Perro de montaña de los Pirineos",
+				"bredFor": "Criado para cuidar rebaños de ovejas en las laderas de los Pirineos, entre Francia y España. Tranquilo, paciente y vigilante."
+			},
+			"border-collie": {
+				"name": "Border collie",
+				"bredFor": "Criado en la frontera entre Escocia e Inglaterra para pastorear ovejas, guiando el rebaño con una mirada fija y movimientos rápidos y precisos."
+			},
+			"australian-shepherd": {
+				"name": "Pastor australiano",
+				"bredFor": "A pesar del nombre, la raza se desarrolló en ranchos del oeste de Estados Unidos, reuniendo y moviendo ganado todo el día."
+			},
+			"german-shepherd": {
+				"name": "Pastor alemán",
+				"bredFor": "Criado en Alemania para pastorear ovejas, y hoy uno de los perros de búsqueda, rescate y detección más comunes, gracias a su gran olfato."
+			},
+			"portuguese-water-dog": {
+				"name": "Perro de agua portugués",
+				"bredFor": "Trabajaba en barcos pesqueros frente a la costa de Portugal, nadando para llevar peces hacia las redes, recuperar aparejos perdidos y llevar mensajes entre barcos."
+			},
+			"chesapeake-bay-retriever": {
+				"name": "Retriever de la bahía de Chesapeake",
+				"bredFor": "Criado en la bahía de Chesapeake para cobrar piezas en aguas agitadas y heladas. Su pelaje aceitoso y ondulado repele el agua y lo mantiene caliente."
+			},
+			"australian-cattle-dog": {
+				"name": "Boyero australiano",
+				"bredFor": "Criado en Australia para conducir ganado a lo largo de grandes distancias con calor. Fuerte, incansable y siempre listo para trabajar."
+			},
+			"dalmatian": {
+				"name": "Dálmata",
+				"bredFor": "Corría kilómetros junto a carruajes y carros de bomberos tirados por caballos, cuidando a los caballos y abriendo paso."
+			},
+			"siberian-husky": {
+				"name": "Husky siberiano",
+				"bredFor": "Criado por el pueblo chukchi de Siberia para tirar de trineos ligeros a lo largo de grandes distancias con mucho frío."
+			},
+			"saint-bernard": {
+				"name": "San Bernardo",
+				"bredFor": "Criado por los monjes del paso del Gran San Bernardo, en los Alpes, que trabajaban con estos perros para encontrar a viajeros perdidos en la nieve y las tormentas."
+			},
+			"newfoundland": {
+				"name": "Terranova",
+				"bredFor": "Trabajaba con pescadores en Terranova, arrastrando redes y sacando a personas del agua. Sus patas palmeadas lo hacen un nadador muy fuerte."
+			},
+			"nova-scotia-duck-tolling-retriever": {
+				"name": "Retriever de Nueva Escocia",
+				"bredFor": "Criado en Nueva Escocia para atraer: sus carreras y chapoteos juguetones por la orilla hacen que los patos curiosos se acerquen a mirar."
+			}
+		},
+		"powers": {
+			"steadyGuardian": {
+				"name": "Guardián sereno",
+				"blurb": "Los animales que han vuelto se asientan y se sienten cómodos un 25 % más rápido."
+			},
+			"workDrive": {
+				"name": "Ganas de trabajar",
+				"blurb": "Los puntos de recolección que has usado vuelven un 25 % antes."
+			},
+			"roundUp": {
+				"name": "Reunir",
+				"blurb": "Mientras caminas, los puntos de recolección listos junto a tu camino se recogen solos, siempre que quepa en tu cesta."
+			},
+			"keenNose": {
+				"name": "Buen olfato",
+				"blurb": "Los puntos de recolección listos y los especímenes que aún no has dibujado se marcan en la zona donde estás."
+			},
+			"waterWork": {
+				"name": "Trabajo en el agua",
+				"blurb": "Uno más cada vez que recoges juncos, lodo, arcilla o agua."
+			},
+			"retrieve": {
+				"name": "Cobrar",
+				"blurb": "Uno más cada vez que cosechas una planta crecida."
+			},
+			"hardWorker": {
+				"name": "Incansable",
+				"blurb": "Tu cesta lleva un 15 % más."
+			},
+			"coachDog": {
+				"name": "Perro de carruaje",
+				"blurb": "Caminas un 10 % más rápido en todas partes."
+			},
+			"sledTeam": {
+				"name": "Tiro de trineo",
+				"blurb": "Las piedras, la arcilla y la arena pesan la mitad en tu cesta."
+			},
+			"stormSteady": {
+				"name": "Firme en la tormenta",
+				"blurb": "Las piletas de lluvia, los atrapanieblas, los pararrayos, la cisterna de deshielo y el secadero de algas se rellenan un 30 % antes."
+			},
+			"netHauler": {
+				"name": "Arrastrar redes",
+				"blurb": "Uno más cada vez que recoges kelp, conchas, madera de deriva o vidrio de mar."
+			},
+			"tolling": {
+				"name": "Atraer",
+				"blurb": "Dos animales más se acomodan a tu alrededor cuando te quedas quieto."
+			}
+		}
 	}
 }

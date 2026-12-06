@@ -1338,5 +1338,107 @@
 		},
 		"locked": "Open {biome} to grow its plants.",
 		"notYet": "not grown yet"
+	},
+	"dogs": {
+		"breeds": {
+			"great-pyrenees": {
+				"name": "Great Pyrenees",
+				"bredFor": "Bred to guard flocks of sheep on the mountain slopes of the Pyrenees, between France and Spain. Calm, patient and watchful."
+			},
+			"border-collie": {
+				"name": "Border Collie",
+				"bredFor": "Bred on the border of Scotland and England to herd sheep, steering a flock with a steady stare and quick, careful moves."
+			},
+			"australian-shepherd": {
+				"name": "Australian Shepherd",
+				"bredFor": "Despite the name, the breed was developed on ranches in the western United States, gathering and moving livestock all day."
+			},
+			"german-shepherd": {
+				"name": "German Shepherd",
+				"bredFor": "Bred in Germany to herd sheep, and now one of the most common search and rescue and detection dogs, thanks to its keen nose."
+			},
+			"portuguese-water-dog": {
+				"name": "Portuguese Water Dog",
+				"bredFor": "Worked on fishing boats off the coast of Portugal, swimming to herd fish into nets, fetch lost gear and carry messages between boats."
+			},
+			"chesapeake-bay-retriever": {
+				"name": "Chesapeake Bay Retriever",
+				"bredFor": "Bred around Chesapeake Bay to retrieve from rough, icy water. Its oily, wavy coat sheds water and keeps it warm."
+			},
+			"australian-cattle-dog": {
+				"name": "Australian Cattle Dog",
+				"bredFor": "Bred in Australia to drive cattle over long distances in the heat. Tough, tireless and always ready to work."
+			},
+			"dalmatian": {
+				"name": "Dalmatian",
+				"bredFor": "Ran for miles beside horse-drawn carriages and fire wagons, guarding the horses and clearing the way ahead."
+			},
+			"siberian-husky": {
+				"name": "Siberian Husky",
+				"bredFor": "Bred by the Chukchi people of Siberia to pull light sleds over long distances in deep cold."
+			},
+			"saint-bernard": {
+				"name": "Saint Bernard",
+				"bredFor": "Kept by the monks of the Great St Bernard Pass in the Alps, who worked with these dogs to find travelers lost in snow and storms."
+			},
+			"newfoundland": {
+				"name": "Newfoundland",
+				"bredFor": "Worked with fishermen in Newfoundland, hauling nets and pulling people from the water. Webbed feet make it a powerful swimmer."
+			},
+			"nova-scotia-duck-tolling-retriever": {
+				"name": "Nova Scotia Duck Tolling Retriever",
+				"bredFor": "Bred in Nova Scotia to \"toll\": its playful running and splashing along the shore draws curious ducks in for a closer look."
+			}
+		},
+		"powers": {
+			"steadyGuardian": {
+				"name": "Steady Guardian",
+				"blurb": "Animals that have come back settle in and grow comfortable a quarter faster."
+			},
+			"workDrive": {
+				"name": "Work Drive",
+				"blurb": "Gathering spots you have used come back a quarter sooner."
+			},
+			"roundUp": {
+				"name": "Round-Up",
+				"blurb": "As you walk, ready gathering spots right beside your path are collected for you, as long as your basket has room."
+			},
+			"keenNose": {
+				"name": "Keen Nose",
+				"blurb": "Ready gathering spots and specimens you have not sketched yet are marked in the area you are in."
+			},
+			"waterWork": {
+				"name": "Water Work",
+				"blurb": "One extra every time you gather reeds, mud, clay or water."
+			},
+			"retrieve": {
+				"name": "Retrieve",
+				"blurb": "One extra every time you harvest a grown plant."
+			},
+			"hardWorker": {
+				"name": "Hard Worker",
+				"blurb": "Your basket holds 15 percent more."
+			},
+			"coachDog": {
+				"name": "Coach Dog",
+				"blurb": "You walk 10 percent faster everywhere."
+			},
+			"sledTeam": {
+				"name": "Sled Team",
+				"blurb": "Stones, clay and sand weigh half as much in your basket."
+			},
+			"stormSteady": {
+				"name": "Storm Steady",
+				"blurb": "Rain basins, fog nets, lightning rods, the cistern and the wrack rack refill 30 percent sooner."
+			},
+			"netHauler": {
+				"name": "Net Hauler",
+				"blurb": "One extra every time you gather kelp, shells, driftwood or sea glass."
+			},
+			"tolling": {
+				"name": "Tolling",
+				"blurb": "Two more animals settle around you when you sit still."
+			}
+		}
 	}
 }

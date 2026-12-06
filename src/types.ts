@@ -520,6 +520,11 @@ export interface Player {
 	/** Lessons finished at the stations, by lesson id, with when (epoch ms).
 	 *  See src/lessons.ts and CompleteActivity. */
 	lessons?: { done?: Record<string, number> };
+	/** Dogs adopted, by biome: the breed and when (src/dogs.ts, AdoptDog). The
+	 *  name is not here; it stays on the device (src/dogNames.ts). */
+	dogs?: Partial<Record<string, { breed: string; adoptedAt: number }>>;
+	/** Biomes whose dog the player chose to pick later (DeferDog). */
+	dogsLater?: string[];
 	tutorialStep?: number;
 	/** Which onboarding the player chose at New Game. Absent on saves made before
 	 *  the choice existed, which all had the guided tutorial. */
