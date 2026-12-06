@@ -1,4 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import { LIVE_STATIONS } from '../../src/stations';
+import { DOG_BIOMES, breedsIn } from '../../src/dogs';
+import { SPECIMENS } from '../../src/structures';
+import { LESSONS } from '../../src/lessons';
+import { sectionTally } from '../../src/ui/journalSections';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -86,6 +91,10 @@ const fullState = {
 		tools: Object.fromEntries(TOOLS.map((t) => [t.id, t.tiers.length])),
 		unlockedBiomes: explorable.map((b) => b.id),
 		home: { style: 'cabin', styleLocked: true, space: 3, comfort: 3, decor: 3, light: 3 },
+		stations: Object.fromEntries(LIVE_STATIONS.map((b) => [b, 3])),
+		dogs: Object.fromEntries(DOG_BIOMES.map((b) => [b, { breed: breedsIn(b)[0].id, adoptedAt: 1 }])),
+		found: { specimens: SPECIMENS.map((s) => s.id) },
+		lessons: { done: Object.fromEntries(LESSONS.map((l) => [l.id, 1])) },
 	},
 	biomeStates: explorable.map((b) => ({ id: b.id, biomeId: b.id, health: 100, balance: 100, returnedCount: 0 })),
 	placements: placeable.map((o, i) => ({ id: `pl-${i}`, objectId: o.id, area: 'meadow', x: i, y: 0 })),
@@ -143,5 +152,44 @@ describe('completion tracker', () => {
 			1 / trackCount + 1 / explorable.length / trackCount,
 			5,
 		);
+	});
+
+	it('counts the new parts of the preserve: stations, dogs, the notebook and lessons', () => {
+		const some = {
+			...emptyState,
+			player: {
+				...emptyState.player,
+				unlockedBiomes: ['meadow', 'forest', 'wetland'],
+				stations: { forest: 3, coastal: 3 }, // the coastal station is not open yet
+				dogs: { meadow: { breed: 'great-pyrenees', adoptedAt: 1 } },
+				found: { specimens: [SPECIMENS[0].id, 'retired-specimen'] },
+				lessons: { done: { [LESSONS[0].id]: 1 } },
+			},
+		} as unknown as GameState;
+		const r = rows(some);
+		expect(r.get('stations')).toMatchObject({ cur: 4, target: LIVE_STATIONS.length * 3 }); // forest 3, wetland 1
+		expect(r.get('dogs')).toMatchObject({ cur: 1, target: 6 });
+		expect(r.get('specimens')).toMatchObject({ cur: 1, target: SPECIMENS.length });
+		expect(r.get('lessons')).toMatchObject({ cur: 1, target: LESSONS.length });
+	});
+
+	it('agrees with the counts beside the journal sections', () => {
+		for (const state of [emptyState, fullState]) {
+			const r = rows(state);
+			const tally = (id: any) => sectionTally(id, state, { animals: ANIMALS.length, plants: [] });
+			expect(tally('stations')).toEqual({ done: r.get('stations')!.cur, total: r.get('stations')!.target });
+			expect(tally('dogs')).toEqual({ done: r.get('dogs')!.cur, total: r.get('dogs')!.target });
+			expect(tally('notebook')).toEqual({ done: r.get('specimens')!.cur, total: r.get('specimens')!.target });
+			expect(tally('lessons')).toEqual({ done: r.get('lessons')!.cur, total: r.get('lessons')!.target });
+		}
+	});
+
+	it('counts a plant species once grown, even after the last one is pulled up', () => {
+		const plant = OBJECTS.find((o) => o.plantable)!;
+		const pulled = {
+			...emptyState,
+			player: { ...emptyState.player, found: { flora: { [plant.id]: 1, 'not-a-plant': 1 } } },
+		} as unknown as GameState;
+		expect(rows(pulled).get('plants')!.cur).toBe(1);
 	});
 });

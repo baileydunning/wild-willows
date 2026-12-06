@@ -182,10 +182,10 @@
 				"hint": "Carry your basket, shovel, and watering can all the way to tier 7.",
 				"name": "Perfectly Equipped"
 			},
-			"seed-library": {
+			"plant-collector": {
 				"flavor": "Twenty different plants grown in the preserve. Each one feeds, shelters or holds the soil for something.",
 				"hint": "Grow many different kinds of plants.",
-				"name": "Seed Library"
+				"name": "Plant Collector"
 			},
 			"stations-complete": {
 				"flavor": "All five field stations at their top tier. Every corner of the preserve has a place to work from.",

@@ -99,7 +99,7 @@ const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 
 	'well-stocked': (c) => (c.counts.resourcesCollected || 0) >= 1000,
 	'master-gardener': (c) => (c.counts.plantsPlanted || 0) >= 75,
-	'seed-library': (c) => c.floraGrown >= 20,
+	'plant-collector': (c) => c.floraGrown >= 20,
 	'perfectly-equipped': (c) => c.tool('basket') >= 7 && c.tool('shovel') >= 7 && c.tool('watering-can') >= 7,
 	// Every area's guide, written all the way up to its expanded edition. "Every
 	// guide filled in, every animal's secrets unlocked" is what the badge already

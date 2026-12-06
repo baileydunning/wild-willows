@@ -67,14 +67,18 @@ const TRACK_ICONS: Record<string, string> = {
 	recipes: 'hammer',
 	habitat: 'target',
 	plants: 'sparkle',
+	stations: 'home',
 	tools: 'tools',
 	guides: 'journal',
+	specimens: 'pin',
+	lessons: 'note',
 	home: 'home',
+	dogs: 'paw',
 	achievements: 'star',
 };
 
 /** The order the groups are drawn in — the order the game teaches them. */
-const GROUP_ORDER: CompletionTrack['group'][] = ['preserve', 'making', 'kit', 'honors'];
+const GROUP_ORDER: CompletionTrack['group'][] = ['preserve', 'making', 'kit', 'journal', 'honors'];
 
 /**
  * The shared tracks, dressed for the panel: grouped, labelled and iconed.

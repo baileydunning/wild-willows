@@ -11,14 +11,11 @@
  * sections in LIVE_JOURNAL_SECTIONS are shown. A section goes live in the same
  * change that gives it something to read.
  *
- * Pure: no React, so the tallies can be tested and later shared with the
- * completion tracker.
+ * Pure: no React. The station, dog, notebook and lesson counts are the
+ * completion tracker's own (src/completion.ts), so the two always agree.
  */
 
-import { SPECIMENS } from '../structures';
-import { LIVE_STATIONS, stationTier } from '../stations';
-import { LESSONS } from '../lessons';
-import { DOG_BIOMES } from '../dogs';
+import { dogsAdopted, lessonsFinished, specimensSketched, stationTiers } from '../completion';
 
 export const JOURNAL_SECTIONS = ['animals', 'stations', 'dogs', 'flora', 'lessons', 'notebook'] as const;
 export type JournalSectionId = (typeof JOURNAL_SECTIONS)[number];
@@ -86,26 +83,24 @@ export function sectionTally(
 		case 'animals':
 			return { done: save.discoveries?.length || 0, total: totals.animals };
 		case 'dogs': {
-			const dogs = save.player.dogs || {};
-			return { done: DOG_BIOMES.filter((b) => dogs[b]).length, total: DOG_BIOMES.length };
+			const r = dogsAdopted(save.player);
+			return { done: r.cur, total: r.target };
 		}
 		case 'flora': {
 			const grown = save.player.found?.flora || {};
 			return { done: totals.plants.filter((p) => grown[p]).length, total: totals.plants.length };
 		}
-		case 'stations':
-			return {
-				done: LIVE_STATIONS.reduce((n, b) => n + stationTier(save.player, b), 0),
-				total: LIVE_STATIONS.length * 3,
-			};
+		case 'stations': {
+			const r = stationTiers(save.player);
+			return { done: r.cur, total: r.target };
+		}
 		case 'lessons': {
-			const done = save.player.lessons?.done || {};
-			return { done: LESSONS.filter((l) => done[l.id]).length, total: LESSONS.length };
+			const r = lessonsFinished(save.player);
+			return { done: r.cur, total: r.target };
 		}
 		case 'notebook': {
-			const ids = new Set(SPECIMENS.map((s) => s.id));
-			const sketched = (save.player.found?.specimens || []).filter((s) => ids.has(s)).length;
-			return { done: sketched, total: SPECIMENS.length };
+			const r = specimensSketched(save.player);
+			return { done: r.cur, total: r.target };
 		}
 		default:
 			return null;

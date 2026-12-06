@@ -442,19 +442,24 @@
 			"preserve": "The preserve",
 			"making": "Making",
 			"kit": "Kit & guides",
-			"honors": "Home & honors",
+			"journal": "Field journal",
+			"honors": "Home, dogs & honors",
 			"byArea": "By area"
 		},
 		"row": {
 			"animals": "Animals welcomed",
 			"areas": "Areas opened",
 			"restored": "Areas restored",
+			"stations": "Field station tiers",
 			"recipes": "Recipes crafted",
 			"habitat": "Habitat standing",
-			"plants": "Species planted",
+			"plants": "Plant species grown",
 			"tools": "Tools at top tier",
 			"guides": "Field guides",
+			"specimens": "Specimens sketched",
+			"lessons": "Lessons finished",
 			"home": "Home upgrades",
+			"dogs": "Dogs adopted",
 			"achievements": "Achievements"
 		}
 	},

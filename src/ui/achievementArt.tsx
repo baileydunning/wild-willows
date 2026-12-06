@@ -63,8 +63,8 @@ export const ACHIEVEMENT_ART: Record<string, Art> = {
 	'ach-station': { station: 'station-forest-2' },
 	'ach-stations': { station: 'station-coastal-3' },
 
-	// the dogs: the first one most players meet, and the last
-	'ach-dog': { dog: 'border-collie' },
+	// the dogs: the Great Pyrenees for the first, the Newfoundland for all six
+	'ach-dog': { dog: 'great-pyrenees' },
 	'ach-dogs': { dog: 'newfoundland' },
 
 	// the kit, at the tier the achievement is about

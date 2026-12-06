@@ -441,19 +441,24 @@
 			"preserve": "La reserva",
 			"making": "Creación",
 			"kit": "Equipo y guías",
-			"honors": "Hogar y honores",
+			"journal": "Diario de campo",
+			"honors": "Hogar, perros y honores",
 			"byArea": "Por zona"
 		},
 		"row": {
 			"animals": "Animales acogidos",
 			"areas": "Zonas abiertas",
 			"restored": "Zonas restauradas",
+			"stations": "Niveles de estaciones de campo",
 			"recipes": "Recetas fabricadas",
 			"habitat": "Hábitat colocado",
-			"plants": "Especies plantadas",
+			"plants": "Especies de plantas cultivadas",
 			"tools": "Herramientas al máximo",
 			"guides": "Guías de campo",
+			"specimens": "Ejemplares dibujados",
+			"lessons": "Lecciones terminadas",
 			"home": "Mejoras del hogar",
+			"dogs": "Perros adoptados",
 			"achievements": "Logros"
 		}
 	},

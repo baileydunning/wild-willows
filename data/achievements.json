@@ -650,8 +650,8 @@
       }
     },
     {
-      "id": "seed-library",
-      "name": "Seed Library",
+      "id": "plant-collector",
+      "name": "Plant Collector",
       "biome": "preserve",
       "category": "mastery",
       "order": 38,

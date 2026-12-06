@@ -176,10 +176,10 @@
 				"hint": "Sana un bioma lo suficiente para abrir el siguiente sendero.",
 				"name": "Camino Abierto"
 			},
-			"seed-library": {
+			"plant-collector": {
 				"flavor": "Veinte plantas distintas cultivadas en la reserva. Cada una alimenta, da refugio o sujeta el suelo para alguien más.",
 				"hint": "Cultiva muchas clases distintas de plantas.",
-				"name": "Banco de Semillas"
+				"name": "Coleccionista de Plantas"
 			},
 			"stations-complete": {
 				"flavor": "Las cinco estaciones de campo en su nivel más alto. Cada rincón de la reserva tiene un lugar desde donde trabajar.",

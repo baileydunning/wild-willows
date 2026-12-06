@@ -94,7 +94,7 @@ describe('dog achievements', () => {
 	});
 });
 
-describe('Seed Library', () => {
+describe('Plant Collector', () => {
 	it('counts plant species grown, and ignores ids that are not plants', async () => {
 		const plants = (await import('../../data/habitat-objects.json')).records
 			.filter((o: any) => o.plantable)
@@ -102,10 +102,10 @@ describe('Seed Library', () => {
 		const flora = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, 1]));
 		await holder.db.Player.patch(pid, { found: { flora: { ...flora(plants.slice(0, 19)), bench: 1, gone: 1 } } });
 		await m.ach.awardAchievements(pid);
-		expect(await earned()).not.toContain('seed-library');
+		expect(await earned()).not.toContain('plant-collector');
 		await holder.db.Player.patch(pid, { found: { flora: flora(plants.slice(0, 20)) } });
 		await m.ach.awardAchievements(pid);
-		expect(await earned()).toContain('seed-library');
+		expect(await earned()).toContain('plant-collector');
 	});
 });
 
