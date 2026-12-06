@@ -1524,14 +1524,15 @@
 		"power": "Su poder",
 		"yours": "Tu perro: {name}, desde el {date}",
 		"milestoneHouse": "Los conocerás cuando construyas tu casa.",
-		"milestoneStation": "Los conocerás cuando esta estación llegue al nivel 2: {station}.",
-		"waiting": "Te esperan para conocerte.",
-		"lives": "{name} vive en: {place}.",
+		"milestoneStation": "Los conocerás cuando «{station}» llegue al nivel 2.",
+		"waiting": "Te están esperando.",
+		"lives": "{name} vive en {place}.",
 		"openMenu": "Abrir el menú de {name}",
 		"all": "Todos los perros",
 		"sizeNote": "Altura a la cruz, según el estándar de la raza.",
 		"sources": "Fuentes",
 		"yourDog": "tu perro",
-		"yoursNoDate": "Tu perro: {name}"
+		"yoursNoDate": "Tu perro: {name}",
+		"waitsAt": "Te espera en {place}."
 	}
 }

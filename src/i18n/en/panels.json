@@ -1534,6 +1534,7 @@
 		"sizeNote": "Height at the shoulder, from the breed standard.",
 		"sources": "Sources",
 		"yourDog": "your dog",
-		"yoursNoDate": "Your dog: {name}"
+		"yoursNoDate": "Your dog: {name}",
+		"waitsAt": "Waiting to meet you at the {place}."
 	}
 }

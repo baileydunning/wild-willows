@@ -148,10 +148,21 @@ test.describe('controller', () => {
 
 		// Y opens the journal; inside a menu L1/R1 step through the others and the
 		// tab bar names where you are; B closes (a tip banner may take one press).
+		// The journal has sections of its own, and the bumpers walk those first
+		// (stepSections in src/gamepad/nav.ts), moving on to the next menu only past
+		// the last one, so they never get stuck inside the journal.
 		await press(page, Y);
-		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', 'Field journal');
+		const menuTab = page.locator('.menu-tab.on');
+		const section = page.locator('[data-pad-sections] button.on, [data-pad-sections] button[aria-pressed="true"]');
+		await expect(menuTab).toHaveAttribute('aria-label', 'Field journal');
+		await expect(section).toContainText('Animals');
 		await press(page, RB);
-		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', 'Progress');
+		await expect(menuTab).toHaveAttribute('aria-label', 'Field journal');
+		await expect(section).toContainText('Stations');
+		await press(page, LB);
+		await expect(section).toContainText('Animals');
+		for (let i = 0; i < 8 && (await menuTab.getAttribute('aria-label')) === 'Field journal'; i++) await press(page, RB);
+		await expect(menuTab).toHaveAttribute('aria-label', 'Progress');
 		await press(page, X);
 		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', 'Crafting');
 		for (let i = 0; i < 3 && (await page.locator('.panel').count()); i++) await press(page, B);
@@ -159,9 +170,13 @@ test.describe('controller', () => {
 
 		// The d-pad scrolls a long read-only page like How to Play (one step back
 		// from the journal in the menu cycle).
+		// The journal reopens on the section it was left on (the last one, after the
+		// bumpers walked out of it above), so LB walks back through its sections
+		// before it reaches the menu before it.
 		await press(page, Y);
-		await press(page, LB);
-		await expect(page.locator('.menu-tab.on')).toHaveAttribute('aria-label', /How to play/i);
+		await expect(menuTab).toHaveAttribute('aria-label', 'Field journal');
+		for (let i = 0; i < 8 && (await menuTab.getAttribute('aria-label')) === 'Field journal'; i++) await press(page, LB);
+		await expect(menuTab).toHaveAttribute('aria-label', /How to play/i);
 		const body = page.locator('.panel .panel-body').first();
 		await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
 		for (let i = 0; i < 4; i++) await press(page, DOWN);

@@ -37,7 +37,8 @@ import {
 } from './biome';
 import { snapshot } from './tasks';
 import { bodyOf } from './rate-limit';
-import { DashboardEndpoint, PublicEndpoint, nodeBuffer } from './endpoints-game';
+import { DashboardEndpoint, PublicEndpoint, buildStationExtras, nodeBuffer } from './endpoints-game';
+import { LIVE_STATIONS } from '../src/stations';
 import { queryOne } from './endpoints-metrics';
 
 // ---------------------------------------------------------------- system probe
@@ -949,7 +950,9 @@ export function metricsListRow(r: any) {
  * (re-lock the area to retest the unlock flow), 'unlock-recipes' (toggle all
  * recipes craftable), 'welcome-animals' (force every animal in the area back),
  * 'populate-biome' (build a fully-restored showcase biome for screenshots/video),
- * 'set-weather' (force weather/season for filming; value {type?,season?} or clear).
+ * 'set-weather' (force weather/season for filming; value {type?,season?} or clear),
+ * 'max-stations' (every open biome's station to Tier 3, fixtures and all),
+ * 'reset-dogs' (forget every adopted and put-off dog, to retest adoption).
  */
 export class DevTools extends PublicEndpoint {
 	static rateTier = 'dev'; // developer tools
@@ -1171,6 +1174,32 @@ export class DevTools extends PublicEndpoint {
 				};
 				await patchPlayer(playerId, { home });
 				log.push('Home maxed on every track');
+				break;
+			}
+			case 'max-stations': {
+				// Every station whose biome is open, raised to Tier 3 the way an upgrade
+				// raises it: the tier, its date, and each tier's fixtures built in turn.
+				const open = new Set<string>(player.unlockedBiomes || ['meadow']);
+				const stations = { ...player.stations };
+				const stationHistory = { ...player.stationHistory };
+				const wid = worldOf(player);
+				const raised: string[] = [];
+				for (const b of LIVE_STATIONS) {
+					if (!open.has(b) || (stations[b] || 1) >= 3) continue;
+					for (let tier = Math.max(2, (stations[b] || 1) + 1); tier <= 3; tier++) {
+						stationHistory[b] = { ...stationHistory[b], [tier]: Date.now() };
+						await buildStationExtras(wid, playerId, b, tier, d);
+					}
+					stations[b] = 3;
+					raised.push(b);
+				}
+				await patchPlayer(playerId, { stations, stationHistory });
+				log.push(raised.length ? `Stations at Tier 3: ${raised.join(', ')}` : 'No open station below Tier 3');
+				break;
+			}
+			case 'reset-dogs': {
+				await patchPlayer(playerId, { dogs: {}, dogsLater: [] });
+				log.push('Dogs reset: none adopted, none put off');
 				break;
 			}
 			case 'reset-home': {

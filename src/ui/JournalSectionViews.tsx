@@ -484,6 +484,7 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 			<DogRecord
 				breed={picked}
 				mine={owned[picked.biome]?.breed === picked.id ? owned[picked.biome] : undefined}
+				pairTaken={!!owned[picked.biome]}
 				name={getDogName(pid, picked.biome)}
 				back={() => open()}
 				openMenu={() => openDogMenu(picked.biome)}
@@ -546,12 +547,15 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 function DogRecord({
 	breed,
 	mine,
+	pairTaken,
 	name,
 	back,
 	openMenu,
 }: {
 	breed: DogBreedDef;
 	mine?: { breed: string; adoptedAt?: number };
+	/** A dog of this pair has been adopted, this one or the other. */
+	pairTaken?: boolean;
 	name: string | null;
 	back: () => void;
 	openMenu: () => void;
@@ -579,9 +583,15 @@ function DogRecord({
 								: t('panels.journalDogs.yoursNoDate', { name: shown })}
 						</div>
 					) : null}
-					<div className="muted small">
-						{t('panels.journalDogs.lives', { name: mine ? shown : breedName, place: dogPlace(t, breed.biome) })}
-					</div>
+					{/* Where it is: yours lives at the house or station; one still to choose
+					    waits there; the one of a pair you did not take is not anywhere. */}
+					{mine ? (
+						<div className="muted small">
+							{t('panels.journalDogs.lives', { name: shown, place: dogPlace(t, breed.biome) })}
+						</div>
+					) : !pairTaken ? (
+						<div className="muted small">{t('panels.journalDogs.waitsAt', { place: dogPlace(t, breed.biome) })}</div>
+					) : null}
 				</div>
 			</div>
 			<dl className="dog-facts">

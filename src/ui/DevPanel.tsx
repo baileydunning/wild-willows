@@ -298,6 +298,17 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 						</button>
 						<Btn label="Max all tools" action="max-tools" />
 						<Btn label="Reset tools to tier 1" action="reset-tools" />
+						<button disabled={!!busy} onClick={() => void run('Stations to Tier 3', 'max-stations')}>
+							{busy === 'max-stations' ? '…' : 'Stations to Tier 3 (open biomes)'}
+						</button>
+						<button
+							disabled={!!busy}
+							onClick={() => {
+								if (window.confirm('Forget every dog you have adopted?')) void run('Reset dogs', 'reset-dogs');
+							}}
+						>
+							{busy === 'reset-dogs' ? '…' : 'Reset dogs'}
+						</button>
 					</div>
 
 					<h3>

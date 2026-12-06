@@ -161,8 +161,16 @@ button {
 		box-shadow 0.15s ease;
 }
 button:hover:not(:disabled) {
-	background: var(--paper-2);
 	transform: translateY(-1px);
+}
+/* The hover tint is for buttons that are not selected. A selected button
+   (`button.on`, below) is white on green, and tinting its background under the
+   pointer left white text on pale paper: the Done button on a card, the switch
+   to Completion, any chosen filter, all unreadable the moment you pointed at
+   them. `:where` keeps this rule's specificity what it always was, so every
+   component hover rule that used to win still does. */
+button:hover:not(:disabled):not(:where(.on)) {
+	background: var(--paper-2);
 }
 /*
  * Keeps the hover lift from fighting the pointer.
@@ -9643,6 +9651,12 @@ button.journal-card:focus-visible {
 	image-rendering: pixelated;
 	vertical-align: middle;
 	margin-right: 6px;
+	/* The same neutral disc the animal sprites sit on, so a white dog (the Great
+	   Pyrenees) does not vanish into the page. */
+	background: var(--track);
+	border-radius: 50%;
+	padding: 2px;
+	box-sizing: content-box;
 }
 .dog-journal-art-big {
 	width: 72px;
@@ -9663,4 +9677,7 @@ button.journal-card:focus-visible {
 }
 .dog-sources {
 	padding-left: 18px;
+}
+.dog-sources a {
+	color: var(--green);
 }

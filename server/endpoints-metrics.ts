@@ -1341,7 +1341,7 @@ async function metricsRollup(target?: any): Promise<{
 		 * so a small `players` reads as coverage rather than as a player drop.
 		 *
 		 * And it does not re-derive the headline from the tracks. `overallPct` is
-		 * already the mean of a save's OWN ten tracks (see meanCompletion), so the
+		 * already the mean of a save's OWN fourteen tracks (see meanCompletion), so the
 		 * figure here is the mean of the headlines; the per-track table stands
 		 * beside it rather than being averaged into it a second time.
 		 *

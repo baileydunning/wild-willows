@@ -2869,7 +2869,7 @@ export class ObserveAnimal extends PublicEndpoint {
  * Ids are fixed per world and object, so running this twice writes nothing the
  * second time.
  */
-async function buildStationExtras(wid: string, playerId: string, biome: any, tier: number, d: any) {
+export async function buildStationExtras(wid: string, playerId: string, biome: any, tier: number, d: any) {
 	const t = db();
 	const td = tierDef(biome, tier);
 	for (const b of td.builds || []) {

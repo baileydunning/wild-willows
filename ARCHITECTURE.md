@@ -1145,3 +1145,7 @@ actual hits, not assumed), and ones that are deliberate style here.
 | Dog names never leave the device | They are free text the player wrote; metrics carry breed ids only. The save stores the breed and the client keeps the name (`src/dogNames.ts`), so a name does not follow a save to another device | — |
 | A biome's dogs open at a milestone: the house for the meadow, station Tier 2 elsewhere | A dog needs a home, and Tier 2 is the first tier the player works for; the adoption card announces it rather than a dog waiting at the station | — |
 | The achievement set stays at exactly 50 | New badges replace retired ones; saves keep retired ids and the tracker ignores them | — |
+| Every breed fact names its sources | The journal teaches real history; `DOG_SOURCES` lists the pages each entry was checked against and a test fails if a breed has none | A breed is added or its entry is rewritten |
+| The journal's section counts are the completion tracker's own | Stations, dogs, notebook and lessons are counted once in `src/completion.ts`, so the journal and the tracker can never disagree | — |
+| The plants track counts species ever grown | It reads the journal's Flora record, so pulling up the last plant of a kind does not lower completion | — |
+| Breed choices are a tally, not an action | `dog:<breed>` rides on `dogsAdopted` like `gathered:<id>` rides on gathering, so adopting counts once in a player's actions | — |

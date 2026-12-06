@@ -92,7 +92,7 @@ function partialState(f: number): GameState {
 	} as unknown as GameState;
 }
 
-/* The ten tracks, and the group each is filed under. Pinned as a literal rather
+/* The fourteen tracks, and the group each is filed under. Pinned as a literal rather
  * than derived, because the point of the assertion is that changing one is a
  * deliberate act: the id is the key the dashboard's labels and its per-track
  * history are both hung on. Adding a track here is fine and expected; RENAMING
