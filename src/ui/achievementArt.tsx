@@ -10,10 +10,17 @@
 // Every achievement in the data is mapped, and a unit test keeps it that way; an
 // unmapped one falls back to a leaf rather than rendering nothing.
 
-import { animalSpriteDataUri, objectSpriteDataUri, emblemSpriteDataUri } from '../game/sprites';
+import {
+	animalSpriteDataUri,
+	dogSpriteDataUri,
+	emblemSpriteDataUri,
+	objectSpriteDataUri,
+	stationSpriteDataUri,
+} from '../game/sprites';
 import { Icon } from './icons';
 
-type Art = { animal: string; kind: string } | { object: string } | { emblem: string };
+type Art =
+	{ animal: string; kind: string } | { object: string } | { emblem: string } | { station: string } | { dog: string };
 
 /** icon name (data/achievements.json) → the art that stands for it. */
 export const ACHIEVEMENT_ART: Record<string, Art> = {
@@ -47,18 +54,23 @@ export const ACHIEVEMENT_ART: Record<string, Art> = {
 	'ach-alpine-flower': { object: 'alpineflowers' },
 	'ach-wave': { object: 'surfline' },
 	'ach-shell': { object: 'shelldrift' },
-	'ach-blueprint': { object: 'birdhouse' },
 	'ach-trail-gate': { object: 'fence' },
 	'ach-signpost': { object: 'signpost' },
-	'ach-binoculars': { object: 'binoculars' },
-	'ach-recipe-stack': { object: 'bookshelf' },
 	'ach-open-book': { object: 'guide-meadow' },
+	'ach-flora': { object: 'sunflowers' },
+
+	// the field stations, at the tier the badge asks for
+	'ach-station': { station: 'station-forest-2' },
+	'ach-stations': { station: 'station-coastal-3' },
+
+	// the dogs: the Great Pyrenees for the first, the Newfoundland for all six
+	'ach-dog': { dog: 'great-pyrenees' },
+	'ach-dogs': { dog: 'newfoundland' },
 
 	// the kit, at the tier the achievement is about
 	'ach-gather-hand': { object: 'basket1' },
 	'ach-full-basket': { object: 'basket4' },
 	'ach-watering-can': { object: 'wateringcan4' },
-	'ach-spade-water': { object: 'shovel4' },
 	'ach-toolbelt': { emblem: 'kit' },
 
 	// the few that stand for a whole preserve rather than one thing in it
@@ -88,6 +100,8 @@ export function achievementArtUri(icon: string): string | null {
 		if (art && 'animal' in art) uri = animalSpriteDataUri(art.animal, art.kind);
 		else if (art && 'object' in art) uri = objectSpriteDataUri(art.object);
 		else if (art && 'emblem' in art) uri = emblemSpriteDataUri(art.emblem);
+		else if (art && 'station' in art) uri = stationSpriteDataUri(art.station);
+		else if (art && 'dog' in art) uri = dogSpriteDataUri(art.dog);
 	} catch {
 		uri = null; // a renamed sprite should never take the panel down with it
 	}

@@ -65,6 +65,9 @@ export {
 	PlaceObject,
 	Plant,
 	RecalcBiome,
+	CompleteActivity,
+	AdoptDog,
+	DeferDog,
 	RemoveObject,
 	Rest,
 	SetGoals,
@@ -76,6 +79,7 @@ export {
 	Terraform,
 	UpdateAppearance,
 	UpgradeHome,
+	UpgradeStation,
 	UpgradeTool,
 	Version,
 } from './endpoints-game';

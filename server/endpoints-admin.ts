@@ -4,6 +4,7 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
+import { onReservedTile } from '../src/structures';
 import { t as tr } from '../src/i18n/server';
 import { buildStamp } from './pages';
 import { SEASONS, WEATHER_TYPES, nextPhaseAt } from './weather';
@@ -36,7 +37,8 @@ import {
 } from './biome';
 import { snapshot } from './tasks';
 import { bodyOf } from './rate-limit';
-import { DashboardEndpoint, PublicEndpoint, nodeBuffer } from './endpoints-game';
+import { DashboardEndpoint, PublicEndpoint, buildStationExtras, nodeBuffer } from './endpoints-game';
+import { LIVE_STATIONS } from '../src/stations';
 import { queryOne } from './endpoints-metrics';
 
 // ---------------------------------------------------------------- system probe
@@ -948,7 +950,10 @@ export function metricsListRow(r: any) {
  * (re-lock the area to retest the unlock flow), 'unlock-recipes' (toggle all
  * recipes craftable), 'welcome-animals' (force every animal in the area back),
  * 'populate-biome' (build a fully-restored showcase biome for screenshots/video),
- * 'set-weather' (force weather/season for filming; value {type?,season?} or clear).
+ * 'set-weather' (force weather/season for filming; value {type?,season?} or clear),
+ * 'max-stations' (every open biome's station to Tier 3, fixtures and all),
+ * 'stations-up' (every open biome's station up one tier, the same way),
+ * 'reset-dogs' (forget every adopted and put-off dog, to retest adoption).
  */
 export class DevTools extends PublicEndpoint {
 	static rateTier = 'dev'; // developer tools
@@ -1170,6 +1175,36 @@ export class DevTools extends PublicEndpoint {
 				};
 				await patchPlayer(playerId, { home });
 				log.push('Home maxed on every track');
+				break;
+			}
+			case 'max-stations':
+			case 'stations-up': {
+				// Every station whose biome is open, raised (to Tier 3, or one tier) the
+				// way an upgrade raises it: the tier, its date, and each tier's fixtures
+				// built in turn.
+				const open = new Set<string>(player.unlockedBiomes || ['meadow']);
+				const stations = { ...player.stations };
+				const stationHistory = { ...player.stationHistory };
+				const wid = worldOf(player);
+				const raised: string[] = [];
+				for (const b of LIVE_STATIONS) {
+					const from = stations[b] || 1;
+					const to = action === 'stations-up' ? Math.min(3, from + 1) : 3;
+					if (!open.has(b) || from >= to) continue;
+					for (let tier = Math.max(2, from + 1); tier <= to; tier++) {
+						stationHistory[b] = { ...stationHistory[b], [tier]: Date.now() };
+						await buildStationExtras(wid, playerId, b, tier, d);
+					}
+					stations[b] = to;
+					raised.push(`${b} ${to}`);
+				}
+				await patchPlayer(playerId, { stations, stationHistory });
+				log.push(raised.length ? `Stations raised: ${raised.join(', ')}` : 'No open station below Tier 3');
+				break;
+			}
+			case 'reset-dogs': {
+				await patchPlayer(playerId, { dogs: {}, dogsLater: [] });
+				log.push('Dogs reset: none adopted, none put off');
 				break;
 			}
 			case 'reset-home': {
@@ -1459,7 +1494,10 @@ export class DevTools extends PublicEndpoint {
 					xMax = landRight - 2;
 				const yMin = playTop + 2,
 					yMax = grid.rows - 2;
-				const inCamp = (x: number, y: number) => ar === 'meadow' && x >= 19 && x <= 24 && y >= 3 && y <= 6;
+				// Kept clear: the meadow camp, and every station's grounds (the server
+				// refuses to build there, so a dev populate must too).
+				const inCamp = (x: number, y: number) =>
+					(ar === 'meadow' && x >= 19 && x <= 24 && y >= 3 && y <= 6) || onReservedTile(ar, x, y);
 				const OLD = Date.now() - 45 * 86400000; // 45 days ago → plants read fully grown, objects fully "matured"
 
 				const rng = seededRng(hash32(`populate:${wid}:${ar}:${runSeed}`));

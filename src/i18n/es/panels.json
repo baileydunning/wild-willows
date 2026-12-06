@@ -354,6 +354,14 @@
 		"guessTally": {
 			"one": "{correct} de {count} acertados hasta ahora.",
 			"other": "{correct} de {count} acertados hasta ahora."
+		},
+		"sectionsLabel": "Secciones del diario",
+		"sections": {
+			"animals": "Animales",
+			"stations": "Estaciones",
+			"dogs": "Perros",
+			"flora": "Flora",
+			"lessons": "Lecciones"
 		}
 	},
 	"finds": {
@@ -397,11 +405,8 @@
 		"req": {
 			"collect": "Recolecta {n} materiales en total.",
 			"craft": "Fabrica {n} objetos.",
-			"craftDistinct": "Fabrica {n} recetas diferentes.",
 			"plant": "Planta {n} seres vivos.",
 			"terraform": "Cava o riega la tierra {n} veces.",
-			"place": "Coloca {n} piezas de hábitat.",
-			"observe": "Observa animales {n} veces.",
 			"returned": "Da la bienvenida a {n} animales en {biome}.",
 			"kindReturned": "Da la bienvenida a {n} {kind} en {biome}.",
 			"health": "Sube {biome} al {n}% de salud.",
@@ -416,9 +421,16 @@
 			"animalAll": "Trae de vuelta a {animals}.",
 			"animalAny": "Trae de vuelta a {animals}.",
 			"animalChain": "Trae de vuelta a {first}, y a uno de: {any}.",
-			"journals": "Redacta la guía de campo de cada zona y la edición ampliada de cada una."
+			"journals": "Redacta la guía de campo de cada zona y la edición ampliada de cada una.",
+			"stationsOne": "Sube una estación de campo al nivel {tier}.",
+			"stationsAll": "Sube las {n} estaciones de campo al nivel {tier}.",
+			"dogsOne": "Adopta tu primer perro.",
+			"dogsAll": "Adopta un perro en cada uno de los {n} biomas.",
+			"flora": "Cultiva {n} clases distintas de plantas."
 		},
-		"progress": "Progreso: {value}"
+		"progress": "Progreso: {value}",
+		"secretName": "Una sorpresa",
+		"secretHint": "Sigue cuidando la reserva para encontrar este."
 	},
 	"completion": {
 		"headline": "Reserva completada",
@@ -428,23 +440,32 @@
 		"areaLocked": "Aún sin abrir",
 		"group": {
 			"preserve": "La reserva",
+			"structures": "Construcciones",
 			"making": "Creación",
 			"kit": "Equipo y guías",
-			"honors": "Hogar y honores",
-			"byArea": "Por zona"
+			"journal": "Diario de campo",
+			"honors": "Honores",
+			"byArea": "Por zona",
+			"byStructure": "Por construcción"
 		},
 		"row": {
 			"animals": "Animales acogidos",
 			"areas": "Zonas abiertas",
 			"restored": "Zonas restauradas",
+			"stations": "Niveles de estaciones de campo",
 			"recipes": "Recetas fabricadas",
 			"habitat": "Hábitat colocado",
-			"plants": "Especies plantadas",
+			"plants": "Plantas cultivadas",
 			"tools": "Herramientas al máximo",
 			"guides": "Guías de campo",
+			"lessons": "Lecciones completadas",
 			"home": "Mejoras del hogar",
-			"achievements": "Logros"
-		}
+			"dogs": "Perros adoptados",
+			"achievements": "Logros",
+			"secret": "Aún por descubrir"
+		},
+		"homeLevel": "{done} de {total} mejoras",
+		"stationTier": "Nivel {tier} de {total}"
 	},
 	"tutorial": {
 		"gettingStarted": "Primeros pasos",
@@ -527,7 +548,7 @@
 			"inPanel": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
 			"inPanelTouch": "La ficha de cada animal dice lo que necesita para volver. Cierra el diario cuando termines.",
 			"inPanelPad": "La ficha de cada animal dice lo que necesita para volver. {b} cierra el diario.",
-			"done": "Ya sabes qué construir después."
+			"done": "Ya sabes qué construir después. El diario crece a medida que avanzas."
 		},
 		"tools": {
 			"title": "Herramientas y mejoras",
@@ -676,7 +697,7 @@
 			},
 			"record": {
 				"title": "Registra y crece",
-				"text": "Tu diario de campo se completa con cada regreso. Mejora herramientas para hábitats más difíciles."
+				"text": "Tu diario de campo se completa con cada regreso, y se abren secciones nuevas a medida que crece la reserva. Mejora herramientas para hábitats más difíciles."
 			},
 			"weather": {
 				"title": "Clima",
@@ -890,7 +911,7 @@
 	"coach": {
 		"label": "Consejo",
 		"home": "Bienvenida a casa: tu propio rincón acogedor. Decóralo con comodidades que fabricas y usa el letrero junto a tu tienda para construirlo y mejorarlo (un hogar más grande te deja llevar más). Se abren mejoras a medida que tus biomas se recuperan.",
-		"journal": "Diario de campo: cada animal que puede vivir en una zona y qué necesita para volver. Tu lista de qué construir.",
+		"journal": "Diario de campo: cada animal que puede vivir en una zona y qué necesita para volver. Tu lista de qué construir. Se abren más secciones a medida que crece la reserva.",
 		"achievements": "Logros: 50 estrellas por restaurar biomas, dominar herramientas y dar la bienvenida a la fauna por toda la reserva.",
 		"feed": "Registro de actividad: un historial de todo lo que ocurre, incluidos estos consejos. Desplázate para releerlos.",
 		"inventory": "Cesta: lo que llevas ahora mismo. Tiene un límite, así que guarda materiales de sobra en un cofre.",
@@ -1000,5 +1021,622 @@
 		"turnHint": "Dale la vuelta a una carta para leerla aquí. Van de izquierda a derecha.",
 		"majorLabel": "Arcanos Mayores",
 		"wholeCard": "Qué quiere decir eso"
+	},
+	"stations": {
+		"meadow": {
+			"name": "Centro de Ecología de la Pradera",
+			"tiers": {
+				"1": "Una pequeña caseta de campo de cedro sobre una base de piedra, con una ventana, una puerta y un tejado donde crecen flores silvestres.",
+				"2": "Un centro de naturaleza de cedro sobre una base de piedra, con una pared de ventanas, un cuarto de semillas y un tejado vivo.",
+				"3": "El centro con paneles solares y un mástil meteorológico en el tejado, unido a un invernadero de cristal con plantones."
+			}
+		},
+		"forest": {
+			"name": "Observatorio de Fauna",
+			"tiers": {
+				"1": "Un mirador de tablones sobre cuatro postes de tronco, con escalera y un tejadillo.",
+				"2": "Una torre de madera de dos pisos: una sala abajo con un archivo al lado, y arriba una terraza techada con un catalejo.",
+				"3": "Un observatorio completo: una torre más alta unida a un ala de investigación con su propia terraza y cajas nido en las paredes."
+			}
+		},
+		"wetland": {
+			"name": "Estación de Investigación del Humedal",
+			"tiers": {
+				"1": "Un refugio de lona sobre pilotes en una pasarela corta sobre los juncos.",
+				"2": "Una cabaña sobre pilotes con porche techado y una pasarela hasta un escondite.",
+				"3": "Un centro de investigación: dos alas alrededor de un patio de pasarelas, con un humedal flotante delante."
+			}
+		},
+		"desert": {
+			"name": "Estación de Campo del Desierto",
+			"tiers": {
+				"1": "Una ramada: postes y un techo de ramas que da sombra a un banco de piedra.",
+				"2": "Una sala de tierra apisonada detrás de la ramada, con un porche de sombra profunda.",
+				"3": "Una estación de campo con respiraderos para sacar el calor, un panel solar y un jardín de suculentas nativas."
+			}
+		},
+		"alpine": {
+			"name": "Refugio de Montaña",
+			"tiers": {
+				"1": "Una cabaña baja de piedra seca con techo de tepe y leña junto a la puerta.",
+				"2": "Se añaden una sala de madera y un porche, con veleta y un muro cortavientos.",
+				"3": "Un refugio del tamaño de un albergue: base de piedra, piso superior de madera y un porche amplio."
+			}
+		},
+		"coastal": {
+			"name": "Centro de Descubrimiento Costero",
+			"tiers": {
+				"1": "Un cobertizo de botes curtido con un porche pequeño frente al agua.",
+				"2": "Un segundo piso con terraza de observación techada y una pasarela hasta las rocas.",
+				"3": "Un centro de descubrimiento: dos alas, una sala marina con frente de vidrio y una terraza larga."
+			}
+		},
+		"fixtures": {
+			"track-plate": {
+				"name": "Bandeja de Huellas",
+				"blurb": "Una bandeja de barro fino para leer huellas y otras señales."
+			},
+			"forest-layers": {
+				"name": "Cartel de los Estratos del Bosque",
+				"blurb": "El bosque desde las copas hasta el suelo, y quién vive en cada estrato."
+			},
+			"food-web-table": {
+				"name": "Mesa de la Red Trófica",
+				"blurb": "Tarjetas de cada animal del bosque para unir quién come a quién."
+			},
+			"decomposition-shelf": {
+				"name": "Estante de Descomposición",
+				"blurb": "Un tronco caído en cada etapa de su vuelta al suelo."
+			},
+			"observation-board": {
+				"name": "Tablero de Observación",
+				"blurb": "Notas sobre cada animal del bosque que ha vuelto."
+			},
+			"clue-cards": {
+				"name": "Tarjetas de Pistas",
+				"blurb": "Identifica un animal con unas pocas pistas cada vez."
+			},
+			"research-desk": {
+				"name": "Escritorio de Investigación",
+				"blurb": "Compara dos animales lado a lado."
+			},
+			"night-scope": {
+				"name": "Telescopio Nocturno",
+				"blurb": "Un telescopio para observar el bosque de noche."
+			},
+			"caching-diorama": {
+				"name": "Diorama de Escondites",
+				"blurb": "Cómo los arrendajos y las ardillas plantan el bosque al esconder semillas."
+			},
+			"sample-jars": {
+				"name": "Frascos de muestras",
+				"blurb": "Frascos de agua del estanque para mirar a contraluz y buscar vida diminuta."
+			},
+			"reed-bed-model": {
+				"name": "Maqueta de carrizal",
+				"blurb": "Un corte de un carrizal que muestra las raíces, el barro y el agua que pasa entre ellos."
+			},
+			"water-bench": {
+				"name": "Banco de agua",
+				"blurb": "Equipos sencillos para medir qué tan clara, templada y oxigenada está el agua."
+			},
+			"pond-web": {
+				"name": "Red del estanque",
+				"blurb": "Un tablero de quién se come a quién en un estanque, de las algas a las garzas."
+			},
+			"water-monitor": {
+				"name": "Monitor de agua",
+				"blurb": "Lecturas del agua abierta de cada bioma y de los animales que aún la esperan."
+			},
+			"water-cycle-model": {
+				"name": "Maqueta del ciclo del agua",
+				"blurb": "Una maqueta cerrada donde el agua sube, cae y vuelve a filtrarse."
+			},
+			"filtration-experiment": {
+				"name": "Experimento de filtración",
+				"blurb": "Agua turbia que pasa por arena, grava y raíces para mostrar cómo la limpian los humedales."
+			},
+			"habitat-compare": {
+				"name": "Comparador de hábitats",
+				"blurb": "Paneles lado a lado de marisma, pantano, turbera y ciénaga."
+			},
+			"shade-thermometers": {
+				"name": "Termómetros de sombra",
+				"blurb": "Dos termómetros, uno al sol y otro bajo un arbusto, a pocos pasos."
+			},
+			"adaptation-shelf": {
+				"name": "Estante de adaptaciones",
+				"blurb": "Espinas, hojas cerosas y moldes de madrigueras que muestran cómo la vida del desierto ahorra agua."
+			},
+			"erosion-tray": {
+				"name": "Bandeja de erosión",
+				"blurb": "Arena desnuda y arena con plantas lado a lado bajo la misma lluvia."
+			},
+			"who-uses-what": {
+				"name": "Quién usa qué",
+				"blurb": "Tarjetas que unen a los animales del desierto con las plantas y refugios de los que dependen."
+			},
+			"shade-survey": {
+				"name": "Censo de sombra y madrigueras",
+				"blurb": "Un recuento de la sombra y los refugios del matorral, y de quién necesita más."
+			},
+			"pollination-puzzle": {
+				"name": "Rompecabezas de polinización",
+				"blurb": "Flores y las abejas, murciélagos y aves con la forma justa para ellas."
+			},
+			"camouflage-board": {
+				"name": "Tablero de camuflaje",
+				"blurb": "Animales del desierto escondidos entre arena, roca y matorral. ¿Cuántos encuentras?"
+			},
+			"disturbance-model": {
+				"name": "Maqueta de alteración",
+				"blurb": "La costra biológica del suelo antes y después de una sola pisada."
+			},
+			"seed-library": {
+				"name": "Biblioteca de semillas",
+				"blurb": "Semillas guardadas de plantas nativas del desierto, para que plantarlas no cueste semillas."
+			},
+			"elevation-model": {
+				"name": "Maqueta de altitud",
+				"blurb": "Una montaña por capas, del bosque al límite arbóreo y la tundra."
+			},
+			"refuge-logbook": {
+				"name": "Libro del refugio",
+				"blurb": "Notas de quienes pasaron por aquí sobre el tiempo, la nieve y lo que vieron."
+			},
+			"microclimate-station": {
+				"name": "Estación de microclima",
+				"blurb": "Sensores tras una roca y al viento, que muestran lo distinto que miden."
+			},
+			"snowpack-core": {
+				"name": "Testigo de nieve",
+				"blurb": "Un tubo de nieve por capas, cada una de una tormenta distinta."
+			},
+			"bands-diorama": {
+				"name": "Diorama de pisos de vida",
+				"blurb": "Las plantas y animales de cada franja de la montaña."
+			},
+			"survival-specimens": {
+				"name": "Supervivencia en invierno",
+				"blurb": "Cómo pasan el invierno de montaña las marmotas, los lagópodos, las liebres y las picas."
+			},
+			"warming-model": {
+				"name": "Maqueta del calentamiento",
+				"blurb": "Cómo los pisos de vida suben montaña arriba cuando se calienta."
+			},
+			"shell-table": {
+				"name": "Mesa de conchas",
+				"blurb": "Conchas para ordenar según quién las hizo y cómo vivía."
+			},
+			"wrack-line-board": {
+				"name": "Tablero de la línea de resaca",
+				"blurb": "Lo que deja la marea y quién se alimenta de ello."
+			},
+			"tide-model": {
+				"name": "Maqueta de mareas",
+				"blurb": "Una cubeta que se llena y se vacía para mostrar la orilla alta, media y baja."
+			},
+			"shorebird-scope": {
+				"name": "Telescopio de aves costeras",
+				"blurb": "Un telescopio sobre las marismas con una ficha de picos y lo que busca cada uno."
+			},
+			"offshore-deck": {
+				"name": "Mirador al mar",
+				"blurb": "Una vista de los animales marinos que han vuelto y de los largos viajes de algunos."
+			},
+			"touch-table": {
+				"name": "Mesa táctil",
+				"blurb": "Estrellas de mar, erizos y anémonas para mirar de cerca, con un dedo y con cuidado."
+			},
+			"migration-map": {
+				"name": "Mapa de migraciones",
+				"blurb": "Rutas de ballenas, gansos y tortugas que pasan por esta costa."
+			},
+			"dune-to-sea-model": {
+				"name": "Maqueta de la duna al mar",
+				"blurb": "Un corte de costa desde la duna trasera hasta el bosque de algas."
+			},
+			"pollinator-board": {
+				"name": "Tablero de polinizadores",
+				"blurb": "Quién visita las flores de la pradera, y quién viene por otra cosa."
+			},
+			"seed-table": {
+				"name": "Mesa de semillas",
+				"blurb": "Cómo viajan las semillas y por qué importan las nativas."
+			},
+			"soil-core": {
+				"name": "Testigo de suelo",
+				"blurb": "Una columna alta de suelo de pradera, con raíces y todo."
+			},
+			"grassland-food-web": {
+				"name": "Red alimentaria de la pradera",
+				"blurb": "Quién se come a quién en la hierba."
+			},
+			"bee-hotel": {
+				"name": "Hotel de abejas",
+				"blurb": "Dónde crían las abejas nativas."
+			},
+			"monarch-map": {
+				"name": "Mapa de la migración de la monarca",
+				"blurb": "El largo viaje de la monarca, generación a generación."
+			},
+			"fire-model": {
+				"name": "Maqueta de fuego y pastoreo",
+				"blurb": "Cómo el fuego y el pastoreo mantienen una pradera."
+			},
+			"burrow-diorama": {
+				"name": "Diorama de madrigueras",
+				"blurb": "Quién vive bajo la hierba y quién se esconde en ella."
+			}
+		}
+	},
+	"station": {
+		"tierOf": "Nivel {tier} de {max}",
+		"tierLine": "Nivel {tier}: {name}",
+		"tierName": {
+			"0": "Aún no disponible",
+			"1": "Establecida",
+			"2": "Ampliada",
+			"3": "Completa"
+		},
+		"reached": "Alcanzado el {date}",
+		"insideNow": "Dentro ahora",
+		"nextTier": "Siguiente: Nivel {tier}, {name}",
+		"needs": "Necesita",
+		"gateHealth": "{biome} con {health}% de salud (ahora {currentHealth}%)",
+		"gateAnimals": "{biome} con {health}% de salud y {animals} de sus animales de vuelta (ahora {currentHealth}%, {currentAnimals} de vuelta)",
+		"adds": "El nivel {tier} añade",
+		"build": "Construir nivel {tier}",
+		"maxed": "{name} está completa.",
+		"lessonSoon": "Pronto podrás usar esto."
+	},
+	"observationBoard": {
+		"locked": "El tablero se coloca cuando el Observatorio llega al nivel 2.",
+		"intro": "Cada animal del bosque que ha vuelto, empezando por los menos asentados.",
+		"empty": "Todavía no ha vuelto ningún animal del bosque.",
+		"comfort": "Comodidad {comfort}",
+		"raise": "Ayudaría tener más de esto cerca: {items}",
+		"almostTitle": "Casi aquí",
+		"almost": "{met} de {total} necesidades cubiertas"
+	},
+	"waterMonitor": {
+		"intro": "El agua abierta que has formado en cada bioma, leída como la leen los animales.",
+		"reading": "{tiles} casillas · lago mayor {lake} · río más largo {river}",
+		"needs": "necesita {tiles} casillas, lago {lake}, río {river}",
+		"met": "El agua está lista",
+		"notYet": "Aún no hay agua suficiente"
+	},
+	"shadeSurvey": {
+		"intro": "La sombra viva viene de arbustos y árboles. El refugio en el suelo son rocas, madrigueras y cuevas.",
+		"shade": "Sombra viva: {count}",
+		"ground": "Refugio en el suelo: {count}",
+		"none": "Todos los animales del desierto que faltan tienen la sombra y el refugio que necesitan.",
+		"wants": "aún necesita {items}",
+		"shadeTag": "sombra",
+		"groundTag": "refugio"
+	},
+	"seedLibrary": {
+		"intro": "La estación guarda semillas de plantas nativas del desierto. Plantarlas aquí no cuesta semillas.",
+		"noSeeds": "sin semillas"
+	},
+	"offshoreDeck": {
+		"intro": "Han vuelto {seen} de {total} animales marinos.",
+		"empty": "Aún no ha vuelto ningún animal marino.",
+		"migrants": {
+			"gray-whale": "Viaja entre las aguas árticas donde come y las lagunas de México, una de las migraciones más largas de un mamífero.",
+			"brant-goose": "Anida en el Ártico e inverna en la costa, parando donde crece la zostera.",
+			"sea-turtle": "Cruza océanos enteros entre sus zonas de alimentación y las playas donde anida."
+		}
+	},
+	"journalStations": {
+		"intro": "Tu casa y las estaciones de los lugares que has abierto. Una estación crece en el letrero junto a su puerta.",
+		"tent": "Tu tienda",
+		"track": "{name} {level}",
+		"all": "Todas las estaciones",
+		"built": "Nivel {tier} construido el {date}",
+		"buildAtSign": "Una estación crece en el letrero junto a su puerta."
+	},
+	"lesson": {
+		"step": "Paso {n} de {total}",
+		"next": "Siguiente",
+		"back": "Atrás",
+		"done": "Listo",
+		"finish": "Terminar",
+		"fits": "La que mejor encaja",
+		"why": "Por qué",
+		"placed": "Va en: {bin}",
+		"pick": "Elige una",
+		"takeawayTitle": "Para recordar",
+		"sources": "Comprobado con",
+		"again": "Repasar otra vez",
+		"finished": "Terminada el {date}",
+		"ofTotal": "{done} de {total} lecciones",
+		"yes": "Eso es.",
+		"notQuite": "No exactamente.",
+		"card": "Tarjeta {n} de {total}",
+		"sorted": "Todo ordenado."
+	},
+	"journalLessons": {
+		"intro": "Actividades cortas en cada estación. Termina una para guardar aquí lo que aprendiste.",
+		"all": "Todas las lecciones",
+		"none": "Las lecciones aparecen dentro de las estaciones a medida que las construyes."
+	},
+	"journalFlora": {
+		"intro": "Las plantas de cada lugar que has abierto. Cultiva una para añadir aquí sus notas.",
+		"all": "Toda la flora",
+		"firstGrown": "Cultivada por primera vez el {date}",
+		"neededBy": "Animales que la necesitan",
+		"neededByNone": "Ningún animal depende de ella, pero suma a la salud del bioma.",
+		"notBack": {
+			"one": "{count} animal que aún no ha vuelto",
+			"other": "{count} animales que aún no han vuelto"
+		},
+		"locked": "Abre {biome} para cultivar sus plantas."
+	},
+	"dogs": {
+		"breeds": {
+			"great-pyrenees": {
+				"name": "Perro de montaña de los Pirineos",
+				"bredFor": "Criado para cuidar rebaños de ovejas en las laderas de los Pirineos, entre Francia y España. Tranquilo, paciente y vigilante.",
+				"origin": "Los montes Pirineos, entre Francia y España",
+				"size": "De 64 a 81 cm a la cruz, unos 39 a 45 kg o más",
+				"fact": "Los lobos y otros depredadores solían atacar de noche, así que la raza aprendió a vigilar en la oscuridad, y muchos aún lo hacen.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 10 a 12 años",
+				"coat": "Un pelaje doble y espeso: una capa interior suave bajo pelo exterior largo y liso. Casi siempre blanco, a veces con manchas grises, canela o rojizas.",
+				"temperament": "Tranquilo, amable y seguro. Protege a su familia y es reservado con los desconocidos. Piensa por sí mismo, así que educarlo pide paciencia, no fuerza.",
+				"care": "Bastan paseos diarios y tiempo para vigilar un patio cercado. Cepíllalo dos o tres veces por semana, y a diario en primavera y otoño, cuando muda mucho.",
+				"history": "La raza desciende de grandes perros guardianes de Asia Menor y tiene miles de años. Fue la favorita de la corte francesa en el siglo XVII, y el American Kennel Club la reconoció en 1933."
+			},
+			"border-collie": {
+				"name": "Border collie",
+				"bredFor": "Criado en la frontera entre Escocia e Inglaterra para pastorear ovejas, guiando el rebaño con una mirada fija y movimientos rápidos y precisos.",
+				"origin": "La zona fronteriza entre Escocia e Inglaterra",
+				"size": "De 46 a 56 cm, de 14 a 25 kg",
+				"fact": "La mayoría de los border collies de hoy descienden de un solo perro pastor, Old Hemp, nacido en la década de 1890. \"Collie\" es una palabra escocesa para un perro pastor.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 15 años",
+				"coat": "Liso o áspero, de largo moderado. A menudo blanco y negro, aunque hay muchos colores.",
+				"temperament": "Muy listo, concentrado y con ganas de trabajar. Se une mucho a su gente y puede intentar arrear a niños, mascotas o cualquier cosa que se mueva.",
+				"care": "Necesita mucho ejercicio cada día y trabajo para la mente: entrenamiento, juegos y problemas que resolver. Cepillarlo a menudo evita los nudos.",
+				"history": "Los pastores lo criaron por lo bien que trabajaba, no por su aspecto. Las pruebas de perros pastores, donde un perro guía ovejas por un recorrido, siguen siendo donde se juzga a los mejores."
+			},
+			"australian-shepherd": {
+				"name": "Pastor australiano",
+				"bredFor": "A pesar del nombre, la raza se desarrolló en ranchos del oeste de Estados Unidos, reuniendo y moviendo ganado todo el día.",
+				"origin": "El oeste de Estados Unidos, a pesar de su nombre",
+				"size": "De 46 a 58 cm, de 18 a 29 kg",
+				"fact": "Entre sus otros nombres están pastor de California y pastor de Nuevo México, más cerca del lugar de donde viene la raza.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 15 años",
+				"coat": "Un pelaje doble de largo medio, negro, rojo, azul mirlo o rojo mirlo, a menudo con marcas blancas o canela. El color de ojos varía, y muchos los tienen azules.",
+				"temperament": "Listo, enérgico y fiel a su familia. Puede ser reservado con los desconocidos, y su instinto de pastoreo a veces se nota en mordisquitos a los talones.",
+				"care": "Necesita ejercicio intenso cada día y una tarea, como correr, agility o juegos de entrenamiento. Cepíllalo a menudo, más cuando muda.",
+				"history": "Sus antepasados fueron perros pastores europeos que llegaron al oeste de Estados Unidos con rebaños de ovejas, algunos pasando por Australia. Los rancheros y los jinetes de rodeo lo hicieron famoso."
+			},
+			"german-shepherd": {
+				"name": "Pastor alemán",
+				"bredFor": "Criado en Alemania para pastorear ovejas, y hoy igual de conocido como perro guía, policial y militar.",
+				"origin": "Alemania",
+				"size": "De 56 a 66 cm, de 23 a 41 kg",
+				"fact": "En 1990, un perro guía pastor alemán llamado Orient ayudó a Bill Irwin a ser el primer excursionista ciego en recorrer completo el sendero de los Apalaches.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 7 a 10 años",
+				"coat": "Un pelaje doble de largo medio, liso o un poco ondulado. Lo más común es negro y fuego; también hay sable, negro y rojo.",
+				"temperament": "Inteligente, leal y seguro, muy unido a su familia. Al principio suele ser reservado con los desconocidos, y aprende muy rápido.",
+				"care": "Una hora o más de ejercicio al día, y trabajo mental como juegos de olfato y entrenamiento. Cepíllalo varias veces por semana, porque muda todo el año.",
+				"history": "Se desarrolló en Alemania a finales del siglo XIX como perro pastor. Su inteligencia pronto lo llevó a la guarda, el rastreo, la policía, el ejército y el rescate."
+			},
+			"portuguese-water-dog": {
+				"name": "Perro de agua portugués",
+				"bredFor": "Trabajaba en barcos pesqueros frente a la costa de Portugal, nadando para llevar peces hacia las redes, recuperar aparejos perdidos y llevar mensajes entre barcos.",
+				"origin": "La costa de Portugal, sobre todo el Algarve",
+				"size": "De 43 a 58 cm, de 16 a 27 kg",
+				"fact": "En portugués la raza se llama cão de água, \"perro de agua\". Los pescadores contaban con él para nadar y bucear, dentro y fuera del agua, todo el día.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 10 a 14 años",
+				"coat": "Una sola capa, sin capa interior, de rizos cerrados u ondas suaves. Negro o marrón, con o sin blanco. Casi no muda.",
+				"temperament": "Listo, juguetón y curioso, y quiere estar en todo. Protege su casa sin ser agresivo.",
+				"care": "Al menos una hora de actividad al día, y le encanta nadar. Cepíllalo y péinalo dos veces por semana, y recórtale el pelo de vez en cuando.",
+				"history": "Al cambiar la pesca, la raza casi desapareció de la costa portuguesa. Llegó a Inglaterra en 1954 y a Estados Unidos en 1958, y una cría cuidadosa la recuperó."
+			},
+			"chesapeake-bay-retriever": {
+				"name": "Retriever de la bahía de Chesapeake",
+				"bredFor": "Criado en la bahía de Chesapeake para cobrar piezas en aguas agitadas y heladas. Su pelaje aceitoso y ondulado repele el agua y lo mantiene caliente.",
+				"origin": "La bahía de Chesapeake, en Maryland, Estados Unidos",
+				"size": "De 53 a 66 cm, de 25 a 36 kg",
+				"fact": "La raza desciende de dos cachorros rescatados de un naufragio frente a la costa de Maryland en 1807. Hoy es el perro oficial del estado de Maryland.",
+				"group": "Grupo deportivo",
+				"lifespan": "De 10 a 13 años",
+				"coat": "Una capa exterior corta y ondulada sobre una capa interior densa y aceitosa que repele el agua. Marrón, juncia o hierba seca, colores que se confunden con la hierba del pantano.",
+				"temperament": "Leal, seguro y listo, con un lado protector. Suele tener una persona favorita y es reservado con los desconocidos.",
+				"care": "Al menos una hora al día de nadar, traer cosas o jugar. Cepíllalo cada semana y báñalo solo cuando haga falta, para que el pelo conserve sus aceites impermeables.",
+				"history": "Los cazadores de la zona cruzaron a los cachorros del naufragio con otros perros de agua y sabuesos para crear un cobrador para la bahía. El AKC lo reconoció en 1878, una de las primeras razas que registró."
+			},
+			"australian-cattle-dog": {
+				"name": "Boyero australiano",
+				"bredFor": "Criado en Australia para conducir ganado a lo largo de grandes distancias, en las duras condiciones del interior del país. Fuerte, incansable y siempre listo para trabajar.",
+				"origin": "Australia",
+				"size": "De 43 a 51 cm, de 16 a 20 kg",
+				"fact": "En inglés lo llaman heeler, \"taloneador\", porque mueve el ganado mordisqueándole los talones, una costumbre que le viene del dingo que tiene entre sus antepasados.",
+				"group": "Grupo de pastoreo",
+				"lifespan": "De 12 a 16 años",
+				"coat": "Un pelaje doble, corto y resistente al clima, moteado azul o rojo.",
+				"temperament": "Inteligente, independiente y con mucho empuje. Fiel a su familia y a menudo desconfiado con los desconocidos.",
+				"care": "Necesita ejercicio intenso y trabajo mental cada día. El pelo corto solo pide un cepillado semanal y algún baño de vez en cuando.",
+				"history": "En el siglo XIX, los ganaderos cruzaron perros pastores británicos con dingos para tener un perro capaz de manejar ganado a grandes distancias, con calor y polvo."
+			},
+			"dalmatian": {
+				"name": "Dálmata",
+				"bredFor": "Corría kilómetros junto a carruajes y carros de bomberos tirados por caballos, cuidando a los caballos y abriendo paso.",
+				"origin": "Incierto. El nombre remite a Dalmacia, en la costa de Croacia",
+				"size": "De 48 a 58 cm, de 20 a 32 kg",
+				"fact": "Los cachorros de dálmata nacen completamente blancos. Las manchas les aparecen a medida que crecen.",
+				"group": "Grupo no deportivo",
+				"lifespan": "De 11 a 13 años",
+				"coat": "Corto, denso y brillante, blanco con manchas negras o color hígado.",
+				"temperament": "Juguetón, cariñoso y leal, con mucha energía. Aprende mejor con un entrenamiento amable.",
+				"care": "Una hora o más de ejercicio al día, combinando carreras y juegos. Cepíllalo varias veces por semana con un guante de goma, porque muda todo el año.",
+				"history": "No se sabe dónde empezó la raza. En Inglaterra y luego en América se convirtió en el perro de carruaje preferido, y el AKC la reconoció en 1888."
+			},
+			"siberian-husky": {
+				"name": "Husky siberiano",
+				"bredFor": "Criado por el pueblo chukchi de Siberia para tirar de trineos ligeros a lo largo de grandes distancias con mucho frío.",
+				"origin": "El noreste de Siberia, donde lo crio el pueblo chukchi",
+				"size": "De 51 a 60 cm, de 16 a 27 kg",
+				"fact": "En 1925, equipos de perros de trineo llevaron medicinas por relevos a lo largo de 1.085 km hasta Nome, en Alaska, durante un brote de difteria. Un husky siberiano llamado Togo guio a su equipo por el tramo más largo y peligroso.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 12 a 14 años",
+				"coat": "Un pelaje doble y denso de largo medio, suave por debajo y resistente al clima por encima. Los colores van del negro al blanco puro, a menudo combinados con blanco.",
+				"temperament": "Simpático, sociable e independiente. Le gustan las personas y otros perros, puede ser muy ruidoso y a menudo es terco para aprender.",
+				"care": "Al menos una hora de ejercicio al día y una buena cerca, porque a los huskies les encanta correr. Cepíllalo dos veces por semana; la capa interior muda mucho dos veces al año.",
+				"history": "Los huskies llegaron a Alaska a principios del siglo XX para las carreras de trineos. La carrera a Nome de 1925 los hizo famosos, y el AKC reconoció la raza en 1930."
+			},
+			"saint-bernard": {
+				"name": "San Bernardo",
+				"bredFor": "Criado por los monjes del paso del Gran San Bernardo, en los Alpes, que trabajaban con estos perros para encontrar a viajeros perdidos en la nieve y las tormentas.",
+				"origin": "El paso del Gran San Bernardo, en los Alpes entre Suiza e Italia",
+				"size": "Machos de al menos 70 cm y hembras de al menos 65 cm, la mayoría de 54 a 82 kg",
+				"fact": "A un perro del hospicio llamado Barry, que trabajó en el paso a principios del siglo XIX, se le atribuye haber salvado al menos a 40 personas.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 8 a 10 años",
+				"coat": "Corto y liso, o largo. Rojo y blanco, o marrón y blanco.",
+				"temperament": "Amable, paciente y simpático, y suele hacerse amigo de los desconocidos enseguida. De adulto es tranquilo, y babea mucho.",
+				"care": "Los jóvenes necesitan jugar, pero a los adultos les bastan paseos cortos. Cepíllalo a menudo, porque muda mucho.",
+				"history": "El hospicio del paso se fundó hacia el año 1050, y sus monjes tuvieron estos perros durante siglos. No se criaron fuera del hospicio hasta 1855, y el AKC reconoció la raza en 1885."
+			},
+			"newfoundland": {
+				"name": "Terranova",
+				"bredFor": "Trabajaba con pescadores en Terranova, arrastrando redes y sacando a personas del agua. Sus patas palmeadas lo hacen un nadador muy fuerte.",
+				"origin": "La isla de Terranova, en Canadá",
+				"size": "De 66 a 71 cm, de 45 a 68 kg",
+				"fact": "Sus patas palmeadas, su doble pelaje que repele el agua y su gran fuerza lo hicieron un famoso perro de rescate acuático, capaz de llevar a un adulto hasta la orilla. Todavía hace este trabajo en todo el mundo.",
+				"group": "Grupo de trabajo",
+				"lifespan": "De 8 a 10 años",
+				"coat": "Una capa exterior áspera y bastante larga sobre una capa interior suave y densa. Negro, marrón, gris, o blanco y negro.",
+				"temperament": "Dulce, paciente y fiel. Simpático con desconocidos y otros animales, y conocido por ser muy amable con los niños.",
+				"care": "Un paseo o un trote corto cada día, y nadar siempre que se pueda. Cepíllalo una o dos veces por semana, más cuando muda. Babea y lleva mal el calor.",
+				"history": "A los terranova blancos y negros se les llama Landseer. La raza casi desapareció de Inglaterra durante la Segunda Guerra Mundial, y perros de América ayudaron a recuperarla. El AKC la reconoció en 1886."
+			},
+			"nova-scotia-duck-tolling-retriever": {
+				"name": "Retriever de Nueva Escocia",
+				"bredFor": "Criado en Nueva Escocia para atraer: sus carreras y chapoteos juguetones por la orilla hacen que los patos curiosos se acerquen a mirar.",
+				"origin": "El condado de Yarmouth, Nueva Escocia, Canadá",
+				"size": "De 43 a 53 cm, de 16 a 23 kg",
+				"fact": "Es el más pequeño de los retrievers y una de las dos únicas razas que se usan para atraer patos. También es el perro oficial de la provincia de Nueva Escocia.",
+				"group": "Grupo deportivo",
+				"lifespan": "De 12 a 14 años",
+				"coat": "Un pelaje doble de largo medio que repele el agua, en tonos rojos, a menudo con blanco en el pecho, las patas y la punta de la cola.",
+				"temperament": "Atento, entusiasta y rápido para aprender si el entrenamiento es variado. Simpático, y más feliz cuando tiene una tarea.",
+				"care": "Ejercicio intenso cada día y mucho tiempo al aire libre. Cepíllalo varias veces por semana, porque muda sin parar.",
+				"history": "Los cazadores del suroeste de Nueva Escocia lo desarrollaron en el siglo XIX. El Canadian Kennel Club lo reconoció en 1945, y el AKC en 2003."
+			}
+		},
+		"powers": {
+			"steadyGuardian": {
+				"name": "Guardián sereno",
+				"blurb": "Un guardián vigila, así que los animales se sienten seguros antes. Cuando uno vuelve a casa, otro que ya esté listo vuelve con él, y ninguno de los que han vuelto baja de Asentado."
+			},
+			"workDrive": {
+				"name": "Ganas de trabajar",
+				"blurb": "Los puntos de recolección que has usado vuelven un 15 % antes."
+			},
+			"roundUp": {
+				"name": "Reunir",
+				"blurb": "De vez en cuando, mientras caminas, se recoge solo un punto de recolección listo junto a tu camino, si cabe en tu cesta. Después de cada uno, espera unos 20 segundos."
+			},
+			"keenNose": {
+				"name": "Buen olfato",
+				"blurb": "Un olfato de trabajo encuentra más: cualquier lugar de recolección a veces da uno extra, y los lugares listos cercanos se marcan para que nunca pases de largo."
+			},
+			"waterWork": {
+				"name": "Trabajo en el agua",
+				"blurb": "Recoger juncos, lodo, arcilla o agua a veces trae uno más."
+			},
+			"retrieve": {
+				"name": "Cobrar",
+				"blurb": "Cosechar una planta crecida a veces trae uno más."
+			},
+			"hardWorker": {
+				"name": "Incansable",
+				"blurb": "Tu cesta lleva un 10 % más."
+			},
+			"coachDog": {
+				"name": "Perro de carruaje",
+				"blurb": "Caminas un 8 % más rápido en todas partes."
+			},
+			"sledTeam": {
+				"name": "Tiro de trineo",
+				"blurb": "Las piedras, la arcilla y la arena pesan poco en tu cesta, como las semillas."
+			},
+			"stormSteady": {
+				"name": "Firme en la tormenta",
+				"blurb": "Las piletas de lluvia, los atrapanieblas, los pararrayos, la cisterna de deshielo y el secadero de algas se rellenan un 20 % antes."
+			},
+			"netHauler": {
+				"name": "Arrastrar redes",
+				"blurb": "Recoger kelp, conchas, madera de deriva o vidrio de mar a veces trae uno más."
+			},
+			"tolling": {
+				"name": "Atraer",
+				"blurb": "Un animal más se acomoda a tu alrededor cuando te quedas quieto."
+			}
+		}
+	},
+	"dogAdopt": {
+		"title": "Adopta un perro",
+		"intro": "Dos perros están listos para un hogar, y puedes adoptar a uno de ellos.",
+		"howTitle": "Cómo funcionan los perros",
+		"howHome": "Tu perro recorre toda la reserva. Te lo irás encontrando mientras exploras.",
+		"howCome": "Mantén pulsado interactuar junto a él y te seguirá a todas partes. Mantén otra vez para dejarlo explorar.",
+		"howPet": "Pulsa interactuar junto a tu perro para acariciarlo.",
+		"howPower": "Su poder es tuyo para siempre y se suma al de todos tus otros perros.",
+		"howWildlife": "Los perros se quedan cerca de ti y nunca persiguen a los animales silvestres.",
+		"oneOfTwo": "Eliges uno de los dos, y la elección es para siempre. Aun así aprenderás sobre los dos en el diario.",
+		"meet": "Ver los perros",
+		"later": "Elegir más tarde",
+		"choose": "Elegir: {breed}",
+		"nameLabel": "Ponle nombre a tu {breed}",
+		"nameNote": "El nombre se queda en este dispositivo. Déjalo vacío para usar el nombre de la raza.",
+		"forGood": "Adoptar a tu {breed} es para siempre.",
+		"adopt": "Adoptar a {name}",
+		"doneTitle": "{name} ya está en casa",
+		"doneHome": "{name} está explorando la reserva. Te lo irás encontrando mientras exploras.",
+		"doneHow": "Mantén pulsado interactuar junto a {name} para que te siga, y otra vez para dejarlo recorrer la reserva.",
+		"waiting": "Dos perros están listos para un hogar.",
+		"meetButton": "Adopta un perro"
+	},
+	"dogMenu": {
+		"nameLabel": "Nombre",
+		"saveName": "Guardar",
+		"comeAlong": "Ven conmigo",
+		"howTo": "Mantén pulsado interactuar junto a un perro para que te siga, y otra vez para dejarlo explorar.",
+		"swap": "{other} se irá a explorar. Solo te sigue un perro a la vez.",
+		"roams": "Recorre la reserva",
+		"letRoam": "Déjalo explorar"
+	},
+	"journalDogs": {
+		"intro": "Tus perros y todo sobre sus razas. Elige uno para leer su página completa.",
+		"origin": "Origen",
+		"bredFor": "Criado para",
+		"size": "Tamaño",
+		"fact": "¿Sabías que...?",
+		"power": "Su poder",
+		"yours": "Tu perro: {name}, desde el {date}",
+		"lives": "{name} recorre la reserva.",
+		"openMenu": "Abrir el menú de {name}",
+		"all": "Todos los perros",
+		"sizeNote": "Altura a la cruz, según el estándar de la raza.",
+		"sources": "Fuentes",
+		"yourDog": "tu perro",
+		"yoursNoDate": "Tu perro: {name}",
+		"yourDogs": "Tus perros",
+		"group": "Grupo del AKC",
+		"lifespan": "Esperanza de vida",
+		"coat": "Pelaje",
+		"history": "Historia",
+		"temperament": "Carácter",
+		"care": "Cuidados",
+		"learnMore": "Para saber más"
 	}
 }

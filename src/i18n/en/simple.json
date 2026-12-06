@@ -57,7 +57,7 @@
 					"text": "Press C to turn stuff into homes for animals. New recipes open as land gets healthier."
 				},
 				"record": {
-					"text": "Your journal fills in each time an animal comes back. Better tools reach harder places."
+					"text": "Your journal fills in each time an animal comes back. New pages open as you go. Better tools reach harder places."
 				},
 				"store": {
 					"text": "Keep spare stuff in chests. You can still craft with it from anywhere."
@@ -1293,27 +1293,11 @@
 			"well-stocked": {
 				"flavor": "A thousand fallen things gathered. You stopped scraping by long ago. This is a real store."
 			},
-			"master-builder": {
-				"hint": "Place homes until the whole preserve shows your hand."
-			},
 			"master-gardener": {
 				"flavor": "Seventy-five living things put in the ground, one sprout at a time. This work is mostly just showing up with a watering can."
 			},
-			"landscaper": {
-				"hint": "Shape soil and water across the preserve, over and over."
-			},
-			"fully-equipped": {
-				"hint": "Take your basket, shovel, and watering can to the top."
-			},
 			"naturalist": {
 				"flavor": "Every guide filled in. Every animal known. You do not just host wildlife now. You understand it."
-			},
-			"recipe-collector": {
-				"flavor": "Seventy-five different things, each built at least once. You have used almost every tool on the bench.",
-				"hint": "Build a little of almost everything on the bench."
-			},
-			"field-notes": {
-				"hint": "Watch your wild neighbors, again and again, all over."
 			},
 			"three-restored": {
 				"flavor": "Three broken places, brought most of the way home. The preserve is tipping from healing to healed."
@@ -2690,7 +2674,7 @@
 				"Butterflies, bees, and beetles are all working the same flowers. The whole pollen crew is here.",
 				"An owl has taken the night shift over the meadow. It hunts the mice the day birds never see.",
 				"Deer and rabbits eat the same grass at different heights. Between them they keep it from taking over.",
-				"A berry bush next to a shrub gives food and a place to hide. That is just what small birds want.",
+				"A serviceberry next to a shrub gives food and a place to hide. That is just what small birds want.",
 				"A wild flower patch and a bee garden are both in. This corner is a bee highway now.",
 				"A brush pile and a rock pile are both down. Now everything from voles to snakes has cover.",
 				"Oak and willow are both rooted now. At last the meadow has real shade to give.",
@@ -2756,7 +2740,7 @@
 				"A dead tree still standing and a nesting tree, side by side. The woodpeckers carve, and everyone else moves in.",
 				"A mushroom log and a hollow log are both rotting down. The fungus is fed, the newts have shelter, and the soil is built back.",
 				"A woodland pool beside a fern spring. That gives the salamanders the damp they must have.",
-				"A berry bush in the brush with ferns below it. That is food and cover on the forest floor at once."
+				"A serviceberry in the brush with ferns below it. That is food and cover on the forest floor at once."
 			],
 			"wetland": [
 				"Reeds rattle softly in the wind. Somewhere out there a frog clears its throat.",
@@ -2998,7 +2982,7 @@
 				"Pelicans and cormorants dive the same shoals. The fish that the kelp shelters feed the wings above.",
 				"Shore birds are working the open sand again. They race the waves for what the water uncovers.",
 				"A tidepool and a line of kelp together. The crabs and gulls have both a home and a feast.",
-				"Dune grass and beach shrub anchoring the sand — the shore can hold a storm now.",
+				"Dune grass and coyote brush anchoring the sand — the shore can hold a storm now.",
 				"Eelgrass and oyster beds are straining the shallows. The water clears and the fish come back.",
 				"There is safe nesting ground above the tide line. At last the shore birds can raise young here."
 			]

@@ -4,6 +4,17 @@ import { C, def, lightable, pickable } from '../canvas';
 import type { SpriteSet } from '../canvas';
 
 export const COASTAL: SpriteSet = {
+	// A low driftwood drying rack with kelp and wrack hung over its rails.
+	wrackrack: def(40, 30, (g) => {
+		g.fillStyle(C('#2a3540'), 0.14).fillEllipse(20, 28, 38, 5);
+		g.lineStyle(2.6, C('#a89a84'), 1); // bleached driftwood frame
+		g.lineBetween(4, 28, 7, 6).lineBetween(36, 28, 33, 6).lineBetween(3, 8, 37, 8).lineBetween(5, 17, 35, 17);
+		g.fillStyle(C('#5a6a2a'), 1); // kelp blades hanging over the rails
+		for (const x of [9, 15, 22, 28]) g.fillRoundedRect(x, 8, 4, 10 + (x % 3) * 2, 2);
+		g.fillStyle(C('#7b6a24'), 1);
+		for (const x of [11, 19, 26]) g.fillRoundedRect(x, 17, 3, 8, 1.5);
+		g.fillStyle(C('#a87d3a'), 1).fillCircle(16, 9, 1.8).fillCircle(29, 9, 1.8); // bladders
+	}),
 	tidepool: def(46, 34, (g) => {
 		g.fillStyle(C('#8e8e8a'), 1).fillEllipse(23, 18, 46, 30);
 		g.fillStyle(C('#5d96c8'), 1).fillEllipse(23, 18, 34, 20);

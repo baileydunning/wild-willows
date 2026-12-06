@@ -2349,7 +2349,7 @@
 			 * by task id. Labels live here rather than coming down with the payload
 			 * because the roll-up sends ids — a chain goal renamed in the game should
 			 * not silently rename a historical funnel step. */
-			/* The completion tracker's ten tracks (completionTracks in
+			/* The completion tracker's fourteen tracks (completionTracks in
 			 * src/completion.ts), keyed by track id. Labels live here rather than
 			 * riding down with the payload for the same reason the starter chain's do:
 			 * the roll-up sends ids, and a track relabelled in the game should not
@@ -2362,12 +2362,59 @@
 				restored: 'Areas restored',
 				recipes: 'Recipes crafted',
 				habitat: 'Habitat standing',
-				plants: 'Species planted',
+				plants: 'Plant species grown',
+				stations: 'Station tiers built',
+				lessons: 'Lessons completed',
+				dogs: 'Dogs adopted',
 				tools: 'Hand tools maxed',
 				guides: 'Field guides finished',
 				home: 'Home levels built',
 				achievements: 'Achievements earned',
 			};
+
+			/* Which group each track is filed under, and the groups in the order the
+			 * game draws them (completionTracks and GROUP_ORDER in src/completion.ts
+			 * and src/ui/Completion.tsx), for the per-caretaker Perfection card. */
+			const COMPLETION_TRACK_GROUPS = {
+				animals: 'preserve',
+				areas: 'preserve',
+				restored: 'preserve',
+				stations: 'structures',
+				recipes: 'making',
+				habitat: 'making',
+				plants: 'journal',
+				tools: 'kit',
+				guides: 'kit',
+				lessons: 'structures',
+				home: 'structures',
+				dogs: 'journal',
+				achievements: 'honors',
+			};
+			const COMPLETION_GROUPS = [
+				['preserve', 'The preserve'],
+				['structures', 'Structures'],
+				['making', 'Making'],
+				['kit', 'Kit & guides'],
+				['journal', 'Field journal'],
+				['honors', 'Honors'],
+				['other', 'Other'],
+			];
+			/* The milestones on the way to a finished preserve, in roughly the order
+			 * a caretaker reaches them: achievement ids (data/achievements.json),
+			 * dated from the save's own earnedAt map. */
+			const PERFECTION_MILESTONES = [
+				['open-road', 'Second area opened'],
+				['first-upgrade', 'First station upgrade'],
+				['first-dog', 'First dog adopted'],
+				['plant-collector', '20 plant species grown'],
+				['three-restored', 'Three areas restored'],
+				['trailblazer', 'Every area opened'],
+				['naturalist', 'Every field guide written'],
+				['perfectly-equipped', 'Every tool at top tier'],
+				['all-dogs', 'A dog in every biome'],
+				['stations-complete', 'Every station at Tier 3'],
+				['caretaker-of-the-whole', 'Every animal home'],
+			];
 
 			const STARTER_LABELS = {
 				'start-seeds': 'Gather 10 seeds',
@@ -2463,7 +2510,24 @@
 				objectsMoved: 'Objects moved',
 				objectsRemoved: 'Objects removed',
 				homesBuilt: 'Homes built',
+				restsTaken: 'Rests taken',
+				stationUpgrades: 'Station upgrades',
+				dogsAdopted: 'Dogs adopted',
+				floraGrown: 'New plant species grown',
+				lessonsCompleted: 'Lessons finished',
 			};
+
+			/* The twelve breeds (DOG_BREEDS in src/dogs.ts) in their biome pairs, for
+			 * the "Dogs chosen" card. Labels live here for the same reason the
+			 * completion tracks' do: the roll-up sends ids. */
+			const DOG_PAIRS = [
+				['Meadow', [['great-pyrenees', 'Great Pyrenees'], ['border-collie', 'Border Collie']]],
+				['Forest', [['australian-shepherd', 'Australian Shepherd'], ['german-shepherd', 'German Shepherd']]],
+				['Wetland', [['portuguese-water-dog', 'Portuguese Water Dog'], ['chesapeake-bay-retriever', 'Chesapeake Bay Retriever']]],
+				['Desert', [['australian-cattle-dog', 'Australian Cattle Dog'], ['dalmatian', 'Dalmatian']]],
+				['Alpine', [['siberian-husky', 'Siberian Husky'], ['saint-bernard', 'Saint Bernard']]],
+				['Coast', [['newfoundland', 'Newfoundland'], ['nova-scotia-duck-tolling-retriever', 'Nova Scotia Duck Tolling Retriever']]],
+			];
 
 			/* Counters that are tallies rather than actions, and are not shown.
 			 *
@@ -2475,7 +2539,7 @@
 			 * "Resources collected" row directly above, and between them they crowded
 			 * the real actions out of a top-17 chart. Still recorded, still in the
 			 * payload, just not charted. */
-			const HIDDEN_COUNTER_PREFIXES = ['gathered:'];
+			const HIDDEN_COUNTER_PREFIXES = ['gathered:', 'dog:'];
 			const isHiddenCounter = (key) => HIDDEN_COUNTER_PREFIXES.some((p) => String(key).startsWith(p));
 			/** objToEntries, minus the tally counters above. */
 			function actionEntries(obj) {
@@ -2957,28 +3021,95 @@
 					].join('')}</div>`,
 				);
 
-				/* The completion tracker, exactly as this caretaker sees it in their own
-				 * Achievements menu — same ten tracks, same headline, computed by the
-				 * same function (src/completion.ts). Absent on a save that last synced
-				 * from a client older than the tally, which the card says out loud
-				 * instead of drawing ten empty bars. */
+				/* PERFECTION, for this one caretaker: the completion tracker exactly as
+				 * they see it in their own Achievements menu (same fourteen tracks, same
+				 * headline, computed by src/completion.ts), plus what the roll-up can't
+				 * show for a single save:
+				 *
+				 *   - every track as a count with what is LEFT, grouped the way the game
+				 *     groups them, so "71% of animals" reads as "43 still to come home";
+				 *   - pace, the headline per hour played, which separates a slow save
+				 *     from a short one;
+				 *   - the track nearest to done, since that is the next thing a
+				 *     completionist will finish;
+				 *   - which dogs they took home;
+				 *   - when they reached the milestones on the way to a finished preserve,
+				 *     from the achievement timestamps the save already reports.
+				 *
+				 * Absent on a save that last synced from a client older than the tally,
+				 * which the card says out loud instead of drawing empty bars. */
 				const comp = p.completion || null;
+				const compTracks = Object.entries((comp && comp.tracks) || {}).filter(([, t]) => t && n(t.target) > 0);
+				const playHours = n(p.playSeconds) / 3600;
+				const pace = comp && n(p.playSeconds) >= 600 ? Math.round((n(comp.overallPct) / playHours) * 10) / 10 : null;
+				const unfinished = compTracks
+					.filter(([, t]) => n(t.cur) < n(t.target))
+					.sort((a, b) => n(b[1].pct) - n(a[1].pct) || n(a[1].target) - n(a[1].cur) - (n(b[1].target) - n(b[1].cur)));
+				const closest = unfinished[0];
+				const trackLabel = (id) => COMPLETION_TRACK_LABELS[id] || id;
+				const groupRows = COMPLETION_GROUPS.map(([gid, glabel]) => {
+					const rows = compTracks.filter(([id]) => (COMPLETION_TRACK_GROUPS[id] || 'other') === gid);
+					if (!rows.length) return '';
+					return (
+						`<h4 class="sub-h">${esc(glabel)}</h4><div class="bars">` +
+						rows
+							.map(([id, t]) => {
+								const cur = Math.min(n(t.cur), n(t.target));
+								const left = n(t.target) - cur;
+								return (
+									`<div class="bar"><span class="lab" title="${esc(trackLabel(id))}">${esc(trackLabel(id))}</span>` +
+									`<span class="track"><span class="fill ${left ? 'sky' : 'gold'}" style="width:${Math.max(2, n(t.pct))}%"></span></span>` +
+									`<span class="num">${fmt(cur)}/${fmt(n(t.target))} · ${left ? `${fmt(left)} left` : 'done'}</span></div>`
+								);
+							})
+							.join('') +
+						`</div>`
+					);
+				}).join('');
+				const dogsTaken = DOG_PAIRS.flatMap(([, pair]) => pair)
+					.filter(([id]) => n(counts[`dog:${id}`]) > 0)
+					.map(([, label]) => label);
+				const earnedAt = ach.earnedAt || {};
+				const day = (ts) => new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+				const milestoneRows = PERFECTION_MILESTONES.map(([id, label]) => [label, earnedAt[id] ? day(earnedAt[id]) : null]);
+				const milestonesDone = milestoneRows.filter(([, d]) => d).length;
 				const compCard = comp
 					? cardTitled(
-							'Completion',
+							'Perfection',
 							`${n(comp.tracksDone)} of ${n(comp.tracksTotal)} tracks finished`,
-							`<div class="grid kpis">${kpi(`${n(comp.overallPct)}<small>%</small>`, 'Overall')}</div>` +
-								`<div style="margin-top:1rem">${barRows(
-									Object.entries(comp.tracks || {})
-										.map(([id, t]) => [id, n(t && t.pct)])
-										.sort((a, b) => b[1] - a[1]),
-									{
-										cls: 'sky',
-										max: 100,
-										labelMap: COMPLETION_TRACK_LABELS,
-										fmtNum: (v) => `${v}%`,
-									},
-								)}</div>`,
+							`<div class="grid kpis">${[
+								kpi(`${n(comp.overallPct)}<small>%</small>`, 'Overall', 'mean of every track'),
+								kpi(
+									`${n(comp.tracksDone)}<small>/${n(comp.tracksTotal)}</small>`,
+									'Tracks finished',
+									unfinished.length ? `${unfinished.length} to go` : 'all done',
+								),
+								kpi(
+									pace != null ? `${pace}<small>%/h</small>` : '–',
+									'Pace',
+									pace != null ? 'per hour played' : 'under 10 minutes played',
+								),
+								kpi(
+									closest ? `${n(closest[1].pct)}<small>%</small>` : '100<small>%</small>',
+									'Closest to done',
+									closest
+										? `${esc(trackLabel(closest[0]))} · ${fmt(n(closest[1].target) - n(closest[1].cur))} left`
+										: 'nothing left',
+								),
+							].join('')}</div>` +
+								`<div class="grid two" style="margin-top:1rem"><div>${groupRows}</div><div>` +
+								`<h4 class="sub-h">Dogs taken home <span style="color:var(--faint)">${dogsTaken.length}/6</span></h4>` +
+								(dogsTaken.length
+									? `<p style="margin:.2rem 0 .8rem">${dogsTaken.map(esc).join(', ')}</p>`
+									: `<div class="emptynote">None yet.</div>`) +
+								`<h4 class="sub-h">Milestones <span style="color:var(--faint)">${milestonesDone}/${PERFECTION_MILESTONES.length}</span></h4>` +
+								`<table class="tbl"><tbody>${milestoneRows
+									.map(
+										([label, d]) =>
+											`<tr><td>${esc(label)}</td><td class="num">${d ? esc(d) : '<span style="color:var(--faint)">not yet</span>'}</td></tr>`,
+									)
+									.join('')}</tbody></table>` +
+								`</div></div>`,
 						)
 					: '';
 
@@ -2994,6 +3125,8 @@
 					['Built a home', act.builtHome || cdid('homesBuilt')],
 					['Upgraded a home', act.upgradedHome || cdid('homeUpgrades')],
 					['Unlocked 2nd biome', act.unlockedSecondBiome || n(p.unlockedBiomes || bs.biomesUnlocked) >= 2],
+					['Upgraded a station', cdid('stationUpgrades')],
+					['Adopted a dog', cdid('dogsAdopted')],
 				];
 				// Demo players get one more: did they reach the end of the demo? The demo
 				// stops itself after DEMO_FOREST_MINUTES spent standing in the forest
@@ -4869,6 +5002,8 @@
 					{ label: 'Built a home', value: fun.builtHome },
 					{ label: 'Upgraded a home', value: fun.upgradedHome },
 					{ label: 'Unlocked 2nd biome', value: fun.unlockedSecondBiome },
+					{ label: 'Upgraded a station', value: fun.upgradedStation },
+					{ label: 'Adopted a dog', value: fun.adoptedDog },
 				]
 					.filter((st) => st.value != null)
 					.sort((a, b) => n(b.value) - n(a.value));
@@ -5231,7 +5366,7 @@
 				 *
 				 * Achievements above say what caretakers DID; this says what is left.
 				 * The headline is the mean of each save's own headline, which is itself
-				 * the mean of that save's ten tracks — every track counts once, so
+				 * the mean of that save's fourteen tracks — every track counts once, so
 				 * finishing the field guides moves it as much as finishing the cookbook
 				 * (see meanCompletion in src/completion.ts).
 				 *
@@ -5305,6 +5440,57 @@
 										{ cls: 'gold', max: 100, labelMap: COMPLETION_TRACK_LABELS, fmtNum: (v) => `${v}%` },
 									),
 								) +
+								`</div>`,
+						),
+					);
+				}
+
+				/* ---- Stations, dogs and the journal ----
+				 *
+				 * The systems added together in one update: field station upgrades, the
+				 * dogs, and the journal's Notebook, Flora and Lessons. "Who has tried
+				 * it" is reach, as a share of every caretaker; the note under each bar
+				 * is depth, the average among those who did. "Dogs chosen" puts each
+				 * biome's two breeds side by side, since a player takes one of the pair.
+				 */
+				const feats = s.features || {};
+				if (Object.keys(feats).length) {
+					const FEATURE_ORDER = ['stationUpgrades', 'dogsAdopted', 'floraGrown', 'lessonsCompleted'];
+					const breeds = s.dogBreeds || {};
+					const pairRows = DOG_PAIRS.map(([biome, pair]) => {
+						const total = pair.reduce((acc, [id]) => acc + n(breeds[id]), 0);
+						return (
+							`<h4 class="sub-h">${esc(biome)}${total ? ` · ${fmt(total)} adopted` : ''}</h4>` +
+							(total
+								? barRows(
+										pair.map(([id, label]) => [label, n(breeds[id])]),
+										{ cls: 'gold', max: total },
+									)
+								: `<div class="emptynote">No adoptions yet.</div>`)
+						);
+					}).join('');
+					out.push(
+						sec(
+							'Stations, dogs & the journal',
+							'how far the newer systems reach',
+							`<div class="grid two">` +
+								cardTitled(
+									'Who has tried it',
+									'% of caretakers · average among them',
+									barRows(
+										FEATURE_ORDER.filter((k) => feats[k]).map((k) => [k, n(feats[k].pct)]),
+										{ cls: 'sky', max: 100, labelMap: ACTION_LABELS, fmtNum: (v) => `${v}%` },
+									) +
+										`<table class="tbl" style="margin-top:.8rem"><thead><tr><th>System</th><th class="num">Caretakers</th><th class="num">Avg each</th></tr></thead><tbody>` +
+										FEATURE_ORDER.filter((k) => feats[k])
+											.map(
+												(k) =>
+													`<tr><td>${esc(ACTION_LABELS[k] || k)}</td><td class="num">${fmt(feats[k].players)}</td><td class="num">${n(feats[k].perPlayer)}</td></tr>`,
+											)
+											.join('') +
+										`</tbody></table>`,
+								) +
+								cardTitled('Dogs chosen', 'which of each pair goes home', pairRows) +
 								`</div>`,
 						),
 					);

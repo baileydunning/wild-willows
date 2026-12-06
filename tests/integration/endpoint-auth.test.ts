@@ -77,6 +77,9 @@ const PUBLIC = [
 	'HarvestPlacement',
 	'MoveObject',
 	'ObserveAnimal',
+	'CompleteActivity',
+	'AdoptDog',
+	'DeferDog',
 	'PlaceObject',
 	'Plant',
 	'RecalcBiome',
@@ -91,6 +94,7 @@ const PUBLIC = [
 	'Terraform',
 	'UpdateAppearance',
 	'UpgradeHome',
+	'UpgradeStation',
 	'UpgradeTool',
 	'Heartbeat',
 

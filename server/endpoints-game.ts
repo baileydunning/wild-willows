@@ -7,6 +7,27 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
+import { onReservedTile, stationYard } from '../src/structures';
+import { lessonById, lessonOpen } from '../src/lessons';
+import {
+	breedById,
+	dogsUnlocked,
+	gatherExtra,
+	harvestExtra,
+	isDogBiome,
+	nodeRegenSecondsFor,
+	regrowScaleFor,
+} from '../src/dogs';
+import {
+	gateMet,
+	isLiveStation,
+	plantCostFor,
+	stationArea,
+	stationAreaBiome,
+	stationTier,
+	tierDef,
+} from '../src/stations';
+import { layoutOf } from '../src/homePlan';
 import { buildStamp } from './pages';
 import {
 	DAY_MS,
@@ -75,6 +96,7 @@ import {
 	HAT_STYLES,
 	OUTFIT_COLORS,
 	SKIN_TONES,
+	getPlayer,
 	hashPasscode,
 	patchPlayer,
 	requirePlayer,
@@ -97,6 +119,8 @@ import {
 	weatherTimeFromPlay,
 } from './metrics';
 import {
+	GRID_H,
+	GRID_W,
 	STARTING_TERRAIN,
 	areaGrid,
 	blocksGateTrail,
@@ -1297,7 +1321,8 @@ export class CollectResource extends PublicEndpoint {
 					continue;
 				}
 				const st = await t.NodeState.get(`${wid}:${biomeId}:${id}`);
-				if (st && now - st.harvestedAt < NODE_REGEN_SECONDS * 1000) continue;
+				// Work Drive (src/dogs.ts) brings a spot back a little sooner.
+				if (st && now - st.harvestedAt < nodeRegenSecondsFor(player, NODE_REGEN_SECONDS) * 1000) continue;
 				ready.push(id);
 			}
 			// The clicked spot is the one the player asked for: if THAT is regrowing the
@@ -1322,7 +1347,10 @@ export class CollectResource extends PublicEndpoint {
 			// material on every gather. The chance grows with every home upgrade.
 			const perk = homePerk(player);
 			const perkBonus = perk?.id === 'forage' && Math.random() < perk.strength ? 1 : 0;
-			const picked = toolTier * ready.length + perkBonus;
+			// Water Work and Net Hauler (src/dogs.ts): sometimes one more, for the
+			// materials those dogs work with. Once per gather, not per spot swept.
+			const dogBonus = gatherExtra(player, resourceId, Math.random());
+			const picked = toolTier * ready.length + perkBonus + dogBonus;
 
 			const toBasket = Math.min(picked, roomFor(resourceId, inventory, d, player));
 			if (toBasket > 0) inventory[resourceId] = (inventory[resourceId] || 0) + toBasket;
@@ -1394,6 +1422,7 @@ export class CollectResource extends PublicEndpoint {
 				// it credits a gather-counting goal on the same frame (actionPatch.ts).
 				resourceId,
 				perkBonus: perkBonus || undefined,
+				dogBonus: dogBonus || undefined,
 				inventory,
 				nodeId,
 				// Every spot this pass cleared (just `nodeId` below the sweep tier), and
@@ -1780,6 +1809,11 @@ export class PlaceObject extends PublicEndpoint {
 				// nothing builds on the open ocean — coastal land ends before the reserved ocean columns
 				if (biome.oceanCols && tx >= grid.cols - biome.oceanCols)
 					throw new GameError(tr('server.err.openOcean'), 409, 'server.err.openOcean');
+				// ...nor on ground the world already holds: a station's grounds (held at
+				// their Tier 3 size from the start, so an upgrade never lands on something
+				// the player built) or a solid landmark (src/structures.ts).
+				if (onReservedTile(area, tx, ty))
+					throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 			}
 			if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
 				throw new GameError(
@@ -1948,7 +1982,9 @@ export class Plant extends PublicEndpoint {
 			throw new GameError(tr('server.err.plantIntoWatered'), 400, 'server.err.plantIntoWatered');
 		}
 
-		const { usedFrom, inventory } = await consumeMaterials(player, def.plantCost || {}, wid);
+		// The plant's own cost, less any seeds the Seed Library provides (src/stations.ts).
+		const plantCostPaid = plantCostFor(def, player, area);
+		const { usedFrom, inventory } = await consumeMaterials(player, plantCostPaid, wid);
 
 		await t.TerrainTile.delete(bed.id); // the bed becomes the plant
 
@@ -1970,6 +2006,8 @@ export class Plant extends PublicEndpoint {
 			y: ty,
 			placedAt: now - Math.round(matureMs(def) * headStart),
 			plantedAt: now - Math.round((def.growSeconds || 0) * 1000 * headStart),
+			// what was actually spent, so digging it back up refunds that and no more
+			plantCostPaid,
 		};
 		await t.Placement.put(placement);
 		// Same as PlaceObject above — and it matters more here, because planting is
@@ -1994,12 +2032,31 @@ export class Plant extends PublicEndpoint {
 		// A planting is both: it is standing, and it is planted. The grow goals ask
 		// the second question and the build goals the first.
 		await bumpStanding(player, { objectId: plantId, placed: 1, planted: 1 });
+		// The journal's Flora section keeps the first time each species was grown.
+		// Read fresh: recalcBiome and bumpStanding above both wrote the row.
+		const live = (await getPlayer(playerId)) || player;
+		const floraBefore: Record<string, number> = { ...live.found?.flora };
+		let found: any;
+		if (!floraBefore[plantId]) {
+			found = { ...live.found, flora: { ...floraBefore, [plantId]: now } };
+			await patchPlayer(playerId, { found });
+			await bumpMetrics(player, { floraGrown: 1 });
+		}
 		await awardWorldAchievements(wid, playerId, {
 			addDiscoveries: recalc.newAnimals,
 			freshBiomeStates: [recalc.biomeState],
 			discoveries,
+			player: found ? { ...live, found } : live,
 		});
-		return { ok: true, placement, inventory, usedFrom, perkGrowth: headStart || undefined, ...recalc };
+		return {
+			ok: true,
+			placement,
+			inventory,
+			usedFrom,
+			perkGrowth: headStart || undefined,
+			...(found ? { found } : {}),
+			...recalc,
+		};
 	}
 }
 
@@ -2015,10 +2072,10 @@ export class Plant extends PublicEndpoint {
  * HarvestPlacement). Folding the sky in here would make a shower that ends
  * mid-refill look like the basin had been emptied.
  */
-function harvestReadyAt(def: any, placement: any): number | null {
+function harvestReadyAt(def: any, placement: any, regrowScale = 1): number | null {
 	const y = def?.yield;
 	if (!y || !placement) return null;
-	const regrowMs = (y.regrowSeconds || 60) * 1000;
+	const regrowMs = (y.regrowSeconds || 60) * 1000 * regrowScale;
 	if (placement.lastHarvestAt) return placement.lastHarvestAt + regrowMs;
 	if (def.plantable) return placement.plantedAt ? placement.plantedAt + (def.growSeconds || 0) * 1000 : null;
 	return placement.placedAt ?? null;
@@ -2049,7 +2106,8 @@ export class HarvestPlacement extends PublicEndpoint {
 			const def = d.object.get(placement.objectId);
 			const y = def?.yield;
 			if (!y) throw new GameError(tr('server.err.notHarvestable'), 400, 'server.err.notHarvestable');
-			const readyAt = harvestReadyAt(def, placement);
+			// Storm Steady (src/dogs.ts) refills weather collectors a little sooner.
+			const readyAt = harvestReadyAt(def, placement, regrowScaleFor(player, def));
 			if (readyAt == null || now < readyAt)
 				throw new GameError(tr('server.err.notReadyYet'), 400, 'server.err.notReadyYet');
 
@@ -2103,7 +2161,9 @@ export class HarvestPlacement extends PublicEndpoint {
 					gained[pick] = (gained[pick] || 0) + 1;
 				}
 			} else {
-				const n = Math.min(y.qty || 1, roomFor(y.resourceId, inventory, d, player));
+				// Retrieve (src/dogs.ts): sometimes one more from a grown plant.
+				const extra = harvestExtra(player, !!def.plantable, Math.random());
+				const n = Math.min((y.qty || 1) + extra, roomFor(y.resourceId, inventory, d, player));
 				if (n > 0) {
 					inventory[y.resourceId] = (inventory[y.resourceId] || 0) + n;
 					gained[y.resourceId] = n;
@@ -2159,6 +2219,9 @@ export class MoveObject extends PublicEndpoint {
 			throw new GameError(tr('server.err.workbenchStays'), 400, 'server.err.workbenchStays');
 
 		const dGrid = await defs();
+		// Things a station built for itself stay where the station put them.
+		if (dGrid.object.get(placement.objectId)?.stationMade)
+			throw new GameError(tr('server.err.stationMadeStays'), 400, 'server.err.stationMadeStays');
 		const grid = areaGrid(dGrid, placement.area);
 		let tx = Math.round(Number(x));
 		let ty = Math.round(Number(y));
@@ -2202,6 +2265,9 @@ export class MoveObject extends PublicEndpoint {
 				);
 			}
 		}
+		// Reserved ground is as closed to a move as to a fresh placement.
+		if (onReservedTile(placement.area, tx, ty))
+			throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 		// Same tabletop exception as PlaceObject: a small thing may be moved ONTO a
 		// surface, and anything else wants an empty tile. Asked of (tx, ty) as the
 		// interior rules resolved it above, not as the player aimed it.
@@ -2276,6 +2342,9 @@ export class RemoveObject extends PublicEndpoint {
 			if (placement.objectId === 'workbench') {
 				throw new GameError(tr('server.err.workbenchStays'), 400, 'server.err.workbenchStays');
 			}
+			if ((await defs()).object.get(placement.objectId)?.stationMade) {
+				throw new GameError(tr('server.err.stationMadeStays'), 400, 'server.err.stationMadeStays');
+			}
 
 			const chest = await findInWorld(t.Chest, wid, placementId);
 			if (chest && sumValues(chest.contents) > 0) {
@@ -2316,8 +2385,11 @@ export class RemoveObject extends PublicEndpoint {
 			const craftedItems = { ...(player.craftedItems || {}) };
 			const inventory = { ...(player.inventory || {}) };
 			const chestUpdates = new Map<string, Record<string, number>>();
-			if (def?.plantable && placement.plantedAt && Object.keys(def.plantCost || {}).length) {
-				refunded = { ...def.plantCost };
+			// Refund what was paid: a planting from before plantCostPaid existed paid
+			// the plant's full cost.
+			const paid: Record<string, number> = placement.plantCostPaid || def?.plantCost || {};
+			if (def?.plantable && placement.plantedAt && Object.keys(paid).length) {
+				refunded = { ...paid };
 				const chests = (await byWorld(t.Chest, wid)).filter((c) => c.id !== placementId);
 				for (const [resId, qty] of Object.entries(refunded!)) {
 					let remaining = qty as number;
@@ -2789,6 +2861,221 @@ export class ObserveAnimal extends PublicEndpoint {
 }
 
 /**
+ * Write the things a station builds for itself at `tier` (TierDef.builds): the
+ * alpine Gear Room's lockers inside, the Meltwater Cistern and the Wrack Rack out
+ * in the yard. Each is an ordinary Placement (and, for a chest, its Chest row),
+ * so collectors, chests and the world drawing all work on them unchanged.
+ *
+ * Ids are fixed per world and object, so running this twice writes nothing the
+ * second time.
+ */
+export async function buildStationExtras(wid: string, playerId: string, biome: any, tier: number, d: any) {
+	const t = db();
+	const td = tierDef(biome, tier);
+	for (const b of td.builds || []) {
+		const def = d.object.get(b.objectId);
+		if (!def) continue;
+		let area: string;
+		let x: number;
+		let y: number;
+		if (b.where === 'inside') {
+			area = stationArea(biome);
+			const room = layoutOf(td.plan, GRID_W, GRID_H).rooms.find((r) => r.id === b.room);
+			if (!room) continue;
+			x = room.x0 + (b.dx || 0);
+			y = room.y0 + (b.dy || 0);
+		} else {
+			area = biome;
+			({ x, y } = stationYard(biome));
+		}
+		const id = placementKey(wid, area, `station-${b.objectId}`);
+		if (await findInWorld(t.Placement, wid, id)) continue;
+		await t.Placement.put({
+			id,
+			worldId: wid,
+			playerId,
+			objectId: b.objectId,
+			area,
+			x,
+			y,
+			placedAt: Date.now(),
+			rotation: 0,
+		});
+		if (def.isChest)
+			await t.Chest.put({
+				id,
+				worldId: wid,
+				playerId,
+				area,
+				x,
+				y,
+				size: b.objectId,
+				capacity: def.chestCapacity || 60,
+				contents: {},
+			});
+	}
+}
+
+/**
+ * POST /UpgradeStation/ {playerId, biome} — build the next tier of a biome's
+ * station (src/stations.ts).
+ *
+ * The same shape as UpgradeHome: the next tier's gate is read against the
+ * station's own biome (health, and from Tier 3 how many of its animals are back),
+ * its materials come out of the basket and then the linked chests, atomically,
+ * and the new tier is written to `player.stations`. Tier 1 is never written —
+ * it is what an open biome has with no entry at all — so the first purchase
+ * writes 2.
+ */
+export class UpgradeStation extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome, fromTier } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const t = db();
+			const d = await defs();
+			if (!isLiveStation(String(biome)))
+				throw new GameError(tr('server.err.unknownStation'), 400, 'server.err.unknownStation');
+			const { player } = await requirePlayer(playerId);
+			const wid = worldOf(player);
+			const biomeDef = d.biome.get(biome);
+			const tier = stationTier(player, biome);
+			if (tier < 1)
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: biomeDef?.name || biome }),
+					403,
+					'server.err.biomeLocked',
+				);
+			// The tier the caretaker pressed Build from. A repeat of a request that
+			// already went through (a double press, a retry) finds the station moved on
+			// and builds nothing, rather than spending the next tier's materials too.
+			if (fromTier !== undefined && fromTier !== null && Number(fromTier) !== tier)
+				throw new GameError(tr('server.err.stationAlreadyBuilt', { tier }), 409, 'server.err.stationAlreadyBuilt');
+			if (tier >= 3) throw new GameError(tr('server.err.stationMaxed'), 400, 'server.err.stationMaxed');
+
+			const next = tierDef(biome, tier + 1);
+			const bs = await findBiomeState(t.BiomeState, wid, biome);
+			if (!gateMet(next.gate, bs)) {
+				const key = next.gate?.animals ? 'server.err.stationGateAnimals' : 'server.err.stationGateHealth';
+				throw new GameError(
+					tr(key, {
+						biome: biomeDef?.name || biome,
+						health: next.gate?.minHealth ?? 0,
+						animals: next.gate?.animals ?? 0,
+					}),
+					403,
+					key,
+				);
+			}
+
+			const { usedFrom, inventory } = await consumeMaterials(player, next.materials || {}, wid);
+			const stations = { ...(player.stations || {}), [biome]: tier + 1 };
+			const stationHistory = {
+				...(player.stationHistory || {}),
+				[biome]: { ...(player.stationHistory?.[biome] || {}), [tier + 1]: Date.now() },
+			};
+			await patchPlayer(playerId, { stations, stationHistory });
+			await buildStationExtras(wid, playerId, biome, tier + 1, d);
+			const chests = await byWorld(t.Chest, wid);
+			await awardAchievements(playerId, { player: { ...player, stations, stationHistory } });
+			await bumpMetrics(player, { stationUpgrades: 1 });
+			return { ok: true, stations, stationHistory, inventory, chests, usedFrom, upgraded: { biome, tier: tier + 1 } };
+		});
+	}
+}
+
+/**
+ * POST /CompleteActivity/ {playerId, id} — record a station lesson as finished
+ * (src/lessons.ts).
+ *
+ * Lessons never gate anything and never grade (ARCHITECTURE.md), so this takes
+ * no answers and checks none. It checks that the lesson exists and that this
+ * save's station is far enough along to have its fixture, which is the only
+ * thing that keeps a fresh save from finishing the observatory's Tier 3 lessons
+ * on day one. The first call writes the date and counts it; a later call (going
+ * through a lesson again) answers the same and writes nothing.
+ */
+export class CompleteActivity extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, id } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const lesson = lessonById(String(id));
+			if (!lesson) throw new GameError(tr('server.err.unknownLesson'), 400, 'server.err.unknownLesson');
+			const { player } = await requirePlayer(playerId);
+			if (!(player.unlockedBiomes || []).includes(lesson.biome)) {
+				const d = await defs();
+				const biome = d.biome.get(lesson.biome);
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: biome?.name || lesson.biome }),
+					403,
+					'server.err.biomeLocked',
+				);
+			}
+			if (!lessonOpen(player, lesson.id))
+				throw new GameError(tr('server.err.lessonNotYet'), 403, 'server.err.lessonNotYet');
+			const done: Record<string, number> = { ...player.lessons?.done };
+			const first = !done[lesson.id];
+			if (first) {
+				done[lesson.id] = Date.now();
+				await patchPlayer(playerId, { lessons: { ...player.lessons, done } });
+				await bumpMetrics(player, { lessonsCompleted: 1 });
+			}
+			return { ok: true, id: lesson.id, first, lessons: { ...player.lessons, done } };
+		});
+	}
+}
+
+/**
+ * POST /AdoptDog/ {playerId, biome, breed} — adopt one of a biome's two dogs
+ * (src/dogs.ts).
+ *
+ * One dog per biome, chosen once: a second adoption in the same biome is
+ * refused, and so is a breed from another biome. The biome's dogs must be
+ * available (the meadow's once the house is built, the others' at station
+ * Tier 2). No name travels with this: names stay on the device
+ * (src/dogNames.ts), so the save and the metrics carry the breed alone.
+ */
+export class AdoptDog extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome, breed } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const def = breedById(String(breed));
+			if (!isDogBiome(biome) || !def || def.biome !== biome)
+				throw new GameError(tr('server.err.unknownDog'), 400, 'server.err.unknownDog');
+			const { player } = await requirePlayer(playerId);
+			if (player.dogs?.[biome])
+				throw new GameError(tr('server.err.dogAlreadyChosen'), 409, 'server.err.dogAlreadyChosen');
+			if (!dogsUnlocked(player, biome)) throw new GameError(tr('server.err.dogNotYet'), 403, 'server.err.dogNotYet');
+			const dogs = { ...player.dogs, [biome]: { breed: def.id, adoptedAt: Date.now() } };
+			const dogsLater = (player.dogsLater || []).filter((b: string) => b !== biome);
+			await patchPlayer(playerId, { dogs, dogsLater });
+			await awardAchievements(playerId, { player: { ...player, dogs, dogsLater } });
+			await bumpMetrics(player, { dogsAdopted: 1, [`dog:${def.id}`]: 1 });
+			return { ok: true, dogs, dogsLater, adopted: { biome, breed: def.id } };
+		});
+	}
+}
+
+/**
+ * POST /DeferDog/ {playerId, biome} — put off choosing a biome's dog. The
+ * adoption card stops coming up on its own; the dogs wait, and the choice can be
+ * made any time from the journal or the station. Idempotent.
+ */
+export class DeferDog extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, biome } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			if (!isDogBiome(biome)) throw new GameError(tr('server.err.unknownDog'), 400, 'server.err.unknownDog');
+			const { player } = await requirePlayer(playerId);
+			const later: string[] = player.dogsLater || [];
+			if (player.dogs?.[biome] || later.includes(biome)) return { ok: true, dogsLater: later };
+			const dogsLater = [...later, biome];
+			await patchPlayer(playerId, { dogsLater });
+			return { ok: true, dogsLater };
+		});
+	}
+}
+
+/**
  * POST /ClaimTask/ {playerId, taskId} — claim a finished daily task's reward.
  * The board itself is derived (see dailyTasksFor); only the claim is stored.
  */
@@ -2982,6 +3269,7 @@ export class SetGoals extends PublicEndpoint {
  * otherwise.
  */
 function brushTargets(
+	area: string,
 	tx: number,
 	ty: number,
 	size: number,
@@ -2999,6 +3287,8 @@ function brushTargets(
 				const x = tx + dx;
 				const y = ty + dy;
 				if (x < 1 || y < 1 || x > grid.cols - 2 || y > grid.rows - 2) continue;
+				// a wide brush stops at reserved ground, like any other edge
+				if (onReservedTile(area, x, y)) continue;
 				if (!fits(x, y)) continue;
 				out.push({ x, y });
 			}
@@ -3041,6 +3331,9 @@ export class Terraform extends PublicEndpoint {
 			if (placements.some((p) => p.x === tx && p.y === ty)) {
 				throw new GameError(tr('server.err.somethingPlaced'), 400, 'server.err.somethingPlaced');
 			}
+			// Reserved ground stays as it is: no beds, no ponds (src/structures.ts).
+			if (onReservedTile(area, tx, ty))
+				throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 
 			const tileId = `${wid}:${area}:${tx}:${ty}`;
 			// Match by position, not id: legacy beds carry an old id but must still be
@@ -3055,6 +3348,8 @@ export class Terraform extends PublicEndpoint {
 			// is what is on THIS square, which is one row by id — with the same
 			// coordinate fallback behind it for a legacy save.
 			const existing = await findTerrainAt(t.TerrainTile, wid, area, tx, ty);
+			// Scenery is part of the landscape, not a bed or a pond anyone dug.
+			if (existing?.scenery) throw new GameError(tr('server.err.sceneryTerrain'), 409, 'server.err.sceneryTerrain');
 
 			// Compare-and-swap on the tile's type.
 			//
@@ -3137,7 +3432,7 @@ export class Terraform extends PublicEndpoint {
 						!(x2 === tx && y2 === ty) &&
 						!(areaTiles || []).some((tt: any) => tt.x === x2 && tt.y === y2) &&
 						!placements.some((pl: any) => pl.x === x2 && pl.y === y2);
-					for (const c of brushTargets(tx, ty, brush, grid, bare)) {
+					for (const c of brushTargets(area, tx, ty, brush, grid, bare)) {
 						const extra = {
 							id: `${wid}:${area}:${c.x}:${c.y}`,
 							worldId: wid,
@@ -3225,7 +3520,7 @@ export class Terraform extends PublicEndpoint {
 					const tilledAt = (x2: number, y2: number) =>
 						!(x2 === tx && y2 === ty) &&
 						(areaTiles || []).some((tt: any) => tt.x === x2 && tt.y === y2 && tt.type === 'tilled');
-					for (const c of brushTargets(tx, ty, brush, grid, tilledAt)) {
+					for (const c of brushTargets(area, tx, ty, brush, grid, tilledAt)) {
 						const held = (inventory.water || 0) + (inventory['clean-water'] || 0);
 						if (held < 1) break; // out of water — the pour simply stops here
 						inventory = { ...inventory };
@@ -3369,9 +3664,20 @@ export class SyncPlayer extends PublicEndpoint {
 		// the step IN — a sync from inside the room you are already standing in has
 		// nothing new to settle, and this reads the world's placements.
 		const enteringInterior = (area === 'home' || !!tentBiomeOf(area)) && player.area !== area;
+		const stationBiome = stationAreaBiome(area);
 		if (area === 'home') {
 			// the home interior is always reachable from your camp — no gates
 			patch.area = 'home';
+		} else if (stationBiome) {
+			// stepping inside a station: it stands from the moment its biome opens,
+			// so the only gates are that the biome is open and the station is built
+			const biome = d.biome.get(stationBiome);
+			if (!biome || !isLiveStation(stationBiome))
+				throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
+			if (!(player.unlockedBiomes || []).includes(stationBiome)) {
+				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+			}
+			patch.area = area;
 		} else if (tentBiomeOf(area)) {
 			// stepping inside a trail tent: its biome must be open and a tent
 			// actually pitched there (the interior belongs to the placement)

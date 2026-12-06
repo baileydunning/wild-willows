@@ -1,7 +1,7 @@
 // Wild Willows — the completion ("what is left?") arithmetic.
 //
-// This is the whole of the perfection tracker: ten countable tracks, each a
-// fraction of a whole, and one headline that is the mean of their fractions.
+// This is the whole of the perfection tracker: fourteen countable tracks, each
+// a fraction of a whole, and one headline that is the mean of their fractions.
 // It lives here, apart from the panel that draws it, because TWO callers need
 // the same number and a second implementation would eventually disagree with
 // the first:
@@ -10,6 +10,9 @@
 //     labels these tracks and draws them as bars for the player.
 //   server/completion.ts — the metrics tally, which reports the same fractions
 //     into the snapshot so the dashboard can see where a preserve stalls.
+//   src/ui/journalSections.ts — the counts beside the journal's section names,
+//     which use the station, dog, notebook and lesson counters below so the
+//     journal and this tracker never disagree about how far along a part is.
 //
 // A dashboard that says 41% while the player's screen says 43% is worse than no
 // dashboard, so the two share this function rather than describing it twice.
@@ -20,12 +23,15 @@
 // snapshot to be measured.
 
 import { guideToolId } from './types';
+import { LIVE_STATIONS, stationTier } from './stations';
+import { DOG_BIOMES } from './dogs';
+import { LESSONS } from './lessons';
 
 /** One measurable track: `cur` of `target`. */
 export interface CompletionTrack {
 	id: string;
 	/** Which group the panel files this track under. */
-	group: 'preserve' | 'making' | 'kit' | 'honors';
+	group: 'preserve' | 'structures' | 'making' | 'kit' | 'journal' | 'honors';
 	cur: number;
 	target: number;
 }
@@ -50,6 +56,11 @@ export interface CompletionState {
 		home?: Record<string, unknown>;
 		/** What is standing in the world, per object — see the habitat tracks below. */
 		standing?: { placed?: Record<string, number> };
+		stations?: Partial<Record<string, number>>;
+		dogs?: Partial<Record<string, unknown>>;
+		/** The first time each plant species was grown. */
+		found?: { flora?: Record<string, number> };
+		lessons?: { done?: Record<string, number> };
 	};
 	biomeStates?: Array<{ biomeId: string; health?: number }>;
 	/** Only a fallback — see the note where habitat standing is counted below. */
@@ -62,6 +73,29 @@ export interface CompletionState {
 /** The three hand tools; the six field guides are tools too, counted separately. */
 export const HAND_TOOLS = ['basket', 'shovel', 'watering-can'];
 export const HOME_TRACK_KEYS = ['space', 'comfort', 'decor', 'light'] as const;
+
+type Player = CompletionState['player'];
+
+/** Field station tiers standing, of every tier of every live station. A station
+ *  in a locked biome counts 0; Tier 1 counts as soon as its biome is open. */
+export function stationTiers(player: Player | null | undefined): { cur: number; target: number } {
+	return {
+		cur: LIVE_STATIONS.reduce((n, b) => n + stationTier(player || {}, b), 0),
+		target: LIVE_STATIONS.length * 3,
+	};
+}
+
+/** Dogs adopted, of one per biome. */
+export function dogsAdopted(player: Player | null | undefined): { cur: number; target: number } {
+	const dogs = player?.dogs || {};
+	return { cur: DOG_BIOMES.filter((b) => dogs[b]).length, target: DOG_BIOMES.length };
+}
+
+/** Lessons finished, of every lesson written so far. */
+export function lessonsFinished(player: Player | null | undefined): { cur: number; target: number } {
+	const done = player?.lessons?.done || {};
+	return { cur: LESSONS.filter((l) => done[l.id]).length, target: LESSONS.length };
+}
 
 /** How far along one track is, clamped into 0..1. */
 export const trackRatio = (r: { cur: number; target: number }) =>
@@ -113,7 +147,16 @@ export function completionTracks(data: CompletionData, state: CompletionState): 
 
 	// Living habitat gets its own line — planting a species is a different act
 	// from crafting a bench, and it is the half of the preserve that grows.
-	const grown = new Set(placedIds.filter((id) => plantableIds.has(id)));
+	//
+	// Counted as species EVER grown, the same record the journal's Flora section
+	// keeps (player.found.flora, backfilled for older saves from what they have
+	// standing), so pulling up the last of a plant does not take it back off the
+	// tracker. What is standing right now is folded in too, so a save the
+	// backfill has not reached yet still counts what it can see.
+	const grown = new Set([
+		...placedIds.filter((id) => plantableIds.has(id)),
+		...Object.keys(player.found?.flora || {}).filter((id) => plantableIds.has(id)),
+	]);
 
 	const guideDone = areas.filter((b) => (tools[guideToolId(b.id)] || 1) >= 3).length;
 	const handToolsMaxed = HAND_TOOLS.filter((id) => {
@@ -148,12 +191,18 @@ export function completionTracks(data: CompletionData, state: CompletionState): 
 			cur: areas.filter((b) => healthOf(b.id) >= 100).length,
 			target: areas.length,
 		},
+		{ id: 'home', group: 'structures', cur: homeLevels, target: homeTarget },
+		{ id: 'stations', group: 'structures', ...stationTiers(player) },
+		// The lessons are the stations' activities, so they count with the stations.
+		{ id: 'lessons', group: 'structures', ...lessonsFinished(player) },
 		{ id: 'recipes', group: 'making', cur: recipesCrafted, target: data.recipes.length },
 		{ id: 'habitat', group: 'making', cur: standing.size, target: placeable.length },
-		{ id: 'plants', group: 'making', cur: grown.size, target: plantable.length },
 		{ id: 'tools', group: 'kit', cur: handToolsMaxed, target: HAND_TOOLS.length },
 		{ id: 'guides', group: 'kit', cur: guideDone, target: areas.length },
-		{ id: 'home', group: 'honors', cur: homeLevels, target: homeTarget },
+		{ id: 'plants', group: 'journal', cur: grown.size, target: plantable.length },
+		// The field journal group: the plants grown (Flora) and your dogs. Stations
+		// and their lessons sit under Structures, animals under the preserve.
+		{ id: 'dogs', group: 'journal', ...dogsAdopted(player) },
 		{ id: 'achievements', group: 'honors', cur: earned.size, target: achievements.length },
 	];
 }

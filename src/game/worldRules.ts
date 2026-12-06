@@ -24,6 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
+import { onReservedTile, stationSiteOf, stationDoor, type StationBiome } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -195,8 +196,14 @@ export function tentBiomeOf(area: string): string | null {
 	return m ? m[1] : null;
 }
 
-/** Inside any interior — the home or a trail tent. */
-export const isIndoorArea = (area: string): boolean => area === 'home' || !!tentBiomeOf(area);
+/** The station biome a station interior belongs to (null outside stations). */
+export function stationBiomeOf(area: string): string | null {
+	const m = /^station-([a-z]+)$/.exec(area);
+	return m ? m[1] : null;
+}
+
+/** Inside any interior — the home, a trail tent, or a station. */
+export const isIndoorArea = (area: string): boolean => area === 'home' || !!tentBiomeOf(area) || !!stationBiomeOf(area);
 
 // ------------------------------------------------------------- camp & gates
 
@@ -208,6 +215,13 @@ export function inCamp(area: string, tx: number, ty: number): boolean {
 		ty > CAMP_BLOCK.y0 - 1 &&
 		ty < CAMP_BLOCK.y1 + 1
 	);
+}
+
+/** Ground that stays clear of gather nodes: the meadow camp, and every
+ *  station's grounds (src/structures.ts). The server refuses to build there,
+ *  so a node there would be a node nobody could ever build around. */
+export function keepClear(area: string, tx: number, ty: number): boolean {
+	return inCamp(area, tx, ty) || onReservedTile(area, tx, ty);
 }
 
 /** Keep gather nodes clear of the gate openings (both edges, at the gate row)
@@ -234,7 +248,7 @@ export function findFreeTile(
 				const ty = cy + dy;
 				if (tx < 1 || ty < dims.playTop || tx > dims.landRight - 2 || ty > dims.rows - 2) continue;
 				const key = `${tx},${ty}`;
-				if (occupied.has(key) || taken.has(key) || inCamp(area, tx, ty) || nearGate(tx, ty, dims)) continue;
+				if (occupied.has(key) || taken.has(key) || keepClear(area, tx, ty) || nearGate(tx, ty, dims)) continue;
 				// Don't let gather nodes clump: skip any tile touching an existing node
 				// (Chebyshev-adjacent), matching the spacing the main scatter enforces.
 				let adjacent = false;
@@ -394,6 +408,9 @@ export function canPlaceAt(
 		ty <= Math.floor(CAMP.fire.y)
 	)
 		return false; // tent + campfire tiles (rows derived from the camp so they track it)
+	// Station grounds: held clear at their Tier 3 size, for placing and shaping
+	// alike. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
+	if (onReservedTile(ctx.area, tx, ty)) return false;
 	const occupant = ctx.occupantIdAt(tx, ty);
 	if (occupant !== undefined && occupant !== ignoreId && !canStackOn(ctx.activeDef, ctx.occupantDefsAt?.(tx, ty) || []))
 		return false;
@@ -508,13 +525,18 @@ export type SpawnKind = 'in-place' | 'camp-door' | 'tent-door' | 'west-edge' | '
 /**
  * Where to stand when arriving in an area: beside the gate on the edge that
  * faces where you came from, computed from the DESTINATION's own grid size
- * (biomes are different sizes now, the meadow biggest of all).
+ * (every biome is 44 columns of land now, but the coast's grid also carries its
+ * ocean, so this still reads each area's own dims).
  */
 export function spawnFor(
 	kind: SpawnKind,
 	dims: AreaDims,
 	currentTile: { x: number; y: number },
 	tent?: { x: number; y: number } | null,
+	/** The area being arrived in, for 'station-door' (whose site it is). */
+	station?: string,
+	/** That station's tier, so you step out of the door it has now. */
+	stationTierNow = 3,
 ): { x: number; y: number } {
 	switch (kind) {
 		case 'in-place':
@@ -523,6 +545,13 @@ export function spawnFor(
 			return { ...CAMP_TENT_FRONT };
 		case 'tent-door':
 			return tent ? { x: tent.x + 0.5, y: tent.y + 1.4 } : { ...SPAWN_DEFAULT };
+		case 'station-door': {
+			// on the doorstep, a little below the door so you do not walk straight back in
+			const site = station ? stationSiteOf(station) : null;
+			if (!site || !station) return { ...SPAWN_DEFAULT };
+			const door = stationDoor(station as StationBiome, stationTierNow);
+			return { x: door.x + 0.5, y: door.y + 0.9 };
+		}
 		case 'west-edge':
 			return { x: 1.8, y: dims.gateY };
 		case 'east-edge':
@@ -608,7 +637,7 @@ export function computeNodeLayout(input: NodeLayoutInput): NodeDef[] {
 		attempts++;
 		const tx = 1 + Math.floor(rng() * (dims.landRight - 3));
 		const ty = dims.playTop + 1 + Math.floor(rng() * (dims.rows - dims.playTop - 3));
-		if (inCamp(area, tx, ty) || nearGate(tx, ty, dims)) continue;
+		if (keepClear(area, tx, ty) || nearGate(tx, ty, dims)) continue;
 		if (nodes.some((n) => Math.abs(n.tx - tx) < 2 && Math.abs(n.ty - ty) < 2)) continue;
 		const resourceId = pool[nodes.length] || res[nodes.length % res.length];
 		nodes.push({ id: `n${nodes.length}`, resourceId, tx, ty });
@@ -683,7 +712,7 @@ export function computeNodeLayout(input: NodeLayoutInput): NodeDef[] {
 				anchor.ty <= dims.rows - 2 &&
 				!occupied.has(aKey) &&
 				!taken.has(aKey) &&
-				!inCamp(area, anchor.tx, anchor.ty);
+				!keepClear(area, anchor.tx, anchor.ty);
 			const spot = anchorFree ? anchor : findFreeTile(anchor.tx, anchor.ty, occupied, taken, area, dims);
 			if (spot) {
 				nodes.push({ id: 'nw', resourceId: waterRes, tx: spot.tx, ty: spot.ty });
@@ -862,13 +891,14 @@ export interface HearthAbilities {
 	openHearth?: boolean;
 	hearthsong?: boolean;
 	emberWatch?: boolean;
+	/** Tolling (src/dogs.ts): this many more animals may come over. */
+	tolling?: number;
 }
 
 /** How many animals may be on their way over at once, for this house. */
 export function approachMaxFor(h: HearthAbilities = {}): number {
-	if (h.emberWatch) return APPROACH_MAX_EMBERWATCH;
-	if (h.hearthsong) return APPROACH_MAX_HEARTHSONG;
-	return APPROACH_MAX;
+	const base = h.emberWatch ? APPROACH_MAX_EMBERWATCH : h.hearthsong ? APPROACH_MAX_HEARTHSONG : APPROACH_MAX;
+	return base + (h.tolling || 0);
 }
 
 /**
@@ -965,4 +995,34 @@ export function approachLeg(
 	const step = Math.min(d, d * (0.4 + rng() * 0.35));
 	const angle = Math.atan2(toY - fromY, toX - fromX) + (rng() - 0.5) * 0.7;
 	return { x: fromX + Math.cos(angle) * step, y: fromY + Math.sin(angle) * step };
+}
+
+/**
+ * Round-Up's pick (src/dogs.ts): the first ready gathering spot right beside the
+ * caretaker's tile that the basket has room for and that was not just asked for.
+ * Water the player dug (`dip-` nodes) is never picked: walking a stream would
+ * fill the basket with it. Null when there is nothing to round up.
+ */
+export function roundUpPick<N extends { id: string; tx: number; ty: number; resourceId: string }>(
+	nodes: readonly N[],
+	at: { tx: number; ty: number },
+	opts: {
+		reach: number;
+		ready: (node: N) => boolean;
+		/** When each spot was last asked for, so a slow reply is not asked twice. */
+		askedAt: ReadonlyMap<string, number>;
+		now: number;
+		/** Basket room left, and what one of a material weighs against it. */
+		room: number;
+		weight: (resourceId: string) => number;
+	},
+): N | null {
+	for (const node of nodes) {
+		if (node.id.startsWith('dip-')) continue;
+		if (Math.abs(node.tx - at.tx) > opts.reach || Math.abs(node.ty - at.ty) > opts.reach) continue;
+		if (opts.now - (opts.askedAt.get(node.id) ?? -Infinity) < 3000) continue;
+		if (opts.room < opts.weight(node.resourceId) || !opts.ready(node)) continue;
+		return node;
+	}
+	return null;
 }

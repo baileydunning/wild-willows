@@ -396,6 +396,19 @@ export const WETLAND: SpriteSet = {
 		g.fillStyle(C('#c2b28a'), 1).fillEllipse(19, 11, 4.5, 3.4).fillEllipse(24, 11.5, 4.5, 3.4); // two big eggs
 	}),
 	// the water, walled in on every side.
+	// A floating mat of native plants on a buoyant raft, roots hanging into the
+	// water below it, tethered at the corners. Drawn from above at an angle.
+	treatmentraft: def(40, 32, (g) => {
+		g.fillStyle(C('#4f7d86'), 1).fillEllipse(20, 22, 40, 18); // open water
+		g.lineStyle(1, C('#6b5a3c'), 0.8); // roots trailing into it
+		for (const x of [10, 16, 22, 28]) g.lineBetween(x, 22, x + (x % 4) - 1, 30);
+		g.fillStyle(C('#d8d2b8'), 1).fillRoundedRect(5, 12, 30, 11, 3); // the raft
+		g.lineStyle(1, C('#a59c7c'), 1).strokeRoundedRect(5, 12, 30, 11, 3);
+		g.lineStyle(1, C('#5c4630'), 1).lineBetween(1, 10, 6, 13).lineBetween(39, 10, 34, 13); // tethers
+		g.lineStyle(2, C('#5f8a3a'), 1); // rushes and sedges growing on it
+		for (const x of [8, 11, 15, 19, 23, 27, 31]) g.lineBetween(x, 18, x + (x % 3) - 1, 3 + (x % 4) * 2);
+		g.fillStyle(C('#c45c8a'), 1).fillCircle(17, 6, 1.6).fillCircle(26, 8, 1.6); // in flower
+	}),
 	reedplatform: def(36, 34, (g) => {
 		g.fillStyle(C('#4a6b62'), 1).fillEllipse(18, 26, 36, 16); // dark water inside the stand
 		g.fillStyle(C('#7a7a44'), 1).fillEllipse(18, 22, 24, 9); // woven platform

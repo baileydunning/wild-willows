@@ -3,14 +3,14 @@
 // A path is ABSENT when no honest date could be determined; the sitemap then
 // omits <lastmod> for it rather than inventing one.
 export const pageLastmod: Record<string, string> = {
-	"/": "2026-12-05",
-	"/es/": "2026-12-05",
+	"/": "2026-12-06",
+	"/es/": "2026-12-06",
 	"/privacy.html": "2026-08-19",
 	"/age-rating.html": "2026-08-19",
 	"/support.html": "2026-08-19",
 	"/about": "2026-08-19",
 	"/teachers": "2026-08-19",
-	"/teachers/science": "2026-08-19",
+	"/teachers/science": "2026-12-06",
 	"/teachers/coding": "2026-08-19",
 	"/developers/api": "2026-12-05",
 	"/learn": "2026-08-18",

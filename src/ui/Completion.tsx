@@ -14,6 +14,8 @@ import {
 	type CompletionState,
 	type CompletionTrack,
 } from '../completion';
+import { DOG_BIOMES, dogsUnlocked } from '../dogs';
+import { LIVE_STATIONS, MAX_STATION_TIER, stationTier } from '../stations';
 
 /**
  * The completion rail down the side of the Achievements menu — the "have I seen
@@ -49,6 +51,8 @@ interface CompletionRow extends CompletionTrack {
 	unit?: string;
 	/** Extra note shown after the fraction (e.g. the achievement point total). */
 	note?: string;
+	/** Not met yet: drawn with no name and no numbers, so it stays a surprise. */
+	secret?: boolean;
 }
 
 interface CompletionGroup {
@@ -67,14 +71,17 @@ const TRACK_ICONS: Record<string, string> = {
 	recipes: 'hammer',
 	habitat: 'target',
 	plants: 'sparkle',
+	stations: 'home',
 	tools: 'tools',
 	guides: 'journal',
+	lessons: 'note',
 	home: 'home',
+	dogs: 'paw',
 	achievements: 'star',
 };
 
 /** The order the groups are drawn in — the order the game teaches them. */
-const GROUP_ORDER: CompletionTrack['group'][] = ['preserve', 'making', 'kit', 'honors'];
+const GROUP_ORDER: CompletionTrack['group'][] = ['preserve', 'structures', 'making', 'kit', 'journal', 'honors'];
 
 /**
  * The shared tracks, dressed for the panel: grouped, labelled and iconed.
@@ -89,15 +96,23 @@ export function completionGroups(
 ): CompletionGroup[] {
 	const tracks = completionTracks(data, state as unknown as CompletionState);
 	const points = achievementPoints(data, state.achievements);
-	const rows: CompletionRow[] = tracks.map((t) => ({
-		id: t.id,
-		group: t.group,
-		cur: t.cur,
-		target: t.target,
-		icon: TRACK_ICONS[t.id] || 'star',
-		label: tr(`panels.completion.row.${t.id}`),
-		note: t.id === 'achievements' ? tr('panels.completion.points', { points }) : undefined,
-	}));
+	// The dogs are a surprise until the first pair is met (the house built): the
+	// row still counts toward the headline, but says only that something is left
+	// to discover.
+	const dogsMet = DOG_BIOMES.some((b) => dogsUnlocked(state.player, b));
+	const rows: CompletionRow[] = tracks.map((t) => {
+		const secret = t.id === 'dogs' && !dogsMet;
+		return {
+			id: t.id,
+			group: t.group,
+			cur: t.cur,
+			target: t.target,
+			icon: secret ? 'sparkle' : TRACK_ICONS[t.id] || 'star',
+			label: secret ? tr('panels.completion.row.secret') : tr(`panels.completion.row.${t.id}`),
+			note: t.id === 'achievements' ? tr('panels.completion.points', { points }) : undefined,
+			secret,
+		};
+	});
 	return GROUP_ORDER.map((g) => ({
 		id: g,
 		label: tr(`panels.completion.group.${g}`),
@@ -129,6 +144,11 @@ export function CompletionView() {
 	const tracksDone = tracksFinished(tracks);
 	const unlocked = new Set(state.player.unlockedBiomes || ['meadow']);
 	const areas = explorableBiomes(data);
+	const homeTrack = tracks.find((r) => r.id === 'home');
+	const homeCfg = state.player.home as { style?: string; styleLocked?: boolean } | undefined;
+	const homeStyle = homeCfg?.styleLocked
+		? data.homeStyles?.[homeCfg.style || '']?.name || t('panels.completion.row.home')
+		: null;
 	const healthOf = (id: string) => Math.round(state.biomeStates.find((s) => s.biomeId === id)?.health || 0);
 	const animalsIn = (id: string) => data.animals.filter((a) => a.biome === id).length;
 	const returnedIn = (id: string) => state.discoveries.filter((d) => d.biomeId === id).length;
@@ -161,9 +181,15 @@ export function CompletionView() {
 									<div className="comp-row-head">
 										<span className="comp-row-label">{r.label}</span>
 										<span className="comp-row-count">
-											{Math.min(r.cur, r.target)}
-											{r.unit || ''} / {r.target}
-											{r.unit || ''}
+											{r.secret ? (
+												'?'
+											) : (
+												<>
+													{Math.min(r.cur, r.target)}
+													{r.unit || ''} / {r.target}
+													{r.unit || ''}
+												</>
+											)}
 										</span>
 									</div>
 									<div className="comp-bar">
@@ -176,6 +202,37 @@ export function CompletionView() {
 					})}
 				</div>
 			))}
+
+			{/* Each structure on its own: the home, then the station of every place
+			    already open. A station in a place still to open stays unnamed. */}
+			<div className="comp-group">
+				<h3 className="comp-group-title">{t('panels.completion.group.byStructure')}</h3>
+				{homeStyle && (
+					<div className="comp-area">
+						<span className="comp-row-icon">
+							<Icon name="home" size={18} />
+						</span>
+						<span className="comp-area-name">{homeStyle}</span>
+						<span className="comp-area-stats small">
+							{t('panels.completion.homeLevel', { done: homeTrack?.cur ?? 0, total: homeTrack?.target ?? 0 })}
+						</span>
+					</div>
+				)}
+				{LIVE_STATIONS.filter((b) => unlocked.has(b)).map((b) => {
+					const tier = stationTier(state.player, b);
+					return (
+						<div key={b} className={`comp-area ${tier >= MAX_STATION_TIER ? 'done' : ''}`}>
+							<span className="comp-row-icon">
+								<Icon name={tier >= MAX_STATION_TIER ? 'check' : `biome-${b}`} size={18} />
+							</span>
+							<span className="comp-area-name">{t(`panels.stations.${b}.name`)}</span>
+							<span className="comp-area-stats small">
+								{t('panels.completion.stationTier', { tier, total: MAX_STATION_TIER })}
+							</span>
+						</div>
+					);
+				})}
+			</div>
 
 			<div className="comp-group">
 				<h3 className="comp-group-title">{t('panels.completion.group.byArea')}</h3>

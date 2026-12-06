@@ -68,6 +68,8 @@
 		"indoorOnly": "{name} no se puede colocar afuera en la reserva",
 		"wrongHabitat": "{name} no encaja en el hábitat de {biome}",
 		"openOcean": "Eso es mar abierto — construye en la orilla",
+		"reservedGround": "Ese lugar es parte del paisaje. Prueba un poco más allá",
+		"sceneryTerrain": "Eso es parte del paisaje y se queda como está",
 		"placeRequiresTool": "Colocar {name} requiere una {tool} mejorada",
 		"spotTaken": "Ese lugar ya está ocupado",
 		"onePerArea": "Ya tienes una {name} en este bioma — una por bioma para viajar ligero",
@@ -148,7 +150,18 @@
 		"brushNotAvailable": "Ese tamaño de pincel necesita una herramienta mejor: elige uno más pequeño por ahora",
 		"needDippingPail": "Necesitas un Cubo de Inmersión para llenar desde el agua abierta",
 		"noOpenWaterHere": "Aquí no hay agua abierta de la que llenar",
-		"notALight": "Eso no es algo que puedas encender."
+		"notALight": "Eso no es algo que puedas encender.",
+		"unknownStation": "Aquí no hay una estación así",
+		"stationMaxed": "Esta estación ya está completa",
+		"stationAlreadyBuilt": "Esta estación ya está en el nivel {tier}",
+		"stationGateHealth": "Primero restaura {biome} al {health}% de salud",
+		"stationGateAnimals": "Primero restaura {biome} al {health}% de salud con {animals} de sus animales de vuelta",
+		"stationMadeStays": "Eso pertenece a la estación y se queda donde está",
+		"unknownLesson": "No existe esa lección",
+		"lessonNotYet": "Esa estación aún no tiene esta lección",
+		"unknownDog": "Aquí no hay ningún perro así",
+		"dogAlreadyChosen": "Ya tienes un perro de este bioma",
+		"dogNotYet": "Los perros de este bioma aún no están listos para conocerte"
 	},
 	"starter": {
 		"seeds": "Recoge {count} semillas",

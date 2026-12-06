@@ -110,6 +110,8 @@ let stormLoopEl: HTMLAudioElement | null = null;
 let fireNearness = 0;
 let fireLoopEl: HTMLAudioElement | null = null;
 let duckMultiplier = 1;
+/** STATION_MUSIC_SCALE while the caretaker is inside a station, 1 otherwise. */
+let roomMultiplier = 1;
 let duckRaf: number | null = null;
 const lastSfxPick = new Map<SfxId, number>();
 // One reusable element per sfx file. Avoids leaking a fresh HTMLAudioElement on
@@ -150,10 +152,23 @@ export function isIndoorArea(area: string | undefined | null): boolean {
 	return !!area && (area === 'home' || area.startsWith('tent-'));
 }
 
+/** Inside a biome's station (`station-<biome>`). Unlike the house and the
+ *  tents, a station keeps its biome's own music — played softer, as heard
+ *  through the walls (see stationMusicScale) — so for music it counts as the
+ *  biome, not as indoors. It has no ambience of its own: no birds, no rain. */
+export function stationInteriorBiome(area: string | undefined | null): string | null {
+	const m = /^station-([a-z]+)$/.exec(String(area || ''));
+	return m ? m[1] : null;
+}
+
+/** How much quieter a biome's music is inside its station. */
+export const STATION_MUSIC_SCALE = 0.55;
+
 /** The gameplay track for an area, given a way to read a biome's health.
  *  Health picks the mix; the area picks the piece. */
 export function gameplayMusicFor(area: string | undefined | null, biomeHealth: (biomeId: string) => number): MusicId {
 	if (isIndoorArea(area)) return 'home';
+	area = stationInteriorBiome(area) || area;
 	const tiers = area ? BIOME_MUSIC[area] : undefined;
 	// An outdoor area with no music of its own: the meadow is the preserve's
 	// default piece, and silence would be worse than the wrong grass.
@@ -289,7 +304,7 @@ function effectiveMusicVolume(): number {
 
 function effectiveMusicTrackVolume(track: MusicId): number {
 	const gain = musicGain[track] ?? 1;
-	return clamp01(effectiveMusicVolume() * gain * duckMultiplier);
+	return clamp01(effectiveMusicVolume() * gain * duckMultiplier * roomMultiplier);
 }
 
 function effectiveAmbienceVolume(): number {
@@ -1018,6 +1033,15 @@ export function primeAudio() {
 	syncHummingPlayback();
 	syncRainPlayback();
 	syncFirePlayback();
+}
+
+/** Inside a station the biome's music plays on, softer. Called with the area the
+ *  caretaker is in whenever it changes. */
+export function setMusicRoom(area: string | undefined | null) {
+	const next = stationInteriorBiome(area) ? STATION_MUSIC_SCALE : 1;
+	if (next === roomMultiplier) return;
+	roomMultiplier = next;
+	syncMusicPlayback();
 }
 
 export function applyAudioPrefs(prefs: AudioPrefs) {

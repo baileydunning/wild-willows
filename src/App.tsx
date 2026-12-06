@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { getDogName } from './dogNames';
 import { api } from './api';
+import { plantCostFor } from './stations';
 import {
 	applyAudioPrefs,
 	bindGameAudio,
 	gameplayMusicFor,
 	isIndoorArea,
 	musicPlaceForArea,
+	setMusicRoom,
+	stationInteriorBiome,
 	primeAudio,
 	setAmbienceActive,
 	setMusicActive,
@@ -33,7 +37,8 @@ import { Confetti } from './ui/Confetti';
 import { MobileControls } from './ui/MobileControls';
 import { MirrorPanel, SettingsPanel } from './ui/Settings';
 import { ActivityLog, FeedPanel, Toolbelt } from './ui/Toolbelt';
-import { Tutorial } from './ui/Tutorial';
+import { Tutorial, tutorialActive } from './ui/Tutorial';
+import { dogsToAnnounce, regrowScaleFor } from './dogs';
 import { CoachTips, dismissCoachTip } from './ui/CoachTips';
 import { ConfirmHost, confirmAsync } from './ui/ConfirmDialog';
 import { GamepadLayer } from './gamepad/GamepadLayer';
@@ -141,6 +146,10 @@ const StoriesPanel = lazyPanel(() => import('./ui/Panels').then((m) => m.Stories
 const JournalPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.JournalPanel));
 const AnimalCard = lazyPanel(() => import('./ui/Journal').then((m) => m.AnimalCard));
 const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.FindsBoardPanel));
+const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
+const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
+const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
+const DogMenuPanel = lazyPanel(() => import('./ui/DogMenu').then((m) => m.DogMenuPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
 const AchievementsPanel = lazyPanel(() => import('./ui/Achievements').then((m) => m.AchievementsPanel));
@@ -177,6 +186,7 @@ const WARM_PANELS = [
 	JournalPanel,
 	AnimalCard,
 	FindsBoardPanel,
+	StationPanel,
 	TelescopePanel,
 	TarotPanel,
 	AchievementsPanel,
@@ -239,7 +249,9 @@ function PlantMenu({ bed, onClose }: { bed: ClickedBed; onClose: () => void }) {
 	const flowers = plantables.filter((o) => (o.growSeconds || 0) < 80);
 
 	const row = (o: (typeof plantables)[number]) => {
-		const canAfford = Object.entries(o.plantCost || {}).every(([id, q]) => avail(id) >= q);
+		// Quoted with the same function the server charges with (Seed Library, src/stations.ts).
+		const cost = plantCostFor(o, state.player, bed.area);
+		const canAfford = Object.entries(cost).every(([id, q]) => avail(id) >= q);
 		/* How many of this plant are STANDING in this area — the Crafting menu's
 		 * "crafted ×n" tag answers the neighboring question for things you make.
 		 *
@@ -269,7 +281,7 @@ function PlantMenu({ bed, onClose }: { bed: ClickedBed; onClose: () => void }) {
 					)}
 					<div className="muted small">{content('habitatObject', o.id, 'description', o.description || '')}</div>
 					<div className="mats">
-						{Object.entries(o.plantCost || {}).map(([id, q]) => {
+						{Object.entries(cost).map(([id, q]) => {
 							const r = data.resources.find((rr) => rr.id === id);
 							return (
 								<span key={id} className={`mat ${avail(id) >= q ? 'mat-ok' : 'mat-no'}`}>
@@ -322,11 +334,15 @@ function PlacementMenu({ item, onClose }: { item: ClickedPlacement; onClose: () 
 	const { t, content } = useI18n();
 	const def = data?.habitatObjects.find((o) => o.id === item.objectId);
 	const planted = !!(def?.plantable && item.plantedAt);
-	const readyAt = harvestReadyAt(def, {
-		plantedAt: item.plantedAt,
-		placedAt: item.placedAt,
-		lastHarvestAt: item.lastHarvestAt,
-	});
+	const readyAt = harvestReadyAt(
+		def,
+		{
+			plantedAt: item.plantedAt,
+			placedAt: item.placedAt,
+			lastHarvestAt: item.lastHarvestAt,
+		},
+		regrowScaleFor(bridge.shared.state?.player, def), // Storm Steady (src/dogs.ts)
+	);
 	// A rain basin can be full and still refuse to be emptied: it wants rain
 	// falling. Offer the action only when the server would honor it, so the menu
 	// never dangles a harvest that comes back as an error.
@@ -425,6 +441,25 @@ function GameScreen() {
 	const [clickedBed, setClickedBed] = useState<ClickedBed | null>(null);
 	const [devOpen, setDevOpen] = useState(false);
 
+	// A biome's dogs are announced the moment they become available (the house
+	// for the meadow, station Tier 2 elsewhere; src/dogs.ts), rather than a dog
+	// standing at the station waiting to be noticed. It waits for a quiet moment:
+	// no menu or card open, not placing anything, not in the tutorial. Closing the
+	// card without choosing brings it back next session; "Choose later" stops it.
+	const dogsAnnounced = useRef(new Set<string>());
+	const dogSave = game.state?.player;
+	const dogNext = dogSave && !tutorialActive(game.state) ? dogsToAnnounce(dogSave)[0] : undefined;
+	const dogQuiet = !panel && !game.helpOpen && !placementObjectId && !game.goalsUnlocked && !game.demoNudge;
+	useEffect(() => {
+		if (!dogNext || !dogQuiet || dogsAnnounced.current.has(dogNext)) return;
+		const id = window.setTimeout(() => {
+			dogsAnnounced.current.add(dogNext);
+			game.openDogAdoption(dogNext);
+		}, 1200);
+		return () => window.clearTimeout(id);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dogNext, dogQuiet]);
+
 	// Tell the Phaser world when a modal overlay is open so it swallows world
 	// clicks (no moving/placing "through" a panel, card, help, or plant menu).
 	useEffect(() => {
@@ -457,6 +492,26 @@ function GameScreen() {
 			bridge.on('open-mirror', () => setPanel('mirror')),
 			// the pin board on the wall of the house: who has come back so far
 			bridge.on('open-finds', () => setPanel('finds')),
+			// a station's sign (its menu) and the things inside it
+			bridge.on('open-station', (p: any) => game.openStation(p.biome)),
+			// holding interact beside a dog
+			bridge.on('open-dog-menu', (p: any) => game.openDogMenu(p.biome)),
+			// holding interact beside a dog: it follows you, or goes off exploring
+			bridge.on('dog-follow-changed', (p: any) => {
+				const st = bridge.shared.state;
+				const pid = st?.player.id || '';
+				const nameOf = (biome: string) => {
+					const breed = st?.player.dogs?.[biome]?.breed || '';
+					return getDogName(pid, biome) || t(`panels.dogs.breeds.${breed}.name`);
+				};
+				game.notify(
+					p.following
+						? t('app.toast.dogComing', { name: nameOf(p.biome) })
+						: t('app.toast.dogRoam', { name: nameOf(p.biome) }),
+					'info',
+				);
+			}),
+			bridge.on('open-station-fixture', (p: any) => game.openStationFixture(p.biome, p.id)),
 			bridge.on('open-stories', () => setPanel('stories')),
 			bridge.on('open-telescope', () => setPanel('telescope')),
 			bridge.on('open-tarot', () => setPanel('tarot')),
@@ -665,6 +720,10 @@ function GameScreen() {
 				{panel === 'settings' && <SettingsPanel />}
 				{panel === 'mirror' && <MirrorPanel />}
 				{panel === 'finds' && <FindsBoardPanel />}
+				{panel === 'station' && <StationPanel />}
+				{panel === 'stationFixture' && <StationFixturePanel />}
+				{panel === 'dogAdopt' && <DogAdoptionPanel />}
+				{panel === 'dogMenu' && <DogMenuPanel key={game.dogMenuBiome || ''} />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}
 				{panel === 'weather' && <WeatherPanel />}
@@ -925,7 +984,9 @@ function Root() {
 		const inOpeningFlow = !state || !data;
 		// A trail tent is an interior too, and follows home rules here as it does
 		// everywhere else in the game (crafting space, the HUD header).
-		const indoors = !!state && !!data && isIndoorArea(state.player.area);
+		// A station has walls too: no weather and no ambience inside it, though its
+		// biome's music carries on, softer (setMusicRoom).
+		const indoors = !!state && !!data && (isIndoorArea(state.player.area) || !!stationInteriorBiome(state.player.area));
 		const outdoors = !!state && !!data && !indoors;
 		const worldId = state?.worldId || state?.player?.id || null;
 		const area = state?.player.area;
@@ -937,6 +998,7 @@ function Root() {
 		// Indoors the biome stops carrying the room. The cabin has its own piece,
 		// and it plays at every biome and every health level — what you hear in
 		// there is the house, not the land outside it. A tent is a smaller house.
+		setMusicRoom(area);
 		const gameplayTrack = gameplayMusicFor(area, biomeHealth);
 		/* The kind of place every request below is being made FOR. audio.ts refuses a
 		 * piece that does not belong to it, so a request that outlives the room it was

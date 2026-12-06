@@ -94,8 +94,8 @@
 			"Butterflies, bees, and beetles all working the same blooms — the pollination crew is complete.",
 			"An owl has claimed the night shift over the meadow, hunting the mice the day birds never see.",
 			"Deer and rabbits graze the same grass at different heights, and between them keep it from running wild.",
-			"A berry bush beside a shrub: a pantry and a place to bolt for cover, exactly what the small birds want.",
-			"Wildflower patch and pollinator garden together have turned this corner into a bee highway.",
+			"A serviceberry beside a shrub: a pantry and a place to bolt for cover, exactly what the small birds want.",
+			"Blanket flowers and a pollinator garden together have turned this corner into a bee highway.",
 			"Brush pile and rock pile both down — cover now for everything from voles to garter snakes.",
 			"Oak and willow both rooted, and the meadow finally has real shade to offer.",
 			"A pond to drink from and a bath to splash in — the meadow's birds have both now."
@@ -160,7 +160,7 @@
 			"Standing deadwood and a nesting tree together: the woodpeckers carve, and everyone else moves in.",
 			"Mushroom log and hollow log both rotting down — fungi fed, newts sheltered, soil rebuilt.",
 			"A woodland pool beside a fern spring gives the salamanders the damp they can't live without.",
-			"A berry bush in the understory with ferns underfoot — food and cover on the forest floor at once."
+			"A serviceberry in the understory with ferns underfoot — food and cover on the forest floor at once."
 		],
 		"wetland": [
 			"Reeds rattle softly in the wind, and somewhere out in them a frog clears its throat.",
@@ -402,7 +402,7 @@
 			"Pelicans and cormorants diving the same shoals — the fish the kelp shelters feed the wings above.",
 			"Shorebirds work the open sand again, racing the waves for what the water uncovers.",
 			"Tidepool and kelp wrack together: the crabs and gulls have both a home and a buffet.",
-			"Dune grass and beach shrub anchoring the sand — the shore can hold a storm now.",
+			"Dune grass and coyote brush anchoring the sand — the shore can hold a storm now.",
 			"Eelgrass and oyster beds filtering the shallows — the water clears and the fish come back.",
 			"Safe nesting ground above the tide line — the shorebirds can finally raise young here."
 		]
@@ -1944,5 +1944,1873 @@
 			}
 		},
 		"majorGloss": "Twenty-two cards for the turns you would name if you told your life in ten sentences. When one lands, the reading is not about your week. It is about something you are in the middle of, whether or not you had noticed."
+	},
+	"lessons": {
+		"track-plate": {
+			"steps": {
+				"intro": {
+					"title": "Reading a track",
+					"text": "A clear print shows how many toes an animal has, the shape of its main pad, and whether its claws touched the ground. Count the toes first, then look for small dots in front of them. Those dots are claw marks."
+				},
+				"round": {
+					"text": "A round print in the mud plate: four toes around a wide pad, and no claw marks.",
+					"q": "Who most likely left it?",
+					"opts": {
+						"bobcat": {
+							"label": "Bobcat",
+							"why": "Cats keep their claws pulled in while they walk, so their round, four-toed prints usually show no claw marks."
+						},
+						"raccoon": {
+							"label": "Raccoon",
+							"why": "A raccoon's print has five long toes and looks a lot like a small human hand."
+						},
+						"bear": {
+							"label": "Black bear",
+							"why": "A black bear has five toes and a broad pad, and its claws often leave marks in front of the toes."
+						}
+					}
+				},
+				"bound": {
+					"text": "A trail of prints in groups of four: two long back feet land side by side, ahead of two small front feet.",
+					"q": "Who moves like this?",
+					"opts": {
+						"squirrel": {
+							"label": "Tree squirrel",
+							"why": "Squirrels bound. The back feet swing past the front feet on each leap, so the big prints end up in front."
+						},
+						"bear": {
+							"label": "Black bear",
+							"why": "Bears usually walk, leaving a steady line of front and back prints one after another."
+						},
+						"frog": {
+							"label": "Wood frog",
+							"why": "A frog hops with its back legs, and its small prints are rarely clear in mud like this."
+						}
+					},
+					"after": "Groups of four with the big feet in front point to an animal that bounds or hops."
+				}
+			},
+			"takeaway": "Count the toes, look for claw marks, and look at the pattern the prints make together."
+		},
+		"forest-layers": {
+			"steps": {
+				"intro": {
+					"title": "A forest has floors",
+					"text": "A forest grows in layers, from the tallest treetops down into the soil. Each layer gets a different amount of light, so different plants grow there and different animals use it."
+				},
+				"layers": {
+					"q": "Put each thing in the layer where you would find it.",
+					"bins": {
+						"canopy": "Canopy",
+						"understory": "Understory",
+						"shrub": "Shrub layer",
+						"floor": "Forest floor",
+						"soil": "Soil"
+					},
+					"items": {
+						"oaks": "Crowns of the tallest oaks",
+						"maples": "Young maples waiting for a gap of light",
+						"hazel": "Hazel and huckleberry bushes",
+						"ferns": "Ferns, moss and fallen leaves",
+						"fungi": "Fungus threads and earthworms"
+					},
+					"after": "The canopy catches most of the sunlight. The layers below it make do with what gets through."
+				},
+				"towhee": {
+					"q": "A towhee hops along, kicking back with both feet. Which layer is it feeding in?",
+					"opts": {
+						"canopy": {
+							"label": "Canopy",
+							"why": "Towhees spend little time high up. They find most of their food on the ground."
+						},
+						"floor": {
+							"label": "Forest floor",
+							"why": "Towhees scratch through fallen leaves with a two-footed hop to turn up insects and seeds."
+						},
+						"soil": {
+							"label": "Soil",
+							"why": "Towhees turn over the leaf layer, but they do not dig down into the soil itself."
+						}
+					}
+				}
+			},
+			"takeaway": "Each layer of a forest is its own place to live, from the canopy down to the soil."
+		},
+		"food-web-table": {
+			"steps": {
+				"intro": {
+					"title": "Who eats whom",
+					"text": "A food chain follows energy from a plant to the animal that eats it, then to the animal that eats that one. A food web is many chains tangled together, because most animals eat more than one thing."
+				},
+				"chain": {
+					"text": "Acorn, then chipmunk, then...",
+					"q": "Which animal comes next in this chain?",
+					"opts": {
+						"ratsnake": {
+							"label": "Ratsnake",
+							"why": "Ratsnakes hunt small mammals like mice and chipmunks."
+						},
+						"elk": {
+							"label": "Elk",
+							"why": "Elk eat plants, not other animals."
+						},
+						"frog": {
+							"label": "Wood frog",
+							"why": "Wood frogs eat insects, spiders and slugs. A chipmunk is far too big."
+						}
+					}
+				},
+				"energy": {
+					"title": "Energy thins out",
+					"text": "Only about a tenth of the energy at one step is passed on to the next. The rest is used for living: moving, keeping warm, growing. That is why a forest has far more chipmunks than ratsnakes, and far more ratsnakes than bobcats."
+				},
+				"mast": {
+					"q": "Some years the oaks drop very few acorns. Who feels it?",
+					"opts": {
+						"eaters": {
+							"label": "Only the acorn eaters",
+							"why": "Squirrels, chipmunks and jays feel it first, but the effect does not stop with them."
+						},
+						"everyone": {
+							"label": "The acorn eaters and their predators",
+							"why": "Fewer acorns can mean fewer young chipmunks and mice, and then less food for the snakes, foxes and owls that hunt them."
+						},
+						"nobody": {
+							"label": "Nobody, they eat something else",
+							"why": "Many animals can switch foods for a while, but acorns are a major food in oak forests and a poor year shows up all through the web."
+						}
+					}
+				}
+			},
+			"takeaway": "A change at the bottom of a food web reaches every animal above it."
+		},
+		"decomposition-shelf": {
+			"steps": {
+				"intro": {
+					"title": "A log is never finished",
+					"text": "When a tree falls it starts a second life. Over many years, insects, fungi and bacteria break it down, and it shelters and feeds animals the whole way until it becomes soil."
+				},
+				"stages": {
+					"q": "Put these in order, from just fallen to soil.",
+					"bins": {
+						"one": "First",
+						"two": "Second",
+						"three": "Third",
+						"four": "Last"
+					},
+					"items": {
+						"fresh": "Bark is tight and small twigs are still on",
+						"beetles": "Bark loosens and beetles tunnel underneath",
+						"soft": "Wood is soft, with fungi and moss, and salamanders hide inside",
+						"crumble": "Wood crumbles into the forest floor"
+					}
+				},
+				"decomposer": {
+					"q": "Which of these animals helps break down dead plants?",
+					"opts": {
+						"slug": {
+							"label": "Banana slug",
+							"why": "Banana slugs eat fallen leaves, mushrooms and droppings, and what they leave behind feeds the soil."
+						},
+						"bobcat": {
+							"label": "Bobcat",
+							"why": "Bobcats hunt live prey. They do not eat dead plants."
+						},
+						"elk": {
+							"label": "Elk",
+							"why": "Elk eat living grasses and leaves, not rotting wood or leaf litter."
+						}
+					},
+					"after": "Leaving dead wood where it falls keeps this whole cycle going."
+				}
+			},
+			"takeaway": "Dead wood is a home and a food source for years before it becomes soil."
+		},
+		"clue-cards": {
+			"steps": {
+				"intro": {
+					"title": "Who am I?",
+					"text": "Each card gives three clues about one forest animal. Read all three before you decide."
+				},
+				"drummer": {
+					"text": "I drum loudly on dead trees. I chisel big rectangular holes. I eat carpenter ants.",
+					"q": "Who am I?",
+					"opts": {
+						"pileated": {
+							"label": "Pileated woodpecker",
+							"why": "This large woodpecker digs rectangular holes to reach carpenter ants deep in the wood."
+						},
+						"nuthatch": {
+							"label": "Nuthatch",
+							"why": "Nuthatches creep down tree trunks picking insects from the bark. They do not chisel big holes."
+						},
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels nest in old woodpecker holes, but they do not make them."
+						}
+					}
+				},
+				"glider": {
+					"text": "I glide from tree to tree but cannot truly fly. I come out at night. I dig up fungi that grow underground.",
+					"q": "Who am I?",
+					"opts": {
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels glide on a fold of skin between their legs, and many eat truffles, a fungus that grows underground."
+						},
+						"owl": {
+							"label": "Great horned owl",
+							"why": "Owls are active at night, but they truly fly and they hunt animals."
+						},
+						"luna": {
+							"label": "Luna moth",
+							"why": "Luna moths fly at night, but adults do not eat at all during their short lives."
+						}
+					}
+				}
+			},
+			"takeaway": "One clue can fit many animals. Put several together before you decide."
+		},
+		"research-desk": {
+			"steps": {
+				"intro": {
+					"title": "Counting what you cannot see",
+					"text": "Many forest animals are shy, spread out or active at night. Scientists count them with tools that work while nobody is there: trail cameras, track plates and radio collars."
+				},
+				"onenight": {
+					"text": "You set one trail camera for one night. It takes no pictures of a fisher.",
+					"q": "What can you say?",
+					"opts": {
+						"none": {
+							"label": "There are no fishers here",
+							"why": "One camera on one night sees a tiny part of the forest. An animal can be there and simply not walk past."
+						},
+						"notyet": {
+							"label": "Not enough yet to say",
+							"why": "Scientists use many cameras in many places over many nights before they say an animal is absent."
+						},
+						"rare": {
+							"label": "Fishers must be rare",
+							"why": "One empty night does not tell you how many there are. It could be bad luck or the wrong spot."
+						}
+					}
+				},
+				"fishers": {
+					"title": "Bringing fishers back",
+					"text": "Fishers had disappeared from Washington. Starting in 2008, biologists released fishers in Olympic National Park and followed them with radio collars and cameras to learn where they settled and whether they raised young."
+				}
+			},
+			"takeaway": "Not seeing an animal is not the same as it not being there. Good surveys repeat."
+		},
+		"night-scope": {
+			"steps": {
+				"intro": {
+					"title": "The night shift",
+					"text": "When the forest goes dark, a different set of animals wakes up. Owls hunt by sound as much as sight: the round dish of feathers on an owl's face gathers sound toward its ears, and soft edges on its feathers make its flight almost silent."
+				},
+				"daytime": {
+					"q": "Which of these is active in the daytime, not mostly at night?",
+					"opts": {
+						"towhee": {
+							"label": "Towhee",
+							"why": "Towhees feed by day, scratching in the leaves, and sleep at night."
+						},
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels are active at night, which is why few people ever see one."
+						},
+						"skunk": {
+							"label": "Skunk",
+							"why": "Skunks mostly come out at dusk and at night to dig for insects."
+						}
+					}
+				},
+				"porch": {
+					"q": "Why do parks ask people to keep outdoor lights off or shielded at night?",
+					"opts": {
+						"moths": {
+							"label": "Bright lights confuse night animals",
+							"why": "Lights pull moths away from where they feed and mate, and they can throw off other animals that rely on the dark."
+						},
+						"warm": {
+							"label": "Lights make the forest too warm",
+							"why": "Outdoor lights add very little heat. The problem is the light itself."
+						},
+						"nothing": {
+							"label": "It only saves electricity",
+							"why": "It does save energy, but the bigger reason is the animals that need dark nights."
+						}
+					}
+				}
+			},
+			"takeaway": "Half of a forest's life happens at night, and it needs the dark."
+		},
+		"caching-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Saving for winter",
+					"text": "In fall, many forest animals store food for later. This is called caching. A blue jay can carry several acorns at once in its throat and mouth and bury them far from the tree."
+				},
+				"hoards": {
+					"q": "Sort each animal by how it stores food.",
+					"bins": {
+						"scatter": "Many small hiding spots",
+						"larder": "One big store in its burrow"
+					},
+					"items": {
+						"squirrel": "Tree squirrel",
+						"jay": "Blue jay",
+						"chipmunk": "Chipmunk"
+					},
+					"after": "Spreading food out means a thief finds only a little at a time. One big store has to be guarded."
+				},
+				"forgotten": {
+					"q": "What can happen to an acorn that is buried and never dug up again?",
+					"opts": {
+						"sprouts": {
+							"label": "It may sprout into an oak",
+							"why": "Buried acorns are planted at just the right depth. The ones that are forgotten can grow into new trees."
+						},
+						"rots": {
+							"label": "It always rots",
+							"why": "Some do rot, but many forgotten acorns sprout in spring."
+						},
+						"gone": {
+							"label": "Another animal always finds it",
+							"why": "Some are found by others, but not all of them, and those are the ones that can grow."
+						}
+					},
+					"after": "Jays and squirrels help plant the next forest without meaning to."
+				}
+			},
+			"takeaway": "Animals that hide food for winter also plant trees with the food they forget."
+		},
+		"sample-jars": {
+			"steps": {
+				"intro": {
+					"title": "Life in a jar",
+					"text": "Hold a jar of pond water up to the light and it is full of movement: water fleas, snail eggs, beetles and the young of many insects. Some of these animals can only live in clean water, so what is in the jar says something about the pond."
+				},
+				"mayflies": {
+					"text": "Your jar has lots of mayfly and stonefly young in it.",
+					"q": "What does that suggest about the water?",
+					"opts": {
+						"clean": {
+							"label": "It is fairly clean",
+							"why": "Mayflies and stoneflies need clean, well-oxygenated water. Finding many of them is a good sign."
+						},
+						"dirty": {
+							"label": "It is polluted",
+							"why": "These insects are among the first to disappear when water gets polluted, so they point the other way."
+						},
+						"nothing": {
+							"label": "It tells you nothing",
+							"why": "Scientists use these insects on purpose as signs of water quality, because they are so sensitive."
+						}
+					}
+				},
+				"nymph": {
+					"q": "Where does a dragonfly spend most of its life?",
+					"opts": {
+						"water": {
+							"label": "Underwater, as a young nymph",
+							"why": "Dragonfly nymphs hunt underwater for months or even years before they climb out and become adults."
+						},
+						"air": {
+							"label": "Flying, as an adult",
+							"why": "The flying adult is the part people notice, but it usually lives only weeks to a few months."
+						},
+						"mud": {
+							"label": "Buried in mud as an egg",
+							"why": "Eggs hatch fairly quickly. The long stage is the nymph."
+						}
+					}
+				}
+			},
+			"takeaway": "The small animals in a pond tell you how healthy its water is."
+		},
+		"reed-bed-model": {
+			"steps": {
+				"intro": {
+					"title": "Roots in the mud",
+					"text": "Cattails, reeds and rushes grow in thick stands at the wetland's edge. Their roots knit the mud together, and their stems slow down the water moving through them."
+				},
+				"muddy": {
+					"q": "Fast, muddy water flows into a thick reed bed. What happens?",
+					"opts": {
+						"drops": {
+							"label": "It slows down and drops its mud",
+							"why": "Slow water cannot carry as much mud, so it settles out among the stems and the water leaves clearer."
+						},
+						"faster": {
+							"label": "It speeds up",
+							"why": "The stems get in the way, so the water slows down rather than speeding up."
+						},
+						"same": {
+							"label": "Nothing changes",
+							"why": "A reed bed changes the water a lot. That is one reason wetlands matter downstream."
+						}
+					}
+				},
+				"blackbird": {
+					"q": "Why might a red-winged blackbird build its nest in cattails over the water?",
+					"opts": {
+						"safe": {
+							"label": "It is harder for predators to reach",
+							"why": "A nest woven onto stems over water is out of reach for many animals that hunt on land."
+						},
+						"warm": {
+							"label": "Water keeps the nest warm",
+							"why": "Water does not warm a nest. Safety is the bigger reason."
+						},
+						"food": {
+							"label": "The cattails are its food",
+							"why": "Blackbirds eat insects and seeds, not cattail stems, but the stems hold the nest up."
+						}
+					}
+				}
+			},
+			"takeaway": "Wetland plants slow the water, settle its mud and shelter the animals that live there."
+		},
+		"water-bench": {
+			"steps": {
+				"intro": {
+					"title": "Testing the water",
+					"text": "Water scientists check a few simple things: how warm the water is, how clear it is, and how much oxygen is dissolved in it. Fish, insects and frog tadpoles all breathe that dissolved oxygen."
+				},
+				"oxygen": {
+					"q": "Which can hold more dissolved oxygen?",
+					"opts": {
+						"cold": {
+							"label": "Cold water",
+							"why": "Cold water can hold more dissolved oxygen than warm water. That is why many fish do best in cool streams."
+						},
+						"warm": {
+							"label": "Warm water",
+							"why": "Warm water holds less oxygen, which is part of why hot summers are hard on ponds."
+						},
+						"same": {
+							"label": "They hold the same",
+							"why": "Temperature makes a real difference. Cold water holds more."
+						}
+					}
+				},
+				"gulping": {
+					"text": "On a hot, still afternoon, fish are gathering at the surface and gulping.",
+					"q": "What is the most likely reason?",
+					"opts": {
+						"low": {
+							"label": "The water is low on oxygen",
+							"why": "Warm, still water can run short of oxygen, and fish come up to the surface where there is a little more."
+						},
+						"food": {
+							"label": "They are catching bugs",
+							"why": "Fish do feed at the surface, but crowding and gulping on a hot still day points to low oxygen."
+						},
+						"play": {
+							"label": "They are playing",
+							"why": "Gulping at the surface is a sign of trouble, not play."
+						}
+					}
+				}
+			},
+			"takeaway": "Warm, still water holds less oxygen, and the animals in it feel the difference."
+		},
+		"pond-web": {
+			"steps": {
+				"intro": {
+					"title": "The pond's food web",
+					"text": "A pond has the same parts as any food web: things that make their own food from sunlight, animals that eat them, animals that eat those animals, and the decomposers that break down whatever dies."
+				},
+				"roles": {
+					"q": "Sort each one by its role.",
+					"bins": {
+						"producer": "Makes its own food",
+						"grazer": "Eats plants",
+						"predator": "Eats animals",
+						"decomposer": "Breaks down the dead"
+					},
+					"items": {
+						"algae": "Green algae",
+						"muskrat": "Muskrat",
+						"heron": "Great blue heron",
+						"bacteria": "Bacteria in the bottom mud"
+					}
+				},
+				"start": {
+					"q": "Where does almost all the energy in this pond start?",
+					"opts": {
+						"sun": {
+							"label": "Sunlight caught by plants and algae",
+							"why": "Plants and algae turn sunlight into food, and every animal in the pond depends on that in the end."
+						},
+						"mud": {
+							"label": "The mud",
+							"why": "Mud holds nutrients that plants use, but the energy itself comes from the sun."
+						},
+						"fish": {
+							"label": "The fish",
+							"why": "Fish pass energy along. They do not make it."
+						}
+					}
+				}
+			},
+			"takeaway": "Every animal in a pond runs on sunlight that plants and algae caught first."
+		},
+		"water-cycle-model": {
+			"steps": {
+				"intro": {
+					"title": "Where water goes",
+					"text": "The same water moves around the world again and again. The sun lifts it into the air, it falls as rain or snow, and it runs off or soaks in until the sun lifts it again."
+				},
+				"stages": {
+					"q": "Match each moment to its part of the water cycle.",
+					"bins": {
+						"evaporation": "Evaporation",
+						"condensation": "Condensation",
+						"precipitation": "Precipitation",
+						"infiltration": "Infiltration"
+					},
+					"items": {
+						"rises": "The sun warms the pond and water rises as vapor",
+						"clouds": "Vapor cools into tiny droplets that make clouds",
+						"rain": "Rain falls on the marsh",
+						"soaks": "Water soaks down into the ground"
+					}
+				},
+				"sponge": {
+					"q": "Why do wetlands help in a flood?",
+					"opts": {
+						"holds": {
+							"label": "They hold water and let it go slowly",
+							"why": "Wetlands soak up floodwater like a sponge and release it over days and weeks, so less rushes downstream at once."
+						},
+						"blocks": {
+							"label": "They block all the water",
+							"why": "They do not stop water completely. They slow it and store it."
+						},
+						"drains": {
+							"label": "They drain it away fast",
+							"why": "Wetlands do the opposite. Draining wetlands is one thing that makes floods worse."
+						}
+					}
+				}
+			},
+			"takeaway": "Water keeps cycling, and wetlands slow it down on its way."
+		},
+		"filtration-experiment": {
+			"steps": {
+				"intro": {
+					"title": "How a wetland cleans water",
+					"text": "As water moves through a wetland, mud settles out, plants take up extra nutrients, and tiny living things on roots and in the soil break down other pollution. The water that leaves is cleaner than the water that came in."
+				},
+				"nutrients": {
+					"q": "Fertilizer washes into a pond. Why is too much of it a problem?",
+					"opts": {
+						"bloom": {
+							"label": "It feeds a huge growth of algae",
+							"why": "Extra nutrients can cause an algae bloom. When the algae die and rot, the rotting uses up oxygen that fish need."
+						},
+						"healthy": {
+							"label": "It makes the pond healthier",
+							"why": "A little is fine, but too much throws the pond off balance."
+						},
+						"nothing": {
+							"label": "It does nothing in water",
+							"why": "Fertilizer works in water too. That is the problem."
+						}
+					}
+				},
+				"raft": {
+					"q": "A floating wetland is a raft of plants with their roots hanging into the water. How does it clean the water?",
+					"opts": {
+						"roots": {
+							"label": "Through its hanging roots",
+							"why": "The roots take up nutrients straight from the water, and tiny living things on them help break down pollution."
+						},
+						"leaves": {
+							"label": "Through its leaves",
+							"why": "The leaves are in the air. The cleaning happens below, in the roots."
+						},
+						"raft": {
+							"label": "The raft filters it",
+							"why": "The raft just keeps the plants afloat."
+						}
+					}
+				}
+			},
+			"takeaway": "Wetlands clean water by settling mud and letting plants and microbes take up what does not belong."
+		},
+		"habitat-compare": {
+			"steps": {
+				"intro": {
+					"title": "Four kinds of wetland",
+					"text": "Not every wetland is the same. They differ in what grows there and where their water comes from."
+				},
+				"types": {
+					"q": "Match each description to its kind of wetland.",
+					"bins": {
+						"marsh": "Marsh",
+						"swamp": "Swamp",
+						"bog": "Bog",
+						"fen": "Fen"
+					},
+					"items": {
+						"cattails": "Soft-stemmed plants like cattails and grasses",
+						"trees": "Trees and shrubs standing in water",
+						"rainfed": "Spongy peat fed almost only by rain and snow",
+						"spring": "Peat fed by groundwater seeping up from below"
+					}
+				},
+				"peat": {
+					"q": "What is peat made of?",
+					"opts": {
+						"moss": {
+							"label": "Partly rotted moss and plants",
+							"why": "In cold, wet, low-oxygen ground, dead moss and plants rot very slowly and pile up as peat."
+						},
+						"trees": {
+							"label": "Whole buried trees",
+							"why": "Peat is mostly moss and small plants, not whole trees."
+						},
+						"sand": {
+							"label": "Sand and gravel",
+							"why": "Peat is made of plants. Sand and gravel are rock."
+						}
+					}
+				}
+			},
+			"takeaway": "Marshes, swamps, bogs and fens are all wetlands, told apart by their plants and their water."
+		},
+		"shade-thermometers": {
+			"steps": {
+				"intro": {
+					"title": "Sun and shade",
+					"text": "On a summer afternoon, bare desert ground in full sun can get much hotter than the air. A few steps away in the shade of a shrub, or a little way down a burrow, it is far cooler."
+				},
+				"noon": {
+					"q": "Where is a kangaroo rat at midday in summer?",
+					"opts": {
+						"burrow": {
+							"label": "Down in its burrow",
+							"why": "Kangaroo rats spend hot days underground, where it stays much cooler, and come out at night."
+						},
+						"rock": {
+							"label": "Sunning on a rock",
+							"why": "Some lizards bask, but a kangaroo rat would overheat. It waits out the day underground."
+						},
+						"open": {
+							"label": "Out gathering seeds",
+							"why": "They gather seeds at night, when it is cool and safer."
+						}
+					}
+				},
+				"when": {
+					"q": "When are most desert animals out and about in summer?",
+					"opts": {
+						"night": {
+							"label": "At night, dawn and dusk",
+							"why": "Many desert animals avoid the heat by moving when the sun is low or down."
+						},
+						"noon": {
+							"label": "In the middle of the day",
+							"why": "Midday is the hottest and hardest time, so most animals rest then."
+						},
+						"all": {
+							"label": "All day long",
+							"why": "Few desert animals can stay active through a summer afternoon."
+						}
+					}
+				}
+			},
+			"takeaway": "In the desert, shade, burrows and night are how animals beat the heat."
+		},
+		"adaptation-shelf": {
+			"steps": {
+				"intro": {
+					"title": "Built for dry heat",
+					"text": "Desert life has two big problems: keeping water in and getting rid of heat. Plants and animals solve them in many different ways."
+				},
+				"ways": {
+					"q": "Sort each one by the problem it helps with.",
+					"bins": {
+						"water": "Keeping water in",
+						"heat": "Getting rid of heat"
+					},
+					"items": {
+						"wax": "A waxy coating on cactus skin",
+						"seeds": "A kangaroo rat getting the water it needs from dry seeds",
+						"ears": "A jackrabbit's huge, thin ears",
+						"pale": "Pale fur or skin that reflects sunlight"
+					}
+				},
+				"pleats": {
+					"q": "A saguaro cactus has deep folds running up its trunk. What are they for?",
+					"opts": {
+						"swell": {
+							"label": "They let it swell up with water",
+							"why": "After rain the folds spread out like an accordion so the cactus can store a lot of water."
+						},
+						"shade": {
+							"label": "They only make shade",
+							"why": "The folds do cast a little shade, but their main job is letting the cactus swell."
+						},
+						"spines": {
+							"label": "They hold the spines",
+							"why": "The spines grow along the ridges, but the folds are there so the trunk can expand."
+						}
+					}
+				}
+			},
+			"takeaway": "Desert life is built to save water and shed heat."
+		},
+		"erosion-tray": {
+			"steps": {
+				"intro": {
+					"title": "Holding the ground",
+					"text": "Two trays of desert soil, one bare and one with plants, get the same hard rain. Roots hold soil in place, and plants break the fall of the raindrops."
+				},
+				"trays": {
+					"q": "Which tray loses more soil?",
+					"opts": {
+						"bare": {
+							"label": "The bare tray",
+							"why": "With nothing to hold it, bare soil washes away in the runoff."
+						},
+						"planted": {
+							"label": "The planted tray",
+							"why": "Roots and stems hold the planted soil in place, so it loses much less."
+						},
+						"same": {
+							"label": "They lose the same",
+							"why": "Plants make a big difference to how much soil washes away."
+						}
+					}
+				},
+				"storms": {
+					"q": "Why are desert storms so hard on bare ground?",
+					"opts": {
+						"runoff": {
+							"label": "Short, heavy rain runs off fast",
+							"why": "Desert storms often drop a lot of rain quickly. Little soaks in, and the rest rushes off, carrying soil and sometimes causing flash floods."
+						},
+						"gentle": {
+							"label": "The rain is gentle",
+							"why": "Desert rain often comes in short, hard bursts, not gentle showers."
+						},
+						"rare": {
+							"label": "Rain never falls there",
+							"why": "Deserts are dry, but they do get rain, and when it comes it can be heavy."
+						}
+					}
+				}
+			},
+			"takeaway": "Plants hold desert soil in place when the rare hard rains come."
+		},
+		"who-uses-what": {
+			"steps": {
+				"intro": {
+					"title": "Who lives where",
+					"text": "Desert animals depend on particular plants and places. Take one away and the animals that use it lose their home."
+				},
+				"homes": {
+					"q": "Match each animal to where it nests or shelters.",
+					"bins": {
+						"cholla": "Inside a spiny cholla cactus",
+						"saguaro": "In an old hole in a saguaro",
+						"burrow": "In a burrow it digs"
+					},
+					"items": {
+						"wren": "Cactus wren",
+						"elfowl": "Elf owl",
+						"tortoise": "Desert tortoise"
+					}
+				},
+				"hole": {
+					"q": "Who made the hole in the saguaro that the elf owl uses?",
+					"opts": {
+						"woodpecker": {
+							"label": "A woodpecker",
+							"why": "Woodpeckers dig nest holes in saguaros. Later, elf owls and other animals move into the old ones."
+						},
+						"owl": {
+							"label": "The owl itself",
+							"why": "Elf owls cannot dig holes. They depend on woodpeckers."
+						},
+						"wind": {
+							"label": "The wind",
+							"why": "Wind does not carve these round holes. Woodpeckers do."
+						}
+					}
+				}
+			},
+			"takeaway": "One animal's work, like a woodpecker's hole, can become another animal's home."
+		},
+		"pollination-puzzle": {
+			"steps": {
+				"intro": {
+					"title": "Flowers and their visitors",
+					"text": "A flower's shape, color, smell and opening time tend to match the animals that carry its pollen. Read the flower and you can guess the visitor."
+				},
+				"redtube": {
+					"q": "A bright red flower, shaped like a long tube, with almost no smell. Who probably pollinates it?",
+					"opts": {
+						"hummingbird": {
+							"label": "A hummingbird",
+							"why": "Hummingbirds see red well, reach deep tubes with long bills, and rely on sight more than smell."
+						},
+						"bat": {
+							"label": "A bat",
+							"why": "Bat flowers tend to be pale, open at night and smell strongly."
+						},
+						"beetle": {
+							"label": "A beetle",
+							"why": "Beetle flowers are usually open bowls with a strong smell."
+						}
+					}
+				},
+				"saguaro": {
+					"q": "Big white saguaro flowers open at night. Who visits them first?",
+					"opts": {
+						"bats": {
+							"label": "Nectar-eating bats",
+							"why": "Bats feed on saguaro nectar at night. The flowers stay open into the next day, so birds and bees visit too."
+						},
+						"wind": {
+							"label": "No one, the wind does it",
+							"why": "Saguaros depend on animals to move their pollen, not wind."
+						},
+						"ants": {
+							"label": "Ants",
+							"why": "Ants may wander in, but they are not the main pollinators."
+						}
+					}
+				}
+			},
+			"takeaway": "A flower's shape, color and timing tell you who it is waiting for."
+		},
+		"camouflage-board": {
+			"steps": {
+				"intro": {
+					"title": "Hiding in plain sight",
+					"text": "Many desert animals are colored like the ground they live on. Staying still and matching the sand and rock is often the best defense there is."
+				},
+				"lizard": {
+					"q": "A horned lizard spots a hawk overhead. What does it usually do first?",
+					"opts": {
+						"still": {
+							"label": "Freezes and blends in",
+							"why": "Its colors and flat shape match the ground, so keeping still is its first and best defense."
+						},
+						"run": {
+							"label": "Runs for cover",
+							"why": "Horned lizards are slow. Running would only catch the hawk's eye."
+						},
+						"blood": {
+							"label": "Squirts blood from its eyes",
+							"why": "Some horned lizards can, but that is a last resort, mostly against animals like coyotes."
+						}
+					}
+				},
+				"pale": {
+					"q": "Why are so many desert animals pale or sandy colored?",
+					"opts": {
+						"blend": {
+							"label": "It hides them and reflects sunlight",
+							"why": "Sandy colors blend into the ground, and pale colors also reflect more of the sun's heat."
+						},
+						"warm": {
+							"label": "It keeps them warm",
+							"why": "Pale colors do the opposite. They reflect heat."
+						},
+						"young": {
+							"label": "They are all young animals",
+							"why": "Adults are sandy colored too. It helps them at every age."
+						}
+					}
+				}
+			},
+			"takeaway": "In open country, matching the ground and keeping still keeps animals alive."
+		},
+		"disturbance-model": {
+			"steps": {
+				"intro": {
+					"title": "Living soil",
+					"text": "In many deserts the ground is covered by a dark, lumpy crust. It is alive: a mix of tiny cyanobacteria, lichens and mosses that holds the soil together. One footstep can crush it, and it can take many years to grow back."
+				},
+				"crust": {
+					"q": "What does this soil crust do?",
+					"opts": {
+						"holds": {
+							"label": "Holds soil in place and feeds plants",
+							"why": "The crust keeps soil from blowing and washing away, and it adds nutrients that plants need."
+						},
+						"nothing": {
+							"label": "Nothing important",
+							"why": "It is one of the most important parts of the desert, even though it is easy to overlook."
+						},
+						"dirt": {
+							"label": "It is just dirty sand",
+							"why": "It looks like dirt, but it is made of living things."
+						}
+					}
+				},
+				"walk": {
+					"q": "You need to cross an area covered in crust. Where should you walk?",
+					"opts": {
+						"rock": {
+							"label": "On the trail, bare rock or sandy washes",
+							"why": "These surfaces have no crust to crush. Parks in the Southwest ask hikers to stay on them."
+						},
+						"crust": {
+							"label": "Straight across the crust",
+							"why": "One trip across can leave footprints that last for years."
+						},
+						"anywhere": {
+							"label": "Anywhere, it grows back fast",
+							"why": "Crust grows back very slowly, over years or even decades."
+						}
+					}
+				}
+			},
+			"takeaway": "The desert's ground is alive, so stay on trails, rock and washes."
+		},
+		"elevation-model": {
+			"steps": {
+				"intro": {
+					"title": "Climbing the mountain",
+					"text": "As you climb a mountain, the air gets colder, the growing season gets shorter and the wind gets stronger. Plants and animals change with it, one band after another."
+				},
+				"climb": {
+					"q": "You climb 1,000 meters higher. What usually happens to the temperature?",
+					"opts": {
+						"colder": {
+							"label": "It drops, by about 6 degrees Celsius",
+							"why": "Air cools as it rises and spreads out, roughly 6.5 degrees Celsius for every 1,000 meters."
+						},
+						"warmer": {
+							"label": "It gets warmer",
+							"why": "You are a little closer to the sun, but the thin air holds less heat, so it gets colder."
+						},
+						"same": {
+							"label": "It stays the same",
+							"why": "Height makes a big difference. That is why mountaintops have snow when valleys do not."
+						}
+					}
+				},
+				"treeline": {
+					"q": "Why do trees stop growing above a certain height?",
+					"opts": {
+						"cold": {
+							"label": "It is too cold and windy, with too short a summer",
+							"why": "Above treeline the summer is too short and cold for trees to grow, and the wind dries and breaks them."
+						},
+						"rock": {
+							"label": "There is only rock",
+							"why": "There is soil above treeline. Low plants grow there, but trees cannot."
+						},
+						"animals": {
+							"label": "Animals eat them all",
+							"why": "Animals are not what stops trees. The climate is."
+						}
+					}
+				}
+			},
+			"takeaway": "Climbing a mountain is like traveling north: colder, windier and with a shorter summer."
+		},
+		"refuge-logbook": {
+			"steps": {
+				"intro": {
+					"title": "Mountain weather",
+					"text": "The logbook is full of notes from people who passed through. Many of them say the same thing: mountain weather changes fast. In summer, clear mornings often turn into afternoon thunderstorms."
+				},
+				"clouds": {
+					"text": "It is late morning on a ridge. Clouds are building tall and dark over the peaks.",
+					"q": "What is the safest thing to do?",
+					"opts": {
+						"down": {
+							"label": "Head down off the ridge now",
+							"why": "Building clouds are a warning. Lightning is a serious danger on high, open ground, so it is safest to get lower early."
+						},
+						"summit": {
+							"label": "Hurry to the summit first",
+							"why": "The summit is the most exposed place in a storm. Going up makes it worse."
+						},
+						"wait": {
+							"label": "Wait on the ridge to see",
+							"why": "Storms can arrive faster than you expect. Waiting on open ground is risky."
+						}
+					}
+				},
+				"note": {
+					"q": "Why do people write down where they are going before heading out?",
+					"opts": {
+						"search": {
+							"label": "So someone knows where to look if they are late",
+							"why": "If something goes wrong, a plan left with someone tells rescuers where to start."
+						},
+						"rule": {
+							"label": "It is just a rule",
+							"why": "It is a habit with a real reason: it can get help to you sooner."
+						},
+						"nothing": {
+							"label": "It does not matter",
+							"why": "It matters a lot when someone is overdue."
+						}
+					}
+				}
+			},
+			"takeaway": "In the mountains, start early, watch the sky and tell someone your plan."
+		},
+		"microclimate-station": {
+			"steps": {
+				"intro": {
+					"title": "Small places, big differences",
+					"text": "Two sensors a few steps apart can read very differently. Behind a boulder, out of the wind, or deep in a pile of rocks, the air can be much calmer, cooler or warmer than out in the open."
+				},
+				"pika": {
+					"q": "Pikas cannot handle much heat. Where do they spend warm summer afternoons?",
+					"opts": {
+						"talus": {
+							"label": "In the cool gaps of a rock pile",
+							"why": "Pikas live in rock piles called talus, where the spaces between the rocks stay cool on warm days."
+						},
+						"meadow": {
+							"label": "Out in the sunny meadow",
+							"why": "Pikas gather plants from meadows, but they retreat into the rocks when it gets warm."
+						},
+						"summit": {
+							"label": "On the bare summit",
+							"why": "An open summit offers no shelter from sun or wind."
+						}
+					}
+				},
+				"cushion": {
+					"q": "Many alpine plants grow in low, tight cushions. Why?",
+					"opts": {
+						"wind": {
+							"label": "To stay out of the wind and hold warmth",
+							"why": "Hugging the ground keeps them out of the strongest wind, and the tight shape traps a little warmth inside."
+						},
+						"water": {
+							"label": "To catch rain",
+							"why": "Shape helps a little with moisture, but the main reason is wind and cold."
+						},
+						"animals": {
+							"label": "To hide from animals",
+							"why": "Animals still find them. The shape is about the weather."
+						}
+					}
+				}
+			},
+			"takeaway": "In the high country, the right small spot can mean the difference between too hot, too cold and just right."
+		},
+		"snowpack-core": {
+			"steps": {
+				"intro": {
+					"title": "Reading the snow",
+					"text": "A tube of snow pulled from the snowpack shows layers, one for each storm, with crusts from sunny days in between. Snow is also a blanket: it traps air and keeps the ground beneath it from getting as cold as the air above."
+				},
+				"under": {
+					"q": "On a bitter winter night, what is it like at the bottom of a deep snowpack?",
+					"opts": {
+						"near": {
+							"label": "Close to freezing, and steady",
+							"why": "Under deep snow the ground stays near 0 degrees Celsius even when the air is far colder. Small animals like voles live there all winter."
+						},
+						"colder": {
+							"label": "Colder than the air",
+							"why": "Snow insulates, so it is warmer underneath than in the open air."
+						},
+						"frozen": {
+							"label": "Frozen solid",
+							"why": "There is a small space near the ground where animals move and feed all winter."
+						}
+					}
+				},
+				"melt": {
+					"q": "Why does the mountain snowpack matter to people far downstream?",
+					"opts": {
+						"rivers": {
+							"label": "Its slow melt feeds rivers through summer",
+							"why": "Snowpack works like a reservoir, melting slowly and keeping streams and rivers flowing into the dry months."
+						},
+						"nothing": {
+							"label": "It does not",
+							"why": "In many western places, snowmelt provides much of the water people use."
+						},
+						"floods": {
+							"label": "It only causes floods",
+							"why": "A fast melt can flood, but most years the slow melt is what keeps rivers running."
+						}
+					}
+				}
+			},
+			"takeaway": "Snow is a winter blanket for small animals and a summer water supply for rivers."
+		},
+		"bands-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Bands up the mountain",
+					"text": "A mountain is stacked in life zones: forest at the bottom, twisted trees near treeline, then open alpine tundra above it. Each zone has animals that fit it."
+				},
+				"zones": {
+					"q": "Place each animal in the zone where it lives most.",
+					"bins": {
+						"forest": "Forest below treeline",
+						"treeline": "Around treeline",
+						"tundra": "Alpine tundra and cliffs above"
+					},
+					"items": {
+						"marten": "Pine marten",
+						"nutcracker": "Clark's nutcracker, gathering pine seeds",
+						"ptarmigan": "White-tailed ptarmigan",
+						"goat": "Mountain goat"
+					}
+				},
+				"pines": {
+					"q": "Clark's nutcrackers bury thousands of pine seeds each fall. What does that do for the pines?",
+					"opts": {
+						"plants": {
+							"label": "It plants new pines",
+							"why": "Seeds the birds never come back for can sprout. Whitebark pine depends on nutcrackers to spread its seeds."
+						},
+						"harms": {
+							"label": "It only harms them",
+							"why": "The birds eat many seeds, but they also plant the ones they forget."
+						},
+						"nothing": {
+							"label": "Nothing at all",
+							"why": "Some pines rely on these birds almost completely to spread."
+						}
+					}
+				}
+			},
+			"takeaway": "Each band of a mountain has its own animals, and some, like the nutcracker, help build their band."
+		},
+		"survival-specimens": {
+			"steps": {
+				"intro": {
+					"title": "Getting through winter",
+					"text": "Winter on a mountain is long, cold and short on food. Alpine animals have three main ways to get through it."
+				},
+				"winter": {
+					"q": "Sort each animal by how it gets through winter.",
+					"bins": {
+						"sleeps": "Sleeps through it",
+						"white": "Turns white to hide in snow",
+						"stored": "Stays awake on stored food"
+					},
+					"items": {
+						"marmot": "Yellow-bellied marmot",
+						"ptarmigan": "White-tailed ptarmigan",
+						"hare": "Snowshoe hare",
+						"pika": "Pika"
+					}
+				},
+				"feet": {
+					"q": "A ptarmigan's feet are covered in feathers. Why?",
+					"opts": {
+						"snowshoes": {
+							"label": "They work like warm snowshoes",
+							"why": "Feathered feet keep the bird's toes warm and spread its weight so it does not sink into the snow."
+						},
+						"swimming": {
+							"label": "For swimming",
+							"why": "Ptarmigan do not swim. Their feet are made for snow."
+						},
+						"digging": {
+							"label": "For digging burrows",
+							"why": "Ptarmigan may burrow into snow to keep warm, but the feathers are mainly for warmth and walking on snow."
+						}
+					}
+				}
+			},
+			"takeaway": "Alpine animals sleep, hide or stock up to make it through winter."
+		},
+		"warming-model": {
+			"steps": {
+				"intro": {
+					"title": "A warming mountain",
+					"text": "As the climate warms, the life zones on a mountain shift. Plants and animals that need cold have to move higher to find it."
+				},
+				"shift": {
+					"q": "If a mountain warms, which way do the life zones move?",
+					"opts": {
+						"up": {
+							"label": "Uphill",
+							"why": "The conditions each zone needs are found higher up, so plants and animals move up the slope over time."
+						},
+						"down": {
+							"label": "Downhill",
+							"why": "Lower ground is warmer still, so the zones move the other way."
+						},
+						"stay": {
+							"label": "They stay put",
+							"why": "The zones follow the temperature, and that is changing."
+						}
+					}
+				},
+				"pika": {
+					"q": "Why is this hard for pikas?",
+					"opts": {
+						"top": {
+							"label": "They already live near the top",
+							"why": "There is only so much mountain. As cool places shrink upward, pikas have less room, and they cannot handle much heat."
+						},
+						"fast": {
+							"label": "They cannot move fast",
+							"why": "Speed is not really the problem. Running out of cool places is."
+						},
+						"fine": {
+							"label": "It is not hard for them",
+							"why": "Pikas are one of the animals scientists watch most closely in warming mountains."
+						}
+					}
+				}
+			},
+			"takeaway": "When mountains warm, cold-loving life moves up until there is no higher place to go."
+		},
+		"shell-table": {
+			"steps": {
+				"intro": {
+					"title": "Who made this shell?",
+					"text": "Shells are made by animals called mollusks, which build them from minerals in seawater. Some have one shell, some have two halves, and some animals just borrow a shell someone else made."
+				},
+				"shells": {
+					"q": "Sort each one by its shell.",
+					"bins": {
+						"one": "One shell",
+						"two": "Two halves",
+						"borrowed": "Borrows a shell"
+					},
+					"items": {
+						"snail": "A sea snail",
+						"mussel": "A mussel",
+						"hermit": "A hermit crab"
+					}
+				},
+				"leave": {
+					"q": "Why do many parks ask visitors to leave shells on the beach?",
+					"opts": {
+						"homes": {
+							"label": "Animals need them",
+							"why": "Hermit crabs need empty shells to live in, and shells break down to return minerals to the shore. Collecting is not allowed in national parks."
+						},
+						"ugly": {
+							"label": "Collected shells look worse",
+							"why": "It is not about looks. The shells have jobs on the beach."
+						},
+						"nothing": {
+							"label": "It does not matter",
+							"why": "With many visitors, taking shells adds up quickly."
+						}
+					}
+				}
+			},
+			"takeaway": "Every shell was made by an animal, and an empty one is still useful on the beach."
+		},
+		"wrack-line-board": {
+			"steps": {
+				"intro": {
+					"title": "What the tide leaves",
+					"text": "The wrack line is the strip of kelp, seaweed and other bits the high tide leaves on the sand. It looks like a mess, but it is food and shelter for a whole beach community."
+				},
+				"eats": {
+					"q": "Who eats the rotting kelp in the wrack?",
+					"opts": {
+						"hoppers": {
+							"label": "Beach hoppers and other tiny animals",
+							"why": "Beach hoppers and flies feed on the kelp, and shorebirds come to eat them."
+						},
+						"gulls": {
+							"label": "Gulls eat the kelp",
+							"why": "Gulls may poke around, but the kelp itself is eaten mostly by small animals."
+						},
+						"nobody": {
+							"label": "Nobody",
+							"why": "The wrack is busy with life, especially at night."
+						}
+					}
+				},
+				"rake": {
+					"q": "Why do some beaches leave the wrack instead of raking it away?",
+					"opts": {
+						"food": {
+							"label": "It feeds the beach's food web",
+							"why": "Raking removes the food beach hoppers live on, and the shorebirds that eat them lose out too."
+						},
+						"tidy": {
+							"label": "It saves on cleaning",
+							"why": "The bigger reason is the animals that depend on it."
+						},
+						"same": {
+							"label": "It makes no difference",
+							"why": "Raked and unraked beaches can have very different amounts of life."
+						}
+					}
+				}
+			},
+			"takeaway": "The messy line the tide leaves behind is food for the whole beach."
+		},
+		"tide-model": {
+			"steps": {
+				"intro": {
+					"title": "High tide, low tide",
+					"text": "On this coast, the sea usually rises and falls twice a day. The shore between the high and low marks is split into zones, and each one has animals that can handle how long it spends out of the water."
+				},
+				"zones": {
+					"q": "Place each one in the zone where it usually lives.",
+					"bins": {
+						"high": "High zone, dry most of the time",
+						"middle": "Middle zone",
+						"low": "Low zone, uncovered only at the lowest tides"
+					},
+					"items": {
+						"barnacles": "Small acorn barnacles",
+						"mussels": "Thick beds of mussels",
+						"stars": "Sea stars and sea urchins"
+					}
+				},
+				"pull": {
+					"q": "What mainly causes the tides?",
+					"opts": {
+						"moon": {
+							"label": "The moon's gravity",
+							"why": "The moon's pull, with help from the sun's, raises bulges of water that the earth turns through each day."
+						},
+						"wind": {
+							"label": "The wind",
+							"why": "Wind makes waves and can push water a little, but it does not cause the daily tides."
+						},
+						"whales": {
+							"label": "Moving whales",
+							"why": "Even whales are far too small to move the ocean like that."
+						}
+					}
+				}
+			},
+			"takeaway": "The moon moves the tides, and each band of the shore has animals built for its share of air and water."
+		},
+		"shorebird-scope": {
+			"steps": {
+				"intro": {
+					"title": "Bills tell the story",
+					"text": "Shorebirds share the same beach by feeding in different ways. A bird's bill and the way it moves tell you what it is hunting."
+				},
+				"runner": {
+					"text": "A small pale bird runs back and forth with each wave, stopping to jab its short bill into the wet sand.",
+					"q": "Which bird is it?",
+					"opts": {
+						"sanderling": {
+							"label": "Sanderling",
+							"why": "Sanderlings chase the waves in and out, probing for tiny animals the water uncovers."
+						},
+						"pelican": {
+							"label": "Brown pelican",
+							"why": "Pelicans are big and dive into the sea for fish."
+						},
+						"gull": {
+							"label": "Western gull",
+							"why": "Gulls are much larger and eat almost anything, but they do not chase each wave like this."
+						}
+					}
+				},
+				"plover": {
+					"q": "Snowy plovers nest in shallow scrapes on open sand. What helps them most?",
+					"opts": {
+						"space": {
+							"label": "Giving nesting areas space, and keeping dogs leashed",
+							"why": "Eggs and chicks are easy to step on and easy to scare off. Fenced nesting areas and leashed dogs give them a chance."
+						},
+						"feed": {
+							"label": "Feeding them",
+							"why": "They find their own food. What they need is to be left alone while nesting."
+						},
+						"move": {
+							"label": "Moving the eggs somewhere safer",
+							"why": "Moving eggs is not safe or legal. Protecting the spot works better."
+						}
+					}
+				}
+			},
+			"takeaway": "Every shorebird has its own way of feeding, and nesting birds need space."
+		},
+		"touch-table": {
+			"steps": {
+				"intro": {
+					"title": "Tide pool manners",
+					"text": "Tide pool animals are tough enough to live between the waves, but easy to hurt. Look closely, touch gently with one wet finger if at all, and leave everything where you found it."
+				},
+				"rock": {
+					"q": "You lift a rock and find crabs underneath. What next?",
+					"opts": {
+						"back": {
+							"label": "Set it back gently, the same way up",
+							"why": "The animals under it need that shade and moisture. Turned over, both sides can die."
+						},
+						"keep": {
+							"label": "Take a crab home",
+							"why": "Tide pool animals die away from the shore, and taking them is not allowed in parks."
+						},
+						"leave": {
+							"label": "Leave the rock turned over",
+							"why": "The animals underneath dry out in the sun, and the ones that lived on top end up buried."
+						}
+					}
+				},
+				"arm": {
+					"q": "What happens if a sea star loses an arm?",
+					"opts": {
+						"regrow": {
+							"label": "It can grow it back",
+							"why": "Sea stars can regrow lost arms, though it takes a long time and a lot of energy."
+						},
+						"dies": {
+							"label": "It always dies",
+							"why": "Losing an arm is hard on a sea star, but it can survive and regrow it."
+						},
+						"nothing": {
+							"label": "Nothing, it does not need it",
+							"why": "Sea stars use every arm to move and feed."
+						}
+					}
+				}
+			},
+			"takeaway": "Look closely, touch gently, and put every rock back the way you found it."
+		},
+		"migration-map": {
+			"steps": {
+				"intro": {
+					"title": "Long journeys",
+					"text": "Some animals of this shore travel thousands of miles a year. Gray whales swim between Arctic feeding grounds and warm lagoons in Mexico, one of the longest migrations of any mammal."
+				},
+				"lagoons": {
+					"q": "Why do gray whales travel to lagoons in Mexico each winter?",
+					"opts": {
+						"calves": {
+							"label": "To give birth in warm, sheltered water",
+							"why": "The lagoons are calm and warm, a safe place for calves to be born and grow before the trip north."
+						},
+						"food": {
+							"label": "To feed",
+							"why": "Gray whales feed mostly in the far north. They eat little during migration and in the lagoons."
+						},
+						"cold": {
+							"label": "To find colder water",
+							"why": "The lagoons are warmer than the Arctic. That is part of their value for calves."
+						}
+					}
+				},
+				"brant": {
+					"q": "Brant are small geese that stop in coastal bays on their migration. Why?",
+					"opts": {
+						"eelgrass": {
+							"label": "To eat eelgrass",
+							"why": "Brant depend heavily on eelgrass, an underwater grass of shallow bays."
+						},
+						"rest": {
+							"label": "Only to rest",
+							"why": "They do rest, but the bays matter most for their food."
+						},
+						"fish": {
+							"label": "To catch fish",
+							"why": "Brant eat plants, mostly eelgrass, not fish."
+						}
+					}
+				}
+			},
+			"takeaway": "Migrating animals need healthy places all along their route, not just at each end."
+		},
+		"dune-to-sea-model": {
+			"steps": {
+				"intro": {
+					"title": "From dunes to kelp",
+					"text": "This model slices the coast from the back dunes, across the beach and tide pools, out to the kelp forest. Each part is connected to the next."
+				},
+				"otters": {
+					"q": "Sea otters eat sea urchins, and urchins eat kelp. What happens if the otters disappear?",
+					"opts": {
+						"barrens": {
+							"label": "Urchins spread and eat the kelp away",
+							"why": "Without otters, urchins can multiply and strip a kelp forest bare, leaving what scientists call an urchin barren."
+						},
+						"more": {
+							"label": "The kelp grows even more",
+							"why": "It goes the other way. Fewer otters means more urchins and less kelp."
+						},
+						"same": {
+							"label": "Nothing changes",
+							"why": "Otters have such a big effect on kelp forests that scientists call them a keystone species."
+						}
+					}
+				},
+				"dunes": {
+					"q": "Why do parks ask people to stay off dune plants?",
+					"opts": {
+						"roots": {
+							"label": "Their roots hold the dunes together",
+							"why": "Dune plants trap blowing sand and hold it with their roots, and the dunes shield the land behind them from storms."
+						},
+						"pretty": {
+							"label": "To keep them pretty",
+							"why": "The plants are doing a real job holding the sand."
+						},
+						"nothing": {
+							"label": "It makes no difference",
+							"why": "Trampled dune plants can let a dune blow away."
+						}
+					}
+				}
+			},
+			"takeaway": "From dunes to kelp, each part of the coast holds up the next, and a single animal can change it all."
+		},
+		"pollinator-board": {
+			"steps": {
+				"intro": {
+					"title": "Busy flowers",
+					"text": "Many animals visit flowers, but not all of them come for nectar. Some carry pollen from bloom to bloom. Others come to hunt, or to eat the plant itself."
+				},
+				"milkweed": {
+					"text": "Monarch caterpillars are picky eaters.",
+					"q": "Which plant do they need?",
+					"opts": {
+						"milkweed": {
+							"label": "Milkweed",
+							"why": "Monarch caterpillars eat only milkweed. Without it, monarchs cannot raise a new generation."
+						},
+						"clover": {
+							"label": "Clover",
+							"why": "Adult monarchs may sip nectar from clover, but their caterpillars cannot eat it."
+						},
+						"grass": {
+							"label": "Grass",
+							"why": "Grass feeds grasshoppers and voles, not monarch caterpillars."
+						}
+					}
+				},
+				"buzz": {
+					"text": "Tomato, blueberry and some wild flowers keep their pollen locked inside tiny tubes. It only comes out when the flower is shaken hard.",
+					"q": "How does a bumblebee get the pollen out?",
+					"opts": {
+						"buzz": {
+							"label": "It hums and shakes the flower",
+							"why": "A bumblebee grabs the flower and vibrates its flight muscles without flapping. The buzz shakes the pollen loose. Honey bees cannot do this, so these plants depend on bumblebees and other buzzing bees."
+						},
+						"bite": {
+							"label": "It bites the tubes open",
+							"why": "Bees do not chew flowers open for pollen. They shake it out."
+						},
+						"wait": {
+							"label": "It waits for the wind",
+							"why": "Wind cannot shake these flowers hard enough. They rely on a bee that can."
+						}
+					}
+				}
+			},
+			"takeaway": "A meadow full of different flowers feeds pollinators, and milkweed is what monarchs need to raise their young."
+		},
+		"seed-table": {
+			"steps": {
+				"intro": {
+					"title": "Seeds on the move",
+					"text": "A plant cannot walk, so its seeds have to travel. Some float on the wind, some hitch a ride, and some get eaten and dropped somewhere new."
+				},
+				"travel": {
+					"q": "How does each seed get around?",
+					"bins": {
+						"wind": "On the wind",
+						"fur": "Stuck to fur",
+						"eaten": "Eaten by birds"
+					},
+					"items": {
+						"dandelion": "Dandelion fluff",
+						"burdock": "A burr covered in tiny hooks",
+						"berries": "A ripe red berry",
+						"milkweed": "A milkweed seed with silky hairs"
+					}
+				},
+				"native": {
+					"q": "Why plant seeds of native wildflowers?",
+					"opts": {
+						"local": {
+							"label": "Local insects grew up with them",
+							"why": "Native plants and native insects have lived together for a very long time, and many insects can feed only on certain native plants."
+						},
+						"faster": {
+							"label": "They grow fastest anywhere",
+							"why": "Native plants suit their own region. Somewhere else, they may not grow well at all."
+						},
+						"water": {
+							"label": "They never need water",
+							"why": "Every plant needs water. Native plants are suited to the rain their region gets."
+						}
+					}
+				}
+			},
+			"takeaway": "Seeds travel by wind, fur and birds, and native seed feeds the insects that belong here."
+		},
+		"soil-core": {
+			"steps": {
+				"intro": {
+					"title": "Under the grass",
+					"text": "Most of a prairie plant is underground. Its roots hold the soil together, store food for winter and reach water far below the surface."
+				},
+				"roots": {
+					"q": "Compared with how tall the grass grows, how deep can prairie roots reach?",
+					"opts": {
+						"deeper": {
+							"label": "Much deeper than the grass is tall",
+							"why": "Many prairie plants grow roots several times longer than their stems, down to water the surface never sees."
+						},
+						"shallow": {
+							"label": "Just an inch or two",
+							"why": "Shallow roots belong to lawn grass. Prairie plants dig much deeper."
+						},
+						"same": {
+							"label": "About as deep as the grass is tall",
+							"why": "Prairie roots usually go far deeper than that."
+						}
+					}
+				},
+				"squirrel": {
+					"text": "A ground squirrel digs tunnels all through the soil.",
+					"q": "What does its digging do for the meadow?",
+					"opts": {
+						"mixes": {
+							"label": "Mixes the soil and lets air and water in",
+							"why": "Burrowing animals turn soil over and open paths for air and rain to reach the roots."
+						},
+						"ruins": {
+							"label": "It ruins the soil",
+							"why": "A few holes can be a nuisance, but digging animals help keep soil loose and healthy."
+						},
+						"nothing": {
+							"label": "Nothing at all",
+							"why": "Over time, digging moves a lot of soil, and the meadow plants benefit."
+						}
+					}
+				}
+			},
+			"takeaway": "Much of a meadow lives underground: deep roots and digging animals keep its soil alive."
+		},
+		"grassland-food-web": {
+			"steps": {
+				"intro": {
+					"title": "Who eats whom",
+					"text": "Grass catches sunlight. Grasshoppers and voles eat the grass, and meadowlarks, foxes and hawks eat them. Each link passes energy along."
+				},
+				"chain": {
+					"text": "Grass, then a grasshopper, then...",
+					"q": "Who most likely eats the grasshopper?",
+					"opts": {
+						"meadowlark": {
+							"label": "Western meadowlark",
+							"why": "Meadowlarks walk through the grass picking off insects, and grasshoppers are a big part of their summer food."
+						},
+						"deer": {
+							"label": "Mule deer",
+							"why": "Deer eat plants, not insects."
+						},
+						"monarch": {
+							"label": "Monarch butterfly",
+							"why": "Adult monarchs drink nectar. They do not eat other insects."
+						}
+					}
+				},
+				"voles": {
+					"text": "A long drought makes prairie voles scarce.",
+					"q": "What happens to the red-tailed hawks?",
+					"opts": {
+						"less": {
+							"label": "They have less to eat",
+							"why": "Voles and other rodents are a main food for red-tailed hawks, so fewer voles means harder hunting."
+						},
+						"more": {
+							"label": "They have more to eat",
+							"why": "Losing a food leaves hawks with less, not more."
+						},
+						"nothing": {
+							"label": "Nothing changes",
+							"why": "Everything in a food web is linked, so a change in one place spreads."
+						}
+					}
+				}
+			},
+			"takeaway": "In a food web every link matters: change one, and the animals around it feel it."
+		},
+		"bee-hotel": {
+			"steps": {
+				"intro": {
+					"title": "Bees on their own",
+					"text": "Most native bees do not live in hives. Each female builds her own small nest and stocks it with pollen for her young."
+				},
+				"nest": {
+					"q": "Where do most native bees nest?",
+					"opts": {
+						"ground": {
+							"label": "In the ground",
+							"why": "About 70 percent of native bee species dig their nests in bare, sunny soil."
+						},
+						"hive": {
+							"label": "In a hive",
+							"why": "Hives belong to honey bees, which came from Europe. Most native bees live alone."
+						},
+						"birdhouse": {
+							"label": "In birdhouses",
+							"why": "Some bees use old tunnels in wood or hollow stems, but not birdhouses."
+						}
+					}
+				},
+				"stems": {
+					"text": "Fall comes and the wildflowers dry out.",
+					"q": "Why leave some old stems standing?",
+					"opts": {
+						"nests": {
+							"label": "Some bees nest inside them",
+							"why": "Small bees lay eggs in hollow and pithy stems, and their young spend the winter there."
+						},
+						"tidy": {
+							"label": "They make the meadow tidy",
+							"why": "Standing stems look a little messy, but they are homes."
+						},
+						"nothing": {
+							"label": "No reason",
+							"why": "Old stems shelter bees and other insects through the winter."
+						}
+					}
+				}
+			},
+			"takeaway": "Most native bees nest alone in bare ground or hollow stems, so a little bare soil and some old stems help them."
+		},
+		"monarch-map": {
+			"steps": {
+				"intro": {
+					"title": "A long way to fly",
+					"text": "Every fall, monarchs from across eastern North America fly south to the same few mountain forests. In spring they head north again, laying eggs on milkweed as they go."
+				},
+				"winter": {
+					"q": "Where do eastern monarchs spend the winter?",
+					"opts": {
+						"mexico": {
+							"label": "Mountain forests in central Mexico",
+							"why": "Millions of monarchs cluster on fir trees in the mountains of central Mexico, where it stays cool but not freezing."
+						},
+						"canada": {
+							"label": "Canada",
+							"why": "Many monarchs spend the summer there. Winter in Canada is far too cold for them."
+						},
+						"underground": {
+							"label": "Underground",
+							"why": "Monarchs do not burrow. They fly south to wait out the cold."
+						}
+					}
+				},
+				"generations": {
+					"text": "The trip north takes the whole spring and summer.",
+					"q": "Who makes the trip back north?",
+					"opts": {
+						"several": {
+							"label": "Several generations, one after another",
+							"why": "The monarchs that leave Mexico lay eggs along the way, and their children and grandchildren carry on north."
+						},
+						"same": {
+							"label": "The same butterflies that flew south",
+							"why": "They start the trip north, but they do not live to finish it."
+						},
+						"none": {
+							"label": "Nobody, they stay in Mexico",
+							"why": "Monarchs spread north each spring, following the milkweed."
+						}
+					}
+				}
+			},
+			"takeaway": "The monarch's journey takes several generations, and milkweed along the way keeps it going."
+		},
+		"fire-model": {
+			"steps": {
+				"intro": {
+					"title": "Fire and hooves",
+					"text": "Prairies grew up with fire and with big grazers like bison. Both keep trees and shrubs from taking over and give new grass room to grow."
+				},
+				"burn": {
+					"text": "A spring fire blackens the meadow.",
+					"q": "What happens a few weeks later?",
+					"opts": {
+						"green": {
+							"label": "New green grass comes up",
+							"why": "The roots survive underground, and with the old dead grass burned off, new shoots get plenty of sun."
+						},
+						"gone": {
+							"label": "The meadow is gone for good",
+							"why": "Prairie plants keep their growing parts below ground, safe from the flames."
+						},
+						"trees": {
+							"label": "Trees take over",
+							"why": "Fire does the opposite: it kills young trees and shrubs that try to move in."
+						}
+					}
+				},
+				"nofire": {
+					"text": "Years pass with no fire and no grazing.",
+					"q": "What slowly moves into the meadow?",
+					"opts": {
+						"shrubs": {
+							"label": "Shrubs and trees",
+							"why": "Without fire or grazing, woody plants spread and shade out the grasses and wildflowers."
+						},
+						"grass": {
+							"label": "More grass",
+							"why": "Grass loses ground when nothing keeps shrubs and trees back."
+						},
+						"sand": {
+							"label": "Sand",
+							"why": "The soil stays. It is the plants on it that change."
+						}
+					}
+				}
+			},
+			"takeaway": "Fire and grazing are part of a healthy prairie: they clear the way for grass and wildflowers."
+		},
+		"burrow-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Above and below",
+					"text": "A meadow looks empty from a distance, but it is full of homes: tunnels underground and hidden nests in the grass."
+				},
+				"homes": {
+					"q": "Where does each one make its home?",
+					"bins": {
+						"under": "Under the ground",
+						"grass": "Hidden in the grass"
+					},
+					"items": {
+						"squirrel": "Ground squirrel",
+						"meadowlark": "Western meadowlark",
+						"snake": "Garter snake, in winter",
+						"rabbit": "A cottontail nest of fur and grass"
+					}
+				},
+				"runways": {
+					"text": "Look closely and you find little paths worn through the grass.",
+					"q": "Why do prairie voles make these runways?",
+					"opts": {
+						"hidden": {
+							"label": "To move around hidden from hawks",
+							"why": "Covered runways let voles travel between food and burrows out of sight of hawks and owls."
+						},
+						"water": {
+							"label": "To carry water",
+							"why": "The paths are for getting around, not for water."
+						},
+						"warm": {
+							"label": "To bask in the sun",
+							"why": "Voles stay under cover. Out in the open, they would be easy to spot."
+						}
+					}
+				}
+			},
+			"takeaway": "Much of a meadow's life is hidden: in burrows below, and in nests and runways in the grass."
+		}
 	}
 }

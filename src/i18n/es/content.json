@@ -1,6 +1,11 @@
 {
 	"content": {
 		"achievement": {
+			"all-dogs": {
+				"flavor": "Un perro de cada bioma. Seis razas con seis oficios antiguos, todas viviendo ahora en la reserva.",
+				"hint": "Adopta un perro en cada bioma.",
+				"name": "La Manada Completa"
+			},
 			"alpine-crown": {
 				"flavor": "Cuando el águila sobrevuela la cresta, las marmotas silban y toda la ladera escucha. La cima de la red trófica ha vuelto a casa.",
 				"hint": "Corona la cordillera con su cazador más alto.",
@@ -81,10 +86,15 @@
 				"hint": "Lleva el Matorral de Piedra Roja casi de vuelta a su estado.",
 				"name": "Matorral Restaurado"
 			},
-			"field-notes": {
-				"flavor": "Página tras página de observaciones. No solo traes animales de vuelta: te sientas con ellos lo suficiente para aprender quiénes son.",
-				"hint": "Observa a tus vecinos salvajes, una y otra vez, por toda la reserva.",
-				"name": "Notas de Campo"
+			"first-dog": {
+				"flavor": "Un perro propio, con nombre y con oficio. El trabajo se hace un poco más fácil con alguien al lado.",
+				"hint": "Construye tu casa y conoce a los perros que te esperan allí.",
+				"name": "Buena Compañía"
+			},
+			"first-upgrade": {
+				"flavor": "Una estación de campo subida a su segundo nivel. Más espacio para trabajar y una mejor vista del lugar que cuida.",
+				"hint": "Sube un nivel una de las estaciones de campo.",
+				"name": "Crecer"
 			},
 			"forager": {
 				"flavor": "Un centenar de cosas caídas recogidas y puestas a buen uso. Has dejado de rebuscar y empezado a acumular reservas.",
@@ -116,30 +126,15 @@
 				"hint": "Reconstruye el suelo del bosque, capa por capa.",
 				"name": "El Sotobosque Regresa"
 			},
-			"fully-equipped": {
-				"flavor": "Equipo de primera para trabajo de primera. No queda nada en la reserva que no puedas cargar, cavar o regar.",
-				"hint": "Lleva tu cesta, pala y regadera a su punto máximo.",
-				"name": "Totalmente Equipado"
-			},
 			"green-thumb": {
 				"flavor": "Diez seres vivos en suelo que preparaste tú mismo. La mitad de la restauración es solo paciencia con una regadera.",
 				"hint": "Echa raíces: planta, y planta de nuevo.",
 				"name": "Mano Verde"
 			},
-			"landscaper": {
-				"flavor": "No encuentras la tierra correcta: la moldeas. Bancales, orillas, estanques, lagos y ríos, todo a propósito.",
-				"hint": "Moldea suelo y agua por toda la reserva, sin descanso.",
-				"name": "Paisajista"
-			},
 			"makers-hands": {
 				"flavor": "Diez cosas construidas a mano. El hábitat no se encuentra: se hace, pieza por pieza.",
 				"hint": "Sigue fabricando; un solo objeto no restaurará una pradera.",
 				"name": "Manos que Crean"
-			},
-			"master-builder": {
-				"flavor": "Ciento cincuenta piezas de hábitat, colocadas a mano. Toda la reserva lleva tus huellas dactilares.",
-				"hint": "Coloca hábitat hasta que toda la reserva lleve tu mano.",
-				"name": "Maestra Constructora"
 			},
 			"master-gardener": {
 				"flavor": "Setenta y cinco seres vivos puestos en la tierra, brote a paciente brote. La restauración es sobre todo presentarse con una regadera.",
@@ -181,10 +176,15 @@
 				"hint": "Sana un bioma lo suficiente para abrir el siguiente sendero.",
 				"name": "Camino Abierto"
 			},
-			"recipe-collector": {
-				"flavor": "Setenta y cinco cosas distintas, cada una construida al menos una vez. Has usado casi todas las herramientas del banco.",
-				"hint": "Construye un poco de casi todo lo del banco.",
-				"name": "Coleccionista de Recetas"
+			"plant-collector": {
+				"flavor": "Veinte plantas distintas cultivadas en la reserva. Cada una alimenta, da refugio o sujeta el suelo para alguien más.",
+				"hint": "Cultiva muchas clases distintas de plantas.",
+				"name": "Coleccionista de Plantas"
+			},
+			"stations-complete": {
+				"flavor": "Las seis estaciones de campo en su nivel más alto. Cada rincón de la reserva tiene un lugar desde donde trabajar.",
+				"hint": "Sube todas las estaciones de campo a su nivel más alto.",
+				"name": "Todas las Estaciones"
 			},
 			"steady-hand": {
 				"flavor": "Ningún bioma quedó languideciendo mientras favorecías a otro. Cada lugar que has abierto goza de buena salud a la vez.",
@@ -2071,8 +2071,8 @@
 				"name": "Kit de Restauración Alpino"
 			},
 			"alpine-wildflower-patch": {
-				"description": "Pequeñas y resistentes flores de las alturas para los polinizadores alpinos.",
-				"name": "Parche de Flores Silvestres Alpinas"
+				"description": "Cojines apretados pegados al suelo, cubiertos de diminutas flores azul cielo en el corto verano alpino. Al pegarse al suelo se libra del viento.",
+				"name": "Nomeolvides alpino"
 			},
 			"bald-cypress": {
 				"description": "Un imponente ciprés de pantano con agujas plumosas y una base ensanchada de raíces en rodilla.",
@@ -2087,12 +2087,12 @@
 				"name": "Caja para Murciélagos"
 			},
 			"beach-shrub": {
-				"description": "Un arbusto costero verde grisáceo resistente a la sal.",
-				"name": "Arbusto de Playa"
+				"description": "Un arbusto resistente de hoja perenne de los acantilados de la costa, podado bajo por el viento y denso por dentro. Florece en otoño, cuando casi nada más florece, y alimenta a muchos insectos.",
+				"name": "Arbusto coyote"
 			},
 			"berry-bush": {
-				"description": "Un arbusto de bayas nativo sin espinas. Lo visitan aves cantoras, conejos, venados y osos. Siémbralo en un bancal regado a partir de semillas y unas cuantas bayas.",
-				"name": "Arbusto de Bayas"
+				"description": "Un arbusto nativo con flores blancas a principios de primavera y bayas de color morado oscuro a principios de verano. Aves cantoras, osos y muchos otros animales comen su fruto.",
+				"name": "Guillomo"
 			},
 			"birch-tree": {
 				"description": "Un esbelto abedul de corteza blanca cultivado en un bancal regado.",
@@ -2131,8 +2131,8 @@
 				"name": "Flores para Mariposas"
 			},
 			"cactus-patch": {
-				"description": "Cactus nativo trasplantado. Fruto, humedad y fortaleza en uno.",
-				"name": "Parche de Cactus"
+				"description": "Matas bajas de tallos espinosos con flores de color magenta intenso en primavera y, después, frutos rojos que comen aves y mamíferos pequeños.",
+				"name": "Cactus erizo"
 			},
 			"campfire": {
 				"description": "Una fogata crepitante rodeada de piedras: el corazón del campamento.",
@@ -2171,8 +2171,8 @@
 				"name": "Parche de Margaritas"
 			},
 			"desert-brush": {
-				"description": "Matorral resistente que arroja una sombra preciosa.",
-				"name": "Matorral del Desierto"
+				"description": "Un arbusto redondeado de hojas plateadas y aterciopeladas que reflejan el sol, cubierto de margaritas amarillas tras las lluvias de primavera. Llena los huecos entre los arbustos más grandes.",
+				"name": "Incienso"
 			},
 			"desert-ironwood": {
 				"description": "Un palo fierro denso y de crecimiento lento: un árbol nodriza vital en el desierto abierto.",
@@ -2763,8 +2763,8 @@
 				"name": "Reserva de Semillas de Pino Albar"
 			},
 			"wildflower-patch": {
-				"description": "Flores silvestres nativas variadas. Los polinizadores lo divisan desde lejos.",
-				"name": "Parche de Flores Silvestres"
+				"description": "Una margarita nativa de pétalos rojos con la punta amarilla. Florece todo el verano, y las abejas y mariposas la ven desde lejos.",
+				"name": "Gallardía"
 			},
 			"willow-tree": {
 				"description": "El homónimo de la reserva: un elegante sauce crecido en un bancal regado.",
@@ -3733,6 +3733,26 @@
 			"home-tarotdeck": {
 				"description": "Setenta y ocho cartas sobre corteza prensada, en un estuche tejido de mimbre. Ponlo en una mesa y lee sobre él, o siéntate a una tirada.",
 				"name": "Baraja de Tarot"
+			},
+			"observation-blind": {
+				"name": "Escondite de Observación",
+				"description": "Una pantalla baja de ramas tejidas con un banco detrás. Siéntate quieto aquí y el bosque se olvida de que estás."
+			},
+			"floating-treatment-wetland": {
+				"name": "Humedal Flotante",
+				"description": "Una balsa de esteras de junco plantada con juncias y juncos, anclada al borde del agua abierta. Las raíces cuelgan en el agua, donde los microbios que viven en ellas absorben el exceso de nutrientes y el limo fino se asienta. Algunas ciudades usan las mismas balsas para limpiar estanques de aguas pluviales."
+			},
+			"gear-lockers": {
+				"name": "Taquillas de Material",
+				"description": "La sala de material del Refugio de Montaña: taquillas para equipo y provisiones. Guarda 250 materiales y cuenta como uno de tus cofres."
+			},
+			"meltwater-cistern": {
+				"name": "Cisterna de Deshielo",
+				"description": "Un depósito de piedra cubierto junto al Refugio de Montaña. La nieve acumulada en su tapa se derrite despacio dentro, igual que la nieve de la montaña alimenta los arroyos mucho después de la tormenta. Solo se llena cuando nieva."
+			},
+			"wrack-rack": {
+				"name": "Secadero de Algas",
+				"description": "Un secadero junto al Centro de Descubrimiento Costero. Las tormentas arrancan el kelp mar adentro y lo lanzan a la playa; el secadero guarda lo que trajo la última. Casi toda la resaca conviene dejarla en la playa para los animales que viven en ella, así que el secadero solo toma un poco."
 			}
 		},
 		"recipe": {
@@ -3749,7 +3769,7 @@
 				"name": "Kit de Restauración Alpino"
 			},
 			"alpine-wildflower-patch": {
-				"name": "Parche de Flores Silvestres Alpinas"
+				"name": "Nomeolvides alpino"
 			},
 			"basking-log": {
 				"name": "Tronco para Asolearse"
@@ -3758,7 +3778,7 @@
 				"name": "Caja para Murciélagos"
 			},
 			"berry-bush": {
-				"name": "Arbusto de Bayas"
+				"name": "Guillomo"
 			},
 			"bird-bath": {
 				"name": "Bebedero para Aves"
@@ -3782,7 +3802,7 @@
 				"name": "Flores para Mariposas"
 			},
 			"cactus-patch": {
-				"name": "Parche de Cactus"
+				"name": "Cactus erizo"
 			},
 			"campfire": {
 				"name": "Fogata"
@@ -3806,7 +3826,7 @@
 				"name": "Manantial de Deshielo Cristalino"
 			},
 			"desert-brush": {
-				"name": "Matorral del Desierto"
+				"name": "Incienso"
 			},
 			"dew-basin": {
 				"name": "Pileta de Rocío"
@@ -4184,7 +4204,7 @@
 				"name": "Reserva de Semillas de Pino Albar"
 			},
 			"wildflower-patch": {
-				"name": "Parche de Flores Silvestres"
+				"name": "Gallardía"
 			},
 			"wind-chimes": {
 				"name": "Campanillas de Viento"
@@ -4845,6 +4865,12 @@
 			},
 			"home-tarotdeck": {
 				"name": "Baraja de Tarot"
+			},
+			"observation-blind": {
+				"name": "Escondite de Observación"
+			},
+			"floating-treatment-wetland": {
+				"name": "Humedal Flotante"
 			}
 		},
 		"resource": {

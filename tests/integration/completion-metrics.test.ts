@@ -4,7 +4,7 @@ import { completionTracks, meanCompletion } from '../../src/completion';
 
 // The completion ("perfection") tally, end to end.
 //
-// GET /Metrics/<id> now reports where a save sits on each of the ten completion
+// GET /Metrics/<id> now reports where a save sits on each of the fourteen completion
 // tracks, so the dashboard can see where preserves stall. The number it reports
 // has to be the number the caretaker is looking at in their own Achievements
 // menu — and the only way to prove that is to compute the panel's answer from

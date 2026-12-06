@@ -294,3 +294,27 @@ describe('DevTools populate-biome (showcase)', () => {
 		expect(desertPlacements.length).toBeGreaterThanOrEqual(20);
 	});
 });
+
+describe('DevTools for stations and dogs', () => {
+	it('raises every open station to Tier 3 with its dates, and leaves locked ones alone', async () => {
+		const pid = (await w.post('CreatePlayer', { name: 'bailey_test', passcode: '1234', appearance })).playerId;
+		await w.db.Player.patch(pid, { unlockedBiomes: ['meadow', 'forest', 'wetland'], stations: { wetland: 2 } });
+		await w.post('DevTools', { playerId: pid, action: 'max-stations' });
+		const p = await w.db.Player.get(pid);
+		expect(p.stations).toEqual({ meadow: 3, forest: 3, wetland: 3 });
+		expect(Object.keys(p.stationHistory.forest).sort()).toEqual(['2', '3']);
+		expect(Object.keys(p.stationHistory.wetland)).toEqual(['3']); // Tier 2 was already standing
+	});
+
+	it('forgets adopted and put-off dogs', async () => {
+		const pid = (await w.post('CreatePlayer', { name: 'bailey_test', passcode: '1234', appearance })).playerId;
+		await w.db.Player.patch(pid, {
+			dogs: { meadow: { breed: 'great-pyrenees', adoptedAt: 1 } },
+			dogsLater: ['forest'],
+		});
+		await w.post('DevTools', { playerId: pid, action: 'reset-dogs' });
+		const p = await w.db.Player.get(pid);
+		expect(p.dogs).toEqual({});
+		expect(p.dogsLater).toEqual([]);
+	});
+});

@@ -196,6 +196,32 @@ export const ALPINE: SpriteSet = {
 		g.fillStyle(C('#8fd0e8'), 0.5).fillCircle(12, 12, 2); // cold glint
 	}),
 	// unstocked — no fish, no plants, just cold clean water.
+	// A squat stone cistern with a wooden lid and a tin chute that catches
+	// meltwater off the station roof.
+	meltcistern: def(34, 38, (g) => {
+		g.fillStyle(C('#202630'), 0.18).fillEllipse(17, 35, 32, 6);
+		g.fillStyle(C('#8d9298'), 1).fillRoundedRect(4, 14, 26, 22, 4); // stone barrel
+		g.lineStyle(1, C('#6c7177'), 0.8).lineBetween(4, 21, 30, 21).lineBetween(4, 28, 30, 28);
+		g.lineBetween(12, 14, 12, 21).lineBetween(22, 21, 22, 28).lineBetween(14, 28, 14, 36);
+		g.fillStyle(C('#7a5a3a'), 1).fillEllipse(17, 14, 28, 7); // lid
+		g.fillStyle(C('#9a7650'), 1).fillEllipse(17, 13, 22, 4);
+		g.lineStyle(2.4, C('#9aa3ab'), 1).lineBetween(30, 2, 22, 11); // chute
+		g.fillStyle(C('#8fd0e8'), 1).fillCircle(22, 12, 1.6); // a drip
+		g.fillStyle(0xffffff, 0.9).fillEllipse(10, 12, 8, 3); // snow on the lid
+	}),
+	// Tall wooden lockers with vents and numbered doors, for the Gear Room.
+	gearlockers: def(38, 40, (g) => {
+		g.fillStyle(C('#202630'), 0.16).fillEllipse(19, 38, 36, 5);
+		g.fillStyle(C('#5c6b78'), 1).fillRect(2, 4, 34, 34);
+		g.lineStyle(1.2, C('#3d4954'), 1)
+			.strokeRect(2, 4, 34, 34)
+			.lineBetween(13.3, 4, 13.3, 38)
+			.lineBetween(24.6, 4, 24.6, 38);
+		g.lineStyle(1, C('#3d4954'), 0.9);
+		for (const x of [4, 15, 27]) for (let y = 7; y < 14; y += 2.5) g.lineBetween(x, y, x + 7, y); // vents
+		g.fillStyle(C('#d8c27a'), 1).fillRect(10, 22, 1.6, 4).fillRect(21, 22, 1.6, 4).fillRect(32, 22, 1.6, 4); // handles
+		g.fillStyle(C('#c84a3a'), 1).fillRect(4, 30, 7, 3); // a red rope hanging out of one
+	}),
 	snowmeltpool: def(40, 30, (g) => {
 		g.fillStyle(C('#8d9298'), 1).fillEllipse(20, 17, 40, 26); // stone rim
 		const kerb: [number, number, number][] = [

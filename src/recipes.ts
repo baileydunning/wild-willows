@@ -2,6 +2,7 @@
 // Harper is the source of truth and re-validates every craft; this is purely so
 // the UI can hide locked recipes and announce newly unlocked ones.
 
+import { stationTier } from './stations';
 import type { GameData, GameState, RecipeDef, HabitatObjectDef } from './types';
 
 /**
@@ -57,7 +58,7 @@ export function waterShape(state: GameState, biomeId: string): { tiles: number; 
 	if (stored) return { tiles: stored.tiles || 0, lake: stored.lake || 0, river: stored.river || 0 };
 	const cells = new Set(
 		(state.terrain || [])
-			.filter((t) => t.area === biomeId && t.type === 'water' && !t.seeded)
+			.filter((t) => t.area === biomeId && t.type === 'water' && !t.seeded && !t.scenery)
 			.map((t) => `${t.x},${t.y}`),
 	);
 	const seen = new Set<string>();
@@ -160,6 +161,7 @@ export function recipeUnlocked(recipe: RecipeDef, data: GameData, state: GameSta
 	// ---- your own kit: tools and the home you've built
 	if (u.requiresTool && (player.tools?.[u.requiresTool.id] || 1) < u.requiresTool.tier) return false;
 	if (u.requiresHome && ((player.home as any)?.[u.requiresHome.track] || 1) < u.requiresHome.level) return false;
+	if (u.requiresStation && stationTier(player, u.requiresStation.biome) < u.requiresStation.tier) return false;
 	// a house, not the starting tent — building one is what locks in a style
 	if (u.homeBuilt && !player.home?.styleLocked) return false;
 	// a time of day you have to have lived through once — and only once: the
@@ -268,6 +270,7 @@ export function unlockDistance(recipe: RecipeDef, data: GameData, state: GameSta
 	}
 	if (u.requiresTool && (player.tools?.[u.requiresTool.id] || 1) < u.requiresTool.tier) d += 12;
 	if (u.requiresHome && ((player.home as any)?.[u.requiresHome.track] || 1) < u.requiresHome.level) d += 12;
+	if (u.requiresStation && stationTier(player, u.requiresStation.biome) < u.requiresStation.tier) d += 12;
 	if (u.homeBuilt && !player.home?.styleLocked) d += 12;
 	// near by definition — the sky comes round on its own, you just have to be there
 	if (u.phaseSeen?.length && !u.phaseSeen.some((p) => state.weather?.seenPhases?.includes(p))) d += 4;

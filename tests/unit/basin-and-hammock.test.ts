@@ -63,8 +63,10 @@ describe('the rain basin', () => {
 		expect(harvestReadyAt(oak, { plantedAt: now })).toBe(now + (oak.growSeconds || 0) * 1000);
 	});
 
-	it('is one of only three things that fill with weather, so nothing else changed', () => {
-		// The fog net (fog) and the lightning rod (storms) joined it on purpose.
+	it('is one of only five things that fill with weather, so nothing else changed', () => {
+		// The fog net (fog) and the lightning rod (storms) joined it on purpose, and
+		// so did two things stations build for themselves: the alpine Meltwater
+		// Cistern (snow) and the coastal Wrack Rack (storms).
 		const gated = Object.fromEntries(
 			OBJECTS.filter((o) => o.harvestWeather?.length).map((o) => [o.id, o.harvestWeather]),
 		);
@@ -72,6 +74,8 @@ describe('the rain basin', () => {
 			'rain-basin': ['rain', 'storm'],
 			'fog-net': ['fog'],
 			'lightning-rod': ['storm'],
+			'meltwater-cistern': ['snow'],
+			'wrack-rack': ['storm'],
 		});
 	});
 });

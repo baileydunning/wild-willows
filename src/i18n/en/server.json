@@ -68,6 +68,8 @@
 		"indoorOnly": "{name} cannot be placed out in the preserve",
 		"wrongHabitat": "{name} does not suit the {biome} habitat",
 		"openOcean": "That is open ocean — build on the shore",
+		"reservedGround": "That spot is part of the landscape. Try somewhere nearby",
+		"sceneryTerrain": "That is part of the landscape and stays as it is",
 		"placeRequiresTool": "Placing {name} requires an upgraded {tool}",
 		"spotTaken": "That spot is already taken",
 		"onePerArea": "You already have a {name} in this biome — one per biome keeps camp light",
@@ -148,7 +150,18 @@
 		"brushNotAvailable": "That brush size needs a better tool — pick a smaller one for now",
 		"needDippingPail": "You need a Dipping Pail to fill from open water",
 		"noOpenWaterHere": "There is no open water here to fill from",
-		"notALight": "That isn’t something you can light."
+		"notALight": "That isn’t something you can light.",
+		"unknownStation": "There is no station like that here",
+		"stationMaxed": "This station is already fully developed",
+		"stationAlreadyBuilt": "This station is already at Tier {tier}",
+		"stationGateHealth": "Restore {biome} to {health}% health first",
+		"stationGateAnimals": "Restore {biome} to {health}% health with {animals} of its animals back first",
+		"stationMadeStays": "That belongs to the station and stays where it is",
+		"unknownLesson": "There is no lesson like that",
+		"lessonNotYet": "That station does not have this lesson yet",
+		"unknownDog": "There is no dog like that here",
+		"dogAlreadyChosen": "You already have a dog from this biome",
+		"dogNotYet": "This biome's dogs are not ready to meet yet"
 	},
 	"starter": {
 		"seeds": "Gather {count} seeds",

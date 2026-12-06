@@ -19,7 +19,7 @@ const MAX_ROWS = 3;
 export function HabitatProgress() {
 	const { data, state, panel, setPanel } = useGame();
 	const { t, content } = useI18n();
-	const [shown, setShown] = useState<{ objectId: string; area: string; key: number } | null>(null);
+	const [shown, setShown] = useState<{ objectId: string; area: string; justBack: string[]; key: number } | null>(null);
 	const hover = useRef(false);
 	const timer = useRef(0);
 
@@ -33,8 +33,8 @@ export function HabitatProgress() {
 
 	useEffect(
 		() =>
-			bridge.on('habitat-placed', (p: { objectId: string; area: string }) => {
-				setShown({ objectId: p.objectId, area: p.area, key: Date.now() });
+			bridge.on('habitat-placed', (p: { objectId: string; area: string; justBack?: string[] }) => {
+				setShown({ objectId: p.objectId, area: p.area, justBack: p.justBack || [], key: Date.now() });
 				arm();
 			}),
 		[],
@@ -46,7 +46,9 @@ export function HabitatProgress() {
 	if (state.player.area !== shown.area || !data.biomes.some((b) => b.id === shown.area)) return null;
 	const def = data.habitatObjects.find((o) => o.id === shown.objectId);
 	if (!def) return null;
-	const report = habitatReport(data, state, shown.objectId, shown.area);
+	// An animal this placement just brought home has its own welcome; it is not
+	// "already back" news on top of that.
+	const report = habitatReport(data, state, shown.objectId, shown.area, shown.justBack);
 	if (!report.helps.length && !report.comforts) return null;
 
 	const objectName = content('habitatObject', def.id, 'name', def.name);

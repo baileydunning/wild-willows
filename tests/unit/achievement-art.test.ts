@@ -18,7 +18,7 @@ const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 const ART_SRC = read('src/ui/achievementArt.tsx');
 const MAPPING = ART_SRC.slice(ART_SRC.indexOf('ACHIEVEMENT_ART'), ART_SRC.indexOf('const cache'));
 
-const mapped = (kind: 'animal' | 'object' | 'emblem') =>
+const mapped = (kind: 'animal' | 'object' | 'emblem' | 'station' | 'dog') =>
 	[...MAPPING.matchAll(new RegExp(`'(ach-[\\w-]+)':\\s*\\{\\s*${kind}:\\s*'([\\w-]+)'`, 'g'))].map(
 		(m) => [m[1], m[2]] as const,
 	);
@@ -49,7 +49,11 @@ const objectSpriteKeys = () => {
 
 describe('achievement badge art', () => {
 	it('maps every achievement icon to a picture', () => {
-		const covered = new Set([...mapped('animal'), ...mapped('object'), ...mapped('emblem')].map(([icon]) => icon));
+		const covered = new Set(
+			[...mapped('animal'), ...mapped('object'), ...mapped('emblem'), ...mapped('station'), ...mapped('dog')].map(
+				([icon]) => icon,
+			),
+		);
 		const missing = [...new Set(icons)].filter((i) => !covered.has(i));
 		expect(missing, `achievements with no art in achievementArt.tsx: ${missing.join(', ')}`).toEqual([]);
 	});
@@ -68,6 +72,18 @@ describe('achievement badge art', () => {
 		for (const [icon, shape] of mapped('object')) {
 			expect(keys.has(shape), `${icon} → no object sprite named '${shape}'`).toBe(true);
 		}
+	});
+
+	it('points every station badge at a station sprite, and every dog badge at a breed', () => {
+		const stations = read('src/game/sprites/stations.ts');
+		for (const [icon, key] of mapped('station')) {
+			expect(stations.includes(`'${key}': def(`), `${icon} → no station sprite '${key}'`).toBe(true);
+		}
+		const dogs = read('src/dogs.ts');
+		for (const [icon, breed] of mapped('dog')) {
+			expect(dogs.includes(`id: '${breed}'`), `${icon} → no breed '${breed}'`).toBe(true);
+		}
+		expect(mapped('station').length + mapped('dog').length).toBeGreaterThan(0);
 	});
 
 	it('points every emblem badge at an emblem', () => {

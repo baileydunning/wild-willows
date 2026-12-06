@@ -6,6 +6,9 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
+import { SCENERY_WATER, isStationBiome } from '../src/structures';
+import { capacityWithDogs, comfortFloor, nodeRegenSecondsFor, returnsPerChange, ridesLight } from '../src/dogs';
+import { stationTier } from '../src/stations';
 import { t as tr } from '../src/i18n/server';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
 
@@ -331,7 +334,7 @@ export async function freshSnapshot(created: any) {
 		}),
 		customGoals: created.player.customGoals || [],
 		goalLimit: goalLimitFor(created.player, d),
-		nodeRegenSeconds: NODE_REGEN_SECONDS,
+		nodeRegenSeconds: nodeRegenSecondsFor(created.player, NODE_REGEN_SECONDS),
 		inventoryCapacity: inventoryCapacity(created.player),
 	};
 }
@@ -343,7 +346,8 @@ export function inventoryCapacity(player: any): number {
 	// silent downgrade to 200.
 	const table = CAPACITY_BY_BASKET[tier] ?? Math.max(...Object.values(CAPACITY_BY_BASKET));
 	// home upgrades add a flat carry bonus on top of the basket tier (functional perk)
-	return table + homeCarryBonus(player);
+	// Hard Worker (src/dogs.ts) on top of everything else.
+	return capacityWithDogs(player, table + homeCarryBonus(player));
 }
 
 /**
@@ -364,6 +368,8 @@ export function itemWeight(resourceId: string, d: any, player: any): number {
 	// Packed Well — you have finally worked out how to load the thing. Either
 	// one is enough; owning both is not worth twice as much.
 	if ((player.tools?.basket || 1) >= BASKET_FRAME_TIER) return 1;
+	// Sled Team does the same for stone, clay and sand (src/dogs.ts).
+	if (ridesLight(player, resourceId)) return 1;
 	return homeHas(player, 'lightLoad') ? 1 : w;
 }
 
@@ -619,8 +625,13 @@ export function analyzeWater(terrain: any[], playerOnly = false) {
 	// river + pond) so achievements like Lakemaker only reward water the PLAYER
 	// actually shaped — otherwise unlocking the wetland auto-granted it. Animal
 	// water needs still count the natural channels (default: everything).
+	//
+	// `scenery` water is left out of BOTH answers. It is landscape laid down in
+	// the expanded east zones (src/structures.ts) — a marsh, a tidepool — and
+	// letting it meet an animal's water need would hand existing saves returns
+	// the update did and the player didn't.
 	const cells = new Set(
-		terrain.filter((t) => t.type === 'water' && (!playerOnly || !t.seeded)).map((t) => `${t.x},${t.y}`),
+		terrain.filter((t) => t.type === 'water' && !t.scenery && (!playerOnly || !t.seeded)).map((t) => `${t.x},${t.y}`),
 	);
 	const seen = new Set<string>();
 	let lake = 0;
@@ -698,10 +709,11 @@ export type TerrainChange = { from: string | null; to: string | null };
 function terrainCountsFrom(terrain: any[]): TerrainCounts {
 	return {
 		rev: TERRAIN_COUNTS_REV,
-		watered: terrain.filter((tt) => tt.type === 'watered').length,
+		watered: terrain.filter((tt) => tt.type === 'watered' && !tt.scenery).length,
 		// Pre-seeded starting water (the wetland's channels) is not the player's
 		// work and does not count toward health — only water they shaped does.
-		openWater: terrain.filter((tt) => tt.type === 'water' && !tt.seeded).length,
+		// Scenery (see analyzeWater) counts toward nothing at all.
+		openWater: terrain.filter((tt) => tt.type === 'water' && !tt.seeded && !tt.scenery).length,
 		water: analyzeWater(terrain),
 	};
 }
@@ -812,10 +824,10 @@ function meetsRequirements(
  * rarely seen (but is never gone). Recomputed on every biome recalc, so it
  * always reflects what's actually standing in the world.
  */
-function computeComfort(animal: any, counts: Record<string, number>): number {
+export function computeComfort(animal: any, counts: Record<string, number>, floor = 0): number {
 	const req = animal.requirements?.objects || {};
 	const liked = Object.keys(req);
-	if (!liked.length) return 70; // nothing in particular it needs — content by default
+	if (!liked.length) return Math.max(70, floor); // nothing in particular it needs — content by default
 	let comfort = 30;
 	let missing = 0;
 	let extras = 0;
@@ -831,7 +843,9 @@ function computeComfort(animal: any, counts: Record<string, number>): number {
 	// every extra liked thing helps, with diminishing returns (up to +40)
 	comfort += Math.round(40 * (1 - Math.exp(-extras / 6)));
 	comfort -= missing * 25;
-	return clamp(comfort, 5, 100);
+	// Steady Guardian (src/dogs.ts): with a guardian around, no animal that has
+	// come back falls below Settled, whatever has been moved or taken away.
+	return clamp(Math.max(comfort, floor), 5, 100);
 }
 
 export function whyReturnedText(animal: any, d: any): string {
@@ -1036,6 +1050,9 @@ export async function recalcBiome(
 	// One habitat = one animal: at most a single new animal returns per change, so
 	// building out a biome brings visitors back one at a time rather than summoning
 	// a whole swarm at once. Food-web chains resolve over subsequent actions.
+	// With a guardian keeping watch (Steady Guardian, src/dogs.ts) a second animal
+	// that is already ready may come with the first.
+	const maxReturns = returnsPerChange(actor);
 	const newAnimals: any[] = [];
 	const biomeAnimals = d.animals.filter((a: any) => a.biome === biomeId);
 	// The grasshopper must be the very first animal to come home — the meadow's
@@ -1052,7 +1069,7 @@ export async function recalcBiome(
 				playerId,
 				animalId: animal.id,
 				biomeId,
-				comfort: computeComfort(animal, counts),
+				comfort: computeComfort(animal, counts, comfortFloor(actor)),
 				timesObserved: 0,
 				firstObservedAt: Date.now(),
 				whyReturned: whyReturnedText(animal, d),
@@ -1061,7 +1078,7 @@ export async function recalcBiome(
 			returnedIds.add(animal.id);
 			balance = computeBalance(d, biomeId, returnedIds); // more life back -> more balance
 			newAnimals.push({ ...disc, animal });
-			break;
+			if (newAnimals.length >= maxReturns) break;
 		}
 	}
 	// a fresh return can lift the health cap — re-clamp with the new count so
@@ -1074,7 +1091,7 @@ export async function recalcBiome(
 		if (disc.biomeId !== biomeId) continue;
 		const animal = d.animal.get(disc.animalId);
 		if (!animal) continue;
-		const comfort = computeComfort(animal, counts);
+		const comfort = computeComfort(animal, counts, comfortFloor(actor));
 		if (comfort !== disc.comfort) await t.Discovery.patch(disc.id, { comfort });
 	}
 
@@ -1176,6 +1193,39 @@ export async function seedStartingTerrain(wid: string, playerId: string, biomeId
 }
 
 /**
+ * Lay down an area's scenery water (src/structures.ts): the marsh, the tarn, the
+ * tidepool in the expanded east zones. Flagged `scenery`, so it counts toward
+ * nothing (see analyzeWater) and Terraform refuses to touch it.
+ *
+ * Run when an area unlocks and, for saves that opened it before the expansion,
+ * once by the save repair (REPAIR_REV 10). Never overwrites a tile the world
+ * already has: idempotent, and safe to run on any save.
+ */
+export async function seedSceneryTerrain(wid: string, playerId: string, biomeId: string): Promise<number> {
+	const cells = isStationBiome(biomeId) ? SCENERY_WATER[biomeId] : undefined;
+	if (!cells?.length) return 0;
+	const t = db();
+	let added = 0;
+	for (const cell of cells) {
+		const id = `${wid}:${biomeId}:${cell.x}:${cell.y}`;
+		if (await t.TerrainTile.get(id)) continue;
+		await t.TerrainTile.put({
+			id,
+			worldId: wid,
+			playerId,
+			area: biomeId,
+			x: cell.x,
+			y: cell.y,
+			type: 'water',
+			scenery: true,
+			updatedAt: Date.now(),
+		});
+		added++;
+	}
+	return added;
+}
+
+/**
  * Evaluate biome unlock requirements; unlock anything newly earned. Biome
  * unlock is a world property (BiomeState.unlocked under the world id), but the
  * acting player's personal `unlockedBiomes` is also updated so their action
@@ -1235,6 +1285,7 @@ export async function checkUnlocks(
 		const bsRow = await findBiomeState(t.BiomeState, wid, biome.id);
 		await t.BiomeState.patch(bsRow?.id ?? `${wid}:${biome.id}`, { unlocked: true });
 		await seedStartingTerrain(wid, playerId, biome.id);
+		await seedSceneryTerrain(wid, playerId, biome.id);
 		unlockedNow.push({ id: biome.id, name: biome.name });
 	}
 	return unlockedNow;
@@ -1268,6 +1319,8 @@ interface RecipeUnlockCtx {
 	tools: Record<string, number>;
 	home: Record<string, any>;
 	homeBuilt: boolean;
+	/** The player row's own fields the station gate reads (src/stations.ts). */
+	stationsOf: { stations?: Record<string, number>; unlockedBiomes?: string[] };
 	biomeHealth: Record<string, number>;
 	achievements: Set<string>;
 	biomesOpen: number;
@@ -1297,6 +1350,7 @@ export function recipeUnlockMet(recipe: any, ctx: RecipeUnlockCtx): boolean {
 	// your own kit
 	if (u.requiresTool && (ctx.tools[u.requiresTool.id] || 1) < u.requiresTool.tier) return false;
 	if (u.requiresHome && (ctx.home[u.requiresHome.track] || 1) < u.requiresHome.level) return false;
+	if (u.requiresStation && stationTier(ctx.stationsOf, u.requiresStation.biome) < u.requiresStation.tier) return false;
 	if (u.homeBuilt && !ctx.homeBuilt) return false; // a real house, not the starting tent
 	// a time of day you've been through once (the headlamp arrives at nightfall
 	// and stays — see phasesSeen() in server/weather.ts)
@@ -1378,6 +1432,7 @@ export async function recipeUnlockContext(
 		tools: (player.tools || {}) as Record<string, number>,
 		home: homeOf(player),
 		homeBuilt: !!homeOf(player).styleLocked,
+		stationsOf: { stations: player.stations, unlockedBiomes: player.unlockedBiomes },
 		biomeHealth,
 		achievements,
 		biomesOpen: (player.unlockedBiomes || []).length,

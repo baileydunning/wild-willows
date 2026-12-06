@@ -119,7 +119,10 @@ function encodeDaily(daily: any): string {
 const META_COUNTERS = new Set(['recolors', 'appearanceChanges', 'bedsWatered', 'goalsCreated']);
 /** Per-resource lifetime gather tallies — one key per resource, all meta. */
 export const META_COUNTER_PREFIX = 'gathered:';
-const isMetaCounter = (key: string) => META_COUNTERS.has(key) || key.startsWith(META_COUNTER_PREFIX);
+/** Which breed each adoption chose (`dog:<breed>`), a tally riding on dogsAdopted. */
+export const DOG_COUNTER_PREFIX = 'dog:';
+const isMetaCounter = (key: string) =>
+	META_COUNTERS.has(key) || key.startsWith(META_COUNTER_PREFIX) || key.startsWith(DOG_COUNTER_PREFIX);
 
 /** Session-length histogram bucket for a finished session. */
 export function sessionBucket(seconds: number): string {

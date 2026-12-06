@@ -42,7 +42,7 @@
 		},
 		{
 			"id": "wildflower-patch",
-			"name": "Wildflower Patch",
+			"name": "Blanket Flower",
 			"placement": "outdoor",
 			"biomes": [
 				"meadow"
@@ -59,7 +59,7 @@
 				"seeds": 2
 			},
 			"growSeconds": 45,
-			"description": "Mixed native wildflowers in a loose, unplanned drift. A wide splash of colour you can pick out from a long way off.",
+			"description": "A native daisy with red petals tipped in yellow. It blooms all summer, and bees and butterflies spot it from a long way off.",
 			"matureHours": 2,
 			"matureBonus": 1,
 			"yield": {
@@ -335,7 +335,7 @@
 		},
 		{
 			"id": "berry-bush",
-			"name": "Berry Bush",
+			"name": "Serviceberry",
 			"placement": "outdoor",
 			"biomes": [
 				"meadow",
@@ -354,7 +354,7 @@
 				"berries": 2
 			},
 			"growSeconds": 70,
-			"description": "A native thimbleberry and wild rose thicket — prickly, as most native brambles are, and heavy with fruit by late summer. Sow it in a watered bed from seeds and a few berries.",
+			"description": "A native shrub with white flowers in early spring and dark purple berries by early summer. Songbirds, bears and many other animals eat the fruit.",
 			"matureHours": 4,
 			"matureBonus": 1,
 			"yield": {
@@ -870,7 +870,7 @@
 		},
 		{
 			"id": "cactus-patch",
-			"name": "Cactus Patch",
+			"name": "Hedgehog Cactus",
 			"placement": "outdoor",
 			"biomes": [
 				"desert"
@@ -882,7 +882,7 @@
 			],
 			"shape": "cactus",
 			"color": "#5e8a4a",
-			"description": "Transplanted native pad and barrel cactus. Fruit, moisture and a spiny fortress in one — though nothing this short can hold a cavity.",
+			"description": "Low clumps of spiny stems with bright magenta flowers in spring, followed by red fruit that birds and small mammals eat.",
 			"plantable": true,
 			"plantCost": {
 				"cactus-fruit": 2
@@ -898,7 +898,7 @@
 		},
 		{
 			"id": "desert-brush",
-			"name": "Desert Brush",
+			"name": "Brittlebush",
 			"placement": "outdoor",
 			"biomes": [
 				"desert"
@@ -910,7 +910,7 @@
 			],
 			"shape": "brush",
 			"color": "#8a8a4e",
-			"description": "A mixed stand of bursage and brittlebush — the low scrub that fills the gaps between the bigger shrubs.",
+			"description": "A rounded shrub with silvery, fuzzy leaves that reflect the sun, covered in yellow daisies after spring rains. It fills the gaps between the bigger shrubs.",
 			"plantable": true,
 			"plantCost": {
 				"sand": 2
@@ -936,7 +936,7 @@
 		},
 		{
 			"id": "alpine-wildflower-patch",
-			"name": "Alpine Wildflower Patch",
+			"name": "Alpine Forget-me-not",
 			"placement": "outdoor",
 			"biomes": [
 				"alpine"
@@ -948,7 +948,7 @@
 			],
 			"shape": "alpineflowers",
 			"color": "#9d86d9",
-			"description": "Tough little high-country forbs, low and tight to the ground, flowering all at once in the short summer. Nectar, seed and green leaf — forage, not shelter.",
+			"description": "Tight cushions low to the ground, covered in tiny sky-blue flowers in the short alpine summer. Hugging the ground keeps it out of the wind.",
 			"plantable": true,
 			"plantCost": {
 				"alpine-flowers": 2
@@ -1957,7 +1957,7 @@
 		},
 		{
 			"id": "beach-shrub",
-			"name": "Beach Shrub",
+			"name": "Coyote Brush",
 			"placement": "outdoor",
 			"biomes": [
 				"coastal"
@@ -1975,7 +1975,7 @@
 				"driftwood": 1
 			},
 			"growSeconds": 55,
-			"description": "A salt-hardy grey-green coastal scrub of the back dune and bluff, wind-pruned flat on top and dense underneath.",
+			"description": "A tough evergreen shrub of the coastal bluffs, wind-pruned low and dense underneath. It flowers in fall, when little else does, and feeds many insects.",
 			"matureHours": 4,
 			"matureBonus": 1,
 			"zone": "backdune",
@@ -7610,6 +7610,94 @@
 			"homeMin": 2,
 			"cozyKind": "light",
 			"light": true
+		},
+		{
+			"id": "observation-blind",
+			"name": "Observation Blind",
+			"placement": "outdoor",
+			"biomes": [
+				"forest"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "observationblind",
+			"color": "#7a6a45",
+			"description": "A low screen of woven branches with a bench behind it. Sit still here and the forest forgets you are there."
+		},
+		{
+			"id": "floating-treatment-wetland",
+			"name": "Floating Treatment Wetland",
+			"placement": "outdoor",
+			"biomes": [
+				"wetland"
+			],
+			"healthValue": 6,
+			"needs": [
+				"water",
+				"shelter"
+			],
+			"shape": "treatmentraft",
+			"color": "#6f9a5a",
+			"nearWater": true,
+			"description": "A raft of woven reed mats planted with sedges and rushes, anchored at the edge of open water. The roots hang down into the water, where the microbes living on them take up extra nutrients and the fine silt settles out. Towns use the same rafts to clean up stormwater ponds."
+		},
+		{
+			"id": "gear-lockers",
+			"name": "Gear Lockers",
+			"placement": "none",
+			"biomes": [],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "gearlockers",
+			"color": "#6f6a62",
+			"isChest": true,
+			"chestCapacity": 250,
+			"stationMade": true,
+			"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 250 materials and counts as one of your chests."
+		},
+		{
+			"id": "meltwater-cistern",
+			"name": "Meltwater Cistern",
+			"placement": "none",
+			"biomes": [
+				"alpine"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "meltcistern",
+			"color": "#9cc6dc",
+			"stationMade": true,
+			"harvestWeather": [
+				"snow"
+			],
+			"yield": {
+				"resourceId": "clean-water",
+				"qty": 3,
+				"regrowSeconds": 90
+			},
+			"description": "A covered stone tank beside the Mountain Refuge. Snow piled on its lid melts slowly into it, the way mountain snowpack feeds streams long after the storm. It only fills when it snows."
+		},
+		{
+			"id": "wrack-rack",
+			"name": "Wrack Rack",
+			"placement": "none",
+			"biomes": [
+				"coastal"
+			],
+			"healthValue": 0,
+			"needs": [],
+			"shape": "wrackrack",
+			"color": "#6b7f45",
+			"stationMade": true,
+			"harvestWeather": [
+				"storm"
+			],
+			"yield": {
+				"resourceId": "kelp",
+				"qty": 3,
+				"regrowSeconds": 90
+			},
+			"description": "A drying rack beside the Coastal Discovery Center. Storms tear kelp loose offshore and throw it up the beach; the rack holds what the last one brought. Most wrack is best left on the beach for the animals that live in it, so the rack only takes a little."
 		}
 	]
 }

@@ -354,6 +354,14 @@
 		"guessTally": {
 			"one": "{correct} of {count} read right so far.",
 			"other": "{correct} of {count} read right so far."
+		},
+		"sectionsLabel": "Journal sections",
+		"sections": {
+			"animals": "Animals",
+			"stations": "Stations",
+			"dogs": "Dogs",
+			"flora": "Flora",
+			"lessons": "Lessons"
 		}
 	},
 	"finds": {
@@ -398,11 +406,8 @@
 		"req": {
 			"collect": "Gather {n} materials in all.",
 			"craft": "Craft {n} items.",
-			"craftDistinct": "Craft {n} different recipes.",
 			"plant": "Plant {n} living things.",
 			"terraform": "Dig or water the land {n} times.",
-			"place": "Place {n} pieces of habitat.",
-			"observe": "Observe animals {n} times.",
 			"returned": "Welcome {n} animals to {biome}.",
 			"kindReturned": "Welcome {n} {kind} to {biome}.",
 			"health": "Raise {biome} to {n}% health.",
@@ -417,9 +422,16 @@
 			"animalAll": "Bring back the {animals}.",
 			"animalAny": "Bring back the {animals}.",
 			"animalChain": "Bring back the {first}, plus one of: {any}.",
-			"journals": "Write up every area's field guide, and the expanded edition of each."
+			"journals": "Write up every area's field guide, and the expanded edition of each.",
+			"stationsOne": "Raise a field station to Tier {tier}.",
+			"stationsAll": "Raise all {n} field stations to Tier {tier}.",
+			"dogsOne": "Adopt your first dog.",
+			"dogsAll": "Adopt a dog in each of the {n} biomes.",
+			"flora": "Grow {n} different kinds of plants."
 		},
-		"progress": "Progress: {value}"
+		"progress": "Progress: {value}",
+		"secretName": "A surprise",
+		"secretHint": "Keep caring for the preserve to find this one."
 	},
 	"completion": {
 		"headline": "Preserve completion",
@@ -429,23 +441,32 @@
 		"areaLocked": "Not yet opened",
 		"group": {
 			"preserve": "The preserve",
+			"structures": "Structures",
 			"making": "Making",
 			"kit": "Kit & guides",
-			"honors": "Home & honors",
-			"byArea": "By area"
+			"journal": "Field journal",
+			"honors": "Honors",
+			"byArea": "By area",
+			"byStructure": "By structure"
 		},
 		"row": {
 			"animals": "Animals welcomed",
 			"areas": "Areas opened",
 			"restored": "Areas restored",
+			"stations": "Field station tiers",
 			"recipes": "Recipes crafted",
 			"habitat": "Habitat standing",
-			"plants": "Species planted",
+			"plants": "Plants grown",
 			"tools": "Tools at top tier",
 			"guides": "Field guides",
+			"lessons": "Lessons completed",
 			"home": "Home upgrades",
-			"achievements": "Achievements"
-		}
+			"dogs": "Dogs adopted",
+			"achievements": "Achievements",
+			"secret": "Still to discover"
+		},
+		"homeLevel": "{done} of {total} upgrades",
+		"stationTier": "Tier {tier} of {total}"
 	},
 	"tutorial": {
 		"gettingStarted": "Getting started",
@@ -528,7 +549,7 @@
 			"inPanel": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelTouch": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelPad": "Each animal's entry says what it needs to come back. {b} closes the journal.",
-			"done": "Now you know what to build next."
+			"done": "Now you know what to build next. The journal grows as you go."
 		},
 		"tools": {
 			"title": "Tools & upgrades",
@@ -677,7 +698,7 @@
 			},
 			"record": {
 				"title": "Record & grow",
-				"text": "Your field journal fills in with every return. Upgrade tools to reach harder habitats."
+				"text": "Your field journal fills in with every return, and new sections open as the preserve grows. Upgrade tools to reach harder habitats."
 			},
 			"weather": {
 				"title": "Weather",
@@ -891,7 +912,7 @@
 	"coach": {
 		"label": "Tip",
 		"home": "Welcome home — your own cozy space to make yours. Decorate it with comforts you craft, and use the sign by your tent to build and upgrade it (a bigger home even lets you carry more). New upgrades open as your biomes recover.",
-		"journal": "Field journal — every animal that can live in an area and what each needs to return. Your checklist for what to build.",
+		"journal": "Field journal: every animal that can live in an area and what each needs to return. Your checklist for what to build. More sections open as the preserve grows.",
 		"achievements": "Achievements — 50 stars to earn for restoring biomes, mastering tools, and welcoming wildlife across the preserve.",
 		"feed": "Activity feed — a running log of everything that happens, including these tips. Scroll back anytime.",
 		"inventory": "Basket — what you're carrying right now. It has a limit, so stash spare materials in a chest.",
@@ -1002,5 +1023,622 @@
 		"turnHint": "Turn a card to read it here. They go left to right.",
 		"majorLabel": "Major Arcana",
 		"wholeCard": "What that means"
+	},
+	"stations": {
+		"meadow": {
+			"name": "Meadow Ecology Center",
+			"tiers": {
+				"1": "A small cedar field hut on a stone footing, with a window, a door and a roof where wildflowers grow.",
+				"2": "A cedar nature center on a stone base, with a wall of windows, a seed room and a living roof.",
+				"3": "The center with solar panels and a weather mast on its roof, joined to a glass greenhouse of seedlings."
+			}
+		},
+		"forest": {
+			"name": "Wildlife Observatory",
+			"tiers": {
+				"1": "A plank lookout on four log posts, with a ladder and a lean-to roof.",
+				"2": "A two-storey timber tower: a room below with a records room beside it, and a roofed deck above with a spotting scope.",
+				"3": "A full observatory: a taller tower joined to a research wing with its own rooftop deck and nest boxes on the walls."
+			}
+		},
+		"wetland": {
+			"name": "Wetland Research Station",
+			"tiers": {
+				"1": "A stilted canvas shelter on a short boardwalk over the reeds.",
+				"2": "A cabin on pilings with a covered porch and a boardwalk out to a blind.",
+				"3": "A research center: two wings around a boardwalk court, with a floating wetland out front."
+			}
+		},
+		"desert": {
+			"name": "Desert Field Station",
+			"tiers": {
+				"1": "A ramada: posts and a brush-and-pole roof throwing shade over a stone bench.",
+				"2": "A rammed-earth room added behind the ramada, with a deep shade porch.",
+				"3": "A field station with vents to let the heat out, a solar panel, and a garden of native succulents."
+			}
+		},
+		"alpine": {
+			"name": "Mountain Refuge",
+			"tiers": {
+				"1": "A low dry-stone hut with a sod roof and a woodpile by the door.",
+				"2": "A timber room and porch added, with a weather vane and a windbreak wall.",
+				"3": "A lodge-sized refuge: a stone base, a timber upper floor, and a wide porch."
+			}
+		},
+		"coastal": {
+			"name": "Coastal Discovery Center",
+			"tiers": {
+				"1": "A weathered boathouse with a small porch facing the water.",
+				"2": "A second storey with a covered observation deck and a boardwalk down to the rocks.",
+				"3": "A discovery center: two wings, a glass-fronted marine room and a long deck."
+			}
+		},
+		"fixtures": {
+			"track-plate": {
+				"name": "Track Plate",
+				"blurb": "A tray of fine mud for reading footprints and other signs."
+			},
+			"forest-layers": {
+				"name": "Forest Layers Poster",
+				"blurb": "The forest from canopy to soil, and who lives on each layer."
+			},
+			"food-web-table": {
+				"name": "Food Web Table",
+				"blurb": "Cards for every forest animal, to link who eats whom."
+			},
+			"decomposition-shelf": {
+				"name": "Decomposition Shelf",
+				"blurb": "A fallen log at every stage of rotting back into soil."
+			},
+			"observation-board": {
+				"name": "Observation Board",
+				"blurb": "Notes on every forest animal that has come back."
+			},
+			"clue-cards": {
+				"name": "Clue Cards",
+				"blurb": "Identify an animal from a few clues at a time."
+			},
+			"research-desk": {
+				"name": "Research Desk",
+				"blurb": "Compare two animals side by side."
+			},
+			"night-scope": {
+				"name": "Night Scope",
+				"blurb": "A scope for watching the forest after dark."
+			},
+			"caching-diorama": {
+				"name": "Caching Diorama",
+				"blurb": "How jays and squirrels plant the forest by hiding seeds."
+			},
+			"sample-jars": {
+				"name": "Sample Jars",
+				"blurb": "Jars of pond water to hold up to the light and look for tiny life."
+			},
+			"reed-bed-model": {
+				"name": "Reed Bed Model",
+				"blurb": "A cutaway of a reed bed showing roots, mud and the water moving through them."
+			},
+			"water-bench": {
+				"name": "Water Bench",
+				"blurb": "Simple kits for testing how clear, warm and oxygen-rich water is."
+			},
+			"pond-web": {
+				"name": "Pond Web",
+				"blurb": "A board of who eats whom in a pond, from algae to herons."
+			},
+			"water-monitor": {
+				"name": "Water Monitor",
+				"blurb": "Readings of the open water in every biome and the animals still waiting on it."
+			},
+			"water-cycle-model": {
+				"name": "Water Cycle Model",
+				"blurb": "A sealed model where water rises, falls and soaks back in."
+			},
+			"filtration-experiment": {
+				"name": "Filtration Experiment",
+				"blurb": "Muddy water poured through sand, gravel and roots to show how wetlands clean it."
+			},
+			"habitat-compare": {
+				"name": "Habitat Compare",
+				"blurb": "Side-by-side panels of marsh, swamp, bog and fen."
+			},
+			"shade-thermometers": {
+				"name": "Shade Thermometers",
+				"blurb": "Two thermometers, one in the sun and one under a shrub, a few steps apart."
+			},
+			"adaptation-shelf": {
+				"name": "Adaptation Shelf",
+				"blurb": "Spines, waxy leaves and burrow casts showing how desert life saves water."
+			},
+			"erosion-tray": {
+				"name": "Erosion Tray",
+				"blurb": "Bare sand and planted sand side by side under the same rain."
+			},
+			"who-uses-what": {
+				"name": "Who Uses What",
+				"blurb": "Cards matching desert animals to the plants and shelters they depend on."
+			},
+			"shade-survey": {
+				"name": "Shade and Burrow Survey",
+				"blurb": "A count of the shade and ground shelter in the scrubland, and who still needs more."
+			},
+			"pollination-puzzle": {
+				"name": "Pollination Puzzle",
+				"blurb": "Flowers and the bees, bats and birds shaped to fit them."
+			},
+			"camouflage-board": {
+				"name": "Camouflage Board",
+				"blurb": "Desert animals hidden against sand, rock and brush. How many can you find?"
+			},
+			"disturbance-model": {
+				"name": "Disturbance Model",
+				"blurb": "Biological soil crust before and after a single footstep."
+			},
+			"seed-library": {
+				"name": "Seed Library",
+				"blurb": "Saved seed for desert natives, so planting them costs no seeds."
+			},
+			"elevation-model": {
+				"name": "Elevation Model",
+				"blurb": "A mountain in layers, from forest to treeline to tundra."
+			},
+			"refuge-logbook": {
+				"name": "Refuge Logbook",
+				"blurb": "Notes left by people who came through, on weather, snow and what they saw."
+			},
+			"microclimate-station": {
+				"name": "Microclimate Station",
+				"blurb": "Sensors behind a boulder and out in the wind, showing how different they read."
+			},
+			"snowpack-core": {
+				"name": "Snowpack Core",
+				"blurb": "A tube of snow in layers, each one a different storm."
+			},
+			"bands-diorama": {
+				"name": "Life Zones Diorama",
+				"blurb": "The plants and animals of each band up the mountain."
+			},
+			"survival-specimens": {
+				"name": "Winter Survival",
+				"blurb": "How marmots, ptarmigan, hares and pikas get through a mountain winter."
+			},
+			"warming-model": {
+				"name": "Warming Model",
+				"blurb": "How the life zones shift uphill as the mountain warms."
+			},
+			"shell-table": {
+				"name": "Shell Table",
+				"blurb": "Shells to sort by who made them and how they lived."
+			},
+			"wrack-line-board": {
+				"name": "Wrack Line Board",
+				"blurb": "What the tide leaves behind, and who feeds on it."
+			},
+			"tide-model": {
+				"name": "Tide Model",
+				"blurb": "A basin that fills and drains to show the high, middle and low shore."
+			},
+			"shorebird-scope": {
+				"name": "Shorebird Scope",
+				"blurb": "A scope on the tideflats with a card of bill shapes and what each one probes for."
+			},
+			"offshore-deck": {
+				"name": "Offshore Deck",
+				"blurb": "A view of the ocean animals that have come back, and the long trips some of them make."
+			},
+			"touch-table": {
+				"name": "Touch Table",
+				"blurb": "Sea stars, urchins and anemones to look at closely, with one finger, gently."
+			},
+			"migration-map": {
+				"name": "Migration Map",
+				"blurb": "Routes of whales, geese and turtles that pass this shore."
+			},
+			"dune-to-sea-model": {
+				"name": "Dune to Sea Model",
+				"blurb": "A slice of shore from the back dune out to the kelp."
+			},
+			"pollinator-board": {
+				"name": "Pollinator Board",
+				"blurb": "Who visits the meadow's flowers, and who comes for something else."
+			},
+			"seed-table": {
+				"name": "Seed Sorting Table",
+				"blurb": "How seeds travel, and why native seed matters."
+			},
+			"soil-core": {
+				"name": "Soil Core",
+				"blurb": "A tall slice of prairie soil, roots and all."
+			},
+			"grassland-food-web": {
+				"name": "Grassland Food Web",
+				"blurb": "Who eats whom in the grass."
+			},
+			"bee-hotel": {
+				"name": "Bee Hotel",
+				"blurb": "Where native bees raise their young."
+			},
+			"monarch-map": {
+				"name": "Monarch Migration Map",
+				"blurb": "The monarch's long trip, one generation at a time."
+			},
+			"fire-model": {
+				"name": "Fire and Grazing Model",
+				"blurb": "How fire and grazing keep a prairie a prairie."
+			},
+			"burrow-diorama": {
+				"name": "Burrow Diorama",
+				"blurb": "Who lives under the grass, and who hides in it."
+			}
+		}
+	},
+	"station": {
+		"tierOf": "Tier {tier} of {max}",
+		"tierLine": "Tier {tier}: {name}",
+		"tierName": {
+			"0": "Not open yet",
+			"1": "Established",
+			"2": "Expanded",
+			"3": "Fully Developed"
+		},
+		"reached": "Reached {date}",
+		"insideNow": "Inside now",
+		"nextTier": "Next: Tier {tier}, {name}",
+		"needs": "Needs",
+		"gateHealth": "{biome} at {health}% health (now {currentHealth}%)",
+		"gateAnimals": "{biome} at {health}% health with {animals} of its animals back (now {currentHealth}%, {currentAnimals} back)",
+		"adds": "Tier {tier} adds",
+		"build": "Build Tier {tier}",
+		"maxed": "The {name} is fully developed.",
+		"lessonSoon": "You'll be able to use this soon."
+	},
+	"observationBoard": {
+		"locked": "The board goes up when the Observatory reaches Tier 2.",
+		"intro": "Every forest animal that has come back, least settled first.",
+		"empty": "No forest animals have come back yet.",
+		"comfort": "Comfort {comfort}",
+		"raise": "More of these nearby would help: {items}",
+		"almostTitle": "Almost here",
+		"almost": "{met} of {total} needs met"
+	},
+	"waterMonitor": {
+		"intro": "Open water you have shaped in each biome, read the way the animals read it.",
+		"reading": "{tiles} tiles · largest lake {lake} · longest river {river}",
+		"needs": "needs {tiles} tiles, lake {lake}, river {river}",
+		"met": "Water is ready",
+		"notYet": "Not enough water yet"
+	},
+	"shadeSurvey": {
+		"intro": "Living shade comes from shrubs and trees. Ground shelter is rocks, burrows and caves.",
+		"shade": "Living shade: {count}",
+		"ground": "Ground shelter: {count}",
+		"none": "Every desert animal still to come has the shade and shelter it needs.",
+		"wants": "still needs {items}",
+		"shadeTag": "shade",
+		"groundTag": "shelter"
+	},
+	"seedLibrary": {
+		"intro": "The station saves seed from desert natives. Planting them here costs no seeds.",
+		"noSeeds": "no seeds needed"
+	},
+	"offshoreDeck": {
+		"intro": "{seen} of {total} ocean animals have come back.",
+		"empty": "No ocean animals have come back yet.",
+		"migrants": {
+			"gray-whale": "Swims between Arctic feeding waters and lagoons in Mexico, one of the longest migrations of any mammal.",
+			"brant-goose": "Nests in the Arctic and winters along the coast, stopping where eelgrass grows.",
+			"sea-turtle": "Crosses whole oceans between feeding grounds and the beaches where it nests."
+		}
+	},
+	"journalStations": {
+		"intro": "Your home and the stations in the places you have opened. A station grows at the sign beside its door.",
+		"tent": "Your tent",
+		"track": "{name} {level}",
+		"all": "All stations",
+		"built": "Tier {tier} built {date}",
+		"buildAtSign": "A station grows at the sign beside its door."
+	},
+	"lesson": {
+		"step": "Step {n} of {total}",
+		"next": "Next",
+		"back": "Back",
+		"done": "Done",
+		"finish": "Finish",
+		"fits": "Best fit",
+		"why": "Why",
+		"placed": "Belongs in: {bin}",
+		"pick": "Pick one",
+		"takeawayTitle": "Remember",
+		"sources": "Checked against",
+		"again": "Go through it again",
+		"finished": "Finished {date}",
+		"ofTotal": "{done} of {total} lessons",
+		"yes": "That's it.",
+		"notQuite": "Not quite.",
+		"card": "Card {n} of {total}",
+		"sorted": "All sorted."
+	},
+	"journalLessons": {
+		"intro": "Short activities at each station. Finish one to keep what you learned here.",
+		"all": "All lessons",
+		"none": "Lessons turn up inside the stations as you build them."
+	},
+	"journalFlora": {
+		"intro": "The plants of each place you have opened. Grow one to add its notes here.",
+		"all": "All flora",
+		"firstGrown": "First grown {date}",
+		"neededBy": "Animals that need it",
+		"neededByNone": "No animal here depends on it, but it still adds to the biome's health.",
+		"notBack": {
+			"one": "{count} animal not back yet",
+			"other": "{count} animals not back yet"
+		},
+		"locked": "Open {biome} to grow its plants."
+	},
+	"dogs": {
+		"breeds": {
+			"great-pyrenees": {
+				"name": "Great Pyrenees",
+				"bredFor": "Bred to guard flocks of sheep on the mountain slopes of the Pyrenees, between France and Spain. Calm, patient and watchful.",
+				"origin": "The Pyrenees Mountains, between France and Spain",
+				"size": "25 to 32 inches tall at the shoulder, about 85 to 100 pounds or more",
+				"fact": "Wolves and other predators usually came at night, so the breed grew watchful after dark, and many Great Pyrenees still are.",
+				"group": "Working Group",
+				"lifespan": "10 to 12 years",
+				"coat": "A thick double coat: a soft undercoat under long, straight outer hair. Usually white, sometimes with gray, tan or reddish markings.",
+				"temperament": "Calm, gentle and confident. Protective of its family and reserved with strangers. It thinks for itself, so training takes patience rather than force.",
+				"care": "Daily walks and time to patrol a fenced yard are enough. Brush two or three times a week, and every day in spring and fall, when it sheds heavily.",
+				"history": "The breed descends from large guardian dogs of Asia Minor and is thousands of years old. It was a favorite at the French court in the 1600s, and the American Kennel Club recognized it in 1933."
+			},
+			"border-collie": {
+				"name": "Border Collie",
+				"bredFor": "Bred on the border of Scotland and England to herd sheep, steering a flock with a steady stare and quick, careful moves.",
+				"origin": "The border country between Scotland and England",
+				"size": "18 to 22 inches tall, 30 to 55 pounds",
+				"fact": "Most Border Collies today trace back to one sheepdog, Old Hemp, born in the 1890s. \"Collie\" is a Scottish word for a sheepdog.",
+				"group": "Herding Group",
+				"lifespan": "12 to 15 years",
+				"coat": "Smooth or rough, of moderate length. Often black and white, though many colors occur.",
+				"temperament": "Very bright, focused and eager to work. It bonds closely with its people and may try to herd children, pets or anything else that moves.",
+				"care": "Needs plenty of exercise every day, plus work for its mind: training, games and problems to solve. Regular brushing keeps the coat from matting.",
+				"history": "Shepherds bred it for how well it worked rather than how it looked. Sheepdog trials, where a dog moves sheep through a course, are still where the best are judged."
+			},
+			"australian-shepherd": {
+				"name": "Australian Shepherd",
+				"bredFor": "Despite the name, the breed was developed on ranches in the western United States, gathering and moving livestock all day.",
+				"origin": "The western United States, despite its name",
+				"size": "18 to 23 inches tall, 40 to 65 pounds",
+				"fact": "Its other names include California Shepherd and New Mexican Shepherd, closer to where the breed really comes from.",
+				"group": "Herding Group",
+				"lifespan": "12 to 15 years",
+				"coat": "A medium-length double coat in black, red, blue merle or red merle, often with white or tan markings. Eye color varies, and many have blue eyes.",
+				"temperament": "Smart, energetic and devoted to its family. It can be reserved with strangers, and its herding habit may show as nipping at heels.",
+				"care": "Needs hard daily exercise and a job to do, like running, agility or training games. Brush regularly, more often when it sheds.",
+				"history": "Its ancestors were European herding dogs that came to the western United States with flocks of sheep, some by way of Australia. Ranchers and rodeo riders made it famous."
+			},
+			"german-shepherd": {
+				"name": "German Shepherd",
+				"bredFor": "Bred in Germany to herd sheep, and now just as well known for guide, police and military work.",
+				"origin": "Germany",
+				"size": "22 to 26 inches tall, 50 to 90 pounds",
+				"fact": "In 1990 a German Shepherd guide dog named Orient helped Bill Irwin become the first blind hiker to complete the Appalachian Trail.",
+				"group": "Herding Group",
+				"lifespan": "7 to 10 years",
+				"coat": "A medium-length double coat, straight or slightly wavy. Black and tan is most common; sable, black and red also occur.",
+				"temperament": "Intelligent, loyal and confident, with a strong bond to its family. Often reserved with strangers at first, and very quick to learn.",
+				"care": "An hour or more of exercise a day, plus mental work like scent games and training. Brush several times a week, since it sheds all year.",
+				"history": "Developed in Germany in the late 1800s as a herding dog. Its intelligence soon led it into guarding, tracking, police, military and search and rescue work."
+			},
+			"portuguese-water-dog": {
+				"name": "Portuguese Water Dog",
+				"bredFor": "Worked on fishing boats off the coast of Portugal, swimming to herd fish into nets, fetch lost gear and carry messages between boats.",
+				"origin": "Portugal's coast, especially the Algarve",
+				"size": "17 to 23 inches tall, 35 to 60 pounds",
+				"fact": "In Portuguese the breed is called cão de água, which means \"dog of water.\" Fishermen relied on it to swim and dive in and out of the water all day.",
+				"group": "Working Group",
+				"lifespan": "10 to 14 years",
+				"coat": "A single coat with no undercoat, either tight curls or soft waves. Black or brown, with or without white. It sheds very little.",
+				"temperament": "Smart, playful and curious, and it wants to be part of everything. Protective of its home without being aggressive.",
+				"care": "At least an hour of activity a day, and it loves to swim. Brush and comb twice a week, and trim the coat every so often.",
+				"history": "As fishing changed, the breed nearly disappeared from the Portuguese coast. Dogs reached England in 1954 and the United States in 1958, and careful breeding brought it back."
+			},
+			"chesapeake-bay-retriever": {
+				"name": "Chesapeake Bay Retriever",
+				"bredFor": "Bred around Chesapeake Bay to retrieve from rough, icy water. Its oily, wavy coat sheds water and keeps it warm.",
+				"origin": "Chesapeake Bay, in Maryland, United States",
+				"size": "21 to 26 inches tall, 55 to 80 pounds",
+				"fact": "The breed traces back to two puppies rescued from a shipwreck off the coast of Maryland in 1807. Today it is Maryland's state dog.",
+				"group": "Sporting Group",
+				"lifespan": "10 to 13 years",
+				"coat": "A short, wavy outer coat over a dense, oily undercoat that sheds water. Brown, sedge or deadgrass, colors that blend into marsh grass.",
+				"temperament": "Loyal, confident and smart, with a protective streak. Often closest to one favorite person and reserved with strangers.",
+				"care": "At least an hour a day of swimming, fetching or play. Brush weekly, and bathe only when needed so the coat keeps its waterproof oils.",
+				"history": "Local hunters crossed the shipwrecked puppies with other water dogs and hounds to make a retriever for the bay. The AKC recognized it in 1878, one of the first breeds it registered."
+			},
+			"australian-cattle-dog": {
+				"name": "Australian Cattle Dog",
+				"bredFor": "Bred in Australia to drive cattle over long distances in the hard conditions of the Outback. Tough, tireless and always ready to work.",
+				"origin": "Australia",
+				"size": "17 to 20 inches tall, 35 to 45 pounds",
+				"fact": "It is called a heeler because it moves cattle by nipping at their heels, a habit that came from the dingo in its family tree.",
+				"group": "Herding Group",
+				"lifespan": "12 to 16 years",
+				"coat": "A short, weatherproof double coat, blue or red speckled.",
+				"temperament": "Intelligent, independent and highly driven. Devoted to its family and often wary of strangers.",
+				"care": "Needs vigorous exercise and mental work every day. The short coat needs only a weekly brush and an occasional bath.",
+				"history": "Cattlemen in the 1800s crossed herding dogs from Britain with dingoes, looking for a dog that could handle cattle over huge distances in heat and dust."
+			},
+			"dalmatian": {
+				"name": "Dalmatian",
+				"bredFor": "Ran for miles beside horse-drawn carriages and fire wagons, guarding the horses and clearing the way ahead.",
+				"origin": "Uncertain. The name points to Dalmatia, on the coast of Croatia",
+				"size": "19 to 23 inches tall, 45 to 70 pounds",
+				"fact": "Dalmatian puppies are born completely white. Their spots appear as they grow.",
+				"group": "Non-Sporting Group",
+				"lifespan": "11 to 13 years",
+				"coat": "Short, dense and sleek, white with black or liver spots.",
+				"temperament": "Playful, affectionate and loyal, with lots of energy. It learns best with gentle training.",
+				"care": "An hour or more of exercise a day, mixing running with games. Brush a few times a week with a rubber mitt, since it sheds all year.",
+				"history": "Where the breed began is unknown. In England and then America it became the coach dog of choice, and the AKC recognized it in 1888."
+			},
+			"siberian-husky": {
+				"name": "Siberian Husky",
+				"bredFor": "Bred by the Chukchi people of Siberia to pull light sleds over long distances in deep cold.",
+				"origin": "Northeastern Siberia, where the Chukchi people bred it",
+				"size": "20 to 23½ inches tall, 35 to 60 pounds",
+				"fact": "In 1925, sled dog teams relayed medicine 674 miles to Nome, Alaska, during a diphtheria outbreak. A Siberian Husky named Togo led his team across the longest and most dangerous stretch.",
+				"group": "Working Group",
+				"lifespan": "12 to 14 years",
+				"coat": "A dense double coat of medium length, soft underneath and weather resistant on top. Colors run from black to pure white, often in patterns with white.",
+				"temperament": "Friendly, social and independent. It likes people and other dogs, can be very vocal, and is often stubborn to train.",
+				"care": "At least an hour of exercise a day, and a secure fence, since huskies love to run. Brush twice a week; the undercoat sheds heavily twice a year.",
+				"history": "Huskies came to Alaska in the early 1900s for sled racing. The 1925 run to Nome made them famous, and the AKC recognized the breed in 1930."
+			},
+			"saint-bernard": {
+				"name": "Saint Bernard",
+				"bredFor": "Kept by the monks of the Great St Bernard Pass in the Alps, who worked with these dogs to find travelers lost in snow and storms.",
+				"origin": "The Great St Bernard Pass, in the Alps between Switzerland and Italy",
+				"size": "Males at least 27½ inches tall and females at least 25½, most weighing 120 to 180 pounds",
+				"fact": "A hospice dog named Barry, who worked at the pass in the early 1800s, is credited with saving at least 40 people.",
+				"group": "Working Group",
+				"lifespan": "8 to 10 years",
+				"coat": "Short and smooth, or long. Red and white, or brown and white.",
+				"temperament": "Gentle, patient and friendly, often quick to warm to strangers. Calm as an adult, and it drools a lot.",
+				"care": "Young dogs need play, but adults are happy with short walks. Brush regularly, since it sheds heavily.",
+				"history": "The hospice on the pass was founded around 1050, and its monks kept these dogs for centuries. They were not bred outside the hospice until 1855, and the AKC recognized the breed in 1885."
+			},
+			"newfoundland": {
+				"name": "Newfoundland",
+				"bredFor": "Worked with fishermen in Newfoundland, hauling nets and pulling people from the water. Webbed feet make it a powerful swimmer.",
+				"origin": "The island of Newfoundland, Canada",
+				"size": "26 to 28 inches tall, 100 to 150 pounds",
+				"fact": "Webbed feet, a water-resistant double coat and great strength made it a famous water rescue dog, able to pull a grown person to shore. It still does this work around the world.",
+				"group": "Working Group",
+				"lifespan": "8 to 10 years",
+				"coat": "A coarse, moderately long outer coat over a soft, dense undercoat. Black, brown, gray, or black and white.",
+				"temperament": "Sweet, patient and devoted. Friendly with strangers and other animals, and known for being gentle with children.",
+				"care": "A daily walk or short jog, and a swim whenever possible. Brush once or twice a week, more when it sheds. It drools and does poorly in heat.",
+				"history": "Black and white Newfoundlands are called Landseers. The breed almost vanished from England during World War II, and dogs from America helped restore it. The AKC recognized it in 1886."
+			},
+			"nova-scotia-duck-tolling-retriever": {
+				"name": "Nova Scotia Duck Tolling Retriever",
+				"bredFor": "Bred in Nova Scotia to \"toll\": its playful running and splashing along the shore draws curious ducks in for a closer look.",
+				"origin": "Yarmouth County, Nova Scotia, Canada",
+				"size": "17 to 21 inches tall, 35 to 50 pounds",
+				"fact": "It is the smallest of the retrievers, and one of only two breeds used to lure ducks. It is also Nova Scotia's provincial dog.",
+				"group": "Sporting Group",
+				"lifespan": "12 to 14 years",
+				"coat": "A medium-length, water-repellent double coat in shades of red, often with white on the chest, feet and tip of the tail.",
+				"temperament": "Alert, eager and quick to learn when training stays varied. Friendly, and happiest with a job to do.",
+				"care": "Vigorous exercise every day and plenty of time outdoors. Brush a few times a week, since it sheds steadily.",
+				"history": "Hunters in southwestern Nova Scotia developed it in the 1800s. The Canadian Kennel Club recognized it in 1945, and the AKC in 2003."
+			}
+		},
+		"powers": {
+			"steadyGuardian": {
+				"name": "Steady Guardian",
+				"blurb": "A guardian keeps watch, so animals feel safe sooner. When one comes home, another that is ready comes with it, and none that are back ever drop below Settled."
+			},
+			"workDrive": {
+				"name": "Work Drive",
+				"blurb": "Gathering spots you have used come back 15 percent sooner."
+			},
+			"roundUp": {
+				"name": "Round-Up",
+				"blurb": "Now and then as you walk, a ready gathering spot right beside your path is collected for you, if your basket has room. After each one, it waits about 20 seconds."
+			},
+			"keenNose": {
+				"name": "Keen Nose",
+				"blurb": "A working nose finds more: any gathering spot sometimes gives one extra, and ready spots nearby are marked so you never walk past one."
+			},
+			"waterWork": {
+				"name": "Water Work",
+				"blurb": "Gathering reeds, mud, clay or water sometimes brings one extra."
+			},
+			"retrieve": {
+				"name": "Retrieve",
+				"blurb": "Harvesting a grown plant sometimes brings one extra."
+			},
+			"hardWorker": {
+				"name": "Hard Worker",
+				"blurb": "Your basket holds 10 percent more."
+			},
+			"coachDog": {
+				"name": "Coach Dog",
+				"blurb": "You walk 8 percent faster everywhere."
+			},
+			"sledTeam": {
+				"name": "Sled Team",
+				"blurb": "Stones, clay and sand ride light in your basket, like seeds do."
+			},
+			"stormSteady": {
+				"name": "Storm Steady",
+				"blurb": "Rain basins, fog nets, lightning rods, the cistern and the wrack rack refill 20 percent sooner."
+			},
+			"netHauler": {
+				"name": "Net Hauler",
+				"blurb": "Gathering kelp, shells, driftwood or sea glass sometimes brings one extra."
+			},
+			"tolling": {
+				"name": "Tolling",
+				"blurb": "One more animal settles around you when you sit still."
+			}
+		}
+	},
+	"dogAdopt": {
+		"title": "Adopt a dog",
+		"intro": "Two dogs are ready for a home, and you can adopt one of them.",
+		"howTitle": "How dogs work",
+		"howHome": "Your dog roams the whole preserve. You will come across it as you explore.",
+		"howCome": "Hold interact beside it and it follows you everywhere. Hold again to let it roam.",
+		"howPet": "Press interact beside your dog to pet it.",
+		"howPower": "Its power is yours for good, and it adds to every other dog's power.",
+		"howWildlife": "Dogs stay close to you and never chase wildlife.",
+		"oneOfTwo": "You choose one of the two, and the choice is for good. You will still learn about both in the journal.",
+		"meet": "See the dogs",
+		"later": "Choose later",
+		"choose": "Choose the {breed}",
+		"nameLabel": "Name your {breed}",
+		"nameNote": "The name stays on this device. Leave it empty to use the breed name.",
+		"forGood": "Adopting the {breed} is for good.",
+		"adopt": "Adopt {name}",
+		"doneTitle": "{name} is home",
+		"doneHome": "{name} is out exploring the preserve. You will come across it as you explore.",
+		"doneHow": "Hold interact beside {name} to have it follow you, and again to let it roam.",
+		"waiting": "Two dogs are ready for a home.",
+		"meetButton": "Adopt a dog"
+	},
+	"dogMenu": {
+		"nameLabel": "Name",
+		"saveName": "Save",
+		"comeAlong": "Come along",
+		"howTo": "Hold interact beside a dog to have it follow you, and again to let it roam.",
+		"swap": "{other} will go off exploring. One dog follows you at a time.",
+		"roams": "Roams the preserve",
+		"letRoam": "Let it roam"
+	},
+	"journalDogs": {
+		"intro": "Your dogs, and everything about their breeds. Pick one to read its full page.",
+		"origin": "From",
+		"bredFor": "Bred for",
+		"size": "Size",
+		"fact": "Did you know?",
+		"power": "Its power",
+		"yours": "Your dog: {name}, since {date}",
+		"lives": "{name} roams the preserve.",
+		"openMenu": "Open {name}'s menu",
+		"all": "All dogs",
+		"sizeNote": "Height at the shoulder, from the breed standard.",
+		"sources": "Sources",
+		"yourDog": "your dog",
+		"yoursNoDate": "Your dog: {name}",
+		"yourDogs": "Your dogs",
+		"group": "AKC group",
+		"lifespan": "Life span",
+		"coat": "Coat",
+		"history": "History",
+		"temperament": "Temperament",
+		"care": "Care",
+		"learnMore": "Learn more"
 	}
 }

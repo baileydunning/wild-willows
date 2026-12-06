@@ -1,7 +1,11 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
+import { DogWalker, DOG_HOLD_MS } from './dogWalk';
+import { getCompanion, getDogName, setCompanion } from '../dogNames';
+import { DOG_POWERS, dogPower, regrowScaleFor, ridesLight, walkScale } from '../dogs';
 import {
 	canPaintClick,
+	stepPress,
 	isSleepable,
 	isLit,
 	blocksDoorway,
@@ -38,6 +42,7 @@ import {
 	snapshotObjectIcons,
 	INV_TEX_SCALE,
 	TEX_SCALE,
+	makeStationTexture,
 } from './sprites';
 import type { Conn } from './sprites';
 import {
@@ -56,12 +61,15 @@ import { getBindings, keyCodeFor, keyLabel } from '../keybindings';
 import { getInputMode, subscribePad } from '../gamepad/pad';
 import { padCap } from '../gamepad/glyphs';
 import { gearOn, subscribe as subscribeGear } from '../gear';
-import { BRISK_STEP_SPEED, cozyOptsFor, hasHomeAbility } from '../homeAbilities';
+import { BRISK_STEP_SPEED, cozyOptsFor, hasHomeAbility, hearthAbilitiesOf } from '../homeAbilities';
 import { isTypingTarget } from '../typing';
 import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
 import { restedSpeed } from '../../server/cozy';
 import type { BiomeDef, HabitatObjectDef, Placement } from '../types';
+import { STATION_SITES, stationBlocksAt, stationDoor, type StationBiome } from '../structures';
+import { STATIONS, isLiveStation, stationArea, stationAreaBiome, stationTier, tierDef } from '../stations';
+import { LIGHT_SHAPES, STATION_LOOKS, stationDressing } from '../stationDecor';
 import {
 	type HomeLayout,
 	type PlanDef,
@@ -107,6 +115,7 @@ import {
 	spawnFor as spawnPointFor,
 	clampSpawn,
 	nodeReady,
+	roundUpPick,
 	nodeStateKey,
 	computeNodeLayout,
 	animalGait as gaitFor,
@@ -217,6 +226,13 @@ interface Interactable {
 	 *  the sprout already says it is coming back. Clicking one directly still
 	 *  runs `action`, which is what explains the wait. */
 	available?: () => boolean;
+	/** Optional second action for holding the interact key (or A) rather than
+	 *  tapping it: a dog is petted with a tap and opens its menu with a hold. With
+	 *  this set, a tap's `action` waits for the release. */
+	holdAction?: () => void;
+	/** A stable identity for something that moves (a dog), so the focus ring can
+	 *  follow it without treating every step as a new target. */
+	key?: string;
 }
 
 /** One placement mid-construction: the sprite so far, the tracker that ties
@@ -356,6 +372,16 @@ export class WorldScene extends Phaser.Scene {
 	// A controller's A press, queued by the 'pad-interact' bridge event and spent
 	// by the next handleInteraction() — the same frame-edge a JustDown key gives.
 	private padInteract = false;
+	/** A controller's A is down right now (pad-interact until pad-interact-up). */
+	private padInteractHeld = false;
+	/** An interact press on something with a hold action, waiting to see whether
+	 *  it is a tap or a hold. */
+	private holdIt: Interactable | null = null;
+	private holdAt = 0;
+	/** The dogs in this area, and the one walking with you (src/game/dogWalk.ts). */
+	private dogWalker: DogWalker | null = null;
+	/** Re-used each frame for the dog nearest the caretaker. */
+	private dogIt: Interactable | null = null;
 	// Controller aiming. A controller has no pointer to wave around, so world
 	// actions land on a TILE beside the caretaker: the one they face, nudged up
 	// to AIM_REACH tiles with the right stick. Walking snaps it back in front.
@@ -375,6 +401,8 @@ export class WorldScene extends Phaser.Scene {
 	private roomCacheArea = '';
 	private roomCacheHome: unknown = null;
 	private roomCacheData: unknown = null;
+	/** A station's tier, so an upgrade bought while outside redraws its rooms. */
+	private roomCacheTier = 0;
 	// The object id currently being placed or moved (see activeObjectId).
 	private activeIdCache: string | null = null;
 	private activeIdMoving: string | null = null;
@@ -570,9 +598,14 @@ export class WorldScene extends Phaser.Scene {
 		return m ? m[1] : null;
 	}
 
-	/** Inside any interior — the home or a trail tent. */
+	/** The biome whose station interior this is (null outside stations). */
+	private get stationBiome(): StationBiome | null {
+		return stationAreaBiome(this.area);
+	}
+
+	/** Inside any interior — the home, a trail tent, or a station. */
 	private get isIndoors() {
-		return this.isHome || !!this.tentBiome;
+		return this.isHome || !!this.tentBiome || !!this.stationBiome;
 	}
 
 	/** The interior room for wherever we are: the home's configured room, or the
@@ -590,19 +623,44 @@ export class WorldScene extends Phaser.Scene {
 		// which comes back as a new state — is a hit.
 		const home = bridge.shared.state?.player?.home;
 		const data = bridge.shared.data;
+		const tierNow = this.stationBiome ? stationTier(bridge.shared.state?.player, this.stationBiome) : 0;
 		if (
 			this.roomCache &&
 			this.roomCacheArea === this.area &&
 			this.roomCacheHome === home &&
-			this.roomCacheData === data
+			this.roomCacheData === data &&
+			this.roomCacheTier === tierNow
 		) {
 			return this.roomCache;
 		}
 		this.roomCacheArea = this.area;
 		this.roomCacheHome = home;
 		this.roomCacheData = data;
-		this.roomCache = this.tentBiome ? this.tentRoom() : this.homeRoom();
+		this.roomCacheTier = tierNow;
+		this.roomCache = this.stationBiome
+			? this.stationRoom(this.stationBiome)
+			: this.tentBiome
+				? this.tentRoom()
+				: this.homeRoom();
 		return this.roomCache;
+	}
+
+	/** A station's interior at its current tier: the tier's floor plan from
+	 *  src/stations.ts, in the station's own plank colors. Decor follows the tier,
+	 *  so the trim and the rugs arrive with the upgrades; light stays at 1 so
+	 *  drawHomeRoom skips the house's windows and hearth (a station's own windows
+	 *  and lamps are drawStationDressing's). */
+	private stationRoom(biome: StationBiome): RoomSpec {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		const layout = layoutOf(tierDef(biome, tier).plan, OUT_W, OUT_H);
+		const paint: RoomPaint = STATIONS[biome].paint;
+		return {
+			...layout,
+			...paint,
+			paint: Object.fromEntries(layout.rooms.map((r) => [r.id, paint])),
+			decor: tier,
+			light: 1,
+		};
 	}
 
 	/** Trail-tent interior: the starter-tent footprint with canvas-y colors —
@@ -792,6 +850,7 @@ export class WorldScene extends Phaser.Scene {
 		this.installBridgeEvents();
 		this.installClocks();
 		this.installPointer();
+		this.installDogs();
 		this.events.once('shutdown', () => this.shutdown());
 	}
 
@@ -969,11 +1028,248 @@ export class WorldScene extends Phaser.Scene {
 		preview?.setRotation(Phaser.Math.DegToRad(this.placeRotation));
 	}
 
+	/**
+	 * The dogs (src/dogs.ts, src/game/dogWalk.ts). They roam the whole preserve,
+	 * and the one you asked along follows you. A tap pets; a hold asks it to
+	 * follow, or to go off exploring, by key, A or a press on the dog itself.
+	 */
+	private installDogs() {
+		this.dogWalker = new DogWalker(this, {
+			tap: (biome) => this.petDog(biome),
+			hold: (biome) => this.toggleFollow(biome),
+			allowed: () => !bridge.shared.uiBlocking && !this.placementObjectId && !this.movingPlacementId,
+			blocked: (x, y) => this.walkBlocked(x, y),
+			bounds: () => ({
+				x0: 24,
+				y0: this.playTop * TILE + 28,
+				x1: (this.area === 'coastal' ? this.landRight * TILE : this.worldW) - 24,
+				y1: this.worldH - 22,
+			}),
+		});
+		this.syncDogs();
+		this.unsubs.push(
+			bridge.on('dogs-changed', () => this.syncDogs()),
+			bridge.on('dog-companion-changed', () => this.syncDogs()),
+		);
+	}
+
+	/** The opened areas, as the dogs last heard them (see the world-dirty flush). */
+	private dogAreasSynced = '';
+	private dogAreasKey() {
+		return (bridge.shared.state?.player.unlockedBiomes || ['meadow']).join(',');
+	}
+
+	/**
+	 * Bring the dogs in line with the save, this area and who is walking with you.
+	 * Every area change (another biome, a station, the home, a tent) restarts the
+	 * scene, and create() calls this through installDogs(); adopting, a dog asked
+	 * along or let go, and a biome opening call it in place.
+	 */
+	private syncDogs() {
+		const st = bridge.shared.state;
+		if (!this.dogWalker || !st) return;
+		this.dogAreasSynced = this.dogAreasKey();
+		const pid = st.player.id;
+		const along = getCompanion(pid);
+		const dogs = Object.entries(st.player.dogs || {}).flatMap(([biome, owned]) =>
+			owned
+				? [
+						{
+							biome,
+							breed: owned.breed,
+							name: getDogName(pid, biome) || t(`panels.dogs.breeds.${owned.breed}.name`),
+							companion: along === biome,
+						},
+					]
+				: [],
+		);
+		// Roaming dogs keep to the open air: inside a station only the one
+		// following you comes in.
+		const here = this.isIndoors ? `${this.area}:inside` : this.area;
+		const opened = new Set(st.player.unlockedBiomes || ['meadow']);
+		const areas = [...(bridge.shared.data?.biomes || [])]
+			.sort((a, b) => a.order - b.order)
+			.map((b) => b.id)
+			.filter((id) => opened.has(id));
+		this.dogWalker.sync(here, dogs, this.player, areas);
+	}
+
+	/**
+	 * Whether feet can stand at this point: open water (unless a bridge spans
+	 * it), the ocean band on Pelican Shore, the camp building, solid props, the
+	 * station, and indoors anything off the floor. The caretaker's walking and
+	 * the roaming dogs both ask this.
+	 */
+	private walkBlocked(px: number, py: number): boolean {
+		// indoors: the walls (anything off the floor) block movement — but the
+		// door threshold (one tile below the floor, centered) is walkable so you
+		// can step right up to the door before leaving.
+		if (this.isIndoors) {
+			const r = this.roomSpec();
+			const tx = Math.floor(px / TILE),
+				ty = Math.floor((py + 8) / TILE);
+			// walkable = any room's floor, a doorway between two rooms, or the
+			// threshold just outside the exit
+			return !isWalkable(r, tx, ty);
+		}
+		if (this.area === 'coastal' && Math.floor(px / TILE) >= this.landRight) return true;
+		// the camp building (tent/house) is solid — walk around it, not through it.
+		// The footprint is the building's base as drawn, in pixels, sized by its
+		// scale. It was a 4x3 tile box that ran a tile past the right wall and a
+		// row behind the back wall, so the strip behind the tent couldn't be walked
+		// (playtest). Behind it now, you pass behind the roof like any tree.
+		if (this.area === 'meadow') {
+			const s = this.campScale;
+			const cx = CAMP.tent.x * TILE,
+				cy = CAMP.tent.y * TILE;
+			const feet = py + 8;
+			if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
+		}
+		if (this.hitsSolidProp(px, py + 8)) return true;
+		// the station, at whatever tier is standing (src/structures.ts)
+		if (isLiveStation(this.area) && stationBlocksAt(this.area, this.stationTierHere(), px, py + 8)) return true;
+		const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
+		return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
+	}
+
+	/** Hold interact beside a dog: it follows you, or, if it already is, it goes
+	 *  off exploring from here. One dog follows at a time. */
+	private toggleFollow(biome: string) {
+		const st = bridge.shared.state;
+		if (!st) return;
+		const pid = st.player.id;
+		const before = getCompanion(pid);
+		const following = before !== biome;
+		setCompanion(pid, following ? biome : null);
+		this.syncDogs();
+		bridge.emit('dog-companion-changed');
+		bridge.emit('dog-follow-changed', { biome, following, other: following && before ? before : null });
+	}
+
+	/**
+	 * Round-Up (src/dogs.ts): walking past a ready gathering spot collects it, as
+	 * long as it is right beside your path and the basket has room. One spot at a
+	 * time, a few times a second, and only while you are actually walking, so it
+	 * picks up what you pass rather than emptying the map around you. Water you
+	 * dug is never rounded up: you would fill the basket walking along a stream.
+	 */
+	/** What the dev panel shows of the dogs here (bridge.shared.dogs), a few times a second. */
+	private dogsAt = 0;
+	private publishDogs() {
+		if (this.frameTime - this.dogsAt < 300) return;
+		this.dogsAt = this.frameTime;
+		if (!this.dogWalker) {
+			bridge.shared.dogs = null;
+			return;
+		}
+		const { roams, dogs } = this.dogWalker.shown();
+		bridge.shared.dogs = {
+			roams,
+			shown: dogs.map((d) => ({
+				biome: d.biome,
+				companion: d.companion,
+				tiles: Math.round(Math.hypot(d.x - this.player.x, d.y - this.player.y) / TILE),
+			})),
+		};
+	}
+
+	private roundUpAt = 0;
+	private roundUpFrom = { x: 0, y: 0 };
+	private roundUpAsked = new Map<string, number>();
+	private roundUpLast = 0;
+	private roundUp() {
+		if (this.frameTime - this.roundUpAt < 250) return;
+		this.roundUpAt = this.frameTime;
+		const st = bridge.shared.state;
+		const data = bridge.shared.data;
+		const moved = Math.hypot(this.player.x - this.roundUpFrom.x, this.player.y - this.roundUpFrom.y) > 3;
+		this.roundUpFrom = { x: this.player.x, y: this.player.y };
+		if (!st || !data || !moved || this.isIndoors || this.sitting || this.sleeping) return;
+		if (this.placementObjectId || this.movingPlacementId || bridge.shared.uiBlocking) return;
+		if (!dogPower(st.player, 'roundUp')) return;
+		const reach = DOG_POWERS.roundUp.amount;
+		const ptx = Math.floor(this.player.x / TILE);
+		const pty = Math.floor((this.player.y + 12) / TILE);
+		// Room in the basket, counted the cautious way: by each material's own
+		// weight, so a pass never asks for more than the server will give.
+		const weight = (id: string) =>
+			ridesLight(st.player, id) ? 1 : data.resources.find((r) => r.id === id)?.weight || 1;
+		const carried = Object.entries(st.player.inventory || {}).reduce((n, [id, q]) => n + (q || 0) * weight(id), 0);
+		const room = st.inventoryCapacity - carried;
+		const now = Date.now();
+		if (now - this.roundUpLast < (DOG_POWERS.roundUp.everyMs ?? 0)) return;
+		const node = roundUpPick(
+			this.nodes,
+			{ tx: ptx, ty: pty },
+			{
+				reach,
+				ready: (n) => this.nodeAvailable(n),
+				askedAt: this.roundUpAsked,
+				now,
+				room,
+				weight,
+			},
+		);
+		if (!node) return;
+		this.roundUpAsked.set(node.id, now);
+		this.roundUpLast = now;
+		bridge.emit('collect-node', { biomeId: this.area, nodeId: node.id, resourceId: node.resourceId, alsoNodeIds: [] });
+	}
+
+	/**
+	 * Keen Nose (src/dogs.ts): a small mark over every ready gathering spot
+	 * within a few tiles. Refreshed a couple of
+	 * times a second; the marks are cheap text glyphs kept in a map by id.
+	 */
+	private noseAt = 0;
+	private noseMarks = new Map<string, Phaser.GameObjects.Text>();
+	private keenNose() {
+		if (this.frameTime - this.noseAt < 400) return;
+		this.noseAt = this.frameTime;
+		const st = bridge.shared.state;
+		const want = new Map<string, { x: number; y: number }>();
+		if (st && !this.isIndoors && dogPower(st.player, 'keenNose')) {
+			const r = (DOG_POWERS.keenNose.reach ?? 8) * TILE;
+			const near = (x: number, y: number) => Math.hypot(x - this.player.x, y - this.player.y) <= r;
+			for (const node of this.nodes) {
+				if (node.id.startsWith('dip-')) continue;
+				const x = node.tx * TILE + 16;
+				const y = node.ty * TILE + 16;
+				if (near(x, y) && this.nodeAvailable(node)) want.set(`n:${node.id}`, { x, y: y - 24 });
+			}
+		}
+		for (const [id, mark] of this.noseMarks)
+			if (!want.has(id) || !mark.active) {
+				mark.destroy();
+				this.noseMarks.delete(id);
+			}
+		for (const [id, at] of want) {
+			if (this.noseMarks.has(id)) continue;
+			const mark = this.add
+				.text(at.x, at.y, '✦', { fontFamily: 'sans-serif', fontSize: '13px', color: '#f2d06b' })
+				.setOrigin(0.5)
+				.setAlpha(0.9)
+				.setDepth(at.y + 60);
+			mark.setStroke('#3a2e14', 3);
+			this.noseMarks.set(id, mark);
+		}
+	}
+
+	private petDog(biome: string) {
+		this.dogWalker?.pet(biome);
+		bridge.emit('audio-sfx', { id: 'pickup' });
+		bridge.emit('dog-petted', { biome });
+	}
+
 	/** Controller events from src/gamepad/GamepadLayer.tsx. */
 	private installPad() {
 		this.unsubs.push(
 			bridge.on('pad-interact', () => {
 				this.padInteract = true;
+				this.padInteractHeld = true;
+			}),
+			bridge.on('pad-interact-up', () => {
+				this.padInteractHeld = false;
 			}),
 			bridge.on('pad-cancel', () => {
 				if (this.placementObjectId || this.movingPlacementId) bridge.emit('placement-exited');
@@ -1279,6 +1575,9 @@ export class WorldScene extends Phaser.Scene {
 					this.refreshDynamic();
 					this.updateNodeVisuals();
 					this.applyWeather();
+					// Opening a biome restarts nothing, so the dogs hear about the new
+					// area here: they add it to the places they roam.
+					if (this.dogAreasKey() !== this.dogAreasSynced) this.syncDogs();
 				});
 			}),
 		);
@@ -1298,6 +1597,7 @@ export class WorldScene extends Phaser.Scene {
 		// the upgraded building right under the lifting tarp — a smooth transition, no
 		// restart. (Indoors always rebuilds, so the decorated room updates too.)
 		this.unsubs.push(bridge.on('home-upgraded', () => this.playBuild()));
+		this.unsubs.push(bridge.on('station-upgraded', () => this.playBuild()));
 		this.unsubs.push(bridge.on('tool-selected', (toolId: string) => (this.activeTool = toolId)));
 		this.unsubs.push(bridge.on('collected', (p: any) => this.playPickup(p)));
 		this.unsubs.push(bridge.on('terraformed', (p: any) => this.playTerraformFx(p)));
@@ -1436,6 +1736,14 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private shutdown() {
 		this.alive = false;
+		this.dogWalker?.destroy();
+		this.dogWalker = null;
+		bridge.shared.dogs = null;
+		// The scene's own objects go with it; forget the references so a restart
+		// does not hold dead marks.
+		this.noseMarks.clear();
+		this.roundUpAsked.clear();
+		this.holdIt = null;
 		this.setWalkAudio(false);
 		this.setFireAudio(0); // a torn-down scene must not leave a fire burning in the mixer
 		this.unsubs.forEach((u) => u());
@@ -1584,6 +1892,8 @@ export class WorldScene extends Phaser.Scene {
 			areaDimsOf(area, bridge.shared.data?.biomes),
 			{ x: this.player.x / TILE, y: this.player.y / TILE },
 			tent,
+			area,
+			Math.max(1, stationTier(bridge.shared.state?.player, area)),
 		);
 	}
 
@@ -1920,6 +2230,8 @@ export class WorldScene extends Phaser.Scene {
 				);
 		}
 
+		if (this.stationBiome) this.drawStationFloor(r, this.stationBiome);
+
 		// ---- the ceiling edge: every wall tile with floor directly below it gets
 		// the shadow it always had, and (Furnishings) the accent trim line under it.
 		for (let y = r.y0 - 1; y <= r.y1 + 1; y++)
@@ -2039,8 +2351,12 @@ export class WorldScene extends Phaser.Scene {
 		this.drawHomeRoom(); // repaint floor/walls/rug so live recolors show immediately
 		this.drawPlacements();
 		const r = this.roomSpec();
-		// the door back out, bottom-center: home → meadow, tent → its biome
-		const outside = this.tentBiome || 'meadow';
+		if (this.stationBiome) {
+			this.drawStationDressing(this.stationBiome, r);
+			this.drawStationFixtures(this.stationBiome, r);
+		}
+		// the door back out, bottom-center: home → meadow, tent or station → its biome
+		const outside = this.tentBiome || this.stationBiome || 'meadow';
 		this.registerInteractable({
 			x: r.doorX * TILE + 16,
 			y: r.doorY * TILE + 16,
@@ -2909,7 +3225,9 @@ export class WorldScene extends Phaser.Scene {
 		const unlocked = (st.player?.unlockedBiomes || []).slice().sort().join(',');
 		const h: any = st.player?.home || {};
 		const home = `${h.style || ''}:${h.styleLocked ? 1 : 0}:${h.space || 0}:${h.comfort || 0}:${h.decor || 0}:${h.light || 0}`;
-		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}`;
+		// The station's tier decides which building stands here.
+		const station = isLiveStation(this.area) ? this.stationTierHere() : 0;
+		return `${this.area}#h${health}#wx${wx}#t${terrain}#p${placements}#u${unlocked}#hm${home}#s${station}`;
 	}
 
 	/** Flush keys are per-scene-instance so a restarted scene never inherits the
@@ -3563,6 +3881,7 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private drawStaticFeatures() {
 		const state = bridge.shared.state;
+		this.drawStation();
 		switch (this.area) {
 			case 'meadow':
 				return this.drawMeadowFeatures(state);
@@ -3576,6 +3895,222 @@ export class WorldScene extends Phaser.Scene {
 				return this.drawAlpineFeatures(state);
 			case 'coastal':
 				return this.drawCoastalFeatures(state);
+		}
+	}
+
+	/** This area's station tier for the current save (0 when it has none). */
+	private stationTierHere(): number {
+		return stationTier(bridge.shared.state?.player, this.area);
+	}
+
+	/**
+	 * The station standing in this biome (src/stations.ts, src/structures.ts): the
+	 * building for its current tier, anchored on the south edge of that tier's
+	 * footprint, a door to step inside, and a sign beside it with the tier shown
+	 * as pips and the station menu behind it.
+	 *
+	 * Drawn only for stations that are live; the others keep their reserved
+	 * grounds empty until their phase of the update builds them.
+	 */
+	private drawStation() {
+		if (!isLiveStation(this.area)) return;
+		const biome = this.area as StationBiome;
+		const tier = this.stationTierHere();
+		if (tier < 1) return;
+		const site = STATION_SITES[biome];
+		const fp = site.footprint[tier as 1 | 2 | 3];
+		const key = `station-${biome}-${tier}`;
+		if (!makeStationTexture(this, key)) return;
+		const cx = ((fp.x0 + fp.x1 + 1) / 2) * TILE;
+		const base = (fp.y1 + 1) * TILE;
+		this.addDyn(this.img(cx, base, key).setOrigin(0.5, 1).setDepth(base));
+
+		// The door and sign belong to the building as it stands now, right in front
+		// of it, not out where the Tier 3 front will one day be.
+		const doorTile = stationDoor(biome, tier);
+		const door = { x: (doorTile.x + 0.5) * TILE, y: (doorTile.y + 0.3) * TILE };
+		this.registerInteractable({
+			x: door.x,
+			y: door.y,
+			label: t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) }),
+			action: () => bridge.emit('request-area', { area: stationArea(biome) }),
+		});
+
+		// The sign, beside the door: the station menu on interact.
+		const sx = (doorTile.x + 2) * TILE;
+		const sy = (doorTile.y + 0.5) * TILE;
+		this.addDyn(
+			this.img(sx, sy + 16, 'shadow')
+				.setDepth(3)
+				.setScale(0.9 * INV_TEX_SCALE, 0.7 * INV_TEX_SCALE),
+		);
+		this.solidProps.add(this.addDyn(this.img(sx, sy, 'sign').setDepth(sy)));
+		this.registerInteractable({
+			x: sx,
+			y: sy,
+			label: t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) }),
+			action: () => bridge.emit('open-station', { biome }),
+		});
+	}
+
+	/**
+	 * A station's floor, laid the way its building is built (src/stationDecor.ts):
+	 * clay tile in the desert, flagstone on the mountain, long boards by the water.
+	 * The Observatory keeps the plank grid every room already has.
+	 */
+	private drawStationFloor(r: RoomSpec, biome: StationBiome) {
+		const look = STATION_LOOKS[biome].floor;
+		if (look === 'planks') return;
+		const g = this.addDyn(this.add.graphics().setDepth(0.215));
+		for (const room of r.rooms) {
+			for (let ty = room.y0; ty <= room.y1; ty++)
+				for (let tx = room.x0; tx <= room.x1; tx++) {
+					const x = tx * TILE,
+						y = ty * TILE;
+					const seed = ((tx * 73856093) ^ (ty * 19349663)) >>> 0;
+					if (look === 'tile') {
+						// four clay tiles a square, every other square a shade warmer
+						if ((tx + ty) % 2 === 0) g.fillStyle(0xffffff, 0.07).fillRect(x, y, TILE, TILE);
+						g.fillStyle(0x7a4a2a, 0.12)
+							.fillRect(x + TILE / 2 - 0.5, y, 1, TILE)
+							.fillRect(x, y + TILE / 2 - 0.5, TILE, 1);
+					} else if (look === 'stone') {
+						// two flagstones a tile, the joints staggered row to row
+						const off = ty % 2 ? 8 : 0;
+						g.fillStyle(0x000000, 0.08);
+						g.fillRoundedRect(x + 1 + off / 2, y + 1, 18 - (seed % 4), 13, 4);
+						g.fillRoundedRect(x + 20 - off / 4 - (seed % 3), y + 1, 11, 13, 3);
+						g.fillRoundedRect(x + 1, y + 17, 12 + (seed % 5), 13, 4);
+						g.fillRoundedRect(x + 16 + (seed % 3), y + 17, 15 - (seed % 3), 13, 4);
+						g.fillStyle(0xffffff, 0.06)
+							.fillRect(x + 3, y + 2, 10, 2)
+							.fillRect(x + 3, y + 18, 7, 2);
+					} else {
+						// long boards, a seam somewhere along each one
+						g.fillStyle(0x000000, 0.07);
+						for (let k = 1; k < 4; k++) g.fillRect(x, y + k * 8, TILE, 1);
+						g.fillStyle(0x000000, 0.06).fillRect(x + (seed % 24) + 4, y + 8 * (seed % 4), 1, 8);
+						g.fillStyle(0xffffff, 0.05).fillRect(x, y + 1, TILE, 2);
+					}
+				}
+		}
+	}
+
+	/**
+	 * What a station's rooms are dressed with at its tier (src/stationDecor.ts):
+	 * windows looking out on its own country, things on the walls and in the
+	 * corners, warm lamps from Tier 2 and a string of lights at Tier 3. None of it
+	 * is used; it is how an upgrade shows the moment you walk in.
+	 */
+	private drawStationDressing(biome: StationBiome, r: RoomSpec) {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		const d = stationDressing(biome, tier);
+		const view = C(STATION_LOOKS[biome].view);
+		const roomOf = (id: string) => r.rooms.find((rm) => rm.id === id);
+		const calm = getPrefs().reduceMotion;
+
+		for (const w of d.windows) {
+			const room = roomOf(w.room);
+			if (!room) continue;
+			const cx = (room.x0 + w.dx) * TILE + 16,
+				cy = (room.y0 - 1) * TILE + 15;
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.8, TILE * 0.7, C('#3b2c1e')).setDepth(0.14));
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.66, TILE * 0.56, view).setDepth(0.141));
+			// sky lighter at the top of the glass, and the frame's cross bars
+			this.addDyn(this.add.rectangle(cx, cy - TILE * 0.17, TILE * 0.66, TILE * 0.2, 0xffffff, 0.28).setDepth(0.142));
+			this.addDyn(this.add.rectangle(cx, cy, 2, TILE * 0.56, C('#3b2c1e')).setDepth(0.143));
+			this.addDyn(this.add.rectangle(cx, cy, TILE * 0.66, 2, C('#3b2c1e')).setDepth(0.143));
+			this.addDyn(
+				this.add
+					.rectangle(cx, cy + TILE * 0.38, TILE * 0.9, 4, C(this.paintAt(r, room.x0, room.y0).accent))
+					.setDepth(0.144),
+			);
+		}
+
+		for (const p of d.pieces) {
+			const room = roomOf(p.room);
+			const key = `obj-${p.shape}`;
+			if (!room || !this.textures.exists(key)) continue;
+			const x = (room.x0 + p.dx) * TILE + 16;
+			if (p.dy < 0) {
+				this.addDyn(this.img(x, (room.y0 - 1) * TILE + 19, key).setDepth(0.16));
+				continue;
+			}
+			const y = (room.y0 + p.dy) * TILE + 16;
+			this.addDyn(this.img(x, y, key).setDepth(y));
+			if (d.lamps && LIGHT_SHAPES.has(p.shape)) {
+				const glow = this.addDyn(
+					this.img(x, y, 'glow')
+						.setTint(0xffcf80)
+						.setDepth(0.23)
+						.setScale(1.3 * INV_TEX_SCALE)
+						.setAlpha(0.42),
+				);
+				glow.setBlendMode(Phaser.BlendModes.ADD);
+				if (!calm)
+					this.tweens.add({
+						targets: glow,
+						alpha: { from: 0.42, to: 0.28 },
+						duration: 1600 + (p.dx % 3) * 300,
+						yoyo: true,
+						repeat: -1,
+						ease: 'Sine.easeInOut',
+					});
+			}
+		}
+
+		if (d.stringLights) {
+			const main = roomOf('main');
+			if (main) {
+				const y0 = (main.y0 - 1) * TILE + TILE - 5;
+				const span = (main.x1 - main.x0 + 1) * TILE;
+				const cord = this.addDyn(this.add.graphics().setDepth(0.17));
+				cord.lineStyle(1, 0x3a2e22, 0.7).beginPath();
+				const sag = (u: number) => y0 + Math.sin(u * Math.PI * 4) * 2.5;
+				for (let i = 0; i <= 48; i++) {
+					const u = i / 48;
+					const px = main.x0 * TILE + u * span;
+					if (i === 0) cord.moveTo(px, sag(u));
+					else cord.lineTo(px, sag(u));
+				}
+				cord.strokePath();
+				const colors = ['#ffd27a', '#ffb3a7', '#a8e0c8', '#bcd4ff'];
+				const bulbs = (main.x1 - main.x0 + 1) * 2;
+				for (let i = 0; i < bulbs; i++) {
+					const u = (i + 0.5) / bulbs;
+					const bulb = this.addDyn(
+						this.add.circle(main.x0 * TILE + u * span, sag(u) + 2, 2.2, C(colors[i % colors.length])).setDepth(0.171),
+					);
+					if (!calm && i % 3 === 0)
+						this.tweens.add({
+							targets: bulb,
+							alpha: { from: 1, to: 0.55 },
+							duration: 900 + i * 37,
+							yoyo: true,
+							repeat: -1,
+							ease: 'Sine.easeInOut',
+						});
+				}
+			}
+		}
+	}
+
+	/** The things inside a station to walk up to and use, for its current tier. */
+	private drawStationFixtures(biome: StationBiome, r: RoomSpec) {
+		const tier = Math.max(1, stationTier(bridge.shared.state?.player, biome));
+		for (const f of tierDef(biome, tier).fixtures) {
+			const room = r.rooms.find((rm) => rm.id === f.room);
+			if (!room) continue;
+			const x = (room.x0 + f.dx + 0.5) * TILE;
+			const y = (room.y0 + f.dy + 0.5) * TILE;
+			const key = this.textures.exists(`obj-${f.shape}`) ? `obj-${f.shape}` : 'obj-kit';
+			this.addDyn(this.img(x, y, key).setDepth(y));
+			this.registerInteractable({
+				x,
+				y,
+				label: t(`panels.stations.fixtures.${f.id}.name`),
+				action: () => bridge.emit('open-station-fixture', { biome, id: f.id }),
+			});
 		}
 	}
 
@@ -4370,6 +4905,7 @@ export class WorldScene extends Phaser.Scene {
 		lilystool: { dy: -12 },
 		mosspouf: { dy: -12 },
 		driftbench: { dy: -12 },
+		observationblind: { dy: -9 },
 		// The hammock is a seat now rather than a bed (see SLEEPABLE_OBJECTS in
 		// interactions.ts). It sits lower than anything else here because the sling
 		// dips: the caretaker settles INTO it rather than on top of it.
@@ -4498,15 +5034,8 @@ export class WorldScene extends Phaser.Scene {
 	 * and per idle-stop; never per frame.
 	 */
 	private hearth(): HearthAbilities {
-		const st = bridge.shared.state;
-		const tracks = bridge.shared.data?.homeTracks;
-		const home = st?.player?.home;
-		if (!home?.styleLocked || !tracks) return {};
-		return {
-			openHearth: hasHomeAbility(home, tracks, 'openHearth'),
-			hearthsong: hasHomeAbility(home, tracks, 'hearthsong'),
-			emberWatch: hasHomeAbility(home, tracks, 'emberWatch'),
-		};
+		// The house's abilities and the Tolling dog's, which needs no house.
+		return hearthAbilitiesOf(bridge.shared.state?.player, bridge.shared.data?.homeTracks);
 	}
 
 	/**
@@ -4986,11 +5515,15 @@ export class WorldScene extends Phaser.Scene {
 		const growing = growMs > 0 && age < growMs;
 		let ready = 0;
 		if (def?.yield && (p.plantedAt || !def.plantable) && !growing) {
-			const at = harvestReadyAt(def, {
-				plantedAt: p.plantedAt,
-				placedAt: p.placedAt,
-				lastHarvestAt: p.lastHarvestAt,
-			});
+			const at = harvestReadyAt(
+				def,
+				{
+					plantedAt: p.plantedAt,
+					placedAt: p.placedAt,
+					lastHarvestAt: p.lastHarvestAt,
+				},
+				regrowScaleFor(bridge.shared.state?.player, def),
+			);
 			// The sky is in the key, not in harvestReadyAt: a rain basin's glint has to
 			// come and go with the weather, and this key is what triggers the repaint.
 			ready = at != null && Date.now() >= at && harvestWeatherOk(def, this.currentWeatherType()) ? 1 : 0;
@@ -5135,6 +5668,7 @@ export class WorldScene extends Phaser.Scene {
 		// placement id, so no two crafted items look exactly alike.
 		const isFixture =
 			def.isChest ||
+			!!def.stationMade ||
 			!!def.onePerArea ||
 			['workbench', 'field-journal-stand', 'bed', 'home-bed', 'home-sleeping-bag'].includes(p.objectId);
 		// Living habitat keeps growing for real hours after placement
@@ -5204,11 +5738,15 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private regrowState(p: any, def: HabitatObjectDef, stillGrowing: boolean): { from: number; readyAt: number } | null {
 		if (!def.yield || stillGrowing || !p.lastHarvestAt) return null;
-		const readyAt = harvestReadyAt(def, {
-			plantedAt: p.plantedAt,
-			placedAt: p.placedAt,
-			lastHarvestAt: p.lastHarvestAt,
-		});
+		const readyAt = harvestReadyAt(
+			def,
+			{
+				plantedAt: p.plantedAt,
+				placedAt: p.placedAt,
+				lastHarvestAt: p.lastHarvestAt,
+			},
+			regrowScaleFor(bridge.shared.state?.player, def),
+		);
 		if (readyAt == null || readyAt <= p.lastHarvestAt || Date.now() >= readyAt) return null;
 		return { from: p.lastHarvestAt, readyAt };
 	}
@@ -5254,11 +5792,15 @@ export class WorldScene extends Phaser.Scene {
 		// become ready later (regrowing after a harvest), nudge a repaint then so
 		// the glint appears on its own.
 		if (def.yield && (p.plantedAt || !def.plantable) && !stillGrowing) {
-			const readyAt = harvestReadyAt(def, {
-				plantedAt: p.plantedAt,
-				placedAt: (p as any).placedAt,
-				lastHarvestAt: (p as any).lastHarvestAt,
-			});
+			const readyAt = harvestReadyAt(
+				def,
+				{
+					plantedAt: p.plantedAt,
+					placedAt: (p as any).placedAt,
+					lastHarvestAt: (p as any).lastHarvestAt,
+				},
+				regrowScaleFor(bridge.shared.state?.player, def),
+			);
 			const now = Date.now();
 			if (readyAt != null && now >= readyAt && harvestWeatherOk(def, this.currentWeatherType())) {
 				// A single small, dim star that twinkles occasionally above the plant —
@@ -6378,6 +6920,11 @@ export class WorldScene extends Phaser.Scene {
 		// restart (its display list is gone then) — building the ghost via this.add
 		// would throw "Cannot read properties of null (reading 'add')".
 		if (!this.alive || !this.scene.isActive()) return;
+		// A station is furnished by the station; nothing of the caretaker's goes in it.
+		if (this.stationBiome) {
+			bridge.emit('toast', { text: t('game.toast.noPlacingInStation'), kind: 'info' });
+			return;
+		}
 		this.exitPlacement();
 		this.placementObjectId = objectId;
 		this.placeRotation = 0;
@@ -6613,6 +7160,10 @@ export class WorldScene extends Phaser.Scene {
 			this.playerShadow.setPosition(this.player.x, shadowY);
 		}
 		this.handleGhost();
+		this.dogWalker?.update(dt, this.player);
+		this.publishDogs();
+		this.roundUp();
+		this.keenNose();
 		this.handleInteraction();
 		this.publishForPad();
 		this.publishTutorialPoint();
@@ -6812,7 +7363,12 @@ export class WorldScene extends Phaser.Scene {
 		// Three separate things you did to go faster, multiplied rather than
 		// ranked: the boots you crafted, the night you slept in a room you made
 		// comfortable, and (Comfort 7) the house that keeps you on your feet.
-		const speed = 160 * (this.hasBoots() ? 1.2 : 1) * this.restedBoost() * this.briskStep();
+		const speed =
+			160 *
+			(this.hasBoots() ? 1.2 : 1) *
+			this.restedBoost() *
+			this.briskStep() *
+			walkScale(bridge.shared.state?.player); // Coach Dog (src/dogs.ts)
 		let nx = this.player.x + (vx / len) * speed * dt;
 		let ny = this.player.y + (vy / len) * speed * dt;
 
@@ -6823,35 +7379,7 @@ export class WorldScene extends Phaser.Scene {
 
 		// open water blocks walking — unless a bridge spans that tile. On Pelican
 		// Shore the ocean band along the east edge is always impassable.
-		const blocked = (px: number, py: number) => {
-			// indoors: the walls (anything off the floor) block movement — but the
-			// door threshold (one tile below the floor, centered) is walkable so you
-			// can step right up to the door before leaving.
-			if (this.isIndoors) {
-				const r = this.roomSpec();
-				const tx = Math.floor(px / TILE),
-					ty = Math.floor((py + 8) / TILE);
-				// walkable = any room's floor, a doorway between two rooms, or the
-				// threshold just outside the exit
-				return !isWalkable(r, tx, ty);
-			}
-			if (this.area === 'coastal' && Math.floor(px / TILE) >= this.landRight) return true;
-			// the camp building (tent/house) is solid — walk around it, not through it.
-			// The footprint is the building's base as drawn, in pixels, sized by its
-			// scale. It was a 4x3 tile box that ran a tile past the right wall and a
-			// row behind the back wall, so the strip behind the tent couldn't be walked
-			// (playtest). Behind it now, you pass behind the roof like any tree.
-			if (this.area === 'meadow') {
-				const s = this.campScale;
-				const cx = CAMP.tent.x * TILE,
-					cy = CAMP.tent.y * TILE;
-				const feet = py + 8;
-				if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
-			}
-			if (this.hitsSolidProp(px, py + 8)) return true;
-			const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
-			return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
-		};
+		const blocked = (px: number, py: number) => this.walkBlocked(px, py);
 		// If we're already standing in open water (e.g. a bed was flooded
 		// underfoot), don't trap the player — let them walk straight back out.
 		const alreadyInWater = blocked(this.player.x, this.player.y);
@@ -7090,6 +7618,19 @@ export class WorldScene extends Phaser.Scene {
 			best = it;
 			bestD2 = d2;
 		}
+		const dog = this.dogWalker?.nearest(px, py, Math.sqrt(bestD2));
+		if (dog) {
+			const name = dog.name;
+			this.dogIt = {
+				key: `dog:${dog.biome}`,
+				x: dog.x,
+				y: dog.y,
+				label: t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name }),
+				action: () => this.petDog(dog.biome),
+				holdAction: () => this.toggleFollow(dog.biome),
+			};
+			return this.dogIt;
+		}
 		return best;
 	}
 
@@ -7115,9 +7656,10 @@ export class WorldScene extends Phaser.Scene {
 		// every frame. The hover SFX is reserved for true "in range" focus only.
 		// Was a template literal rebuilt every frame purely to detect change. Same
 		// comparison, four scalar reads, no allocation.
-		const fx = focus ? focus.x : Infinity;
-		const fy = focus ? focus.y : Infinity;
-		const flabel = focus ? focus.label : null;
+		// Something that moves (a dog) is the same target wherever it walks.
+		const fx = focus ? (focus.key ? 0 : focus.x) : Infinity;
+		const fy = focus ? (focus.key ? 0 : focus.y) : Infinity;
+		const flabel = focus ? (focus.key ? `${focus.key}|${focus.label}` : focus.label) : null;
 		const targetChanged = fx !== this.lastFocusX || fy !== this.lastFocusY || flabel !== this.lastFocusLabel;
 		if (targetChanged || focusSource !== this.lastFocusSource) {
 			this.lastFocusX = fx;
@@ -7278,6 +7820,23 @@ export class WorldScene extends Phaser.Scene {
 		this.padInteract = false;
 		for (const key of this.moveKeys.interact) {
 			if (Phaser.Input.Keyboard.JustDown(key)) interactPressed = true;
+		}
+		// A press on something that can also be held (a dog) waits for its release
+		// or for DOG_HOLD_MS: a tap pets, a hold opens its menu (stepPress).
+		if (this.holdIt || (interactPressed && near?.holdAction && !(onPad && (busy || padTool)))) {
+			const r = stepPress(this.holdIt ? { target: this.holdIt, at: this.holdAt } : null, {
+				pressed: interactPressed,
+				down: this.padInteractHeld || this.moveKeys.interact.some((k) => k.isDown),
+				now: this.frameTime,
+				target: near,
+				holdable: true,
+				holdMs: DOG_HOLD_MS,
+			});
+			this.holdIt = r.pending?.target ?? null;
+			this.holdAt = r.pending?.at ?? 0;
+			if (r.fire === 'tap') r.target?.action();
+			if (r.fire === 'hold') r.target?.holdAction?.();
+			return;
 		}
 		if (!interactPressed) return;
 		// A on a controller with a tool or an object in hand, or aimed at a placed

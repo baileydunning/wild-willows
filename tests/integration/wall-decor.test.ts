@@ -320,7 +320,8 @@ describe('every seat can actually be sat on', () => {
 				.matchAll(/^\t\t(\w+): \{ dy:/gm),
 		].map((m) => m[1]),
 	);
-	const SEATY = /\bchair\b|\bstool\b|\bbench\b|cushion|pouf|blanket/i;
+	// A blanket is somewhere to sit; a Blanket Flower is a plant.
+	const SEATY = /\bchair\b|\bstool\b|\bbench\b|cushion|pouf|blanket(?! flower)/i;
 
 	it('found the seat table at all', () => {
 		expect(seatShapes.size).toBeGreaterThan(4);

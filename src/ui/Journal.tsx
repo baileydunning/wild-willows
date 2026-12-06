@@ -7,6 +7,18 @@ import { t, content } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
 import { journalNav, type JournalLoc } from './journalNav';
+import {
+	LIVE_JOURNAL_SECTIONS,
+	SECTION_ICON,
+	isLiveSection,
+	sectionTally,
+	type JournalSectionId,
+} from './journalSections';
+import { DogsSection, FloraSection, LessonsSection, StationsSection } from './JournalSectionViews';
+import { DOG_BIOMES } from '../dogs';
+
+/** Sections whose title shows no done/total count, so what is to come stays a surprise. */
+const SURPRISE_SECTIONS = new Set<JournalSectionId>(['stations', 'dogs', 'lessons']);
 import { effort } from './journalSort';
 import { placedCount, waterShape } from '../recipes';
 import { guessFor, guessOptions, guessTally, recordGuess, signatureObject, useFieldGuesses } from '../fieldGuess';
@@ -821,11 +833,26 @@ export function JournalPanel() {
 		}
 	});
 	const [query, setQuery] = useState('');
+	// Which section of the journal is showing (src/ui/journalSections.ts), and
+	// the entry open in it. Animals is the original journal: the biome tabs, the
+	// food web and the animal cards. It is where the journal opens unless you
+	// closed it on another section.
+	// The Dogs section stays out of sight until you have a dog of your own: the
+	// dogs are a surprise, and a tab named after them would give it away.
+	const dogsMet = DOG_BIOMES.some((b) => !!state?.player.dogs?.[b]);
+	const shownSection = (s: unknown): s is JournalSectionId => isLiveSection(s) && (s !== 'dogs' || dogsMet);
+	const sections = LIVE_JOURNAL_SECTIONS.filter((id) => id !== 'dogs' || dogsMet);
+	const [section, setSection] = useState<JournalSectionId>(() => {
+		const s = journalNav.currentSection();
+		return shownSection(s) ? s : 'animals';
+	});
+	const [item, setItem] = useState<string | undefined>(() => (cur?.kind === 'section' ? cur.item : undefined));
 	// Every tab/view you land on becomes a stop on the history trail. Visits
 	// triggered BY back/forward match the current stop and are no-ops.
 	useEffect(() => {
-		journalNav.visit({ kind: 'view', tab, view });
-	}, [tab, view]);
+		if (section === 'animals') journalNav.visit({ kind: 'view', tab, view });
+		else journalNav.openSection(section, item);
+	}, [section, item, tab, view]);
 	// Walking into another area re-points the journal at it, unless you have
 	// deliberately parked on "All animals".
 	const area = state?.player.area;
@@ -840,8 +867,12 @@ export function JournalPanel() {
 			journalNav.subscribe(() => {
 				const loc = journalNav.current();
 				if (loc?.kind === 'view') {
+					setSection('animals');
 					setTab(loc.tab);
 					setView(loc.view);
+				} else if (loc?.kind === 'section' && shownSection(loc.section)) {
+					setSection(loc.section);
+					setItem(loc.item);
 				}
 			}),
 		[],
@@ -902,15 +933,33 @@ export function JournalPanel() {
 		: (tabBiome && guideName(guideToolId(tabBiome.id))) ||
 			t('panels.journal.fieldGuide', { biome: tabBiomeName || t('panels.journal.fieldFallback') });
 	const totalReturned = state.discoveries.length;
+	const isAnimals = section === 'animals';
+	const openItem = (next?: string) => setItem(next);
+	const pickSection = (next: JournalSectionId) => {
+		setItem(undefined);
+		setSection(next);
+	};
+	// Stations, dogs and lessons keep their totals to themselves: how many tiers,
+	// dogs or activities are still to come is part of the surprise. (The
+	// completion tracker in the Progress menu is where the whole is counted.)
+	const sectionCount =
+		!isAnimals && !SURPRISE_SECTIONS.has(section)
+			? sectionTally(section, state, {
+					animals: data.animals.length,
+					plants: data.habitatObjects.filter((o) => o.plantable).map((o) => o.id),
+				})
+			: null;
 
 	return (
 		<div className="panel-backdrop" onClick={() => setPanel(null)}>
 			<div className="panel panel-wide journal-panel" onClick={(e) => e.stopPropagation()}>
 				<div className="panel-head">
 					<h2>
-						<Icon name="journal" size={20} /> {tabGuideName}{' '}
+						<Icon name="journal" size={20} /> {isAnimals ? tabGuideName : t(`panels.journal.sections.${section}`)}{' '}
 						<span className="guide-count">
-							({isOverview ? totalReturned : returned}/{isOverview ? data.animals.length : allInTab.length})
+							{isAnimals
+								? `(${isOverview ? totalReturned : returned}/${isOverview ? data.animals.length : allInTab.length})`
+								: sectionCount && `(${sectionCount.done}/${sectionCount.total})`}
 						</span>
 					</h2>
 					<div className="panel-head-actions">
@@ -926,133 +975,164 @@ export function JournalPanel() {
 					</div>
 				</div>
 
-				{/* Places sit in one horizontal, scrollable row so no tab gets cut off. */}
-				<div className="tabs tabs-scroll">
-					<button className={isOverview ? 'on' : ''} onClick={() => setTab('overview')}>
-						<Icon name="paw" size={12} /> {t('panels.journal.allAnimals')}
-					</button>
-					{biomes.map((b) => {
-						const locked = !state.player.unlockedBiomes.includes(b.id);
-						const bName = content('biome', b.id, 'name', b.name);
-						return (
-							<button
-								key={b.id}
-								className={`${tab === b.id ? 'on' : ''} ${locked ? 'tab-locked' : ''}`}
-								onClick={() => !locked && setTab(b.id)}
-								disabled={locked}
-								title={locked ? t('panels.journal.lockedTab', { biome: bName }) : bName}
-							>
-								{bName}
-								{locked && <Icon name="lock" size={11} />}
-							</button>
-						);
-					})}
-				</div>
+				{/* The journal's sections. On a controller L1/R1 step through these
+				    before moving on to the next menu (stepSections in src/gamepad/nav.ts). */}
+				<nav className="journal-sections" data-pad-sections aria-label={t('panels.journal.sectionsLabel')}>
+					{sections.map((id) => (
+						<button
+							key={id}
+							className={section === id ? 'on' : ''}
+							aria-pressed={section === id}
+							onClick={() => pickSection(id)}
+						>
+							<Icon name={SECTION_ICON[id]} size={12} /> {t(`panels.journal.sections.${id}`)}
+						</button>
+					))}
+				</nav>
 
-				<div className="panel-body">
-					{/* Controls: view toggles on the first line, then the search box on its
+				{!isAnimals ? (
+					<div className="panel-body">
+						{section === 'stations' ? (
+							<StationsSection item={item} open={openItem} />
+						) : section === 'lessons' ? (
+							<LessonsSection item={item} open={openItem} />
+						) : section === 'dogs' ? (
+							<DogsSection item={item} open={openItem} />
+						) : (
+							<FloraSection item={item} open={openItem} />
+						)}
+					</div>
+				) : (
+					<>
+						{/* Places sit in one horizontal, scrollable row so no tab gets cut off. */}
+						<div className="tabs tabs-scroll">
+							<button className={isOverview ? 'on' : ''} onClick={() => setTab('overview')}>
+								<Icon name="paw" size={12} /> {t('panels.journal.allAnimals')}
+							</button>
+							{biomes.map((b) => {
+								const locked = !state.player.unlockedBiomes.includes(b.id);
+								const bName = content('biome', b.id, 'name', b.name);
+								return (
+									<button
+										key={b.id}
+										className={`${tab === b.id ? 'on' : ''} ${locked ? 'tab-locked' : ''}`}
+										onClick={() => !locked && setTab(b.id)}
+										disabled={locked}
+										title={locked ? t('panels.journal.lockedTab', { biome: bName }) : bName}
+									>
+										{bName}
+										{locked && <Icon name="lock" size={11} />}
+									</button>
+								);
+							})}
+						</div>
+
+						<div className="panel-body">
+							{/* Controls: view toggles on the first line, then the search box on its
 					    own full-width line so it never gets clipped. The returned/total
 					    tally lives in the heading now — as a sentence here it wrapped onto
 					    a second row and shoved the view switch down. */}
-					<div className="journal-controls">
-						<div className="journal-controls-top">
-							{!isOverview && view === 'list' && (
-								<button
-									className={`chip-toggle ${unknownFirst ? 'on' : ''}`}
-									onClick={() =>
-										setUnknownFirst((v) => {
-											const nv = !v;
-											try {
-												localStorage.setItem('wild-willows:journal-unknown-first', nv ? '1' : '0');
-											} catch {
-												/* ignore */
+							<div className="journal-controls">
+								<div className="journal-controls-top">
+									{!isOverview && view === 'list' && (
+										<button
+											className={`chip-toggle ${unknownFirst ? 'on' : ''}`}
+											onClick={() =>
+												setUnknownFirst((v) => {
+													const nv = !v;
+													try {
+														localStorage.setItem('wild-willows:journal-unknown-first', nv ? '1' : '0');
+													} catch {
+														/* ignore */
+													}
+													return nv;
+												})
 											}
-											return nv;
-										})
-									}
-									title={t('panels.journal.unknownFirstTitle')}
-								>
-									<Icon name="paw" size={12} /> {t('panels.journal.unknownFirst')}
-								</button>
-							)}
-							<span className="grow" />
-							{!isOverview && (
-								<div className="view-switch" role="tablist">
-									<button
-										className={view === 'list' ? 'on' : ''}
-										onClick={() => setView('list')}
-										title={t('panels.journal.entriesTitle')}
-									>
-										<Icon name="journal" size={12} /> {t('panels.journal.entries')}
-									</button>
-									<button
-										className={view === 'web' ? 'on' : ''}
-										onClick={() => setView('web')}
-										title={t('panels.journal.foodWebTitle')}
-									>
-										<Icon name="scales" size={12} /> {t('panels.journal.foodWeb')}
-									</button>
-									<button
-										className={view === 'roles' ? 'on' : ''}
-										onClick={() => setView('roles')}
-										title={t('panels.journal.rolesTitle')}
-									>
-										<Icon name="leaf" size={12} /> {t('panels.journal.roles')}
+											title={t('panels.journal.unknownFirstTitle')}
+										>
+											<Icon name="paw" size={12} /> {t('panels.journal.unknownFirst')}
+										</button>
+									)}
+									<span className="grow" />
+									{!isOverview && (
+										<div className="view-switch" role="tablist">
+											<button
+												className={view === 'list' ? 'on' : ''}
+												onClick={() => setView('list')}
+												title={t('panels.journal.entriesTitle')}
+											>
+												<Icon name="journal" size={12} /> {t('panels.journal.entries')}
+											</button>
+											<button
+												className={view === 'web' ? 'on' : ''}
+												onClick={() => setView('web')}
+												title={t('panels.journal.foodWebTitle')}
+											>
+												<Icon name="scales" size={12} /> {t('panels.journal.foodWeb')}
+											</button>
+											<button
+												className={view === 'roles' ? 'on' : ''}
+												onClick={() => setView('roles')}
+												title={t('panels.journal.rolesTitle')}
+											>
+												<Icon name="leaf" size={12} /> {t('panels.journal.roles')}
+											</button>
+										</div>
+									)}
+								</div>
+								{(isOverview || view === 'list') && (
+									<input
+										className="craft-search journal-search"
+										type="search"
+										placeholder={t('panels.journal.searchPlaceholder')}
+										value={query}
+										onChange={(e) => setQuery(e.target.value)}
+										autoComplete="off"
+										aria-label={t('panels.journal.searchAria')}
+									/>
+								)}
+							</div>
+
+							{/* One line at a time, and always the NEXT book: offering both at once
+					    turns a nudge into a price list. */}
+							{!isOverview && !full && (
+								<div className="guide-upsell small">
+									<Icon name="lock" size={13} />
+									<span>{t('panels.journal.upsell', { biome: tabBiomeName || '' })}</span>
+									<button className="link" onClick={() => setPanel('tools')}>
+										{t('panels.journal.openUpgrades')}
 									</button>
 								</div>
 							)}
-						</div>
-						{(isOverview || view === 'list') && (
-							<input
-								className="craft-search journal-search"
-								type="search"
-								placeholder={t('panels.journal.searchPlaceholder')}
-								value={query}
-								onChange={(e) => setQuery(e.target.value)}
-								autoComplete="off"
-								aria-label={t('panels.journal.searchAria')}
-							/>
-						)}
-					</div>
+							{!isOverview && full && !expanded && (
+								<div className="guide-upsell small">
+									<Icon name="lock" size={13} />
+									<span>{t('panels.journal.upsellExpanded', { biome: tabBiomeName || '' })}</span>
+									<button className="link" onClick={() => setPanel('tools')}>
+										{t('panels.journal.openUpgrades')}
+									</button>
+								</div>
+							)}
 
-					{/* One line at a time, and always the NEXT book: offering both at once
-					    turns a nudge into a price list. */}
-					{!isOverview && !full && (
-						<div className="guide-upsell small">
-							<Icon name="lock" size={13} />
-							<span>{t('panels.journal.upsell', { biome: tabBiomeName || '' })}</span>
-							<button className="link" onClick={() => setPanel('tools')}>
-								{t('panels.journal.openUpgrades')}
-							</button>
+							{isOverview ? (
+								<OverviewGrid query={query} />
+							) : view === 'web' ? (
+								<FoodWebView animals={allInTab} discs={discs} />
+							) : view === 'roles' ? (
+								<RolesView animals={allInTab} discs={discs} />
+							) : (
+								<>
+									{animals.length === 0 && <p className="muted small">{t('panels.journal.noMatch')}</p>}
+									<div className="entry-list">
+										{animals.map((a) => (
+											<JournalEntry key={a.id} animal={a} disc={discs.get(a.id)} full={expanded} />
+										))}
+									</div>
+								</>
+							)}
 						</div>
-					)}
-					{!isOverview && full && !expanded && (
-						<div className="guide-upsell small">
-							<Icon name="lock" size={13} />
-							<span>{t('panels.journal.upsellExpanded', { biome: tabBiomeName || '' })}</span>
-							<button className="link" onClick={() => setPanel('tools')}>
-								{t('panels.journal.openUpgrades')}
-							</button>
-						</div>
-					)}
-
-					{isOverview ? (
-						<OverviewGrid query={query} />
-					) : view === 'web' ? (
-						<FoodWebView animals={allInTab} discs={discs} />
-					) : view === 'roles' ? (
-						<RolesView animals={allInTab} discs={discs} />
-					) : (
-						<>
-							{animals.length === 0 && <p className="muted small">{t('panels.journal.noMatch')}</p>}
-							<div className="entry-list">
-								{animals.map((a) => (
-									<JournalEntry key={a.id} animal={a} disc={discs.get(a.id)} full={expanded} />
-								))}
-							</div>
-						</>
-					)}
-				</div>
+					</>
+				)}
 			</div>
 		</div>
 	);

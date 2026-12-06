@@ -1,6 +1,6 @@
 # Architecture
 
-*Last updated: 2026-08-20*
+*Last updated: 2026-12-05*
 
 Why Wild Willows is built the way it is.
 
@@ -1131,3 +1131,26 @@ actual hits, not assumed), and ones that are deliberate style here.
 | `harper` pinned exactly | Tests must exercise the encoding and auth model production runs | The cluster is upgraded |
 | `harper` is dev-only | Solo needs no server; keeps native trees out of every packaged app | Hosted play ships in the desktop build |
 | Coverage floor, not target | Protects against erosion without rewarding tests-for-lines | — |
+| Biomes grow east, never west | Saved ids embed x,y (`${wid}:${biome}:${x}:${y}`); appending columns keeps every save valid, shifting would mean re-keying every row | — |
+| Pre-shaped terrain in new zones is `scenery` | Seeded water must not satisfy animal requirements, or an update would hand out returns nobody earned | — |
+| Station Tier 1 is derived, not stored | `player.stations[biome]` absent means Tier 1 once the biome is open, so existing saves get their stations with no migration (same rule as home abilities) | — |
+| The home is not a tiered station | Its four 7-level tracks already work; it is listed first under Stations and opens its own panel | — |
+| Stations, dogs, flora and lessons live on the Player row | Every save is a world of one today, and the home already lives there | Shared or classroom worlds return |
+| Dog powers are derived from owned dogs and stack | A power is a fact about the save, so retuning one needs no migration; owning is what earns it | — |
+| One dog per biome, chosen once | The pair is where the choice lives; meeting both still teaches both breeds | — |
+| Dogs never chase or approach wildlife | A preserve that teaches conservation cannot show dogs flushing birds; the coast teaches leash rules near nests | — |
+| Lessons never gate progress and never grade | Learning is the reward; `CompleteActivity` checks the station tier, never the answers | — |
+| The journal grows sections, not a second journal | One panel, one key, one history; Animals stays the default so the stand, the tutorial and the tests are unchanged | — |
+| The Board of Finds stays out of the journal | It answers questions the journal cannot (who came last, what sign to look for) | — |
+| Dog names never leave the device | They are free text the player wrote; metrics carry breed ids only. The save stores the breed and the client keeps the name (`src/dogNames.ts`), so a name does not follow a save to another device | — |
+| A biome's dogs open at a milestone: the house for the meadow, station Tier 2 elsewhere | A dog needs a home, and Tier 2 is the first tier the player works for; the adoption card announces it rather than a dog waiting at the station | — |
+| The achievement set stays at exactly 50 | New badges replace retired ones; saves keep retired ids and the tracker ignores them | — |
+| Every breed fact names its sources | The journal teaches real history; `DOG_SOURCES` lists the pages each entry was checked against and a test fails if a breed has none | A breed is added or its entry is rewritten |
+| The journal's section counts are the completion tracker's own | Stations, dogs, notebook and lessons are counted once in `src/completion.ts`, so the journal and the tracker can never disagree | — |
+| The plants track counts species ever grown | It reads the journal's Flora record, so pulling up the last plant of a kind does not lower completion | — |
+| Breed choices are a tally, not an action | `dog:<breed>` rides on `dogsAdopted` like `gathered:<id>` rides on gathering, so adopting counts once in a player's actions | — |
+| The Meadow Ecology Center stands on the meadow's west side, and the save repair moves anything already built there to the nearest free tile | The meadow stays the same size as every other area; a save's own things are moved, never deleted, and nothing is lost | — |
+| The meadow repair moves a chest's record with its placement, never onto water, and stays open while anything is left on the grounds | A chest keeps its own copy of where it stands; a save with no free tile is tried again on the next write instead of being marked done | — |
+| UpgradeStation takes the tier the caretaker built from, and refuses if the station has moved on | A double press or a retry builds one tier, never two, and spends nothing the second time | — |
+| Each achievement's `req` and its server trigger are checked against each other | The panel shows the `req`, the server awards by the trigger; a test builds a save that meets each `req` exactly and one a step short | — |
+| The journal's Dogs section lists only your own dogs | The dogs are a surprise, and the section is about the dogs you live with; each gets a full breed page instead | — |

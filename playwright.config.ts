@@ -23,10 +23,11 @@ export default defineConfig({
 		{
 			name: 'solo',
 			// solo.spec.ts plus the offline UI regressions (button-hover.spec.ts) and
-			// controller play (controller.spec.ts), and the opening tutorial played
-			// through with each input (tutorial.spec.ts) — all against the same hermetic,
-			// backend-free preview.
-			testMatch: /(solo|button-hover|journal-overflow|controller|tutorial)\.spec\.ts/,
+			// controller play (controller.spec.ts), the opening tutorial played
+			// through with each input (tutorial.spec.ts), and the dogs and journal
+			// sections played end to end (dogs-journal.spec.ts) — all against the same
+			// hermetic, backend-free preview.
+			testMatch: /(solo|button-hover|journal-overflow|controller|tutorial|dogs-journal|stations-inside)\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], baseURL: PREVIEW_URL },
 		},
 		{

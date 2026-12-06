@@ -143,6 +143,8 @@ export type ArrivalKind =
 	| 'camp-door'
 	/** Stepped out of a trail tent — right in front of where it's pitched. */
 	| 'tent-door'
+	/** Stepped out of a station — onto its doorstep. */
+	| 'station-door'
 	/** Walked in from the neighbour to the west — appear on the west edge. */
 	| 'west-edge'
 	/** Walked in from the neighbour to the east — appear on the east edge. */
@@ -176,6 +178,8 @@ export function arrivalKind(
 	if (area === from) return 'in-place';
 	if (area === 'meadow' && from === 'home') return 'camp-door';
 	if (from === `tent-${area}` && hasTent) return 'tent-door';
+	// out of a station: onto its doorstep (src/structures.ts)
+	if (from === `station-${area}`) return 'station-door';
 	const ai = order.indexOf(area);
 	const fi = order.indexOf(from);
 	if (ai < 0 || fi < 0) return 'default';
@@ -278,3 +282,36 @@ export function screenSpaceOverlayTransform(cam: {
 
 /** Where a world point renders on screen, given the camera's visible world rect. */
 export const worldToScreen = (world: number, viewEdge: number, zoom: number): number => (world - viewEdge) * zoom;
+
+/**
+ * One frame of the interact key (or A) for something that can be tapped or held,
+ * like a dog: petted with a tap, its menu opened with a hold.
+ *
+ * `pending` is the press waiting to be decided, if any, with when it started.
+ * The answer is what to do this frame and the pending press for the next one:
+ *
+ * - a fresh press on something holdable starts a pending press and does nothing yet;
+ * - a release before `holdMs` is a tap;
+ * - still down at `holdMs` is a hold, and the press is forgotten at once, so a
+ *   release that lands later (with the menu it opened already up) is not also a tap;
+ * - a fresh press on anything else acts straight away, as interact always has.
+ */
+export type PressResult<T> = {
+	fire: 'tap' | 'hold' | null;
+	target: T | null;
+	pending: { target: T; at: number } | null;
+};
+
+export function stepPress<T>(
+	pending: { target: T; at: number } | null,
+	frame: { pressed: boolean; down: boolean; now: number; target: T | null; holdable: boolean; holdMs: number },
+): PressResult<T> {
+	if (pending) {
+		if (!frame.down) return { fire: 'tap', target: pending.target, pending: null };
+		if (frame.now - pending.at >= frame.holdMs) return { fire: 'hold', target: pending.target, pending: null };
+		return { fire: null, target: null, pending };
+	}
+	if (!frame.pressed || !frame.target) return { fire: null, target: null, pending: null };
+	if (frame.holdable) return { fire: null, target: null, pending: { target: frame.target, at: frame.now } };
+	return { fire: 'tap', target: frame.target, pending: null };
+}

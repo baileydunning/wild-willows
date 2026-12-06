@@ -38,13 +38,27 @@ import {
 	showCursor,
 } from './cursor';
 import { mouseModeOn, setMouseMode } from './mouseMode';
-import { closeMenu, currentMenu, openMenu, stepMenu } from './menus';
+import { closeMenu, currentMenu, openMenu, stepMenu, type MenuId } from './menus';
+import { journalNav } from '../ui/journalNav';
+import { LIVE_JOURNAL_SECTIONS } from '../ui/journalSections';
+
+/**
+ * Stepping into the journal from a neighbouring menu with L1/R1 lands on the
+ * section nearest the side you came from: its first section going forward, its
+ * last coming back. So holding one direction walks every section of the
+ * journal in order on the way through.
+ */
+function enterMenuAt(id: MenuId, sign: number) {
+	if (id !== 'journal') return;
+	journalNav.openSection(sign > 0 ? LIVE_JOURNAL_SECTIONS[0] : LIVE_JOURNAL_SECTIONS[LIVE_JOURNAL_SECTIONS.length - 1]);
+}
 import {
 	activeSurface,
 	adjustControl,
 	clearRing,
 	closeSurface,
 	cycleTabs,
+	stepSections,
 	ensureRing,
 	inHudMode,
 	isTextField,
@@ -384,9 +398,12 @@ export function GamepadLayer() {
 				// L1/R1 move between the game's menus (journal → achievements → …);
 				// L2/R2 switch the tabs inside one. A popup that isn't one of those
 				// menus (a chest, an animal card) keeps L1/R1 for its tabs.
+				// A menu with sections of its own (the journal) takes L1/R1 through
+				// those first, then hands on to the next menu at either end.
 				const inMenu = inGame && !!currentMenu(menus());
-				if (f.pressed.has(BTN.LB) && !(inMenu && stepMenu(menus(), -1))) cycleTabs(surface, -1);
-				if (f.pressed.has(BTN.RB) && !(inMenu && stepMenu(menus(), 1))) cycleTabs(surface, 1);
+				const bump = (sign: number) => inMenu && (stepSections(surface, sign) || stepMenu(menus(), sign, enterMenuAt));
+				if (f.pressed.has(BTN.LB) && !bump(-1)) cycleTabs(surface, -1);
+				if (f.pressed.has(BTN.RB) && !bump(1)) cycleTabs(surface, 1);
 				if (f.pressed.has(BTN.LT)) cycleTabs(surface, -1);
 				if (f.pressed.has(BTN.RT)) cycleTabs(surface, 1);
 				if (Math.abs(f.right.y) > 0) scrollSurface(surface, f.right.y * 1100 * dt);
@@ -423,6 +440,8 @@ export function GamepadLayer() {
 			}
 
 			if (f.pressed.has(BTN.A)) bridge.emit('pad-interact');
+			// A hold (a dog's menu) needs to know when A comes back up.
+			if (f.released.has(BTN.A)) bridge.emit('pad-interact-up');
 			if (f.pressed.has(BTN.B)) {
 				if (placing) bridge.emit('pad-cancel');
 				else pressKey('Escape');

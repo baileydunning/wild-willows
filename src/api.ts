@@ -598,6 +598,8 @@ export const api = {
 		session((playerId) => post<any>('/MoveObject/', { playerId, placementId, x, y, rotation })),
 	upgradeTool: (toolId: string) => session((playerId) => post<any>('/UpgradeTool/', { playerId, toolId })),
 	upgradeHome: (track: string) => session((playerId) => post<any>('/UpgradeHome/', { playerId, track })),
+	upgradeStation: (biome: string, fromTier?: number) =>
+		session((playerId) => post<any>('/UpgradeStation/', { playerId, biome, fromTier })),
 	setHomeStyle: (style: string) => session((playerId) => post<any>('/SetHomeStyle/', { playerId, style })),
 	rest: () => session((playerId) => post<any>('/Rest/', { playerId })),
 	// `room` is a room id from the current floor plan — paint lands on that room
@@ -609,6 +611,10 @@ export const api = {
 	setPlacementLit: (placementId: string, lit: boolean) =>
 		session((playerId) => post<any>('/SetPlacementLit/', { playerId, placementId, lit })),
 	observe: (animalId: string) => session((playerId) => post<any>('/ObserveAnimal/', { playerId, animalId })),
+	completeActivity: (id: string) => session((playerId) => post<any>('/CompleteActivity/', { playerId, id })),
+	adoptDog: (biome: string, breed: string) =>
+		session((playerId) => post<any>('/AdoptDog/', { playerId, biome, breed })),
+	deferDog: (biome: string) => session((playerId) => post<any>('/DeferDog/', { playerId, biome })),
 	claimTask: (taskId: string) => session((playerId) => post<any>('/ClaimTask/', { playerId, taskId })),
 	setGoals: (goals: any[]) => session((playerId) => post<any>('/SetGoals/', { playerId, goals })),
 	// `expect` is the tile type the click was decided against ('tilled', 'watered',

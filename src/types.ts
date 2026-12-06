@@ -123,6 +123,8 @@ export interface ResourceDef {
 	name: string;
 	tool: string;
 	color: string;
+	/** Basket weight per unit; absent means 1 (data/resources.json). */
+	weight?: number;
 }
 
 /**
@@ -155,6 +157,8 @@ export interface RecipeUnlock {
 	requiresTool?: { id: string; tier: number };
 	/** A home upgrade track raised to at least this level. */
 	requiresHome?: { track: 'space' | 'comfort' | 'decor' | 'light'; level: number };
+	/** A biome's station built to at least this tier (src/stations.ts). */
+	requiresStation?: { biome: string; tier: number };
 	/** You've traded the starting tent for an actual house (any style). */
 	homeBuilt?: boolean;
 	/** Once your clock has been through this time of day — 'dawn' | 'day' | 'dusk'
@@ -204,6 +208,9 @@ export interface HabitatObjectDef {
 	onePerArea?: boolean;
 	plantable?: boolean;
 	plantCost?: Record<string, number>;
+	/** Built by a station for itself (src/stations.ts, TierDef.builds): never
+	 *  crafted or placed by the player, and never moved or removed. */
+	stationMade?: boolean;
 	growSeconds?: number;
 	/** Real-time growth: hours until this living habitat is fully grown… */
 	matureHours?: number;
@@ -305,9 +312,11 @@ export interface AchievementDef {
 /** Machine-readable achievement criteria (kept in sync with server triggers). */
 export type AchievementReq =
 	| {
-			t: 'collect' | 'craft' | 'craftDistinct' | 'plant' | 'terraform' | 'place' | 'observe' | 'unlocked' | 'total';
+			t: 'collect' | 'craft' | 'plant' | 'terraform' | 'unlocked' | 'total' | 'dogs' | 'flora';
 			n: number;
 	  }
+	/** `n` live field stations at `tier` or higher. */
+	| { t: 'stations'; tier: number; n: number }
 	| { t: 'returned' | 'health' | 'lake'; biome: string; n: number }
 	| { t: 'kindReturned'; biome: string; kind: string; n: number }
 	| { t: 'tools'; n: number }
@@ -380,10 +389,12 @@ export function harvestWeatherOk(def: HabitatObjectDef | undefined, weatherType:
 export function harvestReadyAt(
 	def: HabitatObjectDef | undefined,
 	p: { plantedAt?: number; lastHarvestAt?: number; placedAt?: number } | undefined,
+	/** Storm Steady's share of the usual refill time (regrowScaleFor in src/dogs.ts). */
+	regrowScale = 1,
 ): number | null {
 	const y = def?.yield;
 	if (!y || !p) return null;
-	const regrowMs = (y.regrowSeconds || 60) * 1000;
+	const regrowMs = (y.regrowSeconds || 60) * 1000 * regrowScale;
 	if (p.lastHarvestAt) return p.lastHarvestAt + regrowMs;
 	if (def?.plantable) return p.plantedAt ? p.plantedAt + (def.growSeconds || 0) * 1000 : null;
 	return p.placedAt ?? null;
@@ -498,6 +509,26 @@ export interface Player {
 	unlockedBiomes: string[];
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
+	/** Plant species grown (the journal's Flora section). Absent on a save that
+	 *  has grown nothing yet. */
+	found?: {
+		/** Plant species grown, by habitat-object id, with when first planted
+		 *  (epoch ms). Written by Plant; backfilled by repairSave REV 11. */
+		flora?: Record<string, number>;
+	};
+	/** Station tiers bought, by biome (src/stations.ts). Tier 1 is never written:
+	 *  an open biome with no entry has its station at Tier 1. */
+	stations?: Partial<Record<string, number>>;
+	/** When each station tier was reached, by biome then tier (epoch ms). */
+	stationHistory?: Partial<Record<string, Record<string, number>>>;
+	/** Lessons finished at the stations, by lesson id, with when (epoch ms).
+	 *  See src/lessons.ts and CompleteActivity. */
+	lessons?: { done?: Record<string, number> };
+	/** Dogs adopted, by biome: the breed and when (src/dogs.ts, AdoptDog). The
+	 *  name is not here; it stays on the device (src/dogNames.ts). */
+	dogs?: Partial<Record<string, { breed: string; adoptedAt: number }>>;
+	/** Biomes whose dog the player chose to pick later (DeferDog). */
+	dogsLater?: string[];
 	tutorialStep?: number;
 	/** Which onboarding the player chose at New Game. Absent on saves made before
 	 *  the choice existed, which all had the guided tutorial. */
@@ -561,6 +592,11 @@ export interface TerrainTile {
 	 *  did, so it counts toward neither biome health nor the "shape N water tiles"
 	 *  recipe gates — see seedStartingTerrain() and analyzeWater() on the server. */
 	seeded?: boolean;
+	/** Landscape laid down in an expanded east zone (a marsh, a tidepool). Drawn
+	 *  and walked like any other terrain, but it counts toward nothing — not
+	 *  health, not water gates, not any animal's water need — and it cannot be
+	 *  dug or cleared. See src/structures.ts and analyzeWater() on the server. */
+	scenery?: boolean;
 }
 
 export interface BiomeState {
@@ -839,6 +875,10 @@ export interface CustomGoal {
 }
 
 export type PanelId =
+	| 'dogAdopt'
+	| 'dogMenu'
+	| 'station'
+	| 'stationFixture'
 	| 'inventory'
 	| 'crafting'
 	| 'chest'

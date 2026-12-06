@@ -23,6 +23,9 @@
 // PURE MODULE — no imports, no database. Keep it that way.
 
 /** Every named ability a home upgrade can switch on. */
+import { dogPower } from './dogs';
+import type { HearthAbilities } from './game/worldRules';
+
 export type HomeAbilityId =
 	// Comfort — what the caretaker can carry and how they move.
 	| 'lightLoad'
@@ -188,6 +191,26 @@ export function hasHomeAbility(
 	const level = levelOf(home, def.track);
 	for (let i = 0; i < Math.min(level, levels.length); i++) if (levels[i]?.ability === id) return true;
 	return false;
+}
+
+/**
+ * What the stillness rules need (worldRules' HearthAbilities): the house's three
+ * hearth abilities, and the Tolling dog's extra visitors. The dog's power comes
+ * from owning the dog alone, so a caretaker still in the tent has it too; only
+ * the house's own abilities wait on a finished house.
+ */
+export function hearthAbilitiesOf(
+	player: ({ home?: HomeLike | null } & Parameters<typeof dogPower>[0]) | null | undefined,
+	tracks: AbilityTracks | null | undefined,
+): HearthAbilities {
+	const tolling = dogPower(player, 'tolling');
+	const home = player?.home;
+	const out: HearthAbilities = tolling ? { tolling } : {};
+	if (!home?.styleLocked || !tracks) return out;
+	out.openHearth = hasHomeAbility(home, tracks, 'openHearth');
+	out.hearthsong = hasHomeAbility(home, tracks, 'hearthsong');
+	out.emberWatch = hasHomeAbility(home, tracks, 'emberWatch');
+	return out;
 }
 
 /**

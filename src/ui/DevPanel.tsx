@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { useGame } from '../state';
 import { animalSpriteDataUri } from '../game/sprites';
+import { LIVE_STATIONS, stationArea } from '../stations';
 import { bridge } from '../game/bridge';
 import { Icon } from './icons';
 import { clearBrowserSaves } from '../solo/saves';
@@ -277,7 +278,27 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 									</button>
 								);
 							})}
+						{LIVE_STATIONS.filter((b) => state.player.unlockedBiomes.includes(b)).map((b) => (
+							<button
+								key={`station-${b}`}
+								disabled={!!busy || area === stationArea(b)}
+								onClick={() => void changeArea(stationArea(b)).then(onClose)}
+							>
+								{`Inside the ${b} station`}
+							</button>
+						))}
 					</div>
+					{/* What the world is drawing of your dogs right here (bridge.shared.dogs). */}
+					<p className="dev-note" data-testid="dev-dogs">
+						{(() => {
+							const d = bridge.shared.dogs;
+							if (!d) return 'Dogs here: (no world)';
+							const here = d.shown.length
+								? d.shown.map((s) => `${s.biome} ${s.companion ? 'with you' : 'roaming'} ${s.tiles} tiles`).join('; ')
+								: 'none';
+							return `Dogs here: ${here}. Roams: ${d.roams.join(', ') || 'none'}.`;
+						})()}
+					</p>
 
 					<h3>
 						<Icon name="gear" size={15} /> Whole preserve
@@ -298,6 +319,20 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 						</button>
 						<Btn label="Max all tools" action="max-tools" />
 						<Btn label="Reset tools to tier 1" action="reset-tools" />
+						<button disabled={!!busy} onClick={() => void run('Stations up one tier', 'stations-up')}>
+							{busy === 'stations-up' ? '…' : 'Stations up one tier'}
+						</button>
+						<button disabled={!!busy} onClick={() => void run('Stations to Tier 3', 'max-stations')}>
+							{busy === 'max-stations' ? '…' : 'Stations to Tier 3 (open biomes)'}
+						</button>
+						<button
+							disabled={!!busy}
+							onClick={() => {
+								if (window.confirm('Forget every dog you have adopted?')) void run('Reset dogs', 'reset-dogs');
+							}}
+						>
+							{busy === 'reset-dogs' ? '…' : 'Reset dogs'}
+						</button>
 					</div>
 
 					<h3>

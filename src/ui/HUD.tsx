@@ -17,6 +17,7 @@ import {
 	DAY_PHASE_BANDS,
 } from '../weather';
 import { Icon } from './icons';
+import { stationAreaBiome } from '../stations';
 import { BIND_ACTIONS, getBindings, keyLabel } from '../keybindings';
 import { usePrefs } from '../prefs';
 import { padVars, usePadState } from '../gamepad/glyphs';
@@ -173,6 +174,8 @@ export function HUD() {
 	// inside a trail tent ('tent-<biome>'): a cozy header naming the biome it's pitched in
 	const tentBiome = area.startsWith('tent-') ? area.slice(5) : null;
 	const tentBiomeDef = tentBiome ? data.biomes.find((b) => b.id === tentBiome) : undefined;
+	// Inside a station the card names the station, not the preserve.
+	const stationBiome = stationAreaBiome(area);
 	const home = state.player.home;
 	const homeBuilt = !!home?.styleLocked;
 	const homeName = homeBuilt ? data.homeStyles?.[home!.style]?.name || t('app.hud.yourHome') : t('app.hud.canvasTent');
@@ -335,14 +338,16 @@ export function HUD() {
 					) : (
 						<>
 							<div className="hud-area-name">
-								<Icon name={tentBiome ? 'home' : 'leaf'} size={17} />{' '}
-								{tentBiome
-									? t('app.hud.trailTent', {
-											biome: tentBiomeDef ? content('biome', tentBiomeDef.id, 'name', tentBiomeDef.name) : tentBiome,
-										})
-									: biome
-										? content('biome', biome.id, 'name', biome.name)
-										: t('app.hud.thePreserve')}
+								<Icon name={tentBiome || stationBiome ? 'home' : 'leaf'} size={17} />{' '}
+								{stationBiome
+									? t(`panels.stations.${stationBiome}.name`)
+									: tentBiome
+										? t('app.hud.trailTent', {
+												biome: tentBiomeDef ? content('biome', tentBiomeDef.id, 'name', tentBiomeDef.name) : tentBiome,
+											})
+										: biome
+											? content('biome', biome.id, 'name', biome.name)
+											: t('app.hud.thePreserve')}
 							</div>
 							{state.weather &&
 								!tentBiome &&

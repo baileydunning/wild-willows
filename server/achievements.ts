@@ -12,6 +12,8 @@ import { byArea, byWorld, defs, worldOf } from './worlds';
 import { GUIDE_MAX, guideTool, readPlayerRow } from './player';
 import { readMetrics, round1 } from './metrics';
 import { analyzeWater } from './biome';
+import { LIVE_STATIONS, stationTier } from '../src/stations';
+import { DOG_BIOMES } from '../src/dogs';
 
 // ----------------------------------------------------------- achievements
 // Earned server-side from durable state + the metrics action counters, one
@@ -24,7 +26,7 @@ import { analyzeWater } from './biome';
 // Reaching the grasshopper step means the caretaker worked through the guide.
 const TUTORIAL_GRASSHOPPER_STEP = 14;
 
-interface AchCtx {
+export interface AchCtx {
 	counts: Record<string, number>;
 	health: (b: string) => number;
 	returned: (b: string) => number;
@@ -36,14 +38,22 @@ interface AchCtx {
 	 *  step with the data by hardcoding the list. */
 	biomeIds: string[];
 	unlockedCount: number;
-	craftedDistinct: number;
+	/** Live field stations standing at this tier or higher. */
+	stationsAt: (tier: number) => number;
+	/** Dogs adopted, one per biome at most. */
+	dogs: number;
+	/** Plant species grown at least once (the journal's Flora section). */
+	floraGrown: number;
 	tutorialStep: number;
 	water: (b: string) => { tiles: number; lake: number; river: number };
 	biomesAtHealth: (h: number) => number;
 	unlockedHealthy: (h: number) => boolean;
 }
 
-const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
+/** One predicate per achievement in data/achievements.json; each must agree with
+ *  that achievement's `req`, which is what the Achievements panel shows the player
+ *  (tests/integration/achievement-parity.test.ts holds the two together). */
+export const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 	// Earned the moment the grasshopper comes home — the payoff of the whole
 	// starter loop (you can only get here by gathering, crafting, and placing).
 	'welcome-grasshopper': (c) => !!c.disc('grasshopper'),
@@ -59,10 +69,12 @@ const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 	'meadow-reborn': (c) => c.returned('meadow') >= 25,
 
 	'forest-understory': (c) => c.returned('forest') >= 10,
+	// The cavity nesters that move into the woodpecker's old holes. (The goshawk
+	// builds a stick nest, and hunts by day, so it is in neither of these.)
 	'forest-cavities': (c) =>
 		!!c.disc('pileated-woodpecker') &&
-		(!!c.disc('wood-duck') || !!c.disc('flying-squirrel') || !!c.disc('great-horned-owl') || !!c.disc('goshawk')),
-	'forest-night-shift': (c) => !!c.disc('great-horned-owl') && !!c.disc('goshawk') && !!c.disc('skunk'),
+		(!!c.disc('wood-duck') || !!c.disc('flying-squirrel') || !!c.disc('great-horned-owl')),
+	'forest-night-shift': (c) => !!c.disc('great-horned-owl') && !!c.disc('skunk'),
 	'forest-canopy': (c) => c.health('forest') >= 80,
 	'forest-reborn': (c) => c.returned('forest') >= 25,
 
@@ -91,24 +103,21 @@ const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 	'coastal-reborn': (c) => c.returned('coastal') >= 25,
 
 	'well-stocked': (c) => (c.counts.resourcesCollected || 0) >= 1000,
-	'master-builder': (c) => (c.counts.objectsPlaced || 0) >= 150,
 	'master-gardener': (c) => (c.counts.plantsPlanted || 0) >= 75,
-	landscaper: (c) => (c.counts.terraformActions || 0) >= 150,
-	// Kept at 4 deliberately: it was earned at the top of the old ladder and stays
-	// a mid-game marker now that the ladder runs to 7. `perfectly-equipped` is the
-	// badge for carrying all three the rest of the way.
-	'fully-equipped': (c) => c.tool('basket') >= 4 && c.tool('shovel') >= 4 && c.tool('watering-can') >= 4,
+	'plant-collector': (c) => c.floraGrown >= 20,
 	'perfectly-equipped': (c) => c.tool('basket') >= 7 && c.tool('shovel') >= 7 && c.tool('watering-can') >= 7,
 	// Every area's guide, written all the way up to its expanded edition. "Every
 	// guide filled in, every animal's secrets unlocked" is what the badge already
 	// promised; before the split it was one ladder for the whole preserve, and now
 	// it is one per place.
 	naturalist: (c) => c.biomeIds.every((b) => c.tool(guideTool(b)) >= GUIDE_MAX),
-	'recipe-collector': (c) => c.craftedDistinct >= 75,
+	'stations-complete': (c) => c.stationsAt(3) >= LIVE_STATIONS.length,
 
 	'open-road': (c) => c.unlockedCount >= 2,
+	'first-upgrade': (c) => c.stationsAt(2) >= 1,
+	'first-dog': (c) => c.dogs >= 1,
+	'all-dogs': (c) => c.dogs >= DOG_BIOMES.length,
 	'welcoming-committee': (c) => c.totalReturned >= 50,
-	'field-notes': (c) => (c.counts.animalsObserved || 0) >= 100,
 	'steady-hand': (c) => c.unlockedCount >= 3 && c.unlockedHealthy(50),
 	'three-restored': (c) => c.biomesAtHealth(80) >= 3,
 	trailblazer: (c) => c.unlockedCount >= 6,
@@ -275,7 +284,9 @@ export async function awardAchievements(
 			tool: (id) => player.tools?.[id] || 1,
 			biomeIds: d.biomes.map((b: any) => b.id),
 			unlockedCount: (player.unlockedBiomes || []).length,
-			craftedDistinct: Object.keys(player.craftedEver || {}).length,
+			stationsAt: (tier) => LIVE_STATIONS.filter((b) => stationTier(player, b) >= tier).length,
+			dogs: DOG_BIOMES.filter((b) => player.dogs?.[b]).length,
+			floraGrown: Object.keys(player.found?.flora || {}).filter((id) => d.object.get(id)?.plantable).length,
 			tutorialStep: player.tutorialStep || 0,
 			water: (b) => {
 				if (probing) {
