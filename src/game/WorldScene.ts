@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
 import { DogWalker, DOG_HOLD_MS } from './dogWalk';
-import { getCompanion, getDogName } from '../dogNames';
+import { getCompanion, getDogName, setCompanion } from '../dogNames';
 import { DOG_POWERS, dogPower, regrowScaleFor, ridesLight, walkScale } from '../dogs';
 import {
 	canPaintClick,
@@ -67,7 +67,7 @@ import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
 import { restedSpeed } from '../../server/cozy';
 import type { BiomeDef, HabitatObjectDef, Placement } from '../types';
-import { STATION_SITES, specimensIn, stationBlocksAt, type StationBiome } from '../structures';
+import { STATION_SITES, specimensIn, stationBlocksAt, stationDoor, type StationBiome } from '../structures';
 import { STATIONS, isLiveStation, stationArea, stationAreaBiome, stationTier, tierDef } from '../stations';
 import {
 	type HomeLayout,
@@ -1021,15 +1021,22 @@ export class WorldScene extends Phaser.Scene {
 	}
 
 	/**
-	 * The dogs (src/dogs.ts, src/game/dogWalk.ts). Each lives at its station, or
-	 * by the house; the one you asked along follows you. A tap pets, a hold opens
-	 * its menu, by key, A or a press on the dog itself.
+	 * The dogs (src/dogs.ts, src/game/dogWalk.ts). They roam the whole preserve,
+	 * and the one you asked along follows you. A tap pets; a hold asks it to
+	 * follow, or to go off exploring, by key, A or a press on the dog itself.
 	 */
 	private installDogs() {
 		this.dogWalker = new DogWalker(this, {
 			tap: (biome) => this.petDog(biome),
-			hold: (biome) => bridge.emit('open-dog-menu', { biome }),
+			hold: (biome) => this.toggleFollow(biome),
 			allowed: () => !bridge.shared.uiBlocking && !this.placementObjectId && !this.movingPlacementId,
+			blocked: (x, y) => this.walkBlocked(x, y),
+			bounds: () => ({
+				x0: 24,
+				y0: this.playTop * TILE + 28,
+				x1: (this.area === 'coastal' ? this.landRight * TILE : this.worldW) - 24,
+				y1: this.worldH - 22,
+			}),
 		});
 		this.syncDogs();
 		this.unsubs.push(
@@ -1056,7 +1063,67 @@ export class WorldScene extends Phaser.Scene {
 					]
 				: [],
 		);
-		this.dogWalker.sync(this.area, dogs, this.player);
+		// Roaming dogs keep to the open air: inside a station only the one
+		// following you comes in.
+		const here = this.isIndoors ? `${this.area}:inside` : this.area;
+		const opened = new Set(st.player.unlockedBiomes || ['meadow']);
+		const areas = [...(bridge.shared.data?.biomes || [])]
+			.sort((a, b) => a.order - b.order)
+			.map((b) => b.id)
+			.filter((id) => opened.has(id));
+		this.dogWalker.sync(here, dogs, this.player, areas);
+	}
+
+	/**
+	 * Whether feet can stand at this point: open water (unless a bridge spans
+	 * it), the ocean band on Pelican Shore, the camp building, solid props, the
+	 * station, and indoors anything off the floor. The caretaker's walking and
+	 * the roaming dogs both ask this.
+	 */
+	private walkBlocked(px: number, py: number): boolean {
+		// indoors: the walls (anything off the floor) block movement — but the
+		// door threshold (one tile below the floor, centered) is walkable so you
+		// can step right up to the door before leaving.
+		if (this.isIndoors) {
+			const r = this.roomSpec();
+			const tx = Math.floor(px / TILE),
+				ty = Math.floor((py + 8) / TILE);
+			// walkable = any room's floor, a doorway between two rooms, or the
+			// threshold just outside the exit
+			return !isWalkable(r, tx, ty);
+		}
+		if (this.area === 'coastal' && Math.floor(px / TILE) >= this.landRight) return true;
+		// the camp building (tent/house) is solid — walk around it, not through it.
+		// The footprint is the building's base as drawn, in pixels, sized by its
+		// scale. It was a 4x3 tile box that ran a tile past the right wall and a
+		// row behind the back wall, so the strip behind the tent couldn't be walked
+		// (playtest). Behind it now, you pass behind the roof like any tree.
+		if (this.area === 'meadow') {
+			const s = this.campScale;
+			const cx = CAMP.tent.x * TILE,
+				cy = CAMP.tent.y * TILE;
+			const feet = py + 8;
+			if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
+		}
+		if (this.hitsSolidProp(px, py + 8)) return true;
+		// the station, at whatever tier is standing (src/structures.ts)
+		if (isLiveStation(this.area) && stationBlocksAt(this.area, this.stationTierHere(), px, py + 8)) return true;
+		const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
+		return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
+	}
+
+	/** Hold interact beside a dog: it follows you, or, if it already is, it goes
+	 *  off exploring from here. One dog follows at a time. */
+	private toggleFollow(biome: string) {
+		const st = bridge.shared.state;
+		if (!st) return;
+		const pid = st.player.id;
+		const before = getCompanion(pid);
+		const following = before !== biome;
+		setCompanion(pid, following ? biome : null);
+		this.syncDogs();
+		bridge.emit('dog-companion-changed');
+		bridge.emit('dog-follow-changed', { biome, following, other: following && before ? before : null });
 	}
 
 	/**
@@ -1786,6 +1853,7 @@ export class WorldScene extends Phaser.Scene {
 			{ x: this.player.x / TILE, y: this.player.y / TILE },
 			tent,
 			area,
+			Math.max(1, stationTier(bridge.shared.state?.player, area)),
 		);
 	}
 
@@ -3891,7 +3959,10 @@ export class WorldScene extends Phaser.Scene {
 		const base = (fp.y1 + 1) * TILE;
 		this.addDyn(this.img(cx, base, key).setOrigin(0.5, 1).setDepth(base));
 
-		const door = { x: (site.door.x + 0.5) * TILE, y: (site.door.y + 0.3) * TILE };
+		// The door and sign belong to the building as it stands now, right in front
+		// of it, not out where the Tier 3 front will one day be.
+		const doorTile = stationDoor(biome, tier);
+		const door = { x: (doorTile.x + 0.5) * TILE, y: (doorTile.y + 0.3) * TILE };
 		this.registerInteractable({
 			x: door.x,
 			y: door.y,
@@ -3899,23 +3970,15 @@ export class WorldScene extends Phaser.Scene {
 			action: () => bridge.emit('request-area', { area: stationArea(biome) }),
 		});
 
-		// The sign: tier as filled and open pips (shape as well as color), and the
-		// station menu on interact.
-		const sx = (site.door.x - 1.6) * TILE;
-		const sy = (site.door.y + 0.4) * TILE;
+		// The sign, beside the door: the station menu on interact.
+		const sx = (doorTile.x + 2) * TILE;
+		const sy = (doorTile.y + 0.5) * TILE;
 		this.addDyn(
 			this.img(sx, sy + 16, 'shadow')
 				.setDepth(3)
 				.setScale(0.9 * INV_TEX_SCALE, 0.7 * INV_TEX_SCALE),
 		);
-		this.solidProps.add(this.addDyn(this.img(sx, sy, 'sign').setDepth(sy)) as Phaser.GameObjects.Image);
-		for (let i = 0; i < 3; i++) {
-			const pip = this.add
-				.circle(sx - 8 + i * 8, sy - 22, 3, i < tier ? C('#f3d27a') : C('#2f2a22'), i < tier ? 1 : 0.35)
-				.setStrokeStyle(1, C('#2f2a22'), 0.9)
-				.setDepth(sy + 1);
-			this.addDyn(pip);
-		}
+		this.solidProps.add(this.addDyn(this.img(sx, sy, 'sign').setDepth(sy)));
 		this.registerInteractable({
 			x: sx,
 			y: sy,
@@ -7215,37 +7278,7 @@ export class WorldScene extends Phaser.Scene {
 
 		// open water blocks walking — unless a bridge spans that tile. On Pelican
 		// Shore the ocean band along the east edge is always impassable.
-		const blocked = (px: number, py: number) => {
-			// indoors: the walls (anything off the floor) block movement — but the
-			// door threshold (one tile below the floor, centered) is walkable so you
-			// can step right up to the door before leaving.
-			if (this.isIndoors) {
-				const r = this.roomSpec();
-				const tx = Math.floor(px / TILE),
-					ty = Math.floor((py + 8) / TILE);
-				// walkable = any room's floor, a doorway between two rooms, or the
-				// threshold just outside the exit
-				return !isWalkable(r, tx, ty);
-			}
-			if (this.area === 'coastal' && Math.floor(px / TILE) >= this.landRight) return true;
-			// the camp building (tent/house) is solid — walk around it, not through it.
-			// The footprint is the building's base as drawn, in pixels, sized by its
-			// scale. It was a 4x3 tile box that ran a tile past the right wall and a
-			// row behind the back wall, so the strip behind the tent couldn't be walked
-			// (playtest). Behind it now, you pass behind the roof like any tree.
-			if (this.area === 'meadow') {
-				const s = this.campScale;
-				const cx = CAMP.tent.x * TILE,
-					cy = CAMP.tent.y * TILE;
-				const feet = py + 8;
-				if (Math.abs(px - cx) < 40 * s && feet > cy - 4 && feet < cy + 34 * s) return true;
-			}
-			if (this.hitsSolidProp(px, py + 8)) return true;
-			// the station, at whatever tier is standing (src/structures.ts)
-			if (isLiveStation(this.area) && stationBlocksAt(this.area, this.stationTierHere(), px, py + 8)) return true;
-			const key = `${Math.floor(px / TILE)},${Math.floor((py + 8) / TILE)}`;
-			return this.waterTiles.has(key) && !this.bridgeTiles.has(key);
-		};
+		const blocked = (px: number, py: number) => this.walkBlocked(px, py);
 		// If we're already standing in open water (e.g. a bed was flooded
 		// underfoot), don't trap the player — let them walk straight back out.
 		const alreadyInWater = blocked(this.player.x, this.player.y);
@@ -7491,9 +7524,9 @@ export class WorldScene extends Phaser.Scene {
 				key: `dog:${dog.biome}`,
 				x: dog.x,
 				y: dog.y,
-				label: t('game.label.dog', { name }),
+				label: t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name }),
 				action: () => this.petDog(dog.biome),
-				holdAction: () => bridge.emit('open-dog-menu', { biome: dog.biome }),
+				holdAction: () => this.toggleFollow(dog.biome),
 			};
 			return this.dogIt;
 		}

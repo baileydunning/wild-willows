@@ -429,7 +429,9 @@
 			"dogsAll": "Adopta un perro en cada uno de los {n} biomas.",
 			"flora": "Cultiva {n} clases distintas de plantas."
 		},
-		"progress": "Progreso: {value}"
+		"progress": "Progreso: {value}",
+		"secretName": "Una sorpresa",
+		"secretHint": "Sigue cuidando la reserva para encontrar este."
 	},
 	"completion": {
 		"headline": "Reserva completada",
@@ -442,7 +444,7 @@
 			"making": "Creación",
 			"kit": "Equipo y guías",
 			"journal": "Diario de campo",
-			"honors": "Hogar, perros y honores",
+			"honors": "Hogar y honores",
 			"byArea": "Por zona"
 		},
 		"row": {
@@ -459,7 +461,8 @@
 			"lessons": "Lecciones terminadas",
 			"home": "Mejoras del hogar",
 			"dogs": "Perros adoptados",
-			"achievements": "Logros"
+			"achievements": "Logros",
+			"secret": "Aún por descubrir"
 		}
 	},
 	"tutorial": {
@@ -1292,20 +1295,17 @@
 		}
 	},
 	"journalStations": {
-		"intro": "Tu casa y la estación de cada bioma. Las estaciones se mejoran en el letrero junto a su puerta.",
+		"intro": "Tu casa y las estaciones de los lugares que has abierto. Una estación crece en el letrero junto a su puerta.",
 		"tent": "Tu tienda",
-		"track": "{name} {level}/{max}",
-		"homeOpens": "Abrir el menú de la casa",
-		"opensWith": "Se abre cuando se abra {biome}",
+		"track": "{name} {level}",
 		"all": "Todas las estaciones",
 		"built": "Nivel {tier} construido el {date}",
-		"buildAtSign": "El siguiente nivel se construye en el letrero junto a la puerta de la estación."
+		"buildAtSign": "Una estación crece en el letrero junto a su puerta."
 	},
 	"journalNotebook": {
 		"intro": "Lo que has dibujado en el extremo de cada bioma. Acércate a algo y míralo de cerca para añadirlo.",
 		"all": "Cuaderno",
-		"locked": "Abre {biome} para empezar a buscar aquí.",
-		"notYet": "Aún sin dibujar"
+		"locked": "Abre {biome} para empezar a buscar aquí."
 	},
 	"lesson": {
 		"step": "Paso {n} de {total}",
@@ -1327,12 +1327,11 @@
 	},
 	"journalLessons": {
 		"intro": "Actividades cortas en cada estación. Termina una para guardar aquí lo que aprendiste.",
-		"notYet": "{station}, nivel {tier}",
-		"notOpen": "Llega con esta estación: {station}",
-		"all": "Todas las lecciones"
+		"all": "Todas las lecciones",
+		"none": "Las lecciones aparecen dentro de las estaciones a medida que las construyes."
 	},
 	"journalFlora": {
-		"intro": "Todas las plantas que puedes cultivar, bioma por bioma. Planta una para añadir sus notas aquí.",
+		"intro": "Las plantas de cada lugar que has abierto. Cultiva una para añadir aquí sus notas.",
 		"all": "Toda la flora",
 		"firstGrown": "Cultivada por primera vez el {date}",
 		"neededBy": "Animales que la necesitan",
@@ -1341,8 +1340,7 @@
 			"one": "{count} animal que aún no ha vuelto",
 			"other": "{count} animales que aún no han vuelto"
 		},
-		"locked": "Abre {biome} para cultivar sus plantas.",
-		"notYet": "aún sin cultivar"
+		"locked": "Abre {biome} para cultivar sus plantas."
 	},
 	"dogs": {
 		"breeds": {
@@ -1434,7 +1432,7 @@
 		"powers": {
 			"steadyGuardian": {
 				"name": "Guardián sereno",
-				"blurb": "Los animales que han vuelto se sienten seguros con un guardián cerca: ninguno baja de Asentado, aunque se mueva o se quite algo de lo que depende."
+				"blurb": "Un guardián vigila, así que los animales se sienten seguros antes. Cuando uno vuelve a casa, otro que ya esté listo vuelve con él, y ninguno de los que han vuelto baja de Asentado."
 			},
 			"workDrive": {
 				"name": "Ganas de trabajar",
@@ -1486,9 +1484,9 @@
 		"title": "Conoce a tus perros",
 		"intro": "Dos perros están listos para conocerte, y puedes adoptar a uno de ellos.",
 		"howTitle": "Cómo funcionan los perros",
-		"howHome": "Tu perro vive en: {place}.",
-		"howCome": "Pídele que te acompañe y caminará contigo. Mándalo a casa cuando quieras.",
-		"howPet": "Pulsa interactuar junto a tu perro para acariciarlo. Mantén pulsado interactuar para abrir su menú.",
+		"howHome": "Tu perro recorre toda la reserva. Te lo irás encontrando mientras exploras.",
+		"howCome": "Mantén pulsado interactuar junto a él y te seguirá a todas partes. Mantén otra vez para dejarlo explorar.",
+		"howPet": "Pulsa interactuar junto a tu perro para acariciarlo.",
 		"howPower": "Su poder es tuyo para siempre y se suma al de todos tus otros perros.",
 		"howWildlife": "Los perros se quedan cerca de ti y nunca persiguen a los animales silvestres.",
 		"oneOfTwo": "Eliges uno de los dos, y la elección es para siempre. Aun así aprenderás sobre los dos en el diario.",
@@ -1500,39 +1498,38 @@
 		"forGood": "Adoptar a tu {breed} es para siempre.",
 		"adopt": "Adoptar a {name}",
 		"doneTitle": "{name} ya está en casa",
-		"doneHome": "{name} vive ahora en: {place}.",
-		"doneHow": "Visita a {name} allí para acariciarlo o pedirle que te acompañe.",
+		"doneHome": "{name} camina contigo por ahora.",
+		"doneHow": "Mantén pulsado interactuar junto a {name} para dejarlo recorrer la reserva, y otra vez cuando lo encuentres para que vuelva contigo.",
 		"atHouse": "tu casa",
 		"waiting": "Dos perros esperan para conocerte.",
 		"meetButton": "Conocer a los perros"
 	},
 	"dogMenu": {
-		"livesAt": "Vive en: {place}",
 		"nameLabel": "Nombre",
 		"saveName": "Guardar",
 		"comeAlong": "Ven conmigo",
-		"goHome": "A casa",
-		"howTo": "Pulsa interactuar junto a un perro para acariciarlo.",
-		"swap": "{other} volverá a casa. Solo te acompaña un perro a la vez."
+		"howTo": "Mantén pulsado interactuar junto a un perro para que te siga, y otra vez para dejarlo explorar.",
+		"swap": "{other} se irá a explorar. Solo te sigue un perro a la vez.",
+		"roams": "Recorre la reserva",
+		"letRoam": "Déjalo explorar"
 	},
 	"journalDogs": {
-		"intro": "Las doce razas de la reserva, dos por cada bioma. Conoce a una pareja para leer sobre las dos, incluso la que no adoptes.",
+		"intro": "Los perros que has conocido, dos de cada lugar. Lee sobre los dos, incluso el que no te llevaste a casa.",
 		"origin": "Origen",
 		"bredFor": "Criado para",
 		"size": "Tamaño",
 		"fact": "¿Sabías que...?",
 		"power": "Su poder",
 		"yours": "Tu perro: {name}, desde el {date}",
-		"milestoneHouse": "Los conocerás cuando construyas tu casa.",
-		"milestoneStation": "Los conocerás cuando «{station}» llegue al nivel 2.",
 		"waiting": "Te están esperando.",
-		"lives": "{name} vive en {place}.",
+		"lives": "{name} recorre la reserva.",
 		"openMenu": "Abrir el menú de {name}",
 		"all": "Todos los perros",
 		"sizeNote": "Altura a la cruz, según el estándar de la raza.",
 		"sources": "Fuentes",
 		"yourDog": "tu perro",
 		"yoursNoDate": "Tu perro: {name}",
-		"waitsAt": "Te espera en {place}."
+		"waitsAt": "Te espera en {place}.",
+		"yourDogs": "Tus perros"
 	}
 }

@@ -17,7 +17,7 @@ import {
 	exportDemoSave,
 	type SaveMode,
 } from './api';
-import { setDogName } from './dogNames';
+import { setCompanion, setDogName } from './dogNames';
 import { DEMO, DEMO_FOREST_BIOME } from './demo';
 import { DEMO_BUDGET_MS, readDemoBudgetMs, watchDemoBudget } from './demoBudget';
 import { watchDemoNudge } from './demoNudge';
@@ -1627,7 +1627,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					bridge.emit('audio-sfx', { id: 'place' });
 					// Tell the player what that patch does for the area's animals (see
 					// src/ui/HabitatProgress.tsx). Read after the result is applied.
-					bridge.emit('habitat-placed', { objectId, area });
+					bridge.emit('habitat-placed', {
+						objectId,
+						area,
+						justBack: (r?.newAnimals || []).map((a: any) => a.animalId),
+					});
 				},
 				{ apply: applyPlaceResult },
 			),
@@ -1848,7 +1852,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					// The name never leaves the device (src/dogNames.ts).
 					const named = playerId ? setDogName(playerId, biome, name) : null;
 					toast(t('app.toast.dogAdopted', { name: named || t(`panels.dogs.breeds.${breed}.name`) }), 'unlock');
-					bridge.emit('dogs-changed');
+					// A new dog walks with you first, so you see it straight away; hold
+					// interact beside it to let it roam. Emitted after the save has the
+					// dog, so the world draws it.
+					if (ok && playerId) setCompanion(playerId, biome);
+					setTimeout(() => {
+						bridge.emit('dogs-changed');
+						bridge.emit('dog-companion-changed');
+					}, 0);
 				},
 				{
 					apply: (r, prev) =>

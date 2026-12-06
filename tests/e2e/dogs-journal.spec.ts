@@ -115,18 +115,21 @@ test('the first dog: announced, adopted, read about, and counted', async ({ page
 	// The journal's Dogs section: both breeds readable, yours named.
 	await page.keyboard.press('j');
 	await journalSection(page, 'Dogs').click();
-	await expect(page.locator('.journal-section')).toContainText('Great Pyrenees · Juniper');
-	await expect(page.locator('.journal-section')).toContainText('Border Collie');
+	const tile = (name: string) =>
+		page.locator('.journal-section .journal-tile', { has: page.locator('.journal-tile-name', { hasText: name }) });
+	await expect(page.locator('.dog-faces')).toContainText('Juniper'); // your dogs, faces first
+	await expect(tile('Great Pyrenees')).toContainText('Juniper');
+	await expect(tile('Border Collie')).toBeVisible();
 	await noSpill(page);
 	await shot(page, '04-journal-dogs');
-	await page.locator('.journal-section button.link', { hasText: 'Border Collie' }).click();
+	await tile('Border Collie').click();
 	await expect(page.locator('.journal-section')).toContainText('The border country between Scotland and England');
 	await expect(page.locator('.journal-section')).not.toContainText('Your dog');
 	// The one of the pair you did not take is not anywhere: no home, no wait.
 	await expect(page.locator('.journal-section')).not.toContainText('lives at');
 	await expect(page.locator('.journal-section')).not.toContainText('Waiting to meet you');
 	await page.locator('.journal-section button.link', { hasText: 'All dogs' }).click();
-	await page.locator('.journal-section button.link', { hasText: 'Great Pyrenees' }).click();
+	await tile('Great Pyrenees').click();
 	await expect(page.locator('.journal-section')).toContainText('The Pyrenees Mountains, between France and Spain');
 	await expect(page.locator('.journal-section')).toContainText('Your dog: Juniper');
 	const links = page.locator('.dog-sources a');
@@ -136,10 +139,11 @@ test('the first dog: announced, adopted, read about, and counted', async ({ page
 	await noSpill(page);
 	await shot(page, '05-journal-pyrenees');
 
-	// Its menu, from the journal: bring Juniper along and look at the world.
+	// Its menu, from the journal, lets it roam: a new dog walks with you first.
 	await page.getByRole('button', { name: "Open Juniper's menu" }).click();
-	await page.getByRole('button', { name: 'Come along' }).click();
-	await page.keyboard.press('Escape');
+	await expect(page.getByRole('button', { name: 'Let it roam' })).toBeVisible();
+	await page.locator('.panel-head button[aria-label="Close"]').first().click();
+	await expect(page.locator('.panel')).toHaveCount(0);
 	await page.waitForTimeout(1500);
 	await shot(page, '06-world-with-dog');
 
@@ -184,7 +188,11 @@ test('every journal section opens, and fits, with the stations raised', async ({
 	await journalSection(page, 'Dogs').click();
 	await expect(page.locator('.journal-section')).not.toContainText('You will meet them');
 	await expect(page.locator('.journal-section')).toContainText('Nova Scotia Duck Tolling Retriever');
-	await page.locator('.journal-section button.link', { hasText: 'Nova Scotia Duck Tolling Retriever' }).click();
+	await page
+		.locator('.journal-section .journal-tile', {
+			has: page.locator('.journal-tile-name', { hasText: 'Nova Scotia Duck Tolling Retriever' }),
+		})
+		.click();
 	await expect(page.locator('.journal-section')).toContainText('Waiting to meet you at the Coastal Discovery Center.');
 	await noSpill(page);
 	await shot(page, '15-journal-toller');
@@ -196,7 +204,11 @@ test('the Dogs section reads in Spanish', async ({ page }) => {
 	await dismissDogCards(page, 'Elegir más tarde');
 	await page.keyboard.press('j');
 	await journalSection(page, 'Perros').click();
-	await page.locator('.journal-section button.link', { hasText: 'Perro de montaña de los Pirineos' }).click();
+	await page
+		.locator('.journal-section .journal-tile', {
+			has: page.locator('.journal-tile-name', { hasText: 'Perro de montaña de los Pirineos' }),
+		})
+		.click();
 	await expect(page.locator('.journal-section')).toContainText('Los montes Pirineos');
 	await noSpill(page);
 	await shot(page, '20-es-pyrenees');

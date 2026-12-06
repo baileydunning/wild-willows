@@ -65,8 +65,16 @@ export function animalProgress(state: GameState, animal: AnimalDef): AnimalProgr
 	return { animal, met, total, ready, skyGated: ready && skyGated, waitingOnFirst: ready && waitingOnFirst };
 }
 
-/** What placing `objectId` in `area` does for that area's animals. */
-export function habitatReport(data: GameData, state: GameState, objectId: string, area: string): HabitatReport {
+/** What placing `objectId` in `area` does for that area's animals. `justBack`
+ *  is the animals that very placement brought home: they have their own
+ *  welcome, so they are not counted again as "already back". */
+export function habitatReport(
+	data: GameData,
+	state: GameState,
+	objectId: string,
+	area: string,
+	justBack: readonly string[] = [],
+): HabitatReport {
 	const back = new Set((state.discoveries || []).map((d) => d.animalId));
 	const wanting = data.animals.filter((a) => a.biome === area && (a.requirements?.objects || {})[objectId] != null);
 	const helps = wanting
@@ -79,5 +87,6 @@ export function habitatReport(data: GameData, state: GameState, objectId: string
 				y.met / Math.max(1, y.total) - x.met / Math.max(1, x.total) ||
 				x.total - x.met - (y.total - y.met),
 		);
-	return { helps, comforts: wanting.filter((a) => back.has(a.id)).length };
+	const fresh = new Set(justBack);
+	return { helps, comforts: wanting.filter((a) => back.has(a.id) && !fresh.has(a.id)).length };
 }

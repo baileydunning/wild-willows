@@ -7,7 +7,7 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { SCENERY_WATER, isStationBiome } from '../src/structures';
-import { capacityWithDogs, comfortFloor, nodeRegenSecondsFor, ridesLight } from '../src/dogs';
+import { capacityWithDogs, comfortFloor, nodeRegenSecondsFor, returnsPerChange, ridesLight } from '../src/dogs';
 import { stationTier } from '../src/stations';
 import { t as tr } from '../src/i18n/server';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
@@ -1050,6 +1050,9 @@ export async function recalcBiome(
 	// One habitat = one animal: at most a single new animal returns per change, so
 	// building out a biome brings visitors back one at a time rather than summoning
 	// a whole swarm at once. Food-web chains resolve over subsequent actions.
+	// With a guardian keeping watch (Steady Guardian, src/dogs.ts) a second animal
+	// that is already ready may come with the first.
+	const maxReturns = returnsPerChange(actor);
 	const newAnimals: any[] = [];
 	const biomeAnimals = d.animals.filter((a: any) => a.biome === biomeId);
 	// The grasshopper must be the very first animal to come home — the meadow's
@@ -1075,7 +1078,7 @@ export async function recalcBiome(
 			returnedIds.add(animal.id);
 			balance = computeBalance(d, biomeId, returnedIds); // more life back -> more balance
 			newAnimals.push({ ...disc, animal });
-			break;
+			if (newAnimals.length >= maxReturns) break;
 		}
 	}
 	// a fresh return can lift the health cap — re-clamp with the new count so

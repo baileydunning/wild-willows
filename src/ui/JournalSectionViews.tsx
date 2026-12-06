@@ -1,15 +1,14 @@
 import { useGame } from '../state';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
-import { TierPips } from './Station';
 import { STATION_BIOMES, SPECIMENS, specimenById, type StationBiome } from '../structures';
 import { LIVE_STATIONS, STATIONS, fixturesAddedAt, stationTier } from '../stations';
 import type { GameData } from '../types';
 import { LESSONS, lessonTier, lessonsDone } from '../lessons';
 import { LessonRunner } from './Lesson';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { DOG_BIOMES, DOG_SOURCES, breedById, breedsIn, dogsUnlocked, type DogBreedDef } from '../dogs';
-import { dogSpriteDataUri, stationSpriteDataUri } from '../game/sprites';
+import { dogPortraitDataUri, dogSpriteDataUri, stationSpriteDataUri } from '../game/sprites';
 import { getDogName } from '../dogNames';
 
 // The journal's sections other than Animals (src/ui/journalSections.ts lists
@@ -21,6 +20,55 @@ import { getDogName } from '../dogNames';
 // to them, so the journal shows the record and says where the doing happens.
 
 const TRACK_ORDER = ['space', 'comfort', 'decor', 'light'];
+
+/**
+ * One square in a journal grid: its picture over its name. A tile with nothing
+ * to open is drawn as the picture's silhouette with no name at all, so what is
+ * still to find stays a surprise and the grid shows only how many are left.
+ */
+function Tile({
+	art,
+	name,
+	sub,
+	onClick,
+	hidden,
+	badge,
+}: {
+	art: ReactNode;
+	name?: string;
+	sub?: ReactNode;
+	onClick?: () => void;
+	hidden?: boolean;
+	badge?: ReactNode;
+}) {
+	const inner = (
+		<>
+			<span className="journal-tile-art">
+				{art}
+				{badge && <span className="journal-tile-badge">{badge}</span>}
+			</span>
+			{!hidden && name && <span className="journal-tile-name">{name}</span>}
+			{!hidden && sub && <span className="journal-tile-sub muted small">{sub}</span>}
+		</>
+	);
+	if (hidden)
+		return (
+			<li className="journal-tile journal-tile-hidden" aria-label="?">
+				{inner}
+			</li>
+		);
+	return (
+		<li className="journal-tile">
+			{onClick ? (
+				<button className="journal-tile-btn" onClick={onClick}>
+					{inner}
+				</button>
+			) : (
+				<div className="journal-tile-btn">{inner}</div>
+			)}
+		</li>
+	);
+}
 
 const stationName = (t: (k: string, v?: any) => string, b: string) => t(`panels.stations.${b}.name`);
 
@@ -44,7 +92,7 @@ function stationsInOrder(data: GameData): StationBiome[] {
  * inside.
  */
 export function StationsSection({ item, open }: { item?: string; open: (item?: string) => void }) {
-	const { data, state, setPanel } = useGame();
+	const { data, state } = useGame();
 	const { t, content } = useI18n();
 	if (!data || !state) return null;
 	const player = state.player;
@@ -61,7 +109,7 @@ export function StationsSection({ item, open }: { item?: string; open: (item?: s
 		<div className="journal-section">
 			<p className="muted small">{t('panels.journalStations.intro')}</p>
 			<div className="entry-list">
-				<button className="journal-card" onClick={() => setPanel('home')}>
+				<div className="journal-card">
 					<ObjectIcon shape={home.styleLocked ? `house-${home.style}` : 'trailtent'} size={44} />
 					<div className="grow">
 						<b>{home.styleLocked && style ? style.name : t('panels.journalStations.tent')}</b>
@@ -71,46 +119,33 @@ export function StationsSection({ item, open }: { item?: string; open: (item?: s
 									t('panels.journalStations.track', {
 										name: tracks[k].name,
 										level: (home as any)[k] || 1,
-										max: tracks[k].levels.length,
 									}),
 								)
 								.join(' · ')}
 						</div>
-						<div className="muted small">{t('panels.journalStations.homeOpens')}</div>
 					</div>
-				</button>
-				{stationsInOrder(data).map((b) => {
-					const open_ = unlocked.includes(b);
-					const tier = stationTier(player, b);
-					const where = biomeName(data, content, b);
-					if (!open_)
+				</div>
+				{stationsInOrder(data)
+					.filter((b) => unlocked.includes(b))
+					.map((b) => {
+						const tier = stationTier(player, b);
+						const where = biomeName(data, content, b);
 						return (
-							<div className="journal-card journal-card-locked" key={b}>
-								<Icon name="lock" size={20} />
+							<button
+								className="journal-card"
+								key={b}
+								onClick={() => open(b)}
+								aria-label={`${stationName(t, b)}, ${t(`panels.station.tierName.${tier}`)}`}
+							>
+								<img className="journal-card-art" src={stationSpriteDataUri(`station-${b}-${tier}`) || ''} alt="" />
 								<div className="grow">
 									<b>{stationName(t, b)}</b>
-									<div className="muted small">{t('panels.journalStations.opensWith', { biome: where })}</div>
+									<div className="small">{t(`panels.station.tierName.${tier}`)}</div>
+									<div className="muted small">{where}</div>
 								</div>
-							</div>
+							</button>
 						);
-					return (
-						<button
-							className="journal-card"
-							key={b}
-							onClick={() => open(b)}
-							aria-label={`${stationName(t, b)}, ${t(`panels.station.tierName.${tier}`)}`}
-						>
-							<img className="journal-card-art" src={stationSpriteDataUri(`station-${b}-${tier}`) || ''} alt="" />
-							<div className="grow">
-								<b>{stationName(t, b)}</b>
-								<div className="small">
-									<TierPips tier={tier} /> {t(`panels.station.tierName.${tier}`)}
-								</div>
-								<div className="muted small">{where}</div>
-							</div>
-						</button>
-					);
-				})}
+					})}
 			</div>
 		</div>
 	);
@@ -136,7 +171,6 @@ function StationRecord({ biome, back }: { biome: StationBiome; back: () => void 
 				<div>
 					<h3 className="station-tier">{stationName(t, biome)}</h3>
 					<div className="small">
-						<TierPips tier={tier} />{' '}
 						{t('panels.station.tierLine', { tier, name: t(`panels.station.tierName.${tier}`) })}
 					</div>
 					<div className="muted small">{biomeName(data, content, biome)}</div>
@@ -165,11 +199,7 @@ function StationRecord({ biome, back }: { biome: StationBiome; back: () => void 
 					</li>
 				))}
 			</ul>
-			<p className="muted small">
-				{tier < 3
-					? t('panels.journalStations.buildAtSign')
-					: t('panels.station.maxed', { name: stationName(t, biome) })}
-			</p>
+			<p className="muted small">{t('panels.journalStations.buildAtSign')}</p>
 		</div>
 	);
 }
@@ -231,19 +261,17 @@ export function NotebookSection({ item, open }: { item?: string; open: (item?: s
 								<Icon name="lock" size={11} /> {t('panels.journalNotebook.locked', { biome: where })}
 							</p>
 						) : (
-							<ul className="station-fixtures">
+							<ul className="journal-grid">
 								{here.map((s) =>
 									sketched.has(s.id) ? (
-										<li key={s.id}>
-											<Icon name="leaf" size={14} />
-											<button className="link" onClick={() => open(s.id)}>
-												{t(`narrative.specimens.${s.id}.name`)}
-											</button>
-										</li>
+										<Tile
+											key={s.id}
+											art={<Icon name="leaf" size={34} />}
+											name={t(`narrative.specimens.${s.id}.name`)}
+											onClick={() => open(s.id)}
+										/>
 									) : (
-										<li key={s.id} className="muted small">
-											<Icon name="leaf" size={14} /> {t('panels.journalNotebook.notYet')}
-										</li>
+										<Tile key={s.id} hidden art={<Icon name="leaf" size={34} />} />
 									),
 								)}
 							</ul>
@@ -303,44 +331,45 @@ export function LessonsSection({ item, open }: { item?: string; open: (item?: st
 		);
 	}
 
-	const biomes = stationsInOrder(data).filter((b) => LESSONS.some((l) => l.biome === b));
+	// Only lessons a station already holds are listed: what a higher tier adds is
+	// found by building it, not read about here first.
+	const biomes = stationsInOrder(data).filter((b) => unlocked.includes(b));
+	const available = (b: StationBiome) =>
+		LESSONS.filter((l) => l.biome === b && lessonTier(l.id) <= stationTier(state.player, b)).sort(
+			(x, y) => lessonTier(x.id) - lessonTier(y.id),
+		);
+	const any = biomes.some((b) => available(b).length);
 	return (
 		<div className="journal-section">
 			<p className="muted small">{t('panels.journalLessons.intro')}</p>
+			{!any && <p className="muted small">{t('panels.journalLessons.none')}</p>}
 			{biomes.map((b) => {
-				const here = LESSONS.filter((l) => l.biome === b).sort((x, y) => lessonTier(x.id) - lessonTier(y.id));
-				const count = here.filter((l) => done[l.id]).length;
+				const here = available(b);
+				if (!here.length) return null;
 				return (
 					<div key={b}>
-						<h3>
-							{stationName(t, b)}{' '}
-							<span className="guide-count">
-								({count}/{here.length})
-							</span>
-						</h3>
-						<ul className="station-fixtures">
-							{here.map((l) => (
-								<li key={l.id} className={done[l.id] ? '' : 'muted'}>
-									<Icon name={done[l.id] ? 'check' : 'journal'} size={14} />
-									{done[l.id] ? (
-										<button className="link" onClick={() => open(l.id)}>
-											{name(l.id)}
-										</button>
-									) : (
-										<span>
-											{name(l.id)}{' '}
-											<span className="small">
-												{unlocked.includes(b)
-													? t('panels.journalLessons.notYet', {
-															station: stationName(t, b),
-															tier: lessonTier(l.id),
-														})
-													: t('panels.journalLessons.notOpen', { station: stationName(t, b) })}
-											</span>
-										</span>
-									)}
-								</li>
-							))}
+						<h3>{stationName(t, b)}</h3>
+						<ul className="journal-grid">
+							{here.map((l) => {
+								const shape = STATIONS[b].tiers.flatMap((td) => td.fixtures).find((f) => f.id === l.id)?.shape;
+								return done[l.id] ? (
+									<Tile
+										key={l.id}
+										art={<ObjectIcon shape={shape} size={44} />}
+										name={name(l.id)}
+										onClick={() => open(l.id)}
+										badge={<Icon name="check" size={12} />}
+									/>
+								) : (
+									// Waiting at the station: named, so you know what to look for,
+									// but greyed until you have done it there.
+									<Tile
+										key={l.id}
+										art={<ObjectIcon shape={shape} size={44} className="journal-tile-dim" />}
+										name={name(l.id)}
+									/>
+								);
+							})}
 						</ul>
 					</div>
 				);
@@ -434,20 +463,17 @@ export function FloraSection({ item, open }: { item?: string; open: (item?: stri
 								<Icon name="lock" size={11} /> {t('panels.journalFlora.locked', { biome: where })}
 							</p>
 						) : (
-							<ul className="station-fixtures">
+							<ul className="journal-grid">
 								{here.map((o) =>
 									grown[o.id] ? (
-										<li key={o.id}>
-											<ObjectIcon shape={o.shape} color={o.color} size={22} />
-											<button className="link" onClick={() => open(o.id)}>
-												{plantName(o)}
-											</button>
-										</li>
+										<Tile
+											key={o.id}
+											art={<ObjectIcon shape={o.shape} color={o.color} size={44} />}
+											name={plantName(o)}
+											onClick={() => open(o.id)}
+										/>
 									) : (
-										<li key={o.id} className="muted small">
-											<ObjectIcon shape={o.shape} color={o.color} size={22} /> {plantName(o)} ·{' '}
-											{t('panels.journalFlora.notYet')}
-										</li>
+										<Tile key={o.id} hidden art={<ObjectIcon shape={o.shape} color={o.color} size={44} />} />
 									),
 								)}
 							</ul>
@@ -492,50 +518,56 @@ export function DogsSection({ item, open }: { item?: string; open: (item?: strin
 		);
 	}
 
+	// The dogs you have, face first: the quickest answer to "which dogs are mine?"
+	const yours = DOG_BIOMES.flatMap((biome) => {
+		const b = owned[biome] && breedById(owned[biome].breed);
+		return b ? [{ biome, breed: b, name: getDogName(pid, biome) || t(`panels.dogs.breeds.${b.id}.name`) }] : [];
+	});
+
 	return (
 		<div className="journal-section">
 			<p className="muted small">{t('panels.journalDogs.intro')}</p>
-			{DOG_BIOMES.map((biome) => {
+			{yours.length > 0 && (
+				<>
+					<h3>{t('panels.journalDogs.yourDogs')}</h3>
+					<ul className="dog-faces">
+						{yours.map((d) => (
+							<li key={d.biome}>
+								<button className="dog-face" onClick={() => open(d.breed.id)}>
+									<img className="dog-portrait" src={dogPortraitDataUri(d.breed.id) || ''} alt="" />
+									<span className="dog-face-name">{d.name}</span>
+									<span className="muted small">{t(`panels.dogs.breeds.${d.breed.id}.name`)}</span>
+								</button>
+							</li>
+						))}
+					</ul>
+				</>
+			)}
+			{DOG_BIOMES.filter((biome) => dogsUnlocked(player, biome)).map((biome) => {
 				const pair = breedsIn(biome);
-				const met = dogsUnlocked(player, biome);
 				const mine = owned[biome];
 				return (
 					<div key={biome}>
 						<h3>{biomeName(data, content, biome)}</h3>
-						{!met ? (
-							<p className="muted small">
-								<Icon name="lock" size={11} />{' '}
-								{biome === 'meadow'
-									? t('panels.journalDogs.milestoneHouse')
-									: t('panels.journalDogs.milestoneStation', { station: stationName(t, biome) })}
+						<ul className="journal-grid">
+							{pair.map((b) => (
+								<Tile
+									key={b.id}
+									art={<img className="dog-portrait" src={dogPortraitDataUri(b.id) || ''} alt="" />}
+									name={t(`panels.dogs.breeds.${b.id}.name`)}
+									sub={mine?.breed === b.id ? getDogName(pid, biome) || t('panels.journalDogs.yourDog') : undefined}
+									badge={mine?.breed === b.id ? <Icon name="paw" size={12} /> : undefined}
+									onClick={() => open(b.id)}
+								/>
+							))}
+						</ul>
+						{!mine && (
+							<p className="small">
+								{t('panels.journalDogs.waiting')}{' '}
+								<button className="link" onClick={() => openDogAdoption(biome)}>
+									{t('panels.dogAdopt.meetButton')}
+								</button>
 							</p>
-						) : (
-							<>
-								<ul className="station-fixtures">
-									{pair.map((b) => (
-										<li key={b.id}>
-											<img className="dog-journal-art" src={dogSpriteDataUri(b.id) || ''} alt="" />
-											<button className="link" onClick={() => open(b.id)}>
-												{t(`panels.dogs.breeds.${b.id}.name`)}
-											</button>
-											{mine?.breed === b.id && (
-												<span className="muted small">
-													{' · '}
-													{getDogName(pid, biome) || t('panels.journalDogs.yourDog')}
-												</span>
-											)}
-										</li>
-									))}
-								</ul>
-								{!mine && (
-									<p className="small">
-										{t('panels.journalDogs.waiting')}{' '}
-										<button className="link" onClick={() => openDogAdoption(biome)}>
-											{t('panels.dogAdopt.meetButton')}
-										</button>
-									</p>
-								)}
-							</>
 						)}
 					</div>
 				);
@@ -570,7 +602,7 @@ function DogRecord({
 				← {t('panels.journalDogs.all')}
 			</button>
 			<div className="station-head">
-				<img className="dog-journal-art dog-journal-art-big" src={dogSpriteDataUri(breed.id) || ''} alt="" />
+				<img className="dog-portrait dog-portrait-big" src={dogPortraitDataUri(breed.id) || ''} alt="" />
 				<div>
 					<h3 className="station-tier">{breedName}</h3>
 					{mine ? (
@@ -594,6 +626,7 @@ function DogRecord({
 					) : null}
 				</div>
 			</div>
+			<img className="dog-side" src={dogSpriteDataUri(breed.id) || ''} alt="" />
 			<dl className="dog-facts">
 				<dt>{t('panels.journalDogs.origin')}</dt>
 				<dd>{t(`${k}.origin`)}</dd>

@@ -19,7 +19,7 @@ export { PINWHEEL_POST, PINWHEEL_BLADES, PINWHEEL_HUB_DY, ensurePinwheelParts } 
 export { EMBLEMS, emblemSpriteDataUri } from './emblems';
 export { STORY_BOOKS, bookSpriteDataUri } from './books';
 export { STATION_SPRITES, makeStationTexture, stationSpriteDataUri } from './stations';
-export { DOG_SPRITES, dogSpriteDataUri } from './dogs';
+export { DOG_PORTRAITS, DOG_SPRITES, dogPortraitDataUri, dogSpriteDataUri } from './dogs';
 export { makePlayerTexture } from './player';
 export {
 	ANIMAL_SPRITES,

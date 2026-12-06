@@ -214,6 +214,7 @@ export function AchievementsPanel() {
 	// shows. Anything not measurable client-side (the lake) sorts as untouched
 	// rather than as finished.
 	const nearness = (a: AchievementDef) => {
+		if (a.hidden) return 0; // a secret one never sorts as nearly done
 		const p = a.req ? reqProgress(a.req) : null;
 		if (!p || p.target <= 0) return 0;
 		return Math.min(1, Math.max(0, p.cur / p.target));
@@ -300,6 +301,23 @@ export function AchievementsPanel() {
 							<div className="ach-grid">
 								{shown.map((a) => {
 									const earned = earnedSet.has(a.id);
+									// A secret achievement (`hidden` in data/achievements.json) shows
+									// neither its picture, name nor what it asks until it is earned.
+									const secret = a.hidden && !earned;
+									if (secret)
+										return (
+											<div key={a.id} className="ach-card locked ach-secret">
+												<div className="ach-badge">
+													<span className="ach-glyph">
+														<Icon name="sparkle" size={30} />
+													</span>
+												</div>
+												<div className="grow">
+													<div className="ach-name">{t('panels.achievements.secretName')}</div>
+													<div className="muted small">{t('panels.achievements.secretHint')}</div>
+												</div>
+											</div>
+										);
 									return (
 										<div key={a.id} className={`ach-card ${earned ? 'earned' : 'locked'}`}>
 											{/* The picture leads; the star is the little gold seal an earned

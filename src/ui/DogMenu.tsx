@@ -28,7 +28,6 @@ export function DogMenuPanel() {
 
 	const breedName = t(`panels.dogs.breeds.${breed.id}.name`);
 	const name = getDogName(pid, biome) || breedName;
-	const home = biome === 'meadow' ? t('panels.dogAdopt.atHouse') : t(`panels.stations.${biome}.name`);
 	const otherAlong = along && along !== biome ? along : null;
 	const otherName = otherAlong
 		? getDogName(pid, otherAlong) || t(`panels.dogs.breeds.${state.player.dogs?.[otherAlong]?.breed || ''}.name`)
@@ -51,7 +50,7 @@ export function DogMenuPanel() {
 		setCompanion(pid, null);
 		setAlong(null);
 		bridge.emit('dog-companion-changed');
-		notify(t('app.toast.dogHome', { name, place: home }), 'info');
+		notify(t('app.toast.dogRoam', { name }), 'info');
 		close();
 	};
 
@@ -71,7 +70,7 @@ export function DogMenuPanel() {
 						<img src={dogSpriteDataUri(breed.id) || ''} alt="" />
 					</div>
 					<p className="muted small">
-						{breedName} · {t('panels.dogMenu.livesAt', { place: home })}
+						{breedName} · {t('panels.dogMenu.roams')}
 					</p>
 					<div className="dog-power">
 						<b>
@@ -99,7 +98,7 @@ export function DogMenuPanel() {
 						<span className="grow" />
 						{along === biome ? (
 							<button className="on" onClick={goHome}>
-								<Icon name="home" size={14} /> {t('panels.dogMenu.goHome')}
+								<Icon name="map" size={14} /> {t('panels.dogMenu.letRoam')}
 							</button>
 						) : (
 							<button className="on" onClick={comeAlong}>

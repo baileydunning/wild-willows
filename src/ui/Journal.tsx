@@ -15,6 +15,10 @@ import {
 	type JournalSectionId,
 } from './journalSections';
 import { DogsSection, FloraSection, LessonsSection, NotebookSection, StationsSection } from './JournalSectionViews';
+import { DOG_BIOMES, dogsUnlocked } from '../dogs';
+
+/** Sections whose title shows no done/total count, so what is to come stays a surprise. */
+const SURPRISE_SECTIONS = new Set<JournalSectionId>(['stations', 'dogs', 'lessons']);
 import { effort } from './journalSort';
 import { placedCount, waterShape } from '../recipes';
 import { guessFor, guessOptions, guessTally, recordGuess, signatureObject, useFieldGuesses } from '../fieldGuess';
@@ -833,9 +837,14 @@ export function JournalPanel() {
 	// the entry open in it. Animals is the original journal: the biome tabs, the
 	// food web and the animal cards. It is where the journal opens unless you
 	// closed it on another section.
+	// The Dogs section stays out of sight until the first pair is met: the dogs
+	// are a surprise, and a tab named after them would give it away.
+	const dogsMet = DOG_BIOMES.some((b) => dogsUnlocked(state?.player, b));
+	const shownSection = (s: unknown): s is JournalSectionId => isLiveSection(s) && (s !== 'dogs' || dogsMet);
+	const sections = LIVE_JOURNAL_SECTIONS.filter((id) => id !== 'dogs' || dogsMet);
 	const [section, setSection] = useState<JournalSectionId>(() => {
 		const s = journalNav.currentSection();
-		return isLiveSection(s) ? s : 'animals';
+		return shownSection(s) ? s : 'animals';
 	});
 	const [item, setItem] = useState<string | undefined>(() => (cur?.kind === 'section' ? cur.item : undefined));
 	// Every tab/view you land on becomes a stop on the history trail. Visits
@@ -861,7 +870,7 @@ export function JournalPanel() {
 					setSection('animals');
 					setTab(loc.tab);
 					setView(loc.view);
-				} else if (loc?.kind === 'section' && isLiveSection(loc.section)) {
+				} else if (loc?.kind === 'section' && shownSection(loc.section)) {
 					setSection(loc.section);
 					setItem(loc.item);
 				}
@@ -930,12 +939,16 @@ export function JournalPanel() {
 		setItem(undefined);
 		setSection(next);
 	};
-	const sectionCount = !isAnimals
-		? sectionTally(section, state, {
-				animals: data.animals.length,
-				plants: data.habitatObjects.filter((o) => o.plantable).map((o) => o.id),
-			})
-		: null;
+	// Stations, dogs and lessons keep their totals to themselves: how many tiers,
+	// dogs or activities are still to come is part of the surprise. (The
+	// completion tracker in the Progress menu is where the whole is counted.)
+	const sectionCount =
+		!isAnimals && !SURPRISE_SECTIONS.has(section)
+			? sectionTally(section, state, {
+					animals: data.animals.length,
+					plants: data.habitatObjects.filter((o) => o.plantable).map((o) => o.id),
+				})
+			: null;
 
 	return (
 		<div className="panel-backdrop" onClick={() => setPanel(null)}>
@@ -965,7 +978,7 @@ export function JournalPanel() {
 				{/* The journal's sections. On a controller L1/R1 step through these
 				    before moving on to the next menu (stepSections in src/gamepad/nav.ts). */}
 				<nav className="journal-sections" data-pad-sections aria-label={t('panels.journal.sectionsLabel')}>
-					{LIVE_JOURNAL_SECTIONS.map((id) => (
+					{sections.map((id) => (
 						<button
 							key={id}
 							className={section === id ? 'on' : ''}

@@ -110,7 +110,7 @@
 		"dogAdopted": "{name} ya forma parte de la reserva.",
 		"dogLater": "Los perros te esperarán. Conócelos cuando quieras en: {place}.",
 		"dogComing": "{name} viene contigo.",
-		"dogHome": "{name} vuelve a casa: {place}."
+		"dogRoam": "{name} se va a explorar la reserva."
 	},
 	"feed": {
 		"demoNudgeIdle": "La reserva esperó en silencio mientras no estabas.",

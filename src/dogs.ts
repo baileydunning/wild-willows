@@ -46,12 +46,16 @@ export interface DogPowerDef {
 	resources?: string[];
 	/** For the extra-item powers: the chance of the extra, per gather or harvest. */
 	chance?: number;
+	/** Animals that may come home on one change, beyond the usual one. */
+	extraReturns?: number;
 }
 
 export const DOG_POWERS: Record<DogPowerId, DogPowerDef> = {
-	/** A guardian with the flock: no returned animal's comfort falls below this
-	 *  (Settled starts at 50), however its habitat changes. */
-	steadyGuardian: { id: 'steadyGuardian', amount: 50 },
+	/** A guardian keeping watch, so animals feel safe sooner: when one comes
+	 *  home, one more that is ready comes home with it; and no returned animal's
+	 *  comfort falls below `amount` (Settled starts at 50), however its habitat
+	 *  changes. */
+	steadyGuardian: { id: 'steadyGuardian', amount: 50, extraReturns: 1 },
 	/** Gathering spots come back this much sooner after you use them. */
 	workDrive: { id: 'workDrive', amount: 0.15 },
 	/** As you walk, ready gathering spots right beside your path are collected for
@@ -297,6 +301,13 @@ export function capacityWithDogs(save: DogSave | null | undefined, base: number)
 /** True if Sled Team makes this resource ride light. */
 export function ridesLight(save: DogSave | null | undefined, resourceId: string): boolean {
 	return dogPower(save, 'sledTeam') > 0 && !!DOG_POWERS.sledTeam.resources?.includes(resourceId);
+}
+
+/** How many animals may come home on one change to the land: one, or two with
+ *  a guardian keeping watch (Steady Guardian). Only animals whose needs are
+ *  already met ever come; this only stops them waiting in line. */
+export function returnsPerChange(save: DogSave | null | undefined): number {
+	return 1 + (dogPower(save, 'steadyGuardian') > 0 ? DOG_POWERS.steadyGuardian.extraReturns || 0 : 0);
 }
 
 /** The lowest a returned animal's comfort can fall (Steady Guardian), or 0. */

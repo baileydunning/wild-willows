@@ -24,7 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
-import { onReservedTile, stationSiteOf } from '../structures';
+import { onReservedTile, stationSiteOf, stationDoor, type StationBiome } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -535,6 +535,8 @@ export function spawnFor(
 	tent?: { x: number; y: number } | null,
 	/** The area being arrived in, for 'station-door' (whose site it is). */
 	station?: string,
+	/** That station's tier, so you step out of the door it has now. */
+	stationTierNow = 3,
 ): { x: number; y: number } {
 	switch (kind) {
 		case 'in-place':
@@ -546,7 +548,9 @@ export function spawnFor(
 		case 'station-door': {
 			// on the doorstep, a little below the door so you do not walk straight back in
 			const site = station ? stationSiteOf(station) : null;
-			return site ? { x: site.door.x + 0.5, y: site.door.y + 0.9 } : { ...SPAWN_DEFAULT };
+			if (!site || !station) return { ...SPAWN_DEFAULT };
+			const door = stationDoor(station as StationBiome, stationTierNow);
+			return { x: door.x + 0.5, y: door.y + 0.9 };
 		}
 		case 'west-edge':
 			return { x: 1.8, y: dims.gateY };

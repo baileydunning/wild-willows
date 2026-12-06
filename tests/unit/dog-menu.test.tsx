@@ -3,8 +3,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { getCompanion, getDogName, setCompanion, setDogName } from '../../src/dogNames';
 
-// A dog's own menu (src/ui/DogMenu.tsx), opened by holding interact beside it:
-// its name can be changed, its power is shown, and it comes along or goes home.
+// A dog's own menu (src/ui/DogMenu.tsx), opened from its page in the journal:
+// its name can be changed, its power is shown, and it comes along or goes off
+// exploring.
 // Both the name and who is along stay on this device.
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -62,7 +63,7 @@ describe("a dog's menu", () => {
 	it('shows the breed, where it lives and its power, under its breed name until named', async () => {
 		await render();
 		expect(host.querySelector('h2')?.textContent).toContain('Australian Shepherd');
-		expect(host.textContent).toContain('Lives at the Wildlife Observatory');
+		expect(host.textContent).toContain('Roams the preserve');
 		expect(host.textContent).toContain('Round-Up');
 	});
 
@@ -79,7 +80,7 @@ describe("a dog's menu", () => {
 		expect(emitted).toContain('dogs-changed');
 	});
 
-	it('brings the dog along, and sends it home again', async () => {
+	it('brings the dog along, and lets it roam again', async () => {
 		await render();
 		click(byText('Come along'));
 		expect(getCompanion('p1')).toBe('forest');
@@ -88,15 +89,15 @@ describe("a dog's menu", () => {
 		act(() => root.unmount());
 		root = createRoot(host);
 		await render();
-		click(byText('Go home'));
+		click(byText('Let it roam'));
 		expect(getCompanion('p1')).toBeNull();
 	});
 
-	it('says which dog heads home when another is along', async () => {
+	it('says which dog goes off exploring when another is along', async () => {
 		setCompanion('p1', 'desert');
 		setDogName('p1', 'desert', 'Pepper');
 		await render();
-		expect(host.textContent).toContain('Pepper will head home');
+		expect(host.textContent).toContain('Pepper will go off exploring');
 		click(byText('Come along'));
 		expect(getCompanion('p1')).toBe('forest');
 	});

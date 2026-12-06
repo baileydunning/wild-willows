@@ -56,7 +56,8 @@
 		"viewSketch": "Tu dibujo: {name}",
 		"enterStation": "Entrar en {name}",
 		"readStationSign": "Leer el letrero de {name}",
-		"dog": "Acariciar a {name} · mantén para su menú"
+		"dog": "Acariciar a {name} · mantén para que te siga",
+		"dogFollowing": "Acariciar a {name} · mantén para dejarlo explorar"
 	},
 	"gate": {
 		"locked": "{name} aún no está abierto.",

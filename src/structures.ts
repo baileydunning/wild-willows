@@ -100,6 +100,17 @@ function site(x0: number, y0: number, x1: number, y1: number): StationSite {
 	};
 }
 
+/**
+ * The door of a station as it stands at `tier`: in the middle of the building's
+ * south face, so a small Tier 1 lookout has its door (and its sign) right in
+ * front of it rather than out where the Tier 3 building's front will be.
+ */
+export function stationDoor(biome: StationBiome, tier: number): { x: number; y: number } {
+	const s = STATION_SITES[biome];
+	const fp = s.footprint[Math.min(3, Math.max(1, Math.round(tier))) as 1 | 2 | 3];
+	return { x: s.door.x, y: fp.y1 + 1 };
+}
+
 /** True if `area` is one of the five areas with a station. */
 export const isStationBiome = (area: string): area is StationBiome =>
 	(STATION_BIOMES as readonly string[]).includes(area);

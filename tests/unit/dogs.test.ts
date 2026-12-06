@@ -12,6 +12,7 @@ import {
 	dogsWaiting,
 	capacityWithDogs,
 	comfortFloor,
+	returnsPerChange,
 	gatherExtra,
 	harvestExtra,
 	nodeRegenSecondsFor,
@@ -161,6 +162,7 @@ describe('what each power changes', () => {
 		expect(capacityWithDogs(none, 200)).toBe(200);
 		expect(ridesLight(none, 'stones')).toBe(false);
 		expect(comfortFloor(none)).toBe(0);
+		expect(returnsPerChange(none)).toBe(1);
 		expect(regrowScaleFor(none, { harvestWeather: ['rain'] })).toBe(1);
 		expect(walkScale(none)).toBe(1);
 		expect(gatherExtra(none, 'reeds', 0)).toBe(0);
@@ -174,6 +176,7 @@ describe('what each power changes', () => {
 		expect(ridesLight(owns('alpine', 'siberian-husky'), 'clay')).toBe(true);
 		expect(ridesLight(owns('alpine', 'siberian-husky'), 'mud')).toBe(false);
 		expect(comfortFloor(owns('meadow', 'great-pyrenees'))).toBe(50);
+		expect(returnsPerChange(owns('meadow', 'great-pyrenees'))).toBe(2);
 		const storm = owns('alpine', 'saint-bernard');
 		expect(regrowScaleFor(storm, { harvestWeather: ['snow'] })).toBeCloseTo(0.8);
 		expect(regrowScaleFor(storm, {})).toBe(1); // not a weather collector

@@ -1,15 +1,20 @@
 // The dogs in the world (src/dogs.ts): where each one is, how it moves, and how
 // it is met.
 //
-// A dog lives at its station, outside by the door (the meadow's dog by the
-// house), and potters about a step or two from its spot. Asked to come along it
-// follows the caretaker everywhere, walking the caretaker's own path: it steers
-// for the footsteps you left rather than straight at you, so it goes round a
-// pond or a tree the way you did, and it stops a little way back rather than
-// crowding you. One dog comes along at a time.
+// A dog roams the whole preserve. Each spends a while in one area, wandering
+// all over it at its own pace (a trot to somewhere, a pause, a sniff), then
+// moves on to another of the areas you have opened; you come across your dogs
+// as you go. Which area a dog is in follows from the time and its breed alone
+// (dogAreaAt below), so it is the same on every redraw and needs nothing saved.
 //
-// Dogs never go toward wildlife. Nothing here looks at animals at all: a dog
-// at home stays by its spot, and a dog with you only ever follows you.
+// Hold interact beside a dog and it follows you everywhere, walking the
+// caretaker's own path: it steers for the footsteps you left rather than
+// straight at you, so it goes round a pond or a tree the way you did, and it
+// stops a little way back rather than crowding you. Hold again and it goes off
+// exploring from wherever you are. One dog follows at a time.
+//
+// Dogs never go toward wildlife. Nothing here looks at animals at all: a
+// roaming dog picks open ground at random, and a dog with you only follows you.
 //
 // Kept apart from the scene's rebuilt layers on purpose: a dog keeps walking
 // while the area around it redraws, and the one with you crosses from area to
@@ -17,9 +22,7 @@
 
 import Phaser from 'phaser';
 import { tex } from './sprites/canvas';
-import { DOG_SPRITES } from './sprites/dogs';
-import { STATION_SITES, isStationBiome } from '../structures';
-import { isLiveStation } from '../stations';
+import { DOG_SPRITES, DOG_WALK_FRAMES } from './sprites/dogs';
 
 const TILE = 32;
 /** How far back a following dog stops. */
@@ -28,22 +31,49 @@ const HEEL = 34;
 const LOST = TILE * 7;
 /** How long a press must last to count as a hold. */
 export const DOG_HOLD_MS = 450;
+/** How long a roaming dog stays in one area before it moves on. */
+export const DOG_STAY_MS = 6 * 60_000;
+/** How often the roaming schedule is looked at. */
+const RESCHEDULE_S = 2;
+/** World pixels walked per walk frame at an amble: one stride is four frames.
+ *  A faster dog takes longer strides rather than quicker ones (see step()), so
+ *  its legs never blur. */
+const STRIDE_PX = 7;
+/** The amble the stride is measured at, in pixels a second. */
+const AMBLE = 55;
+/** The fastest a dog goes, catching up: about the caretaker's walking pace. */
+const MAX_FOLLOW = 165;
+/** Displayed at this fraction of the sprite's size. */
+const DISPLAY = 0.62;
 
 export interface DogInWorld {
 	biome: string;
 	breed: string;
 	/** What the prompt calls it: its name, or its breed's name. */
 	name: string;
-	/** Following the caretaker rather than at home. */
+	/** Following the caretaker rather than roaming. */
 	companion: boolean;
 }
 
-/** Where a dog lives in its biome, in pixels: by the station door, or by the house. */
-export function dogHome(biome: string): { area: string; x: number; y: number } | null {
-	if (biome === 'meadow') return { area: 'meadow', x: 24.6 * TILE, y: 6.4 * TILE };
-	if (!isStationBiome(biome) || !isLiveStation(biome)) return null;
-	const door = STATION_SITES[biome].door;
-	return { area: biome, x: (door.x + 2.4) * TILE, y: (door.y + 1.1) * TILE };
+/** A small, stable number from a breed id, so each dog keeps its own schedule. */
+function seedOf(id: string): number {
+	let h = 0;
+	for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+	return h;
+}
+
+/**
+ * Which of the opened areas a roaming dog is in at `now`. Each dog stays
+ * DOG_STAY_MS in an area and then moves on to the next on its round.
+ */
+export function dogAreaAt(breed: string, areas: readonly string[], now: number): string | null {
+	if (!areas.length) return null;
+	const slot = Math.floor(now / DOG_STAY_MS);
+	// Each dog makes its round of the areas in an order of its own (the areas
+	// sorted by a hash of dog and area), so it visits every one in turn and two
+	// dogs are seldom in step.
+	const order = [...areas].sort((a, b) => seedOf(breed + a) - seedOf(breed + b) || (a < b ? -1 : 1));
+	return order[(seedOf(breed) + slot) % order.length];
 }
 
 interface Live {
@@ -53,77 +83,165 @@ interface Live {
 	/** Where it is standing, without the walking bob. */
 	x: number;
 	y: number;
-	/** At home: the spot it is ambling to, and when it next picks one. */
+	/** Roaming: the spot it is heading for, and when it next picks one. */
 	wander?: { x: number; y: number };
 	nextWanderAt: number;
+	/** Walking off the edge of the area, to roam somewhere else. */
+	leaving?: { x: number; y: number; until: number };
 	moving: boolean;
 	hop: number;
+	/** Distance walked, for the walk frames. */
+	stride: number;
+	frame: string;
+}
+
+interface Bounds {
+	x0: number;
+	y0: number;
+	x1: number;
+	y1: number;
 }
 
 export class DogWalker {
 	private live = new Map<string, Live>();
 	private area = '';
+	private areas: string[] = [];
+	private dogs: DogInWorld[] = [];
+	/** A dog let go here stays here until its next move, rather than vanishing. */
+	private parked = new Map<string, { area: string; until: number }>();
 	/** The caretaker's recent footsteps, oldest first, for a following dog. */
 	private crumbs: { x: number; y: number }[] = [];
 	private clock = 0;
+	private nextScheduleAt = 0;
+	/** How fast the caretaker is walking, smoothed: a following dog keeps up with
+	 *  boots and every other quickening, without racing ahead of a stroll. */
+	private playerSpeed = 0;
+	private lastPlayer: { x: number; y: number } | null = null;
 	private pressTimer: Phaser.Time.TimerEvent | null = null;
 	private pressFired = false;
 
 	constructor(
 		private scene: Phaser.Scene,
-		private handlers: { tap: (biome: string) => void; hold: (biome: string) => void; allowed: () => boolean },
+		private handlers: {
+			tap: (biome: string) => void;
+			hold: (biome: string) => void;
+			allowed: () => boolean;
+			/** Whether a dog's feet may stand at this point (water, walls, buildings). */
+			blocked: (x: number, y: number) => boolean;
+			/** The ground a roaming dog may wander, in pixels. */
+			bounds: () => Bounds;
+			now?: () => number;
+		},
 	) {}
 
+	private now() {
+		return this.handlers.now ? this.handlers.now() : Date.now();
+	}
+
+	/** The area a dog that is not following should be in right now. */
+	private homeArea(d: DogInWorld): string | null {
+		const park = this.parked.get(d.biome);
+		const now = this.now();
+		if (park && now < park.until) return park.area;
+		if (park) this.parked.delete(d.biome);
+		return dogAreaAt(d.breed, this.areas, now);
+	}
+
 	/**
-	 * Bring the dogs in line with the save: draw the ones that belong in `area`
-	 * (each at home there, plus the one following), drop the rest. Cheap when
-	 * nothing changed, so it can run on every redraw.
+	 * Bring the dogs in line with the save: draw the ones that are in `area`
+	 * (roaming here, plus the one following), send off the ones whose time here
+	 * is up. Cheap when nothing changed, so it can run on every redraw.
 	 */
-	sync(area: string, dogs: DogInWorld[], player: { x: number; y: number }) {
+	sync(area: string, dogs: DogInWorld[], player: { x: number; y: number }, areas: string[]) {
 		const arrived = area !== this.area;
 		this.area = area;
+		this.areas = areas;
 		if (arrived) this.crumbs = [];
-		const want = new Map<string, DogInWorld>();
+		// A dog just let go stays in this area until its next move.
 		for (const d of dogs) {
-			if (d.companion) want.set(d.biome, d);
-			else if (dogHome(d.biome)?.area === area) want.set(d.biome, d);
-		}
-		for (const [biome, l] of this.live)
-			if (!want.has(biome) || want.get(biome)!.breed !== l.dog.breed) {
-				l.img.destroy();
-				l.shadow.destroy();
-				this.live.delete(biome);
+			const was = this.dogs.find((o) => o.biome === d.biome);
+			if (was?.companion && !d.companion) {
+				const now = this.now();
+				this.parked.set(d.biome, { area, until: (Math.floor(now / DOG_STAY_MS) + 2) * DOG_STAY_MS });
 			}
+			if (d.companion) this.parked.delete(d.biome);
+		}
+		this.dogs = dogs;
+		this.schedule(player, arrived);
+	}
+
+	private schedule(player: { x: number; y: number }, arrived: boolean) {
+		const want = new Map<string, DogInWorld>();
+		for (const d of this.dogs) if (d.companion || this.homeArea(d) === this.area) want.set(d.biome, d);
+
+		for (const [biome, l] of this.live) {
+			const w = want.get(biome);
+			if (w && w.breed === l.dog.breed) continue;
+			// Still yours, just due somewhere else: it walks off rather than
+			// vanishing. Gone from the save, or you have just walked in: drop it.
+			const stillYours = this.dogs.some((d) => d.biome === biome && d.breed === l.dog.breed);
+			if (stillYours && !arrived) {
+				if (!l.leaving) l.leaving = { ...this.nearestEdge(l.x, l.y), until: this.clock + 10 };
+				l.dog = { ...l.dog, companion: false };
+				continue;
+			}
+			this.drop(biome);
+		}
 		for (const [biome, d] of want) {
 			const l = this.live.get(biome);
 			if (l) {
-				const wasCompanion = l.dog.companion;
 				l.dog = d;
-				// A dog that just came along, in the area where you met it, simply
-				// starts following. One crossing into a new area appears beside you.
+				l.leaving = undefined;
+				// One crossing into a new area with you appears beside you.
 				if (d.companion && arrived) this.place(l, player.x - 26, player.y + 8);
-				if (!d.companion && wasCompanion) l.wander = undefined; // heading home
 				continue;
 			}
-			const home = dogHome(biome);
-			const start = d.companion ? { x: player.x - 26, y: player.y + 8 } : home;
+			let start: { x: number; y: number } | null;
+			if (d.companion) start = { x: player.x - 26, y: player.y + 8 };
+			// Already here when you walked in: somewhere on the open ground. Arriving
+			// while you are here: it trots in from an edge.
+			else start = arrived ? this.openSpot() : this.edgeSpot();
 			if (!start) continue;
 			this.live.set(biome, this.create(d, start.x, start.y));
 		}
 	}
 
+	private drop(biome: string) {
+		const l = this.live.get(biome);
+		if (!l) return;
+		l.img.destroy();
+		l.shadow.destroy();
+		this.live.delete(biome);
+	}
+
+	private textureFor(key: string) {
+		const s = DOG_SPRITES[key] || DOG_WALK_FRAMES[key];
+		if (s && !this.scene.textures.exists(key)) tex(this.scene, key, s.w, s.h, s.draw);
+	}
+
 	private create(dog: DogInWorld, x: number, y: number): Live {
 		const key = `dog-${dog.breed}`;
+		for (const k of [key, `${key}-walk1`, `${key}-walk2`]) this.textureFor(k);
 		const s = DOG_SPRITES[key];
-		if (s && !this.scene.textures.exists(key)) tex(this.scene, key, s.w, s.h, s.draw);
 		const shadow = this.scene.add.ellipse(x, y, 26, 7, 0x1a2012, 0.18).setDepth(2);
 		const img = this.scene.add.image(x, y, key).setOrigin(0.5, 1);
-		if (s) img.setDisplaySize(s.w * 0.62, s.h * 0.62);
+		if (s) img.setDisplaySize(s.w * DISPLAY, s.h * DISPLAY);
 		img.setInteractive({ useHandCursor: true });
 		img.on('pointerdown', () => this.pressStart(dog.biome));
 		img.on('pointerup', () => this.pressEnd(dog.biome));
 		img.on('pointerout', () => this.pressCancel());
-		const l: Live = { dog, img, shadow, x, y, nextWanderAt: this.clock + 1 + Math.random() * 3, moving: false, hop: 0 };
+		const l: Live = {
+			dog,
+			img,
+			shadow,
+			x,
+			y,
+			nextWanderAt: this.clock + 0.5 + Math.random() * 2,
+			moving: false,
+			hop: 0,
+			stride: 0,
+			frame: key,
+		};
 		this.draw(l);
 		return l;
 	}
@@ -134,7 +252,75 @@ export class DogWalker {
 		this.draw(l);
 	}
 
-	// A press on the dog itself, by mouse or touch: a tap pets, a hold opens its menu.
+	// ── where a roaming dog can be ──
+
+	/** True when a dog can walk in a straight line from one point to the other. */
+	private clear(x0: number, y0: number, x1: number, y1: number) {
+		const d = Math.hypot(x1 - x0, y1 - y0);
+		const n = Math.max(1, Math.ceil(d / 10));
+		for (let i = 1; i <= n; i++) {
+			const t = i / n;
+			if (this.handlers.blocked(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) return false;
+		}
+		return true;
+	}
+
+	private inBounds(x: number, y: number) {
+		const b = this.handlers.bounds();
+		return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
+	}
+
+	/** Somewhere open anywhere in the area. */
+	private openSpot(): { x: number; y: number } | null {
+		const b = this.handlers.bounds();
+		for (let i = 0; i < 40; i++) {
+			const x = b.x0 + Math.random() * (b.x1 - b.x0);
+			const y = b.y0 + Math.random() * (b.y1 - b.y0);
+			if (!this.handlers.blocked(x, y)) return { x, y };
+		}
+		return null;
+	}
+
+	/** Somewhere open just inside an edge, for a dog arriving from another area. */
+	private edgeSpot(): { x: number; y: number } | null {
+		const b = this.handlers.bounds();
+		for (let i = 0; i < 40; i++) {
+			const side = Math.floor(Math.random() * 4);
+			const u = Math.random();
+			const x = side === 0 ? b.x0 + 4 : side === 1 ? b.x1 - 4 : b.x0 + u * (b.x1 - b.x0);
+			const y = side === 2 ? b.y0 + 4 : side === 3 ? b.y1 - 4 : b.y0 + u * (b.y1 - b.y0);
+			if (!this.handlers.blocked(x, y)) return { x, y };
+		}
+		return this.openSpot();
+	}
+
+	private nearestEdge(x: number, y: number) {
+		const b = this.handlers.bounds();
+		const opts = [
+			{ x: b.x0, y, d: x - b.x0 },
+			{ x: b.x1, y, d: b.x1 - x },
+			{ x, y: b.y0, d: y - b.y0 },
+			{ x, y: b.y1, d: b.y1 - y },
+		].sort((p, q) => p.d - q.d);
+		return { x: opts[0].x, y: opts[0].y };
+	}
+
+	/** The next place a roaming dog trots to: open ground a few tiles away, with a
+	 *  clear line to it, so over time it covers the whole area. */
+	private pickSpot(l: Live): { x: number; y: number } | null {
+		for (let i = 0; i < 14; i++) {
+			const a = Math.random() * Math.PI * 2;
+			const r = TILE * (2 + Math.random() * 5);
+			const x = l.x + Math.cos(a) * r;
+			const y = l.y + Math.sin(a) * r * 0.7;
+			if (!this.inBounds(x, y) || this.handlers.blocked(x, y)) continue;
+			if (this.clear(l.x, l.y, x, y)) return { x, y };
+		}
+		return null;
+	}
+
+	// ── presses on the dog itself, by mouse or touch: a tap pets, a hold
+	// asks it to follow (or to go off exploring) ──
 	private pressStart(biome: string) {
 		if (!this.handlers.allowed()) return;
 		this.pressCancel();
@@ -157,14 +343,31 @@ export class DogWalker {
 
 	update(dt: number, player: { x: number; y: number }) {
 		this.clock += dt;
+		if (this.lastPlayer && dt > 0) {
+			const v = Math.hypot(player.x - this.lastPlayer.x, player.y - this.lastPlayer.y) / dt;
+			// a jump through a door is not walking
+			if (v < 600) this.playerSpeed += (v - this.playerSpeed) * Math.min(1, dt * 4);
+		}
+		this.lastPlayer = { x: player.x, y: player.y };
+		if (this.clock >= this.nextScheduleAt) {
+			this.nextScheduleAt = this.clock + RESCHEDULE_S;
+			this.schedule(player, false);
+		}
 		const last = this.crumbs[this.crumbs.length - 1];
 		if (!last || Math.hypot(player.x - last.x, player.y - last.y) > 6) {
 			this.crumbs.push({ x: player.x, y: player.y });
 			if (this.crumbs.length > 80) this.crumbs.shift();
 		}
-		for (const l of this.live.values()) {
-			if (l.dog.companion) this.follow(l, dt, player);
-			else this.potter(l, dt);
+		for (const [biome, l] of this.live) {
+			if (l.leaving) {
+				this.step(l, l.leaving, 70 * dt, 70);
+				const there = Math.hypot(l.leaving.x - l.x, l.leaving.y - l.y) < 6;
+				if (there || this.clock > l.leaving.until) {
+					this.drop(biome);
+					continue;
+				}
+			} else if (l.dog.companion) this.follow(l, dt, player);
+			else this.roam(l, dt);
 			if (l.hop > 0) l.hop = Math.max(0, l.hop - dt);
 			this.draw(l);
 		}
@@ -190,34 +393,41 @@ export class DogWalker {
 			target = c;
 			break;
 		}
-		const speed = Math.min(210, Math.max(70, (toPlayer - HEEL) * 3.2));
-		this.step(l, target, speed * dt);
+		const cap = Math.max(MAX_FOLLOW, this.playerSpeed * 1.08);
+		const speed = Math.min(cap, Math.max(60, (toPlayer - HEEL) * 2.6));
+		this.step(l, target, speed * dt, speed);
 	}
 
-	private potter(l: Live, dt: number) {
-		const home = dogHome(l.dog.biome);
-		if (!home) return;
-		// Sent home from somewhere in this area: trot back first.
-		const fromHome = Math.hypot(home.x - l.x, home.y - l.y);
-		if (fromHome > TILE * 2) {
-			this.step(l, home, 90 * dt);
+	private roam(l: Live, dt: number) {
+		if (!l.wander && this.clock >= l.nextWanderAt) {
+			l.wander = this.pickSpot(l) || undefined;
+			if (!l.wander) l.nextWanderAt = this.clock + 1;
+		}
+		if (!l.wander) {
+			l.moving = false;
 			return;
 		}
-		if (!l.wander && this.clock >= l.nextWanderAt) {
-			const a = Math.random() * Math.PI * 2;
-			const r = Math.random() * TILE * 1.3;
-			l.wander = { x: home.x + Math.cos(a) * r, y: home.y + Math.sin(a) * r * 0.6 };
+		if (Math.hypot(l.wander.x - l.x, l.wander.y - l.y) < 2) {
+			l.wander = undefined;
+			l.moving = false;
+			// a pause, now and then a longer one with its nose down
+			l.nextWanderAt = this.clock + (Math.random() < 0.2 ? 5 + Math.random() * 4 : 1 + Math.random() * 3);
+			return;
 		}
-		if (l.wander) {
-			if (Math.hypot(l.wander.x - l.x, l.wander.y - l.y) < 2) {
-				l.wander = undefined;
-				l.moving = false;
-				l.nextWanderAt = this.clock + 3 + Math.random() * 5;
-			} else this.step(l, l.wander, 30 * dt);
-		} else l.moving = false;
+		// Something built across the way since it set off: pick again.
+		const dx = l.wander.x - l.x;
+		const dy = l.wander.y - l.y;
+		const d = Math.hypot(dx, dy) || 1;
+		if (this.handlers.blocked(l.x + (dx / d) * 6, l.y + (dy / d) * 6) && !this.handlers.blocked(l.x, l.y)) {
+			l.wander = undefined;
+			l.nextWanderAt = this.clock + 0.5;
+			l.moving = false;
+			return;
+		}
+		this.step(l, l.wander, AMBLE * dt, AMBLE);
 	}
 
-	private step(l: Live, to: { x: number; y: number }, by: number) {
+	private step(l: Live, to: { x: number; y: number }, by: number, speed = AMBLE) {
 		const dx = to.x - l.x;
 		const dy = to.y - l.y;
 		const d = Math.hypot(dx, dy);
@@ -228,12 +438,24 @@ export class DogWalker {
 		const k = Math.min(1, by / d);
 		l.x += dx * k;
 		l.y += dy * k;
+		// Longer strides at speed: the legs turn over at most a little faster than
+		// at an amble, however quickly the dog is going.
+		l.stride += (d * k) / Math.max(1, (speed / AMBLE) * 0.9);
 		l.moving = true;
 		if (Math.abs(dx) > 0.5) l.img.setFlipX(dx < 0);
 	}
 
 	private draw(l: Live) {
-		const bob = l.moving ? Math.abs(Math.sin(this.clock * 14)) * 1.4 : 0;
+		// The walk: stride, pass, the other stride, pass, by distance walked, so a
+		// trotting dog's feet keep time with how fast it is going.
+		const base = `dog-${l.dog.breed}`;
+		const phase = Math.floor(l.stride / STRIDE_PX) % 4;
+		const key = !l.moving ? base : phase === 0 ? `${base}-walk1` : phase === 2 ? `${base}-walk2` : base;
+		if (key !== l.frame && this.scene.textures.exists(key)) {
+			l.img.setTexture(key);
+			l.frame = key;
+		}
+		const bob = l.moving && (phase === 0 || phase === 2) ? 1 : 0;
 		const hop = l.hop > 0 ? Math.sin((l.hop / 0.35) * Math.PI) * 7 : 0;
 		l.img.setPosition(l.x, l.y - bob - hop);
 		l.img.setDepth(l.y + 15);
@@ -241,17 +463,24 @@ export class DogWalker {
 	}
 
 	/** The dog nearest the caretaker within `reach` pixels, for the interact key. */
-	nearest(px: number, py: number, reach: number): { biome: string; name: string; x: number; y: number } | null {
+	nearest(
+		px: number,
+		py: number,
+		reach: number,
+	): { biome: string; name: string; companion: boolean; x: number; y: number } | null {
 		let best: Live | null = null;
 		let bestD = reach;
 		for (const l of this.live.values()) {
+			if (l.leaving) continue;
 			const d = Math.hypot(l.x - px, l.y - py);
 			if (d < bestD) {
 				bestD = d;
 				best = l;
 			}
 		}
-		return best ? { biome: best.dog.biome, name: best.dog.name, x: best.x, y: best.y - 8 } : null;
+		return best
+			? { biome: best.dog.biome, name: best.dog.name, companion: best.dog.companion, x: best.x, y: best.y - 8 }
+			: null;
 	}
 
 	/** A pat: the dog hops, and a heart floats up. */
@@ -260,6 +489,7 @@ export class DogWalker {
 		if (!l) return;
 		l.hop = 0.35;
 		l.wander = undefined;
+		l.nextWanderAt = this.clock + 2;
 		const heart = this.scene.add
 			.text(l.x, l.y - 30, '♥', { fontFamily: 'sans-serif', fontSize: '16px', color: '#e2546b' })
 			.setOrigin(0.5)

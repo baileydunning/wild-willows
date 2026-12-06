@@ -14,6 +14,7 @@ import {
 	type CompletionState,
 	type CompletionTrack,
 } from '../completion';
+import { DOG_BIOMES, dogsUnlocked } from '../dogs';
 
 /**
  * The completion rail down the side of the Achievements menu — the "have I seen
@@ -49,6 +50,8 @@ interface CompletionRow extends CompletionTrack {
 	unit?: string;
 	/** Extra note shown after the fraction (e.g. the achievement point total). */
 	note?: string;
+	/** Not met yet: drawn with no name and no numbers, so it stays a surprise. */
+	secret?: boolean;
 }
 
 interface CompletionGroup {
@@ -93,15 +96,23 @@ export function completionGroups(
 ): CompletionGroup[] {
 	const tracks = completionTracks(data, state as unknown as CompletionState);
 	const points = achievementPoints(data, state.achievements);
-	const rows: CompletionRow[] = tracks.map((t) => ({
-		id: t.id,
-		group: t.group,
-		cur: t.cur,
-		target: t.target,
-		icon: TRACK_ICONS[t.id] || 'star',
-		label: tr(`panels.completion.row.${t.id}`),
-		note: t.id === 'achievements' ? tr('panels.completion.points', { points }) : undefined,
-	}));
+	// The dogs are a surprise until the first pair is met (the house built): the
+	// row still counts toward the headline, but says only that something is left
+	// to discover.
+	const dogsMet = DOG_BIOMES.some((b) => dogsUnlocked(state.player, b));
+	const rows: CompletionRow[] = tracks.map((t) => {
+		const secret = t.id === 'dogs' && !dogsMet;
+		return {
+			id: t.id,
+			group: t.group,
+			cur: t.cur,
+			target: t.target,
+			icon: secret ? 'sparkle' : TRACK_ICONS[t.id] || 'star',
+			label: secret ? tr('panels.completion.row.secret') : tr(`panels.completion.row.${t.id}`),
+			note: t.id === 'achievements' ? tr('panels.completion.points', { points }) : undefined,
+			secret,
+		};
+	});
 	return GROUP_ORDER.map((g) => ({
 		id: g,
 		label: tr(`panels.completion.group.${g}`),
@@ -165,9 +176,15 @@ export function CompletionView() {
 									<div className="comp-row-head">
 										<span className="comp-row-label">{r.label}</span>
 										<span className="comp-row-count">
-											{Math.min(r.cur, r.target)}
-											{r.unit || ''} / {r.target}
-											{r.unit || ''}
+											{r.secret ? (
+												'?'
+											) : (
+												<>
+													{Math.min(r.cur, r.target)}
+													{r.unit || ''} / {r.target}
+													{r.unit || ''}
+												</>
+											)}
 										</span>
 									</div>
 									<div className="comp-bar">

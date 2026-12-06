@@ -50,7 +50,7 @@ describe('meeting the dogs', () => {
 		await render();
 		expect(host.textContent).toContain('Australian Shepherd'); // names both breeds
 		expect(host.textContent).toContain('German Shepherd');
-		expect(host.textContent).toContain('lives at the Wildlife Observatory');
+		expect(host.textContent).toContain('roams the whole preserve');
 		expect(host.textContent).toContain('Hold interact');
 		expect(host.textContent).toContain('never chase wildlife');
 	});

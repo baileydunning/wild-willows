@@ -9645,23 +9645,53 @@ button.journal-card:focus-visible {
 }
 
 /* Journal: Dogs section */
-.dog-journal-art {
-	width: 32px;
-	height: 32px;
-	image-rendering: pixelated;
-	vertical-align: middle;
-	margin-right: 6px;
-	/* The same neutral disc the animal sprites sit on, so a white dog (the Great
-	   Pyrenees) does not vanish into the page. */
-	background: var(--track);
+.dog-portrait {
+	/* Head-on portraits sit on the same neutral disc as the animal sprites, so a
+	   white dog (the Great Pyrenees) still reads against the page. */
+	width: 36px;
+	height: 36px;
 	border-radius: 50%;
-	padding: 2px;
-	box-sizing: content-box;
+	background: var(--track);
+	vertical-align: middle;
+	margin-right: 8px;
+	flex: none;
 }
-.dog-journal-art-big {
-	width: 72px;
-	height: 72px;
+.dog-portrait-big {
+	width: 76px;
+	height: 76px;
 	margin-right: 0;
+}
+.dog-faces {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 6px;
+}
+.dog-face {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 8px 10px;
+	min-width: 96px;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+}
+.dog-face .dog-portrait {
+	width: 60px;
+	height: 60px;
+	margin: 0 0 2px;
+}
+.dog-face-name {
+	font-weight: 700;
+}
+.dog-side {
+	display: block;
+	height: 72px;
+	margin: 8px 0 0;
 }
 .dog-facts {
 	display: grid;
@@ -9680,4 +9710,90 @@ button.journal-card:focus-visible {
 }
 .dog-sources a {
 	color: var(--green);
+}
+
+/* ---- Journal grids (Flora, Notebook, Lessons, Dogs) ----
+   One square per thing: its picture over its name. One not found yet is the
+   picture as a soft silhouette with no name, so the grid shows how many are
+   left without saying what they are. */
+.journal-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+	gap: 10px;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 8px;
+}
+.journal-tile {
+	display: flex;
+}
+.journal-tile-btn,
+.journal-tile-hidden {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	min-height: 104px;
+	padding: 10px 6px 8px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+	text-align: center;
+}
+.journal-tile-btn {
+	cursor: default;
+}
+button.journal-tile-btn {
+	cursor: pointer;
+}
+.journal-tile-hidden {
+	background: var(--paper-2);
+	border-style: dashed;
+}
+.journal-tile-art {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--track);
+}
+.journal-tile-art .dog-portrait {
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	background: none;
+}
+/* The silhouette: the same picture, flattened to one quiet tone. */
+.journal-tile-hidden .journal-tile-art > *:not(.journal-tile-badge) {
+	filter: brightness(0) opacity(0.22);
+}
+.journal-tile-dim {
+	filter: grayscale(1) opacity(0.55);
+}
+.journal-tile-badge {
+	position: absolute;
+	right: -2px;
+	bottom: -2px;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--green);
+	color: var(--on-accent);
+	border: 2px solid var(--paper);
+}
+.journal-tile-name {
+	font-weight: 700;
+	font-size: calc(13px * var(--ui-scale));
+	line-height: 1.2;
+}
+.journal-tile-sub {
+	line-height: 1.2;
+}
+[data-theme='dark'] .journal-tile-hidden .journal-tile-art > *:not(.journal-tile-badge) {
+	filter: brightness(0) invert(1) opacity(0.2);
 }

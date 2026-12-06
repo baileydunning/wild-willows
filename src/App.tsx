@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { getDogName } from './dogNames';
 import { api } from './api';
 import { plantCostFor } from './stations';
 import {
@@ -499,6 +500,21 @@ function GameScreen() {
 			bridge.on('open-station', (p: any) => game.openStation(p.biome)),
 			// holding interact beside a dog
 			bridge.on('open-dog-menu', (p: any) => game.openDogMenu(p.biome)),
+			// holding interact beside a dog: it follows you, or goes off exploring
+			bridge.on('dog-follow-changed', (p: any) => {
+				const st = bridge.shared.state;
+				const pid = st?.player.id || '';
+				const nameOf = (biome: string) => {
+					const breed = st?.player.dogs?.[biome]?.breed || '';
+					return getDogName(pid, biome) || t(`panels.dogs.breeds.${breed}.name`);
+				};
+				game.notify(
+					p.following
+						? t('app.toast.dogComing', { name: nameOf(p.biome) })
+						: t('app.toast.dogRoam', { name: nameOf(p.biome) }),
+					'info',
+				);
+			}),
 			bridge.on('open-station-fixture', (p: any) => game.openStationFixture(p.biome, p.id)),
 			bridge.on('open-stories', () => setPanel('stories')),
 			bridge.on('open-telescope', () => setPanel('telescope')),

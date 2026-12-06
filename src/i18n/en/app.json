@@ -110,7 +110,7 @@
 		"dogAdopted": "{name} is part of the preserve now.",
 		"dogLater": "The dogs will wait for you. Meet them any time at the {place}.",
 		"dogComing": "{name} is coming along.",
-		"dogHome": "{name} is heading home to the {place}."
+		"dogRoam": "{name} is off exploring the preserve."
 	},
 	"feed": {
 		"demoNudgeIdle": "The preserve waited quietly while you were away.",

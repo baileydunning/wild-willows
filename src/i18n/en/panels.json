@@ -430,7 +430,9 @@
 			"dogsAll": "Adopt a dog in each of the {n} biomes.",
 			"flora": "Grow {n} different kinds of plants."
 		},
-		"progress": "Progress: {value}"
+		"progress": "Progress: {value}",
+		"secretName": "A surprise",
+		"secretHint": "Keep caring for the preserve to find this one."
 	},
 	"completion": {
 		"headline": "Preserve completion",
@@ -443,7 +445,7 @@
 			"making": "Making",
 			"kit": "Kit & guides",
 			"journal": "Field journal",
-			"honors": "Home, dogs & honors",
+			"honors": "Home & honors",
 			"byArea": "By area"
 		},
 		"row": {
@@ -460,7 +462,8 @@
 			"lessons": "Lessons finished",
 			"home": "Home upgrades",
 			"dogs": "Dogs adopted",
-			"achievements": "Achievements"
+			"achievements": "Achievements",
+			"secret": "Still to discover"
 		}
 	},
 	"tutorial": {
@@ -1294,20 +1297,17 @@
 		}
 	},
 	"journalStations": {
-		"intro": "Your home and the station in each biome. Stations are upgraded at the sign beside their door.",
+		"intro": "Your home and the stations in the places you have opened. A station grows at the sign beside its door.",
 		"tent": "Your tent",
-		"track": "{name} {level}/{max}",
-		"homeOpens": "Open the home menu",
-		"opensWith": "Opens when {biome} does",
+		"track": "{name} {level}",
 		"all": "All stations",
 		"built": "Tier {tier} built {date}",
-		"buildAtSign": "The next tier is built at the sign beside the station door."
+		"buildAtSign": "A station grows at the sign beside its door."
 	},
 	"journalNotebook": {
 		"intro": "Things you sketched in the far end of each biome. Walk up to one and look closely to add it.",
 		"all": "Notebook",
-		"locked": "Open {biome} to start looking here.",
-		"notYet": "Not sketched yet"
+		"locked": "Open {biome} to start looking here."
 	},
 	"lesson": {
 		"step": "Step {n} of {total}",
@@ -1329,12 +1329,11 @@
 	},
 	"journalLessons": {
 		"intro": "Short activities at each station. Finish one to keep what you learned here.",
-		"notYet": "At the {station}, Tier {tier}",
-		"notOpen": "Opens with the {station}",
-		"all": "All lessons"
+		"all": "All lessons",
+		"none": "Lessons turn up inside the stations as you build them."
 	},
 	"journalFlora": {
-		"intro": "Every plant you can grow, biome by biome. Plant one to add its notes here.",
+		"intro": "The plants of each place you have opened. Grow one to add its notes here.",
 		"all": "All flora",
 		"firstGrown": "First grown {date}",
 		"neededBy": "Animals that need it",
@@ -1343,8 +1342,7 @@
 			"one": "{count} animal not back yet",
 			"other": "{count} animals not back yet"
 		},
-		"locked": "Open {biome} to grow its plants.",
-		"notYet": "not grown yet"
+		"locked": "Open {biome} to grow its plants."
 	},
 	"dogs": {
 		"breeds": {
@@ -1436,7 +1434,7 @@
 		"powers": {
 			"steadyGuardian": {
 				"name": "Steady Guardian",
-				"blurb": "Animals that have come back feel safe with a guardian around: none of them drops below Settled, even when something it relies on is moved or taken away."
+				"blurb": "A guardian keeps watch, so animals feel safe sooner. When one comes home, another that is ready comes with it, and none that are back ever drop below Settled."
 			},
 			"workDrive": {
 				"name": "Work Drive",
@@ -1488,9 +1486,9 @@
 		"title": "Meet your dogs",
 		"intro": "Two dogs are ready to meet you, and you can adopt one of them.",
 		"howTitle": "How dogs work",
-		"howHome": "Your dog lives at the {place}.",
-		"howCome": "Ask it to come along and it walks with you. Send it home any time.",
-		"howPet": "Press interact beside your dog to pet it. Hold interact to open its menu.",
+		"howHome": "Your dog roams the whole preserve. You will come across it as you explore.",
+		"howCome": "Hold interact beside it and it follows you everywhere. Hold again to let it roam.",
+		"howPet": "Press interact beside your dog to pet it.",
 		"howPower": "Its power is yours for good, and it adds to every other dog's power.",
 		"howWildlife": "Dogs stay close to you and never chase wildlife.",
 		"oneOfTwo": "You choose one of the two, and the choice is for good. You will still learn about both in the journal.",
@@ -1502,39 +1500,38 @@
 		"forGood": "Adopting the {breed} is for good.",
 		"adopt": "Adopt {name}",
 		"doneTitle": "{name} is home",
-		"doneHome": "{name} lives at the {place} now.",
-		"doneHow": "Visit {name} there to pet it, or ask it to come along.",
+		"doneHome": "{name} is walking with you for now.",
+		"doneHow": "Hold interact beside {name} to let it roam the preserve, and again when you meet it to bring it along.",
 		"atHouse": "house",
 		"waiting": "Two dogs are waiting to meet you.",
 		"meetButton": "Meet the dogs"
 	},
 	"dogMenu": {
-		"livesAt": "Lives at the {place}",
 		"nameLabel": "Name",
 		"saveName": "Save",
 		"comeAlong": "Come along",
-		"goHome": "Go home",
-		"howTo": "Tap interact beside a dog to pet it.",
-		"swap": "{other} will head home. One dog comes along at a time."
+		"howTo": "Hold interact beside a dog to have it follow you, and again to let it roam.",
+		"swap": "{other} will go off exploring. One dog follows you at a time.",
+		"roams": "Roams the preserve",
+		"letRoam": "Let it roam"
 	},
 	"journalDogs": {
-		"intro": "The twelve breeds of the preserve, two for each biome. Meet a pair to read about both, even the one you do not adopt.",
+		"intro": "The dogs you have met, two from each place. Read about both, even the one you did not take home.",
 		"origin": "From",
 		"bredFor": "Bred for",
 		"size": "Size",
 		"fact": "Did you know?",
 		"power": "Its power",
 		"yours": "Your dog: {name}, since {date}",
-		"milestoneHouse": "You will meet them once you build your house.",
-		"milestoneStation": "You will meet them when the {station} reaches Tier 2.",
 		"waiting": "Waiting to meet you.",
-		"lives": "{name} lives at the {place}.",
+		"lives": "{name} roams the preserve.",
 		"openMenu": "Open {name}'s menu",
 		"all": "All dogs",
 		"sizeNote": "Height at the shoulder, from the breed standard.",
 		"sources": "Sources",
 		"yourDog": "your dog",
 		"yoursNoDate": "Your dog: {name}",
-		"waitsAt": "Waiting to meet you at the {place}."
+		"waitsAt": "Waiting to meet you at the {place}.",
+		"yourDogs": "Your dogs"
 	}
 }
