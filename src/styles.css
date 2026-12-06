@@ -9413,3 +9413,124 @@ button.journal-card:focus-visible {
 	height: auto;
 	flex: none;
 }
+
+/* ---- lessons (src/ui/Lesson.tsx) ---- */
+.lesson {
+	display: grid;
+	gap: 10px;
+}
+.lesson-progress {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.lesson-dots {
+	display: inline-flex;
+	gap: 4px;
+}
+.lesson-dots span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--line);
+}
+.lesson-dots span.on {
+	background: var(--green);
+}
+.lesson-step h3 {
+	margin: 0 0 4px;
+}
+.lesson-step p {
+	margin: 0 0 8px;
+	line-height: 1.45;
+}
+.lesson-opts {
+	display: grid;
+	gap: 6px;
+}
+.lesson-opt {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	text-align: left;
+	padding: 9px 13px;
+}
+.lesson-opt.picked {
+	border-color: var(--ink-soft);
+	background: var(--paper-2);
+}
+.lesson-opt.fits {
+	border-color: var(--green);
+}
+.lesson-badge {
+	font-size: calc(11px * var(--ui-scale));
+	font-weight: 700;
+	color: var(--green);
+}
+.lesson-why {
+	border-left: 3px solid var(--line);
+	padding: 2px 0 2px 10px;
+	margin-top: 8px;
+}
+.lesson-after {
+	font-style: italic;
+}
+.lesson-sort {
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+.lesson-sort li {
+	border: 1.5px solid var(--line);
+	border-radius: 12px;
+	padding: 8px 10px;
+	background: var(--cream);
+}
+.lesson-sort li.right {
+	border-color: var(--green);
+}
+.lesson-sort-item {
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+.lesson-bins {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+.lesson-sort li.moved {
+	border-color: var(--gold);
+}
+/* Checked: the chips lock, but the player's pick and the right group stay at
+   full strength so the result reads at a glance. */
+.lesson-bins .chip-toggle:disabled {
+	opacity: 0.4;
+}
+.lesson-bins .chip-toggle.on:disabled,
+.lesson-bins .chip-toggle.fits:disabled {
+	opacity: 1;
+}
+.lesson-bins .chip-toggle.fits {
+	outline: 2px solid var(--green);
+	outline-offset: 1px;
+}
+.lesson-sort-fix {
+	margin-top: 6px;
+	font-weight: 700;
+}
+.lesson-nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+.lesson-takeaway p {
+	font-size: calc(15px * var(--ui-scale));
+}
+.lesson-done {
+	color: var(--green);
+	vertical-align: -2px;
+}

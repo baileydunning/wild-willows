@@ -8,6 +8,7 @@
 
 import { t as tr } from '../src/i18n/server';
 import { onReservedTile, specimenById, stationYard } from '../src/structures';
+import { lessonById, lessonOpen } from '../src/lessons';
 import {
 	gateMet,
 	isLiveStation,
@@ -2978,6 +2979,47 @@ export class RecordFind extends PublicEndpoint {
 				await bumpMetrics(player, { specimensFound: 1 });
 			}
 			return { ok: true, id: def.id, first, found };
+		});
+	}
+}
+
+/**
+ * POST /CompleteActivity/ {playerId, id} — record a station lesson as finished
+ * (src/lessons.ts).
+ *
+ * Lessons never gate anything and never grade (ARCHITECTURE.md), so this takes
+ * no answers and checks none. It checks that the lesson exists and that this
+ * save's station is far enough along to have its fixture, which is the only
+ * thing that keeps a fresh save from finishing the observatory's Tier 3 lessons
+ * on day one. The first call writes the date and counts it; a later call (going
+ * through a lesson again) answers the same and writes nothing.
+ */
+export class CompleteActivity extends PublicEndpoint {
+	async post(data: any) {
+		const { playerId, id } = await bodyOf(data, this);
+		return withPlayerLock(playerId, async () => {
+			const lesson = lessonById(String(id));
+			if (!lesson) throw new GameError(tr('server.err.unknownLesson'), 400, 'server.err.unknownLesson');
+			const { player } = await requirePlayer(playerId);
+			if (!(player.unlockedBiomes || []).includes(lesson.biome)) {
+				const d = await defs();
+				const biome = d.biome.get(lesson.biome);
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: biome?.name || lesson.biome }),
+					403,
+					'server.err.biomeLocked',
+				);
+			}
+			if (!lessonOpen(player, lesson.id))
+				throw new GameError(tr('server.err.lessonNotYet'), 403, 'server.err.lessonNotYet');
+			const done: Record<string, number> = { ...player.lessons?.done };
+			const first = !done[lesson.id];
+			if (first) {
+				done[lesson.id] = Date.now();
+				await patchPlayer(playerId, { lessons: { ...player.lessons, done } });
+				await bumpMetrics(player, { lessonsCompleted: 1 });
+			}
+			return { ok: true, id: lesson.id, first, lessons: { ...player.lessons, done } };
 		});
 	}
 }

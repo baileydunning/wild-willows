@@ -1301,5 +1301,29 @@
 		"all": "Notebook",
 		"locked": "Open {biome} to start looking here.",
 		"notYet": "Not sketched yet"
+	},
+	"lesson": {
+		"step": "Step {n} of {total}",
+		"next": "Next",
+		"back": "Back",
+		"check": "Check",
+		"done": "Done",
+		"finish": "Finish",
+		"fits": "Best fit",
+		"why": "Why",
+		"placed": "Belongs in: {bin}",
+		"pick": "Pick one",
+		"takeawayTitle": "Remember",
+		"sources": "Checked against",
+		"sortHint": "Tap a group for each item, then check.",
+		"again": "Go through it again",
+		"finished": "Finished {date}",
+		"ofTotal": "{done} of {total} lessons"
+	},
+	"journalLessons": {
+		"intro": "Short activities at each station. Finish one to keep what you learned here.",
+		"notYet": "At the {station}, Tier {tier}",
+		"notOpen": "Opens with the {station}",
+		"all": "All lessons"
 	}
 }

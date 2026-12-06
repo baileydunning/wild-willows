@@ -1299,5 +1299,29 @@
 		"all": "Cuaderno",
 		"locked": "Abre {biome} para empezar a buscar aquí.",
 		"notYet": "Aún sin dibujar"
+	},
+	"lesson": {
+		"step": "Paso {n} de {total}",
+		"next": "Siguiente",
+		"back": "Atrás",
+		"check": "Comprobar",
+		"done": "Listo",
+		"finish": "Terminar",
+		"fits": "La que mejor encaja",
+		"why": "Por qué",
+		"placed": "Va en: {bin}",
+		"pick": "Elige una",
+		"takeawayTitle": "Para recordar",
+		"sources": "Comprobado con",
+		"sortHint": "Toca un grupo para cada elemento y luego comprueba.",
+		"again": "Repasar otra vez",
+		"finished": "Terminada el {date}",
+		"ofTotal": "{done} de {total} lecciones"
+	},
+	"journalLessons": {
+		"intro": "Actividades cortas en cada estación. Termina una para guardar aquí lo que aprendiste.",
+		"notYet": "{station}, nivel {tier}",
+		"notOpen": "Llega con esta estación: {station}",
+		"all": "Todas las lecciones"
 	}
 }

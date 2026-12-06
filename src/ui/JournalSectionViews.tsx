@@ -6,6 +6,9 @@ import { stationSpriteDataUri } from '../game/sprites';
 import { STATION_BIOMES, SPECIMENS, specimenById, type StationBiome } from '../structures';
 import { LIVE_STATIONS, STATIONS, fixturesAddedAt, stationTier } from '../stations';
 import type { GameData } from '../types';
+import { LESSONS, lessonTier, lessonsDone } from '../lessons';
+import { LessonRunner } from './Lesson';
+import { useState } from 'react';
 
 // The journal's sections other than Animals (src/ui/journalSections.ts lists
 // them). Each one is a list, and picking an entry opens it in place; the open
@@ -243,6 +246,100 @@ export function NotebookSection({ item, open }: { item?: string; open: (item?: s
 								)}
 							</ul>
 						)}
+					</div>
+				);
+			})}
+		</div>
+	);
+}
+
+/**
+ * Lessons: every lesson written so far, station by station. A finished one opens
+ * to its takeaway and can be gone through again here. An unfinished one says
+ * where it is, because lessons are done at the station's fixtures; the journal
+ * keeps what you learned rather than standing in for the visit.
+ */
+export function LessonsSection({ item, open }: { item?: string; open: (item?: string) => void }) {
+	const { data, state } = useGame();
+	const { t } = useI18n();
+	const [again, setAgain] = useState<string | null>(null);
+	if (!data || !state) return null;
+	const done = lessonsDone(state.player);
+	const unlocked = state.player.unlockedBiomes || [];
+	const name = (id: string) => t(`panels.stations.fixtures.${id}.name`);
+
+	const picked = item && done[item] ? LESSONS.find((l) => l.id === item) : undefined;
+	if (picked) {
+		return (
+			<div className="journal-section">
+				<button
+					className="link"
+					onClick={() => {
+						setAgain(null);
+						open();
+					}}
+				>
+					← {t('panels.journalLessons.all')}
+				</button>
+				<h3>{name(picked.id)}</h3>
+				{again === picked.id ? (
+					<LessonRunner id={picked.id} onFinish={() => setAgain(null)} />
+				) : (
+					<div className="lesson lesson-takeaway">
+						<p className="muted small">
+							{stationName(t, picked.biome)} ·{' '}
+							{t('panels.lesson.finished', { date: new Date(done[picked.id]).toLocaleDateString() })}
+						</p>
+						<h3>{t('panels.lesson.takeawayTitle')}</h3>
+						<p>{t(`narrative.lessons.${picked.id}.takeaway`)}</p>
+						<div className="lesson-nav">
+							<button onClick={() => setAgain(picked.id)}>{t('panels.lesson.again')}</button>
+						</div>
+					</div>
+				)}
+			</div>
+		);
+	}
+
+	const biomes = stationsInOrder(data).filter((b) => LESSONS.some((l) => l.biome === b));
+	return (
+		<div className="journal-section">
+			<p className="muted small">{t('panels.journalLessons.intro')}</p>
+			{biomes.map((b) => {
+				const here = LESSONS.filter((l) => l.biome === b).sort((x, y) => lessonTier(x.id) - lessonTier(y.id));
+				const count = here.filter((l) => done[l.id]).length;
+				return (
+					<div key={b}>
+						<h3>
+							{stationName(t, b)}{' '}
+							<span className="guide-count">
+								({count}/{here.length})
+							</span>
+						</h3>
+						<ul className="station-fixtures">
+							{here.map((l) => (
+								<li key={l.id} className={done[l.id] ? '' : 'muted'}>
+									<Icon name={done[l.id] ? 'check' : 'journal'} size={14} />
+									{done[l.id] ? (
+										<button className="link" onClick={() => open(l.id)}>
+											{name(l.id)}
+										</button>
+									) : (
+										<span>
+											{name(l.id)}{' '}
+											<span className="small">
+												{unlocked.includes(b)
+													? t('panels.journalLessons.notYet', {
+															station: stationName(t, b),
+															tier: lessonTier(l.id),
+														})
+													: t('panels.journalLessons.notOpen', { station: stationName(t, b) })}
+											</span>
+										</span>
+									)}
+								</li>
+							))}
+						</ul>
 					</div>
 				);
 			})}

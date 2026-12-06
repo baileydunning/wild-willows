@@ -156,7 +156,9 @@
 		"stationMaxed": "Esta estación ya está completa",
 		"stationGateHealth": "Primero restaura {biome} al {health}% de salud",
 		"stationGateAnimals": "Primero restaura {biome} al {health}% de salud con {animals} de sus animales de vuelta",
-		"stationMadeStays": "Eso pertenece a la estación y se queda donde está"
+		"stationMadeStays": "Eso pertenece a la estación y se queda donde está",
+		"unknownLesson": "No existe esa lección",
+		"lessonNotYet": "Esa estación aún no tiene esta lección"
 	},
 	"starter": {
 		"seeds": "Recoge {count} semillas",

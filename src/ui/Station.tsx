@@ -1,5 +1,7 @@
 import { useGame } from '../state';
 import { plantCostFor } from '../stations';
+import { lessonById } from '../lessons';
+import { LessonFixture } from './Lesson';
 import { useI18n } from '../i18n/react';
 import { content as contentOf } from '../i18n';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
@@ -127,6 +129,12 @@ export function StationPanel() {
 				{tierDef(biome, tier).fixtures.map((f) => (
 					<li key={f.id}>
 						<ObjectIcon shape={f.shape} size={26} /> <b>{t(`panels.stations.fixtures.${f.id}.name`)}</b>{' '}
+						{state.player.lessons?.done?.[f.id] && (
+							<span className="lesson-done" title={t('panels.lesson.done')}>
+								<Icon name="check" size={14} />
+								<span className="sr-only">{t('panels.lesson.done')}</span>
+							</span>
+						)}{' '}
 						<span className="muted small">{t(`panels.stations.fixtures.${f.id}.blurb`)}</span>
 					</li>
 				))}
@@ -199,7 +207,7 @@ export function StationPanel() {
  * Observatory's board is a function and works now (ObservationBoard below).
  */
 export function StationFixturePanel() {
-	const { data, state, setPanel, stationView } = useGame();
+	const { data, state, setPanel, stationView, completeLesson } = useGame();
 	const { t } = useI18n();
 	if (!data || !state || !stationView?.fixture || !isStationBiome(stationView.biome)) return null;
 	const biome = stationView.biome;
@@ -221,6 +229,8 @@ export function StationFixturePanel() {
 				<SeedLibrary data={data} />
 			) : fixture.id === 'offshore-deck' ? (
 				<OffshoreDeck data={data} discoveries={state.discoveries} />
+			) : fixture.kind === 'lesson' && lessonById(fixture.id) ? (
+				<LessonFixture id={fixture.id} complete={completeLesson} />
 			) : (
 				<div className="finds-detail">
 					<ObjectIcon shape={fixture.shape} size={72} />

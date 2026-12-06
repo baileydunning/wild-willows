@@ -2046,5 +2046,346 @@
 			"name": "Skate Egg Case",
 			"text": "Often called a mermaid's purse, this leathery pouch once held a growing skate. The young skate hatched months after the case was laid."
 		}
+	},
+	"lessons": {
+		"track-plate": {
+			"steps": {
+				"intro": {
+					"title": "Reading a track",
+					"text": "A clear print shows how many toes an animal has, the shape of its main pad, and whether its claws touched the ground. Count the toes first, then look for small dots in front of them. Those dots are claw marks."
+				},
+				"round": {
+					"text": "A round print in the mud plate: four toes around a wide pad, and no claw marks.",
+					"q": "Who most likely left it?",
+					"opts": {
+						"bobcat": {
+							"label": "Bobcat",
+							"why": "Cats keep their claws pulled in while they walk, so their round, four-toed prints usually show no claw marks."
+						},
+						"raccoon": {
+							"label": "Raccoon",
+							"why": "A raccoon's print has five long toes and looks a lot like a small human hand."
+						},
+						"bear": {
+							"label": "Black bear",
+							"why": "A black bear has five toes and a broad pad, and its claws often leave marks in front of the toes."
+						}
+					}
+				},
+				"bound": {
+					"text": "A trail of prints in groups of four: two long back feet land side by side, ahead of two small front feet.",
+					"q": "Who moves like this?",
+					"opts": {
+						"squirrel": {
+							"label": "Tree squirrel",
+							"why": "Squirrels bound. The back feet swing past the front feet on each leap, so the big prints end up in front."
+						},
+						"bear": {
+							"label": "Black bear",
+							"why": "Bears usually walk, leaving a steady line of front and back prints one after another."
+						},
+						"frog": {
+							"label": "Wood frog",
+							"why": "A frog hops with its back legs, and its small prints are rarely clear in mud like this."
+						}
+					},
+					"after": "Groups of four with the big feet in front point to an animal that bounds or hops."
+				}
+			},
+			"takeaway": "Count the toes, look for claw marks, and look at the pattern the prints make together."
+		},
+		"forest-layers": {
+			"steps": {
+				"intro": {
+					"title": "A forest has floors",
+					"text": "A forest grows in layers, from the tallest treetops down into the soil. Each layer gets a different amount of light, so different plants grow there and different animals use it."
+				},
+				"layers": {
+					"q": "Put each thing in the layer where you would find it.",
+					"bins": {
+						"canopy": "Canopy",
+						"understory": "Understory",
+						"shrub": "Shrub layer",
+						"floor": "Forest floor",
+						"soil": "Soil"
+					},
+					"items": {
+						"oaks": "Crowns of the tallest oaks",
+						"maples": "Young maples waiting for a gap of light",
+						"hazel": "Hazel and huckleberry bushes",
+						"ferns": "Ferns, moss and fallen leaves",
+						"fungi": "Fungus threads and earthworms"
+					},
+					"after": "The canopy catches most of the sunlight. The layers below it make do with what gets through."
+				},
+				"towhee": {
+					"q": "A towhee hops along, kicking back with both feet. Which layer is it feeding in?",
+					"opts": {
+						"canopy": {
+							"label": "Canopy",
+							"why": "Towhees spend little time high up. They find most of their food on the ground."
+						},
+						"floor": {
+							"label": "Forest floor",
+							"why": "Towhees scratch through fallen leaves with a two-footed hop to turn up insects and seeds."
+						},
+						"soil": {
+							"label": "Soil",
+							"why": "Towhees turn over the leaf layer, but they do not dig down into the soil itself."
+						}
+					}
+				}
+			},
+			"takeaway": "Each layer of a forest is its own place to live, from the canopy down to the soil."
+		},
+		"food-web-table": {
+			"steps": {
+				"intro": {
+					"title": "Who eats whom",
+					"text": "A food chain follows energy from a plant to the animal that eats it, then to the animal that eats that one. A food web is many chains tangled together, because most animals eat more than one thing."
+				},
+				"chain": {
+					"text": "Acorn, then chipmunk, then...",
+					"q": "Which animal comes next in this chain?",
+					"opts": {
+						"ratsnake": {
+							"label": "Ratsnake",
+							"why": "Ratsnakes hunt small mammals like mice and chipmunks."
+						},
+						"elk": {
+							"label": "Elk",
+							"why": "Elk eat plants, not other animals."
+						},
+						"frog": {
+							"label": "Wood frog",
+							"why": "Wood frogs eat insects, spiders and slugs. A chipmunk is far too big."
+						}
+					}
+				},
+				"energy": {
+					"title": "Energy thins out",
+					"text": "Only about a tenth of the energy at one step is passed on to the next. The rest is used for living: moving, keeping warm, growing. That is why a forest has far more chipmunks than ratsnakes, and far more ratsnakes than bobcats."
+				},
+				"mast": {
+					"q": "Some years the oaks drop very few acorns. Who feels it?",
+					"opts": {
+						"eaters": {
+							"label": "Only the acorn eaters",
+							"why": "Squirrels, chipmunks and jays feel it first, but the effect does not stop with them."
+						},
+						"everyone": {
+							"label": "The acorn eaters and their predators",
+							"why": "Fewer acorns can mean fewer young chipmunks and mice, and then less food for the snakes, foxes and owls that hunt them."
+						},
+						"nobody": {
+							"label": "Nobody, they eat something else",
+							"why": "Many animals can switch foods for a while, but acorns are a major food in oak forests and a poor year shows up all through the web."
+						}
+					}
+				}
+			},
+			"takeaway": "A change at the bottom of a food web reaches every animal above it."
+		},
+		"decomposition-shelf": {
+			"steps": {
+				"intro": {
+					"title": "A log is never finished",
+					"text": "When a tree falls it starts a second life. Over many years, insects, fungi and bacteria break it down, and it shelters and feeds animals the whole way until it becomes soil."
+				},
+				"stages": {
+					"q": "Put these in order, from just fallen to soil.",
+					"bins": {
+						"one": "First",
+						"two": "Second",
+						"three": "Third",
+						"four": "Last"
+					},
+					"items": {
+						"fresh": "Bark is tight and small twigs are still on",
+						"beetles": "Bark loosens and beetles tunnel underneath",
+						"soft": "Wood is soft, with fungi and moss, and salamanders hide inside",
+						"crumble": "Wood crumbles into the forest floor"
+					}
+				},
+				"decomposer": {
+					"q": "Which of these animals helps break down dead plants?",
+					"opts": {
+						"slug": {
+							"label": "Banana slug",
+							"why": "Banana slugs eat fallen leaves, mushrooms and droppings, and what they leave behind feeds the soil."
+						},
+						"bobcat": {
+							"label": "Bobcat",
+							"why": "Bobcats hunt live prey. They do not eat dead plants."
+						},
+						"elk": {
+							"label": "Elk",
+							"why": "Elk eat living grasses and leaves, not rotting wood or leaf litter."
+						}
+					},
+					"after": "Leaving dead wood where it falls keeps this whole cycle going."
+				}
+			},
+			"takeaway": "Dead wood is a home and a food source for years before it becomes soil."
+		},
+		"clue-cards": {
+			"steps": {
+				"intro": {
+					"title": "Who am I?",
+					"text": "Each card gives three clues about one forest animal. Read all three before you decide."
+				},
+				"drummer": {
+					"text": "I drum loudly on dead trees. I chisel big rectangular holes. I eat carpenter ants.",
+					"q": "Who am I?",
+					"opts": {
+						"pileated": {
+							"label": "Pileated woodpecker",
+							"why": "This large woodpecker digs rectangular holes to reach carpenter ants deep in the wood."
+						},
+						"nuthatch": {
+							"label": "Nuthatch",
+							"why": "Nuthatches creep down tree trunks picking insects from the bark. They do not chisel big holes."
+						},
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels nest in old woodpecker holes, but they do not make them."
+						}
+					}
+				},
+				"glider": {
+					"text": "I glide from tree to tree but cannot truly fly. I come out at night. I dig up fungi that grow underground.",
+					"q": "Who am I?",
+					"opts": {
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels glide on a fold of skin between their legs, and many eat truffles, a fungus that grows underground."
+						},
+						"owl": {
+							"label": "Great horned owl",
+							"why": "Owls are active at night, but they truly fly and they hunt animals."
+						},
+						"luna": {
+							"label": "Luna moth",
+							"why": "Luna moths fly at night, but adults do not eat at all during their short lives."
+						}
+					}
+				}
+			},
+			"takeaway": "One clue can fit many animals. Put several together before you decide."
+		},
+		"research-desk": {
+			"steps": {
+				"intro": {
+					"title": "Counting what you cannot see",
+					"text": "Many forest animals are shy, spread out or active at night. Scientists count them with tools that work while nobody is there: trail cameras, track plates and radio collars."
+				},
+				"onenight": {
+					"text": "You set one trail camera for one night. It takes no pictures of a fisher.",
+					"q": "What can you say?",
+					"opts": {
+						"none": {
+							"label": "There are no fishers here",
+							"why": "One camera on one night sees a tiny part of the forest. An animal can be there and simply not walk past."
+						},
+						"notyet": {
+							"label": "Not enough yet to say",
+							"why": "Scientists use many cameras in many places over many nights before they say an animal is absent."
+						},
+						"rare": {
+							"label": "Fishers must be rare",
+							"why": "One empty night does not tell you how many there are. It could be bad luck or the wrong spot."
+						}
+					}
+				},
+				"fishers": {
+					"title": "Bringing fishers back",
+					"text": "Fishers had disappeared from Washington. Starting in 2008, biologists released fishers in Olympic National Park and followed them with radio collars and cameras to learn where they settled and whether they raised young."
+				}
+			},
+			"takeaway": "Not seeing an animal is not the same as it not being there. Good surveys repeat."
+		},
+		"night-scope": {
+			"steps": {
+				"intro": {
+					"title": "The night shift",
+					"text": "When the forest goes dark, a different set of animals wakes up. Owls hunt by sound as much as sight: the round dish of feathers on an owl's face gathers sound toward its ears, and soft edges on its feathers make its flight almost silent."
+				},
+				"daytime": {
+					"q": "Which of these is active in the daytime, not mostly at night?",
+					"opts": {
+						"towhee": {
+							"label": "Towhee",
+							"why": "Towhees feed by day, scratching in the leaves, and sleep at night."
+						},
+						"flyingsquirrel": {
+							"label": "Flying squirrel",
+							"why": "Flying squirrels are active at night, which is why few people ever see one."
+						},
+						"skunk": {
+							"label": "Skunk",
+							"why": "Skunks mostly come out at dusk and at night to dig for insects."
+						}
+					}
+				},
+				"porch": {
+					"q": "Why do parks ask people to keep outdoor lights off or shielded at night?",
+					"opts": {
+						"moths": {
+							"label": "Bright lights confuse night animals",
+							"why": "Lights pull moths away from where they feed and mate, and they can throw off other animals that rely on the dark."
+						},
+						"warm": {
+							"label": "Lights make the forest too warm",
+							"why": "Outdoor lights add very little heat. The problem is the light itself."
+						},
+						"nothing": {
+							"label": "It only saves electricity",
+							"why": "It does save energy, but the bigger reason is the animals that need dark nights."
+						}
+					}
+				}
+			},
+			"takeaway": "Half of a forest's life happens at night, and it needs the dark."
+		},
+		"caching-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Saving for winter",
+					"text": "In fall, many forest animals store food for later. This is called caching. A blue jay can carry several acorns at once in its throat and mouth and bury them far from the tree."
+				},
+				"hoards": {
+					"q": "Sort each animal by how it stores food.",
+					"bins": {
+						"scatter": "Many small hiding spots",
+						"larder": "One big store in its burrow"
+					},
+					"items": {
+						"squirrel": "Tree squirrel",
+						"jay": "Blue jay",
+						"chipmunk": "Chipmunk"
+					},
+					"after": "Spreading food out means a thief finds only a little at a time. One big store has to be guarded."
+				},
+				"forgotten": {
+					"q": "What can happen to an acorn that is buried and never dug up again?",
+					"opts": {
+						"sprouts": {
+							"label": "It may sprout into an oak",
+							"why": "Buried acorns are planted at just the right depth. The ones that are forgotten can grow into new trees."
+						},
+						"rots": {
+							"label": "It always rots",
+							"why": "Some do rot, but many forgotten acorns sprout in spring."
+						},
+						"gone": {
+							"label": "Another animal always finds it",
+							"why": "Some are found by others, but not all of them, and those are the ones that can grow."
+						}
+					},
+					"after": "Jays and squirrels help plant the next forest without meaning to."
+				}
+			},
+			"takeaway": "Animals that hide food for winter also plant trees with the food they forget."
+		}
 	}
 }

@@ -65,6 +65,7 @@ const PROXIED = new Set([
 	'DiscardItem',
 	'ObserveAnimal',
 	'RecordFind',
+	'CompleteActivity',
 	'ClaimTask',
 	'SetGoals',
 	'Rest',

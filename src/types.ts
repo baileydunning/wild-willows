@@ -511,6 +511,9 @@ export interface Player {
 	stations?: Partial<Record<string, number>>;
 	/** When each station tier was reached, by biome then tier (epoch ms). */
 	stationHistory?: Partial<Record<string, Record<string, number>>>;
+	/** Lessons finished at the stations, by lesson id, with when (epoch ms).
+	 *  See src/lessons.ts and CompleteActivity. */
+	lessons?: { done?: Record<string, number> };
 	tutorialStep?: number;
 	/** Which onboarding the player chose at New Game. Absent on saves made before
 	 *  the choice existed, which all had the guided tutorial. */

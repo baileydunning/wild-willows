@@ -17,12 +17,13 @@
 
 import { SPECIMENS } from '../structures';
 import { LIVE_STATIONS, stationTier } from '../stations';
+import { LESSONS } from '../lessons';
 
 export const JOURNAL_SECTIONS = ['animals', 'stations', 'dogs', 'flora', 'lessons', 'notebook'] as const;
 export type JournalSectionId = (typeof JOURNAL_SECTIONS)[number];
 
 /** The sections shown today, in JOURNAL_SECTIONS order. */
-export const LIVE_JOURNAL_SECTIONS: readonly JournalSectionId[] = ['animals', 'stations', 'notebook'];
+export const LIVE_JOURNAL_SECTIONS: readonly JournalSectionId[] = ['animals', 'stations', 'lessons', 'notebook'];
 
 /** The icon on each section's button (names from src/ui/icons.tsx). */
 export const SECTION_ICON: Record<JournalSectionId, string> = {
@@ -30,7 +31,7 @@ export const SECTION_ICON: Record<JournalSectionId, string> = {
 	stations: 'home',
 	dogs: 'paw',
 	flora: 'leaf',
-	lessons: 'journal',
+	lessons: 'note',
 	notebook: 'leaf',
 };
 
@@ -48,6 +49,7 @@ export interface TallySave {
 		unlockedBiomes?: string[];
 		stations?: Partial<Record<string, number>>;
 		found?: { specimens?: string[] };
+		lessons?: { done?: Record<string, number> };
 	};
 	discoveries?: { animalId: string }[];
 }
@@ -58,6 +60,7 @@ export interface TallySave {
  * - animals: animals returned, of all animals.
  * - stations: tiers standing, of every tier of every station. A station in a
  *   locked biome counts 0; Tier 1 counts as soon as its biome is open.
+ * - lessons: lessons finished, of every lesson written so far.
  * - notebook: specimens sketched, of all specimens.
  *
  * `animalTotal` is passed in because the animal list is game data the client
@@ -76,6 +79,10 @@ export function sectionTally(
 				done: LIVE_STATIONS.reduce((n, b) => n + stationTier(save.player, b), 0),
 				total: LIVE_STATIONS.length * 3,
 			};
+		case 'lessons': {
+			const done = save.player.lessons?.done || {};
+			return { done: LESSONS.filter((l) => done[l.id]).length, total: LESSONS.length };
+		}
 		case 'notebook': {
 			const ids = new Set(SPECIMENS.map((s) => s.id));
 			const sketched = (save.player.found?.specimens || []).filter((s) => ids.has(s)).length;

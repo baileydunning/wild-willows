@@ -2045,5 +2045,346 @@
 			"name": "Cápsula de Raya",
 			"text": "Llamada a veces bolsa de sirena, esta funda correosa guardó una raya en desarrollo. La cría nació meses después de la puesta."
 		}
+	},
+	"lessons": {
+		"track-plate": {
+			"steps": {
+				"intro": {
+					"title": "Cómo leer una huella",
+					"text": "Una huella clara muestra cuántos dedos tiene un animal, la forma de su almohadilla principal y si sus garras tocaron el suelo. Cuenta primero los dedos y luego busca puntitos delante de ellos. Esos puntos son marcas de garras."
+				},
+				"round": {
+					"text": "Una huella redonda en la bandeja de barro: cuatro dedos alrededor de una almohadilla ancha y ninguna marca de garras.",
+					"q": "¿Quién la dejó probablemente?",
+					"opts": {
+						"bobcat": {
+							"label": "Lince rojo",
+							"why": "Los felinos llevan las garras recogidas al caminar, así que sus huellas redondas de cuatro dedos casi nunca muestran garras."
+						},
+						"raccoon": {
+							"label": "Mapache",
+							"why": "La huella de un mapache tiene cinco dedos largos y se parece mucho a una mano humana pequeña."
+						},
+						"bear": {
+							"label": "Oso negro",
+							"why": "El oso negro tiene cinco dedos y una almohadilla ancha, y sus garras suelen dejar marcas delante de los dedos."
+						}
+					}
+				},
+				"bound": {
+					"text": "Un rastro de huellas en grupos de cuatro: dos patas traseras largas caen una junto a otra, por delante de dos patas delanteras pequeñas.",
+					"q": "¿Quién se mueve así?",
+					"opts": {
+						"squirrel": {
+							"label": "Ardilla arborícola",
+							"why": "Las ardillas avanzan a saltos. Las patas traseras pasan por delante de las delanteras en cada salto, así que las huellas grandes quedan delante."
+						},
+						"bear": {
+							"label": "Oso negro",
+							"why": "Los osos suelen caminar y dejan una línea regular de huellas delanteras y traseras una tras otra."
+						},
+						"frog": {
+							"label": "Rana de bosque",
+							"why": "Una rana salta con las patas traseras y sus huellas pequeñas casi nunca se marcan bien en un barro así."
+						}
+					},
+					"after": "Grupos de cuatro con las patas grandes delante indican un animal que avanza a saltos."
+				}
+			},
+			"takeaway": "Cuenta los dedos, busca marcas de garras y fíjate en el dibujo que forman las huellas juntas."
+		},
+		"forest-layers": {
+			"steps": {
+				"intro": {
+					"title": "Un bosque tiene pisos",
+					"text": "Un bosque crece por capas, desde las copas más altas hasta el suelo. Cada capa recibe una cantidad distinta de luz, así que en cada una crecen plantas distintas y la usan animales distintos."
+				},
+				"layers": {
+					"q": "Pon cada cosa en la capa donde la encontrarías.",
+					"bins": {
+						"canopy": "Dosel",
+						"understory": "Sotobosque",
+						"shrub": "Capa de arbustos",
+						"floor": "Suelo del bosque",
+						"soil": "Tierra"
+					},
+					"items": {
+						"oaks": "Las copas de los robles más altos",
+						"maples": "Arces jóvenes esperando un claro de luz",
+						"hazel": "Avellanos y arándanos silvestres",
+						"ferns": "Helechos, musgo y hojas caídas",
+						"fungi": "Hilos de hongos y lombrices"
+					},
+					"after": "El dosel recibe casi toda la luz del sol. Las capas de abajo se arreglan con la que se cuela."
+				},
+				"towhee": {
+					"q": "Un rascador moteado avanza a saltitos, escarbando hacia atrás con las dos patas. ¿En qué capa está comiendo?",
+					"opts": {
+						"canopy": {
+							"label": "Dosel",
+							"why": "Los rascadores pasan poco tiempo en lo alto. Encuentran casi toda su comida en el suelo."
+						},
+						"floor": {
+							"label": "Suelo del bosque",
+							"why": "Los rascadores escarban entre las hojas caídas con un salto de dos patas para sacar insectos y semillas."
+						},
+						"soil": {
+							"label": "Tierra",
+							"why": "Los rascadores remueven la capa de hojas, pero no excavan en la tierra."
+						}
+					}
+				}
+			},
+			"takeaway": "Cada capa del bosque es un lugar distinto para vivir, desde el dosel hasta la tierra."
+		},
+		"food-web-table": {
+			"steps": {
+				"intro": {
+					"title": "Quién se come a quién",
+					"text": "Una cadena alimentaria sigue la energía desde una planta hasta el animal que la come, y luego hasta el animal que come a ese. Una red alimentaria son muchas cadenas enredadas, porque casi todos los animales comen más de una cosa."
+				},
+				"chain": {
+					"text": "Bellota, luego ardilla listada, luego...",
+					"q": "¿Qué animal sigue en esta cadena?",
+					"opts": {
+						"ratsnake": {
+							"label": "Culebra ratonera negra",
+							"why": "Las culebras ratoneras cazan mamíferos pequeños como ratones y ardillas listadas."
+						},
+						"elk": {
+							"label": "Wapití",
+							"why": "El wapití come plantas, no otros animales."
+						},
+						"frog": {
+							"label": "Rana de bosque",
+							"why": "Las ranas de bosque comen insectos, arañas y babosas. Una ardilla listada es demasiado grande."
+						}
+					}
+				},
+				"energy": {
+					"title": "La energía se va perdiendo",
+					"text": "Solo pasa al siguiente paso más o menos una décima parte de la energía de cada paso. El resto se usa para vivir: moverse, mantener el calor, crecer. Por eso un bosque tiene muchas más ardillas listadas que culebras, y muchas más culebras que linces."
+				},
+				"mast": {
+					"q": "Algunos años los robles dan muy pocas bellotas. ¿A quién le afecta?",
+					"opts": {
+						"eaters": {
+							"label": "Solo a los que comen bellotas",
+							"why": "Ardillas, ardillas listadas y arrendajos lo notan primero, pero el efecto no se queda en ellos."
+						},
+						"everyone": {
+							"label": "A los que comen bellotas y a sus depredadores",
+							"why": "Menos bellotas pueden significar menos crías de ardillas listadas y ratones, y luego menos comida para las culebras, zorros y búhos que los cazan."
+						},
+						"nobody": {
+							"label": "A nadie, comen otra cosa",
+							"why": "Muchos animales pueden cambiar de comida un tiempo, pero las bellotas son un alimento principal en los robledales y un mal año se nota en toda la red."
+						}
+					}
+				}
+			},
+			"takeaway": "Un cambio en la base de una red alimentaria llega a todos los animales que están por encima."
+		},
+		"decomposition-shelf": {
+			"steps": {
+				"intro": {
+					"title": "Un tronco nunca termina",
+					"text": "Cuando un árbol cae empieza una segunda vida. Durante muchos años, insectos, hongos y bacterias lo van deshaciendo, y da refugio y alimento a muchos animales hasta convertirse en tierra."
+				},
+				"stages": {
+					"q": "Ordénalos, desde recién caído hasta tierra.",
+					"bins": {
+						"one": "Primero",
+						"two": "Segundo",
+						"three": "Tercero",
+						"four": "Último"
+					},
+					"items": {
+						"fresh": "La corteza está firme y aún tiene ramitas",
+						"beetles": "La corteza se afloja y los escarabajos abren túneles debajo",
+						"soft": "La madera está blanda, con hongos y musgo, y las salamandras se esconden dentro",
+						"crumble": "La madera se deshace en el suelo del bosque"
+					}
+				},
+				"decomposer": {
+					"q": "¿Cuál de estos animales ayuda a descomponer plantas muertas?",
+					"opts": {
+						"slug": {
+							"label": "Babosa banana",
+							"why": "Las babosas banana comen hojas caídas, setas y excrementos, y lo que dejan alimenta la tierra."
+						},
+						"bobcat": {
+							"label": "Lince rojo",
+							"why": "Los linces cazan presas vivas. No comen plantas muertas."
+						},
+						"elk": {
+							"label": "Wapití",
+							"why": "El wapití come hierbas y hojas vivas, no madera podrida ni hojarasca."
+						}
+					},
+					"after": "Dejar la madera muerta donde cae mantiene todo este ciclo en marcha."
+				}
+			},
+			"takeaway": "La madera muerta es casa y comida durante años antes de convertirse en tierra."
+		},
+		"clue-cards": {
+			"steps": {
+				"intro": {
+					"title": "¿Quién soy?",
+					"text": "Cada tarjeta da tres pistas sobre un animal del bosque. Lee las tres antes de decidir."
+				},
+				"drummer": {
+					"text": "Tamborileo fuerte en los árboles muertos. Abro agujeros grandes y rectangulares. Como hormigas carpinteras.",
+					"q": "¿Quién soy?",
+					"opts": {
+						"pileated": {
+							"label": "Picamaderos norteamericano",
+							"why": "Este pájaro carpintero grande abre agujeros rectangulares para llegar a las hormigas carpinteras dentro de la madera."
+						},
+						"nuthatch": {
+							"label": "Trepador",
+							"why": "Los trepadores bajan por los troncos recogiendo insectos de la corteza. No abren agujeros grandes."
+						},
+						"flyingsquirrel": {
+							"label": "Ardilla voladora del norte",
+							"why": "Las ardillas voladoras anidan en agujeros viejos de pájaro carpintero, pero no los hacen."
+						}
+					}
+				},
+				"glider": {
+					"text": "Planeo de árbol en árbol pero no vuelo de verdad. Salgo de noche. Desentierro hongos que crecen bajo tierra.",
+					"q": "¿Quién soy?",
+					"opts": {
+						"flyingsquirrel": {
+							"label": "Ardilla voladora del norte",
+							"why": "Las ardillas voladoras planean con un pliegue de piel entre las patas, y muchas comen trufas, un hongo que crece bajo tierra."
+						},
+						"owl": {
+							"label": "Búho cornudo",
+							"why": "Los búhos son nocturnos, pero vuelan de verdad y cazan animales."
+						},
+						"luna": {
+							"label": "Polilla luna",
+							"why": "Las polillas luna vuelan de noche, pero los adultos no comen nada en su corta vida."
+						}
+					}
+				}
+			},
+			"takeaway": "Una sola pista puede encajar con muchos animales. Junta varias antes de decidir."
+		},
+		"research-desk": {
+			"steps": {
+				"intro": {
+					"title": "Contar lo que no se ve",
+					"text": "Muchos animales del bosque son tímidos, viven dispersos o salen de noche. Los científicos los cuentan con herramientas que trabajan cuando no hay nadie: cámaras de sendero, bandejas de huellas y collares de radio."
+				},
+				"onenight": {
+					"text": "Pones una cámara de sendero durante una noche. No saca ninguna foto de una marta pescadora.",
+					"q": "¿Qué puedes decir?",
+					"opts": {
+						"none": {
+							"label": "Aquí no hay martas pescadoras",
+							"why": "Una cámara en una noche ve una parte diminuta del bosque. Un animal puede estar ahí y simplemente no pasar por delante."
+						},
+						"notyet": {
+							"label": "Aún no se puede saber",
+							"why": "Los científicos usan muchas cámaras en muchos lugares durante muchas noches antes de decir que un animal no está."
+						},
+						"rare": {
+							"label": "Las martas pescadoras deben de ser escasas",
+							"why": "Una noche vacía no dice cuántos hay. Pudo ser mala suerte o un mal sitio."
+						}
+					}
+				},
+				"fishers": {
+					"title": "El regreso de la marta pescadora",
+					"text": "Las martas pescadoras habían desaparecido de Washington. A partir de 2008, los biólogos soltaron martas pescadoras en el Parque Nacional Olympic y los siguieron con collares de radio y cámaras para saber dónde se asentaban y si criaban."
+				}
+			},
+			"takeaway": "No ver un animal no significa que no esté. Los buenos censos se repiten."
+		},
+		"night-scope": {
+			"steps": {
+				"intro": {
+					"title": "El turno de noche",
+					"text": "Cuando el bosque se oscurece, despierta otro grupo de animales. Los búhos cazan tanto por el oído como por la vista: el disco redondo de plumas de su cara lleva el sonido hacia sus oídos, y los bordes suaves de sus plumas hacen que su vuelo sea casi silencioso."
+				},
+				"daytime": {
+					"q": "¿Cuál de estos está activo de día y no sobre todo de noche?",
+					"opts": {
+						"towhee": {
+							"label": "Rascador moteado",
+							"why": "Los rascadores comen de día, escarbando entre las hojas, y duermen de noche."
+						},
+						"flyingsquirrel": {
+							"label": "Ardilla voladora del norte",
+							"why": "Las ardillas voladoras son nocturnas, por eso casi nadie llega a ver una."
+						},
+						"skunk": {
+							"label": "Mofeta rayada",
+							"why": "Las mofetas salen sobre todo al anochecer y de noche a excavar en busca de insectos."
+						}
+					}
+				},
+				"porch": {
+					"q": "¿Por qué los parques piden apagar o cubrir las luces exteriores de noche?",
+					"opts": {
+						"moths": {
+							"label": "Las luces fuertes confunden a los animales nocturnos",
+							"why": "Las luces apartan a las polillas de donde comen y se aparean, y pueden desorientar a otros animales que dependen de la oscuridad."
+						},
+						"warm": {
+							"label": "Las luces calientan demasiado el bosque",
+							"why": "Las luces exteriores dan muy poco calor. El problema es la luz misma."
+						},
+						"nothing": {
+							"label": "Solo para ahorrar electricidad",
+							"why": "Sí ahorra energía, pero la razón principal son los animales que necesitan noches oscuras."
+						}
+					}
+				}
+			},
+			"takeaway": "La mitad de la vida de un bosque ocurre de noche, y necesita la oscuridad."
+		},
+		"caching-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Guardar para el invierno",
+					"text": "En otoño, muchos animales del bosque guardan comida para más tarde. A esto se le llama hacer despensa. Un arrendajo azul puede llevar varias bellotas a la vez en la garganta y el pico, y enterrarlas lejos del árbol."
+				},
+				"hoards": {
+					"q": "Clasifica cada animal según cómo guarda la comida.",
+					"bins": {
+						"scatter": "Muchos escondites pequeños",
+						"larder": "Una gran despensa en su madriguera"
+					},
+					"items": {
+						"squirrel": "Ardilla arborícola",
+						"jay": "Arrendajo azul",
+						"chipmunk": "Ardilla listada"
+					},
+					"after": "Repartir la comida hace que un ladrón encuentre solo un poco cada vez. Una gran despensa hay que vigilarla."
+				},
+				"forgotten": {
+					"q": "¿Qué puede pasar con una bellota enterrada que nadie vuelve a desenterrar?",
+					"opts": {
+						"sprouts": {
+							"label": "Puede brotar y hacerse roble",
+							"why": "Las bellotas enterradas quedan a la profundidad justa. Las olvidadas pueden convertirse en árboles nuevos."
+						},
+						"rots": {
+							"label": "Siempre se pudre",
+							"why": "Algunas se pudren, pero muchas bellotas olvidadas brotan en primavera."
+						},
+						"gone": {
+							"label": "Otro animal siempre la encuentra",
+							"why": "Algunas las encuentran otros, pero no todas, y esas son las que pueden crecer."
+						}
+					},
+					"after": "Los arrendajos y las ardillas ayudan a plantar el próximo bosque sin proponérselo."
+				}
+			},
+			"takeaway": "Los animales que esconden comida para el invierno también plantan árboles con la que olvidan."
+		}
 	}
 }

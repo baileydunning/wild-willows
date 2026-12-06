@@ -78,6 +78,7 @@ const PUBLIC = [
 	'MoveObject',
 	'ObserveAnimal',
 	'RecordFind',
+	'CompleteActivity',
 	'PlaceObject',
 	'Plant',
 	'RecalcBiome',

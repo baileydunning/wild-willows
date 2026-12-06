@@ -156,7 +156,9 @@
 		"stationMaxed": "This station is already fully developed",
 		"stationGateHealth": "Restore {biome} to {health}% health first",
 		"stationGateAnimals": "Restore {biome} to {health}% health with {animals} of its animals back first",
-		"stationMadeStays": "That belongs to the station and stays where it is"
+		"stationMadeStays": "That belongs to the station and stays where it is",
+		"unknownLesson": "There is no lesson like that",
+		"lessonNotYet": "That station does not have this lesson yet"
 	},
 	"starter": {
 		"seeds": "Gather {count} seeds",

@@ -102,6 +102,9 @@ interface Ctx {
 	discovery: string | null;
 	/** Open a specimen's note, sketching it into the notebook the first time. */
 	openDiscovery: (id: string) => Promise<void>;
+	/** Record a station lesson as finished (CompleteActivity). Going through one
+	 *  again changes nothing. */
+	completeLesson: (id: string) => Promise<void>;
 	/** The station whose menu (or one of whose fixtures) is open, if any. */
 	stationView: { biome: string; fixture: string | null } | null;
 	openStation: (biome: string) => void;
@@ -1802,6 +1805,19 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		[act, setPanel],
 	);
 
+	// A finished lesson. Patched in place from the reply, which carries the whole
+	// `lessons` record; a repeat run sends nothing, since the server would answer
+	// the same and write nothing.
+	const completeLesson = useCallback(
+		async (id: string) => {
+			if (bridge.shared.state?.player.lessons?.done?.[id]) return;
+			await act(() => api.completeActivity(id), undefined, {
+				apply: (r, prev) => (r?.lessons ? { ...prev, player: { ...prev.player, lessons: r.lessons } } : null),
+			});
+		},
+		[act],
+	);
+
 	const openStation = useCallback(
 		(biome: string) => {
 			setStationView({ biome, fixture: null });
@@ -2063,6 +2079,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			setAnimalCardId,
 			discovery,
 			openDiscovery,
+			completeLesson,
 			stationView,
 			openStation,
 			openStationFixture,
@@ -2129,6 +2146,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			animalCardId,
 			discovery,
 			openDiscovery,
+			completeLesson,
 			stationView,
 			openStation,
 			openStationFixture,

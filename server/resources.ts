@@ -66,6 +66,7 @@ export {
 	Plant,
 	RecalcBiome,
 	RecordFind,
+	CompleteActivity,
 	RemoveObject,
 	Rest,
 	SetGoals,

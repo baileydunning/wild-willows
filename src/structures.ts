@@ -167,12 +167,15 @@ export interface SpecimenDef {
 	source: Source;
 }
 
-const NPS: Source = { name: 'National Park Service', url: 'https://www.nps.gov/' };
-const USFS: Source = { name: 'USDA Forest Service', url: 'https://www.fs.usda.gov/' };
-const FWS: Source = { name: 'U.S. Fish & Wildlife Service', url: 'https://www.fws.gov/' };
-const CORNELL: Source = { name: 'Cornell Lab of Ornithology, All About Birds', url: 'https://www.allaboutbirds.org/' };
-const NOAA: Source = { name: 'NOAA Ocean Service', url: 'https://oceanservice.noaa.gov/' };
-const BLM: Source = { name: 'Bureau of Land Management', url: 'https://www.blm.gov/' };
+export const NPS: Source = { name: 'National Park Service', url: 'https://www.nps.gov/' };
+export const USFS: Source = { name: 'USDA Forest Service', url: 'https://www.fs.usda.gov/' };
+export const FWS: Source = { name: 'U.S. Fish & Wildlife Service', url: 'https://www.fws.gov/' };
+export const CORNELL: Source = {
+	name: 'Cornell Lab of Ornithology, All About Birds',
+	url: 'https://www.allaboutbirds.org/',
+};
+export const NOAA: Source = { name: 'NOAA Ocean Service', url: 'https://oceanservice.noaa.gov/' };
+export const BLM: Source = { name: 'Bureau of Land Management', url: 'https://www.blm.gov/' };
 
 export const SPECIMENS: SpecimenDef[] = [
 	// Old Hollow Forest

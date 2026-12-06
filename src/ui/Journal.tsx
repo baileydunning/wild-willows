@@ -14,7 +14,7 @@ import {
 	sectionTally,
 	type JournalSectionId,
 } from './journalSections';
-import { NotebookSection, StationsSection } from './JournalSectionViews';
+import { LessonsSection, NotebookSection, StationsSection } from './JournalSectionViews';
 import { effort } from './journalSort';
 import { placedCount, waterShape } from '../recipes';
 import { guessFor, guessOptions, guessTally, recordGuess, signatureObject, useFieldGuesses } from '../fieldGuess';
@@ -976,6 +976,8 @@ export function JournalPanel() {
 					<div className="panel-body">
 						{section === 'stations' ? (
 							<StationsSection item={item} open={openItem} />
+						) : section === 'lessons' ? (
+							<LessonsSection item={item} open={openItem} />
 						) : (
 							<NotebookSection item={item} open={openItem} />
 						)}
