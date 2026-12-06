@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { serverSource } from '../serverSource';
 import { DOG_BREEDS } from '../../src/dogs';
+import { completionTracks } from '../../src/completion';
 
 // Every counter the server keeps has a name on the dashboard. An unlabeled
 // counter still draws, under its raw key, so nothing breaks; this is about the
@@ -44,5 +45,32 @@ describe('dashboard coverage of the action counters', () => {
 		for (const b of DOG_BREEDS) expect(pairs, b.id).toContain(`'${b.id}'`);
 		const biomes = [...pairs.matchAll(/\['([A-Z][a-z]+)', \[/g)].map((m) => m[1]);
 		expect(biomes).toHaveLength(6);
+	});
+});
+
+describe('the per-caretaker Perfection card', () => {
+	it('files every completion track under the group the game uses', () => {
+		const data: any = {
+			biomes: [{ id: 'meadow', explorable: true }],
+			animals: [1],
+			recipes: [{ output: { itemId: 'x' } }],
+			habitatObjects: [{ id: 'p', plantable: true }],
+			tools: [{ id: 'basket', tiers: [1] }],
+			achievements: [{ id: 'a' }],
+		};
+		const groups = block('const COMPLETION_TRACK_GROUPS = {');
+		for (const t of completionTracks(data, { player: {} }))
+			expect(groups, `${t.id} should be in ${t.group}`).toContain(`${t.id}: '${t.group}'`);
+	});
+
+	it('dates only milestones that are real achievements', () => {
+		const ids = new Set(
+			(JSON.parse(readFileSync(resolve(root, 'data/achievements.json'), 'utf8')).records as { id: string }[]).map(
+				(a) => a.id,
+			),
+		);
+		const listed = [...block('const PERFECTION_MILESTONES = [', '];').matchAll(/\['([a-z-]+)', '/g)].map((m) => m[1]);
+		expect(listed.length).toBeGreaterThan(5);
+		for (const id of listed) expect(ids.has(id), id).toBe(true);
 	});
 });

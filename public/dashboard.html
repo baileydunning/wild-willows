@@ -2373,6 +2373,50 @@
 				achievements: 'Achievements earned',
 			};
 
+			/* Which group each track is filed under, and the groups in the order the
+			 * game draws them (completionTracks and GROUP_ORDER in src/completion.ts
+			 * and src/ui/Completion.tsx), for the per-caretaker Perfection card. */
+			const COMPLETION_TRACK_GROUPS = {
+				animals: 'preserve',
+				areas: 'preserve',
+				restored: 'preserve',
+				stations: 'preserve',
+				recipes: 'making',
+				habitat: 'making',
+				plants: 'making',
+				tools: 'kit',
+				guides: 'kit',
+				specimens: 'journal',
+				lessons: 'journal',
+				home: 'honors',
+				dogs: 'honors',
+				achievements: 'honors',
+			};
+			const COMPLETION_GROUPS = [
+				['preserve', 'The preserve'],
+				['making', 'Making'],
+				['kit', 'Kit & guides'],
+				['journal', 'Field journal'],
+				['honors', 'Home, dogs & honors'],
+				['other', 'Other'],
+			];
+			/* The milestones on the way to a finished preserve, in roughly the order
+			 * a caretaker reaches them: achievement ids (data/achievements.json),
+			 * dated from the save's own earnedAt map. */
+			const PERFECTION_MILESTONES = [
+				['open-road', 'Second area opened'],
+				['first-upgrade', 'First station upgrade'],
+				['first-dog', 'First dog adopted'],
+				['plant-collector', '20 plant species grown'],
+				['three-restored', 'Three areas restored'],
+				['trailblazer', 'Every area opened'],
+				['naturalist', 'Every field guide written'],
+				['perfectly-equipped', 'Every tool at top tier'],
+				['all-dogs', 'A dog in every biome'],
+				['stations-complete', 'Every station at Tier 3'],
+				['caretaker-of-the-whole', 'Every animal home'],
+			];
+
 			const STARTER_LABELS = {
 				'start-seeds': 'Gather 10 seeds',
 				'start-grasshopper': 'Welcome the grasshopper',
@@ -2979,28 +3023,95 @@
 					].join('')}</div>`,
 				);
 
-				/* The completion tracker, exactly as this caretaker sees it in their own
-				 * Achievements menu — same ten tracks, same headline, computed by the
-				 * same function (src/completion.ts). Absent on a save that last synced
-				 * from a client older than the tally, which the card says out loud
-				 * instead of drawing ten empty bars. */
+				/* PERFECTION, for this one caretaker: the completion tracker exactly as
+				 * they see it in their own Achievements menu (same fourteen tracks, same
+				 * headline, computed by src/completion.ts), plus what the roll-up can't
+				 * show for a single save:
+				 *
+				 *   - every track as a count with what is LEFT, grouped the way the game
+				 *     groups them, so "71% of animals" reads as "43 still to come home";
+				 *   - pace, the headline per hour played, which separates a slow save
+				 *     from a short one;
+				 *   - the track nearest to done, since that is the next thing a
+				 *     completionist will finish;
+				 *   - which dogs they took home;
+				 *   - when they reached the milestones on the way to a finished preserve,
+				 *     from the achievement timestamps the save already reports.
+				 *
+				 * Absent on a save that last synced from a client older than the tally,
+				 * which the card says out loud instead of drawing empty bars. */
 				const comp = p.completion || null;
+				const compTracks = Object.entries((comp && comp.tracks) || {}).filter(([, t]) => t && n(t.target) > 0);
+				const playHours = n(p.playSeconds) / 3600;
+				const pace = comp && n(p.playSeconds) >= 600 ? Math.round((n(comp.overallPct) / playHours) * 10) / 10 : null;
+				const unfinished = compTracks
+					.filter(([, t]) => n(t.cur) < n(t.target))
+					.sort((a, b) => n(b[1].pct) - n(a[1].pct) || n(a[1].target) - n(a[1].cur) - (n(b[1].target) - n(b[1].cur)));
+				const closest = unfinished[0];
+				const trackLabel = (id) => COMPLETION_TRACK_LABELS[id] || id;
+				const groupRows = COMPLETION_GROUPS.map(([gid, glabel]) => {
+					const rows = compTracks.filter(([id]) => (COMPLETION_TRACK_GROUPS[id] || 'other') === gid);
+					if (!rows.length) return '';
+					return (
+						`<h4 class="sub-h">${esc(glabel)}</h4><div class="bars">` +
+						rows
+							.map(([id, t]) => {
+								const cur = Math.min(n(t.cur), n(t.target));
+								const left = n(t.target) - cur;
+								return (
+									`<div class="bar"><span class="lab" title="${esc(trackLabel(id))}">${esc(trackLabel(id))}</span>` +
+									`<span class="track"><span class="fill ${left ? 'sky' : 'gold'}" style="width:${Math.max(2, n(t.pct))}%"></span></span>` +
+									`<span class="num">${fmt(cur)}/${fmt(n(t.target))} · ${left ? `${fmt(left)} left` : 'done'}</span></div>`
+								);
+							})
+							.join('') +
+						`</div>`
+					);
+				}).join('');
+				const dogsTaken = DOG_PAIRS.flatMap(([, pair]) => pair)
+					.filter(([id]) => n(counts[`dog:${id}`]) > 0)
+					.map(([, label]) => label);
+				const earnedAt = ach.earnedAt || {};
+				const day = (ts) => new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+				const milestoneRows = PERFECTION_MILESTONES.map(([id, label]) => [label, earnedAt[id] ? day(earnedAt[id]) : null]);
+				const milestonesDone = milestoneRows.filter(([, d]) => d).length;
 				const compCard = comp
 					? cardTitled(
-							'Completion',
+							'Perfection',
 							`${n(comp.tracksDone)} of ${n(comp.tracksTotal)} tracks finished`,
-							`<div class="grid kpis">${kpi(`${n(comp.overallPct)}<small>%</small>`, 'Overall')}</div>` +
-								`<div style="margin-top:1rem">${barRows(
-									Object.entries(comp.tracks || {})
-										.map(([id, t]) => [id, n(t && t.pct)])
-										.sort((a, b) => b[1] - a[1]),
-									{
-										cls: 'sky',
-										max: 100,
-										labelMap: COMPLETION_TRACK_LABELS,
-										fmtNum: (v) => `${v}%`,
-									},
-								)}</div>`,
+							`<div class="grid kpis">${[
+								kpi(`${n(comp.overallPct)}<small>%</small>`, 'Overall', 'mean of every track'),
+								kpi(
+									`${n(comp.tracksDone)}<small>/${n(comp.tracksTotal)}</small>`,
+									'Tracks finished',
+									unfinished.length ? `${unfinished.length} to go` : 'all done',
+								),
+								kpi(
+									pace != null ? `${pace}<small>%/h</small>` : '–',
+									'Pace',
+									pace != null ? 'per hour played' : 'under 10 minutes played',
+								),
+								kpi(
+									closest ? `${n(closest[1].pct)}<small>%</small>` : '100<small>%</small>',
+									'Closest to done',
+									closest
+										? `${esc(trackLabel(closest[0]))} · ${fmt(n(closest[1].target) - n(closest[1].cur))} left`
+										: 'nothing left',
+								),
+							].join('')}</div>` +
+								`<div class="grid two" style="margin-top:1rem"><div>${groupRows}</div><div>` +
+								`<h4 class="sub-h">Dogs taken home <span style="color:var(--faint)">${dogsTaken.length}/6</span></h4>` +
+								(dogsTaken.length
+									? `<p style="margin:.2rem 0 .8rem">${dogsTaken.map(esc).join(', ')}</p>`
+									: `<div class="emptynote">None yet.</div>`) +
+								`<h4 class="sub-h">Milestones <span style="color:var(--faint)">${milestonesDone}/${PERFECTION_MILESTONES.length}</span></h4>` +
+								`<table class="tbl"><tbody>${milestoneRows
+									.map(
+										([label, d]) =>
+											`<tr><td>${esc(label)}</td><td class="num">${d ? esc(d) : '<span style="color:var(--faint)">not yet</span>'}</td></tr>`,
+									)
+									.join('')}</tbody></table>` +
+								`</div></div>`,
 						)
 					: '';
 
