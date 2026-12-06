@@ -401,6 +401,8 @@ export class WorldScene extends Phaser.Scene {
 	private roomCacheArea = '';
 	private roomCacheHome: unknown = null;
 	private roomCacheData: unknown = null;
+	/** A station's tier, so an upgrade bought while outside redraws its rooms. */
+	private roomCacheTier = 0;
 	// The object id currently being placed or moved (see activeObjectId).
 	private activeIdCache: string | null = null;
 	private activeIdMoving: string | null = null;
@@ -621,17 +623,20 @@ export class WorldScene extends Phaser.Scene {
 		// which comes back as a new state — is a hit.
 		const home = bridge.shared.state?.player?.home;
 		const data = bridge.shared.data;
+		const tierNow = this.stationBiome ? stationTier(bridge.shared.state?.player, this.stationBiome) : 0;
 		if (
 			this.roomCache &&
 			this.roomCacheArea === this.area &&
 			this.roomCacheHome === home &&
-			this.roomCacheData === data
+			this.roomCacheData === data &&
+			this.roomCacheTier === tierNow
 		) {
 			return this.roomCache;
 		}
 		this.roomCacheArea = this.area;
 		this.roomCacheHome = home;
 		this.roomCacheData = data;
+		this.roomCacheTier = tierNow;
 		this.roomCache = this.stationBiome
 			? this.stationRoom(this.stationBiome)
 			: this.tentBiome
@@ -1139,6 +1144,7 @@ export class WorldScene extends Phaser.Scene {
 	private roundUpAt = 0;
 	private roundUpFrom = { x: 0, y: 0 };
 	private roundUpAsked = new Map<string, number>();
+	private roundUpLast = 0;
 	private roundUp() {
 		if (this.frameTime - this.roundUpAt < 250) return;
 		this.roundUpAt = this.frameTime;
@@ -1159,6 +1165,7 @@ export class WorldScene extends Phaser.Scene {
 		const carried = Object.entries(st.player.inventory || {}).reduce((n, [id, q]) => n + (q || 0) * weight(id), 0);
 		const room = st.inventoryCapacity - carried;
 		const now = Date.now();
+		if (now - this.roundUpLast < (DOG_POWERS.roundUp.everyMs ?? 0)) return;
 		const node = roundUpPick(
 			this.nodes,
 			{ tx: ptx, ty: pty },
@@ -1173,6 +1180,7 @@ export class WorldScene extends Phaser.Scene {
 		);
 		if (!node) return;
 		this.roundUpAsked.set(node.id, now);
+		this.roundUpLast = now;
 		bridge.emit('collect-node', { biomeId: this.area, nodeId: node.id, resourceId: node.resourceId, alsoNodeIds: [] });
 	}
 
@@ -1189,7 +1197,7 @@ export class WorldScene extends Phaser.Scene {
 		const st = bridge.shared.state;
 		const want = new Map<string, { x: number; y: number }>();
 		if (st && !this.isIndoors && dogPower(st.player, 'keenNose')) {
-			const r = DOG_POWERS.keenNose.amount * TILE;
+			const r = (DOG_POWERS.keenNose.reach ?? 8) * TILE;
 			const near = (x: number, y: number) => Math.hypot(x - this.player.x, y - this.player.y) <= r;
 			for (const node of this.nodes) {
 				if (node.id.startsWith('dip-')) continue;

@@ -79,12 +79,7 @@ export const LESSONS: LessonDef[] = [
 		biome: 'meadow',
 		steps: [
 			read('intro'),
-			sort('visitors', ['pollen', 'hunt', 'leaves'], {
-				bee: 'pollen',
-				monarch: 'pollen',
-				ladybug: 'hunt',
-				grasshopper: 'leaves',
-			}),
+			choice('buzz', ['buzz', 'bite', 'wait'], 'buzz'),
 			choice('milkweed', ['milkweed', 'clover', 'grass'], 'milkweed'),
 		],
 		sources: [FWS, USFS],

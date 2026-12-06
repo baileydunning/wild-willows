@@ -110,20 +110,27 @@ describe('when dogs can be adopted', () => {
 		...extra,
 	});
 
-	it('opens the meadow pair once the house is built', () => {
-		expect(dogsUnlocked(open(), 'meadow')).toBe(false);
-		expect(dogsUnlocked(open({ home: { styleLocked: true } }), 'meadow')).toBe(true);
+	it("opens the meadow pair with the Meadow Ecology Center's first upgrade, not the house", () => {
+		expect(dogsUnlocked(open({ home: { styleLocked: true } }), 'meadow')).toBe(false);
+		expect(dogsUnlocked(open({ stations: { meadow: 2 } }), 'meadow')).toBe(true);
 	});
 
-	it('opens a station biome pair at station Tier 2, and never in a locked biome', () => {
-		expect(dogsUnlocked(open(), 'forest')).toBe(false);
-		expect(dogsUnlocked(open({ stations: { forest: 2 } }), 'forest')).toBe(true);
+	it('opens the meadow, forest and wetland pairs at Tier 2, the rest at Tier 3, and never in a locked biome', () => {
+		const all = { unlockedBiomes: ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal'] };
+		for (const b of ['meadow', 'forest', 'wetland']) {
+			expect(dogsUnlocked({ ...all, stations: { [b]: 1 } }, b), b).toBe(false);
+			expect(dogsUnlocked({ ...all, stations: { [b]: 2 } }, b), b).toBe(true);
+		}
+		for (const b of ['desert', 'alpine', 'coastal']) {
+			expect(dogsUnlocked({ ...all, stations: { [b]: 2 } }, b), b).toBe(false);
+			expect(dogsUnlocked({ ...all, stations: { [b]: 3 } }, b), b).toBe(true);
+		}
 		expect(dogsUnlocked(open({ stations: { desert: 3 } }), 'desert')).toBe(false); // desert not open
 		expect(dogsUnlocked(open(), 'nowhere')).toBe(false);
 	});
 
 	it('lists the dogs waiting, and leaves out the ones put off when announcing', () => {
-		const save = open({ home: { styleLocked: true }, stations: { forest: 2, wetland: 3 }, dogsLater: ['forest'] });
+		const save = open({ stations: { meadow: 2, forest: 2, wetland: 3 }, dogsLater: ['forest'] });
 		expect(dogsWaiting(save)).toEqual(['meadow', 'forest', 'wetland']);
 		expect(dogsToAnnounce(save)).toEqual(['meadow', 'wetland']);
 		const adopted = { ...save, dogs: { meadow: { breed: 'border-collie', adoptedAt: 1 } } };
@@ -199,6 +206,9 @@ describe('what each power changes', () => {
 	it('gives the extra-item powers on a lucky roll, for their own materials only', () => {
 		const water = owns('wetland', 'portuguese-water-dog');
 		expect(gatherExtra(water, 'reeds', 0.2)).toBe(1);
+		const nose = owns('forest', 'german-shepherd');
+		expect(gatherExtra(nose, 'seeds', 0.2)).toBe(1); // any gathering spot
+		expect(gatherExtra(nose, 'stones', 0.3)).toBe(0);
 		expect(gatherExtra(water, 'reeds', 0.5)).toBe(0);
 		expect(gatherExtra(water, 'kelp', 0.2)).toBe(0);
 		expect(gatherExtra(owns('coastal', 'newfoundland'), 'kelp', 0.2)).toBe(1);
@@ -215,14 +225,15 @@ describe('what each power changes', () => {
 
 	it('stays modest: no power more than a fifth, no extra more than a one-in-three chance', () => {
 		const chancy = Object.values(DOG_POWERS).filter((p) => p.chance !== undefined);
-		expect(chancy.map((p) => p.id).sort()).toEqual(['netHauler', 'retrieve', 'waterWork']);
+		expect(chancy.map((p) => p.id).sort()).toEqual(['keenNose', 'netHauler', 'retrieve', 'waterWork']);
 		expect(chancy.every((p) => (p.chance ?? 0) <= 1 / 3 + 1e-9 && p.amount === 1)).toBe(true);
 		for (const id of ['workDrive', 'hardWorker', 'coachDog', 'stormSteady'] as const)
 			expect(DOG_POWERS[id].amount, id).toBeLessThanOrEqual(0.2);
 		expect(DOG_POWERS.steadyGuardian.amount).toBeLessThanOrEqual(50); // a floor at Settled, never a lift to Thriving
 		expect(DOG_POWERS.tolling.amount).toBeLessThanOrEqual(1);
 		expect(DOG_POWERS.roundUp.amount).toBeLessThanOrEqual(1);
-		expect(DOG_POWERS.keenNose.amount).toBeLessThanOrEqual(8);
+		expect(DOG_POWERS.roundUp.everyMs).toBeGreaterThanOrEqual(15_000); // one spot now and then, not everything you pass
+		expect(DOG_POWERS.keenNose.chance).toBeLessThanOrEqual(1 / 4); // on everything, so smaller than the shore and water ones
 	});
 });
 

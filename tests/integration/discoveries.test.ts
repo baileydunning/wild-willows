@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { makeWorld, appearance, type Db } from './harness';
-import { SCENERY_WATER } from '../../src/structures';
+import { SCENERY_WATER, STATION_SITES } from '../../src/structures';
 
 // The scenery water laid down with the expanded east zones (src/structures.ts).
 //
@@ -100,5 +100,46 @@ describe('scenery water', () => {
 		await expect(
 			post('Terraform', { playerId: pid, area: 'wetland', x: c.x, y: c.y, action: 'dig' }),
 		).rejects.toMatchObject({ code: 'server.err.sceneryTerrain' });
+	});
+});
+
+describe('clearMeadowStationGrounds', () => {
+	it('moves what a save built on the Meadow Ecology Center grounds next door, and turns dug ground back to grass', async () => {
+		const g = STATION_SITES.meadow.grounds;
+		const put = (id: string, x: number, y: number) =>
+			holder.db.Placement.put({
+				id: `${pid}:meadow:${id}`,
+				worldId: pid,
+				playerId: pid,
+				objectId: 'wildflower-patch',
+				area: 'meadow',
+				x,
+				y,
+			});
+		await put('in1', g.x0 + 2, g.y0 + 2);
+		await put('in2', g.x0 + 3, g.y0 + 2);
+		await put('out', g.x1 + 3, g.y0); // already clear, stays put
+		await holder.db.TerrainTile.put({
+			id: `${pid}:meadow:${g.x0 + 1}:${g.y0 + 1}`,
+			worldId: pid,
+			playerId: pid,
+			area: 'meadow',
+			x: g.x0 + 1,
+			y: g.y0 + 1,
+			type: 'water',
+		});
+		await holder.db.Player.patch(pid, { repairRev: 11 });
+		await m.worlds.repairSave(pid, pid, await m.worlds.defs());
+
+		const inside = (p: any) => p.x >= g.x0 && p.x <= g.x1 && p.y >= g.y0 && p.y <= g.y1;
+		const a = await holder.db.Placement.get(`${pid}:meadow:in1`);
+		const b = await holder.db.Placement.get(`${pid}:meadow:in2`);
+		const c = await holder.db.Placement.get(`${pid}:meadow:out`);
+		expect(inside(a)).toBe(false);
+		expect(inside(b)).toBe(false);
+		expect(`${a.x},${a.y}`).not.toBe(`${b.x},${b.y}`); // never two on one tile
+		expect([c.x, c.y]).toEqual([g.x1 + 3, g.y0]);
+		expect(await holder.db.TerrainTile.get(`${pid}:meadow:${g.x0 + 1}:${g.y0 + 1}`)).toBeFalsy();
+		expect((await holder.db.Player.get(pid)).repairRev).toBe(m.worlds.REPAIR_REV);
 	});
 });

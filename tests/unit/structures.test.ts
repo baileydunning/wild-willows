@@ -36,16 +36,12 @@ const inside = (inner: TileRect, outer: TileRect) =>
 	inner.x0 >= outer.x0 && inner.x1 <= outer.x1 && inner.y0 >= outer.y0 && inner.y1 <= outer.y1;
 
 describe('biome sizes after the expansion', () => {
-	it('every biome has 44x26 of land, and the meadow 8 more rows to the south', () => {
+	it('every biome has 44x26 of land, the meadow being the reference', () => {
 		for (const b of biomes) {
 			const d = dimsOf(b.id, biomes);
 			expect(d.landRight, b.id).toBe(44);
-			expect(d.baseRows, b.id).toBe(b.id === 'meadow' ? 34 : 26);
+			expect(d.baseRows, b.id).toBe(26);
 		}
-	});
-
-	it('the meadow kept its trail gates where they were when it grew', () => {
-		expect(dimsOf('meadow', biomes).gateY).toBe(dimsOf('forest', biomes).gateY);
 	});
 
 	it('Pelican Shore keeps its 10 ocean columns beyond the land', () => {
@@ -72,9 +68,10 @@ describe('station sites', () => {
 	it.each(STATION_BIOMES)('%s: grounds sit wholly in land added by the expansion', (area) => {
 		const d = dimsOf(area, biomes);
 		const g = STATION_SITES[area].grounds;
-		// Columns 0..29 were the whole biome before, and rows 0..25 the whole
-		// meadow; nothing a save holds can be standing past them.
-		const newLand = area === 'meadow' ? g.y0 >= 26 : g.x0 >= 30;
+		// Columns 0..29 were the whole biome before; nothing a save holds can be
+		// standing east of them. The meadow was always this size, and the save
+		// repair clears its station's grounds instead (clearMeadowStationGrounds).
+		const newLand = area === 'meadow' || g.x0 >= 30;
 		expect(newLand).toBe(true);
 		expect(g.x1).toBeLessThanOrEqual(d.landRight - 2);
 		expect(g.y0).toBeGreaterThanOrEqual(d.playTop + 1);
@@ -144,9 +141,10 @@ describe('the rules that read the grounds', () => {
 			expect(canPlaceAt(t.x, t.y, ctx)).toBe(false);
 			expect(canPlaceAt(t.x, t.y, ctx, true)).toBe(false);
 		}
-		// ...while the land just west of the grounds is still open
+		// ...while the land just beside the grounds is still open (east of the
+		// meadow's, which sits against the west edge)
 		const g = STATION_SITES[area].grounds;
-		expect(canPlaceAt(g.x0 - 2, g.y1, ctx)).toBe(true);
+		expect(canPlaceAt(g.x0 >= 3 ? g.x0 - 2 : g.x1 + 2, g.y1, ctx)).toBe(true);
 	});
 
 	it.each(STATION_BIOMES)('%s: no gather node ever spawns on the grounds', (area) => {

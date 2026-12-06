@@ -17,11 +17,12 @@
 // planted, dug or flooded on station grounds at any tier, and gather nodes
 // keep clear of them.
 //
-// All of it sits on land added after saves already existed, so nothing in an
-// existing save can be standing on station grounds. The five smaller biomes grew
-// eastward to Willow Meadow's 44 columns (see data/biomes.json and the decision
-// log in ARCHITECTURE.md), and their stations sit east of column 30. The meadow
-// grew 8 rows south, and its station sits in those new rows, below row 25.
+// The five smaller biomes grew eastward to Willow Meadow's 44 columns (see
+// data/biomes.json and the decision log in ARCHITECTURE.md), and their stations
+// sit east of column 30, on land no save could have built on before. The
+// meadow's station came later, on the west side of a meadow saves have been
+// building in all along, so the save repair moves anything standing on its
+// grounds to the nearest free tile (clearMeadowStationGrounds, server/worlds.ts).
 //
 // PURE MODULE — no imports from the game, no database, no Phaser.
 
@@ -64,9 +65,8 @@ export interface StationSite {
  * the land — Pelican Shore's 44 land columns end at 43, the ocean beyond.
  */
 export const STATION_SITES: Record<StationBiome, StationSite> = {
-	// In the middle of the meadow's new southern rows, below everything an older
-	// save could have built (the meadow's rows ran to 25 before it grew).
-	meadow: site(18, 26, 25, 32),
+	// On the west side, below the trail-gate row, well away from the camp.
+	meadow: site(2, 16, 9, 22),
 	// On a rise in the north-east, looking south over a clearing.
 	forest: site(34, 3, 41, 9),
 	// North of the new marsh, so its boardwalk can run south toward the water.

@@ -7,7 +7,6 @@ import { useI18n } from '../i18n/react';
 import { content as contentOf } from '../i18n';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
 import { useLinkedChests } from './Panels';
-import { confirmAsync } from './ConfirmDialog';
 import { stationSpriteDataUri } from '../game/sprites';
 import {
 	MAX_STATION_TIER,
@@ -103,8 +102,9 @@ export function StationPanel() {
 
 	const build = async () => {
 		if (!next) return;
-		const ok = await confirmAsync(t('panels.station.confirm', { name, tier: next.tier }));
-		if (ok) await upgradeStation(biome);
+		// The Build button names the tier and the materials are shown beside it, so
+		// pressing it builds: no second question.
+		await upgradeStation(biome);
 	};
 
 	return (
@@ -240,7 +240,7 @@ export function StationFixturePanel() {
 			) : fixture.id === 'offshore-deck' ? (
 				<OffshoreDeck data={data} discoveries={state.discoveries} />
 			) : fixture.kind === 'lesson' && lessonById(fixture.id) ? (
-				<LessonFixture id={fixture.id} complete={completeLesson} />
+				<LessonFixture id={fixture.id} complete={completeLesson} onDone={close} />
 			) : (
 				<div className="finds-detail">
 					<ObjectIcon shape={fixture.shape} size={72} />

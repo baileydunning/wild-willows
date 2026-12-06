@@ -3470,20 +3470,6 @@
 					"title": "Flores con mucho movimiento",
 					"text": "Muchos animales visitan las flores, pero no todos buscan néctar. Algunos llevan polen de flor en flor. Otros vienen a cazar, o a comerse la planta."
 				},
-				"visitors": {
-					"q": "¿Por qué está cada uno en la flor?",
-					"bins": {
-						"pollen": "Lleva polen",
-						"hunt": "Caza pulgones",
-						"leaves": "Come las hojas"
-					},
-					"items": {
-						"bee": "Un abejorro cubierto de polen amarillo",
-						"monarch": "Una monarca bebiendo néctar",
-						"ladybug": "Una mariquita en un tallo de algodoncillo",
-						"grasshopper": "Un saltamontes mordiendo una hoja"
-					}
-				},
 				"milkweed": {
 					"text": "Las orugas de la monarca son muy exigentes con la comida.",
 					"q": "¿Qué planta necesitan?",
@@ -3499,6 +3485,24 @@
 						"grass": {
 							"label": "Hierba",
 							"why": "La hierba alimenta a saltamontes y topillos, no a las orugas de la monarca."
+						}
+					}
+				},
+				"buzz": {
+					"text": "El tomate, el arándano y algunas flores silvestres guardan el polen encerrado en tubitos. Solo sale cuando la flor se sacude con fuerza.",
+					"q": "¿Cómo saca el polen un abejorro?",
+					"opts": {
+						"buzz": {
+							"label": "Zumba y sacude la flor",
+							"why": "El abejorro se agarra a la flor y hace vibrar sus músculos de vuelo sin batir las alas. El zumbido suelta el polen. La abeja de la miel no puede hacerlo, así que estas plantas dependen de los abejorros y otras abejas que zumban."
+						},
+						"bite": {
+							"label": "Muerde los tubos para abrirlos",
+							"why": "Las abejas no muerden las flores para sacar el polen. Lo sacuden."
+						},
+						"wait": {
+							"label": "Espera al viento",
+							"why": "El viento no sacude estas flores con la fuerza necesaria. Dependen de una abeja que sí puede."
 						}
 					}
 				}

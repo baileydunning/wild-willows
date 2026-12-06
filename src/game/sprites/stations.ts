@@ -8,7 +8,7 @@
 // south side and let the roof rise behind.
 //
 // The other stations follow the same three steps in their own building
-// traditions: a red barn and greenhouse in the meadow, boards on stilts over the
+// traditions: cedar and glass under a living roof in the meadow, boards on stilts over the
 // marsh, adobe under ramada shade, a stone refuge with a steep roof, painted
 // clapboard on pilings above the sand.
 //
@@ -39,11 +39,10 @@ const SHORE_WHITE = '#e8ebe6';
 const SHORE_BLUE = '#3d6a8c';
 const SHORE_BLUE_DARK = '#2c5170';
 const WATER = '#6fa3b8';
-const BARN = '#a8503c';
-const BARN_DARK = '#7d3a2c';
-const BARN_ROOF = '#6b3a30';
-const BARN_ROOF_DARK = '#552d25';
-const TRIM = '#efe6d2';
+const CEDAR = '#a7764c';
+const CEDAR_DARK = '#7a5434';
+const SOD = '#6f9a4a';
+const SOD_DARK = '#557a37';
 
 /** A plank wall: a filled box with horizontal board lines. */
 function planks(g: G, x: number, y: number, w: number, h: number, fill = WOOD) {
@@ -152,13 +151,55 @@ function flowerBed(g: G, x0: number, x1: number, y: number) {
 	}
 }
 
-/** A barn door: dark red with the white cross bracing. */
-function barnDoor(g: G, x: number, y: number, w: number, h: number) {
-	g.fillStyle(C(BARN_DARK), 1).fillRect(x, y, w, h);
-	g.lineStyle(2, C(TRIM), 1)
-		.strokeRect(x, y, w, h)
-		.lineBetween(x, y, x + w, y + h)
-		.lineBetween(x + w, y, x, y + h);
+/** Cedar siding: vertical boards. */
+function cedar(g: G, x: number, y: number, w: number, h: number) {
+	g.fillStyle(C(CEDAR), 1).fillRect(x, y, w, h);
+	g.lineStyle(1, C(CEDAR_DARK), 0.55);
+	for (let xx = x + 5; xx < x + w; xx += 5) g.lineBetween(xx, y, xx, y + h);
+	g.lineStyle(1.4, C(CEDAR_DARK), 0.9).strokeRect(x, y, w, h);
+}
+
+/** A living roof: a timber edge with meadow growing on top of it. */
+function livingRoof(g: G, x0: number, x1: number, y: number) {
+	g.fillStyle(C(WOOD_DARK), 1).fillRect(x0, y, x1 - x0, 6);
+	g.fillStyle(C(SOD), 1).fillRect(x0 + 1, y - 7, x1 - x0 - 2, 8);
+	g.fillStyle(C(SOD_DARK), 1).fillRect(x0 + 1, y - 1, x1 - x0 - 2, 2);
+	g.lineStyle(1, C(SOD_DARK), 1);
+	for (let x = x0 + 3; x < x1 - 2; x += 4) g.lineBetween(x, y - 7, x + 1, y - 10);
+	const colors = ['#e8c547', '#f4f1ea', '#b07cc6', '#d9604c'];
+	for (let x = x0 + 6, i = 0; x < x1 - 4; x += 9, i++)
+		g.fillStyle(C(colors[i % colors.length]), 1).fillCircle(x, y - 9, 1.6);
+}
+
+/** A big framed window, the kind a visitor center looks out of. */
+function bigWindow(g: G, x: number, y: number, w: number, h: number) {
+	g.fillStyle(C(GLASS), 1).fillRect(x, y, w, h);
+	g.fillStyle(C('#ffffff'), 0.35).fillTriangle(x + 2, y + h - 2, x + 2, y + 2, x + w * 0.45, y + 2);
+	g.lineStyle(1.6, C(WOOD_DARK), 1).strokeRect(x, y, w, h);
+	g.lineStyle(1.2, C(WOOD_DARK), 1);
+	for (let xx = x + w / 3; xx < x + w - 1; xx += w / 3) g.lineBetween(xx, y, xx, y + h);
+}
+
+/** A trail sign: a board on two legs with a little map on it. */
+function trailSign(g: G, x: number, y: number, w: number, h: number, ground: number) {
+	g.fillStyle(C(WOOD_DARK), 1)
+		.fillRect(x + 3, y + h, 3, ground - y - h)
+		.fillRect(x + w - 6, y + h, 3, ground - y - h);
+	g.fillStyle(C(CEDAR), 1).fillRect(x, y, w, h);
+	g.fillStyle(C('#efe6cf'), 1).fillRect(x + 3, y + 3, w - 6, h - 6);
+	g.fillStyle(C('#9cc46a'), 1).fillCircle(x + w * 0.35, y + h * 0.45, h * 0.18);
+	g.lineStyle(1.4, C(WATER), 1).lineBetween(x + 5, y + h - 6, x + w - 5, y + 6);
+	g.fillStyle(C('#d9604c'), 1).fillCircle(x + w * 0.65, y + h * 0.6, 1.6);
+}
+
+/** Solar panels on a roof. */
+function solar(g: G, x: number, y: number, n: number) {
+	for (let i = 0; i < n; i++) {
+		g.fillStyle(C('#2a3550'), 1).fillRect(x + i * 16, y, 14, 8);
+		g.lineStyle(0.8, C('#8fa3c8'), 1)
+			.strokeRect(x + i * 16, y, 14, 8)
+			.lineBetween(x + i * 16 + 7, y, x + i * 16 + 7, y + 8);
+	}
 }
 
 /** A white beehive: two boxes and a lid. */
@@ -176,67 +217,70 @@ function beehive(g: G, x: number, y: number) {
 }
 
 export const STATION_SPRITES: SpriteSet = {
-	// ── Meadow Ecology Center: a red barn, then a greenhouse ──
-	// Tier 1: a red garden shed with a window box and a birdhouse on a pole.
+	// ── Meadow Ecology Center: cedar and glass under a living roof ──
+	// Tier 1: a trailhead kiosk: two posts, a roof growing meadow, a map board and a bench.
 	'station-meadow-1': def(76, 96, (g) => {
 		g.fillStyle(C('#1a2012'), 0.16).fillEllipse(38, 92, 70, 9);
-		planks(g, 16, 50, 44, 42, BARN);
-		g.lineStyle(2, C(TRIM), 1).strokeRect(16, 50, 44, 42);
-		door(g, 24, 64, 14, 28, TRIM);
-		g.fillStyle(C(WOOD_DARK), 1).fillCircle(35, 78, 1.4);
-		window(g, 44, 58, 10, 8);
-		g.fillStyle(C(WOOD), 1).fillRect(43, 67, 12, 3);
-		g.fillStyle(C('#e8c547'), 1).fillCircle(46, 66, 1.6).fillCircle(52, 66, 1.6);
-		g.fillStyle(C('#d9604c'), 1).fillCircle(49, 65, 1.6);
-		gable(g, 14, 62, 52, 26, BARN_ROOF, BARN_ROOF_DARK);
-		g.fillStyle(C(WOOD_DARK), 1).fillRect(6, 52, 2, 40);
-		nestBox(g, 3, 44);
-		flowerBed(g, 2, 74, 94);
+		g.fillStyle(C(WOOD_DARK), 1).fillRect(10, 44, 4, 48).fillRect(62, 44, 4, 48);
+		livingRoof(g, 4, 72, 40);
+		trailSign(g, 22, 52, 32, 22, 90);
+		g.fillStyle(C(CEDAR), 1).fillRect(56, 80, 14, 3);
+		g.fillStyle(C(WOOD_DARK), 1).fillRect(57, 83, 2, 7).fillRect(67, 83, 2, 7);
+		flowerBed(g, 2, 20, 94);
+		flowerBed(g, 40, 74, 94);
 	}),
-	// Tier 2: a small red barn with a hayloft, big cross-braced doors and beehives.
+	// Tier 2: the center itself: cedar walls on a stone base, a wall of windows,
+	// a living roof, a bird feeder and wildflower beds.
 	'station-meadow-2': def(140, 150, (g) => {
 		g.fillStyle(C('#1a2012'), 0.16).fillEllipse(70, 146, 132, 11);
-		planks(g, 16, 76, 108, 68, BARN);
-		g.lineStyle(2, C(TRIM), 1).strokeRect(16, 76, 108, 68);
-		barnDoor(g, 56, 104, 28, 40);
-		window(g, 64, 84, 12, 12);
-		window(g, 26, 98, 12, 10);
-		window(g, 102, 98, 12, 10);
-		gable(g, 12, 128, 78, 34, BARN_ROOF, BARN_ROOF_DARK);
-		g.fillStyle(C(TRIM), 1).fillRect(68, 50, 4, 10); // the vent on the ridge
-		beehive(g, 126, 126);
-		flowerBed(g, 2, 54, 148);
-		flowerBed(g, 86, 124, 148);
+		stones(g, 14, 130, 112, 14);
+		cedar(g, 14, 84, 112, 46);
+		bigWindow(g, 20, 92, 30, 24);
+		bigWindow(g, 86, 92, 34, 24);
+		g.fillStyle(C(GLASS), 1).fillRect(58, 98, 22, 32);
+		g.lineStyle(1.6, C(WOOD_DARK), 1).strokeRect(58, 98, 22, 32).lineBetween(69, 98, 69, 130);
+		livingRoof(g, 8, 132, 78);
+		g.fillStyle(C(WOOD_DARK), 1).fillRect(13, 84, 3, 46).fillRect(124, 84, 3, 46);
+		g.lineStyle(1.4, C(WOOD_DARK), 1).lineBetween(134, 146, 134, 112);
+		g.fillStyle(C(CEDAR), 1).fillRect(129, 106, 10, 7);
+		g.fillStyle(C(WOOD_DARK), 1).fillTriangle(127, 106, 134, 101, 141, 106);
+		flowerBed(g, 2, 56, 148);
+		flowerBed(g, 82, 130, 148);
 	}),
-	// Tier 3: the barn with a weather vane, and a glass greenhouse wing of seedlings.
+	// Tier 3: the center with solar panels and a weather mast on its roof, joined
+	// to a glass greenhouse wing full of seedlings, with a beehive by the beds.
 	'station-meadow-3': def(210, 172, (g) => {
 		g.fillStyle(C('#1a2012'), 0.16).fillEllipse(105, 168, 200, 12);
 		// the greenhouse (right)
-		g.fillStyle(C(GLASS), 0.9).fillRect(120, 110, 84, 56);
-		g.fillStyle(C(GLASS), 0.95).fillTriangle(116, 110, 162, 84, 208, 110);
+		g.fillStyle(C(GLASS), 0.9).fillRect(122, 110, 82, 56);
+		g.fillStyle(C(GLASS), 0.95).fillTriangle(118, 110, 163, 84, 208, 110);
 		g.lineStyle(1.4, C('#5c6870'), 1)
-			.strokeRect(120, 110, 84, 56)
-			.lineBetween(116, 110, 162, 84)
-			.lineBetween(162, 84, 208, 110);
+			.strokeRect(122, 110, 82, 56)
+			.lineBetween(118, 110, 163, 84)
+			.lineBetween(163, 84, 208, 110);
 		g.lineStyle(1, C('#5c6870'), 0.8);
-		for (let x = 132; x < 204; x += 12) g.lineBetween(x, 110, x, 166);
-		g.lineBetween(120, 138, 204, 138);
+		for (let x = 134; x < 204; x += 12) g.lineBetween(x, 110, x, 166);
+		g.lineBetween(122, 138, 204, 138);
 		g.fillStyle(C('#5d8a3a'), 1);
-		for (let x = 126; x < 200; x += 9) g.fillCircle(x, 160, 3.2).fillCircle(x + 4, 132, 2.6);
-		// the barn (left)
-		planks(g, 8, 88, 112, 78, BARN);
-		g.lineStyle(2, C(TRIM), 1).strokeRect(8, 88, 112, 78);
-		barnDoor(g, 44, 122, 32, 44);
-		window(g, 54, 98, 12, 12);
-		window(g, 18, 112, 12, 10);
-		window(g, 94, 112, 12, 10);
-		gable(g, 4, 124, 90, 40, BARN_ROOF, BARN_ROOF_DARK);
-		// weather vane
-		g.lineStyle(1.6, C('#3a3a3a'), 1).lineBetween(64, 40, 64, 18).lineBetween(56, 22, 72, 22);
-		g.fillStyle(C('#3a3a3a'), 1).fillTriangle(72, 19, 78, 22, 72, 25);
-		beehive(g, 186, 148);
-		flowerBed(g, 2, 42, 170);
-		flowerBed(g, 80, 118, 170);
+		for (let x = 128; x < 200; x += 9) g.fillCircle(x, 160, 3.2).fillCircle(x + 4, 132, 2.6);
+		// the center (left)
+		stones(g, 8, 150, 114, 16);
+		cedar(g, 8, 100, 114, 50);
+		bigWindow(g, 14, 108, 30, 26);
+		bigWindow(g, 84, 108, 32, 26);
+		g.fillStyle(C(GLASS), 1).fillRect(52, 114, 24, 36);
+		g.lineStyle(1.6, C(WOOD_DARK), 1).strokeRect(52, 114, 24, 36).lineBetween(64, 114, 64, 150);
+		livingRoof(g, 2, 128, 94);
+		solar(g, 16, 72, 4);
+		g.lineStyle(1, C(WOOD_DARK), 1).lineBetween(18, 80, 18, 84).lineBetween(78, 80, 78, 84);
+		// weather mast: a pole, the cups on their arms, a vane
+		g.lineStyle(1.6, C('#3a3a3a'), 1).lineBetween(104, 84, 104, 44);
+		g.lineStyle(1.2, C('#3a3a3a'), 1).lineBetween(97, 50, 111, 50);
+		g.fillStyle(C('#3a3a3a'), 1).fillCircle(97, 50, 2.2).fillCircle(111, 50, 2.2);
+		g.fillStyle(C('#d6493a'), 1).fillTriangle(104, 44, 116, 46, 104, 48);
+		beehive(g, 184, 148);
+		flowerBed(g, 2, 50, 170);
+		flowerBed(g, 78, 120, 170);
 	}),
 
 	// ── Wildlife Observatory: a timber lookout ──

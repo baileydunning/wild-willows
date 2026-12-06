@@ -14,7 +14,7 @@ beforeEach(async () => {
 describe('new-system metrics', () => {
 	it('counts an adoption once as an action, and tallies the breed apart', async () => {
 		const { playerId } = await w.post('CreatePlayer', { name: 'Pyr', passcode: '1234', appearance });
-		await w.db.Player.patch(playerId, { home: { style: 'cabin', styleLocked: true } });
+		await w.db.Player.patch(playerId, { stations: { meadow: 2 } });
 		const before = (await w.get<any>('Metrics', playerId)).player;
 		await w.post('AdoptDog', { playerId, biome: 'meadow', breed: 'great-pyrenees' });
 		const after = (await w.get<any>('Metrics', playerId)).player;

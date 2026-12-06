@@ -219,8 +219,22 @@ const PRINT_GLYPHS: Record<string, () => ReactNode> = {
 		),
 };
 
+/** A numbered disc, for groups that are steps in an order. */
+const step = (n: number) => () => (
+	<>
+		<circle cx="24" cy="24" r="18" fill="#fbf7ee" stroke={INK} strokeWidth="2.5" />
+		<text x="24" y="31" textAnchor="middle" fontSize="20" fontWeight="800" fill={INK} fontFamily="sans-serif">
+			{n}
+		</text>
+	</>
+);
+
 const GLYPHS: Record<string, () => ReactNode> = {
 	...PRINT_GLYPHS,
+	n1: step(1),
+	n2: step(2),
+	n3: step(3),
+	n4: step(4),
 	sun: () => (
 		<>
 			{Array.from({ length: 8 }, (_, i) => {

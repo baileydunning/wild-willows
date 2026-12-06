@@ -407,6 +407,9 @@ function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, fram
  * a little of the chest below. Drawn on a 48-unit square around a head about
  * 26 wide, so long drop ears and tall pricked ones both fit inside it.
  */
+/** The white of a merle's blaze, muzzle and collar. */
+const MERLE_WHITE = '#f4f1ea';
+
 function drawPortrait(g: G, breed: DogBreedDef) {
 	const { look, base, mark, ear, darkCoat } = palette(breed);
 	const P = PORTRAIT;
@@ -434,6 +437,7 @@ function drawPortrait(g: G, breed: DogBreedDef) {
 	}
 	if (look.pattern === 'tux' || look.pattern === 'blaze' || look.pattern === 'mask' || look.pattern === 'patches')
 		g.fillStyle(C(mark), 1).fillEllipse(cx, P - 9, 14, 13); // white chest
+	else if (look.pattern === 'merle') g.fillStyle(C(MERLE_WHITE), 1).fillEllipse(cx, P - 9, 16, 13); // white collar
 
 	// ── ears behind the head (pricked and semi-pricked) ──
 	g.fillStyle(C(ear), 1);
@@ -474,10 +478,18 @@ function drawPortrait(g: G, breed: DogBreedDef) {
 			g.fillEllipse(cx + 6.5, cy - 3, 7, 6);
 		}
 	} else if (look.pattern === 'merle') {
-		g.fillStyle(C(mark), 1).fillEllipse(cx - 6, cy - 4, 10, 9);
-		g.fillEllipse(cx + 7, cy - 7, 7, 6);
-		g.fillStyle(0xf4f1ea, 1).fillRoundedRect(cx - 2, cy - hh + 3, 4, hh - 2, 2); // white blaze
-		g.fillEllipse(cx, cy + 6, 12, 9);
+		// blue merle: dark marbling on the crown and cheeks, never over the eyes,
+		// with a narrow white blaze running down to a white muzzle
+		g.fillStyle(C(mark), 1);
+		for (const [dx, dy, rx, ry] of [
+			[-9, -6, 5, 3.5],
+			[8.5, -8, 5.5, 3.5],
+			[-10.5, 2.5, 3, 4],
+			[10.5, 3, 3, 3],
+			[3.5, -11, 3, 2],
+		])
+			g.fillEllipse(cx + dx, cy + dy, rx, ry);
+		g.fillStyle(C(MERLE_WHITE), 1).fillRoundedRect(cx - 1.75, cy - hh + 2, 3.5, hh - 1, 1.75);
 	} else if (look.pattern === 'spots') {
 		g.fillStyle(C(mark), 1);
 		for (const [dx, dy, r] of [
@@ -494,11 +506,11 @@ function drawPortrait(g: G, breed: DogBreedDef) {
 		g.fillStyle(C(shade(base, 0.65)), 1).fillEllipse(cx - 6, cy - 4, 7, 6);
 	}
 	if (look.points) {
-		// copper eyebrows and cheeks
-		g.fillStyle(C(look.points), 1).fillCircle(cx - 6, cy - 9, 1.6);
-		g.fillCircle(cx + 6, cy - 9, 1.6);
-		g.fillEllipse(cx - 7, cy + 5, 5, 4);
-		g.fillEllipse(cx + 7, cy + 5, 5, 4);
+		// copper eyebrows just above the eyes, and copper cheeks beside the muzzle
+		g.fillStyle(C(look.points), 1).fillEllipse(cx - 6, cy - 6.8, 3, 1.8);
+		g.fillEllipse(cx + 6, cy - 6.8, 3, 1.8);
+		g.fillEllipse(cx - 8.5, cy + 3.5, 3.5, 3);
+		g.fillEllipse(cx + 8.5, cy + 3.5, 3.5, 3);
 	}
 	if (look.curly) {
 		// a topknot of curls
@@ -523,13 +535,15 @@ function drawPortrait(g: G, breed: DogBreedDef) {
 
 	// ── muzzle and nose ──
 	const muzzle =
-		look.pattern === 'tux' || look.pattern === 'blaze' || look.pattern === 'patches' || look.pattern === 'mask'
-			? mark
-			: look.pattern === 'saddle'
+		look.pattern === 'merle'
+			? MERLE_WHITE
+			: look.pattern === 'tux' || look.pattern === 'blaze' || look.pattern === 'patches' || look.pattern === 'mask'
 				? mark
-				: darkCoat
-					? shade(base, 1.45) // light enough that a black nose still shows
-					: shade(base, 0.92);
+				: look.pattern === 'saddle'
+					? mark
+					: darkCoat
+						? shade(base, 1.45) // light enough that a black nose still shows
+						: shade(base, 0.92);
 	g.fillStyle(C(muzzle), 1).fillEllipse(cx, cy + 6, 12, 9);
 	g.fillStyle(C(NOSE), 1).fillEllipse(cx, cy + 3.5, 6, 4);
 	g.fillStyle(0xffffff, 0.5).fillCircle(cx - 1, cy + 2.6, 0.7);

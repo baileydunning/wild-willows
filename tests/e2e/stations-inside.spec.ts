@@ -100,9 +100,12 @@ test('an activity: picture cards, a dealt sort, and the card to keep', async ({ 
 	for (let i = 0; i < 16 && !(await poster.count()); i++)
 		await hold(page, ['ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowLeft'][i % 4], i % 4 === 3 ? 60 : 90);
 	await expect(poster).toBeVisible();
-	await page.keyboard.press('e');
+	// A key press can land while the scene is still settling, so press again until it opens.
 	const lesson = page.locator('.lesson');
-	await expect(lesson).toBeVisible();
+	await expect(async () => {
+		if (!(await lesson.count())) await page.keyboard.press('e');
+		await expect(lesson).toBeVisible({ timeout: 1500 });
+	}).toPass({ timeout: 10_000 });
 	await expect(lesson.locator('.lesson-hero')).toBeVisible();
 	await shot(page, 'activity-1-intro');
 
@@ -133,10 +136,9 @@ test('an activity: picture cards, a dealt sort, and the card to keep', async ({ 
 	await expect(lesson.locator('.lesson-why')).toContainText("That's it.");
 	await shot(page, 'activity-3-choice');
 
-	await page.getByRole('button', { name: 'Next' }).click();
-	await expect(lesson).toContainText('Saved to your journal under Lessons.');
+	// The choice is the last step: Finish closes the lesson, with no card after it.
 	await page.getByRole('button', { name: 'Finish' }).click();
-	await expect(page.getByRole('button', { name: 'Go through it again' })).toBeVisible();
+	await expect(page.locator('.lesson')).toHaveCount(0);
 	await shot(page, 'activity-4-done');
 
 	// and the journal has it

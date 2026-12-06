@@ -440,11 +440,13 @@
 		"areaLocked": "Aún sin abrir",
 		"group": {
 			"preserve": "La reserva",
+			"structures": "Construcciones",
 			"making": "Creación",
 			"kit": "Equipo y guías",
 			"journal": "Diario de campo",
-			"honors": "Hogar y honores",
-			"byArea": "Por zona"
+			"honors": "Honores",
+			"byArea": "Por zona",
+			"byStructure": "Por construcción"
 		},
 		"row": {
 			"animals": "Animales acogidos",
@@ -453,7 +455,7 @@
 			"stations": "Niveles de estaciones de campo",
 			"recipes": "Recetas fabricadas",
 			"habitat": "Hábitat colocado",
-			"plants": "Especies de plantas cultivadas",
+			"plants": "Plantas cultivadas",
 			"tools": "Herramientas al máximo",
 			"guides": "Guías de campo",
 			"lessons": "Lecciones terminadas",
@@ -461,7 +463,9 @@
 			"dogs": "Perros adoptados",
 			"achievements": "Logros",
 			"secret": "Aún por descubrir"
-		}
+		},
+		"homeLevel": "{done} de {total} mejoras",
+		"stationTier": "Nivel {tier} de {total}"
 	},
 	"tutorial": {
 		"gettingStarted": "Primeros pasos",
@@ -1022,9 +1026,9 @@
 		"meadow": {
 			"name": "Centro de Ecología de la Pradera",
 			"tiers": {
-				"1": "Un cobertizo rojo de jardín con una jardinera en la ventana y una casita para pájaros en un poste.",
-				"2": "Un pequeño granero rojo con pajar, un cuarto de semillas junto a la sala principal y colmenas delante.",
-				"3": "El granero y un ala de invernadero de cristal llena de plantones, con una veleta en el tejado."
+				"1": "Un quiosco de inicio de sendero con un tablero de mapas y un banco, bajo un tejado donde crecen flores silvestres.",
+				"2": "Un centro de naturaleza de cedro sobre una base de piedra, con una pared de ventanas, un cuarto de semillas y un tejado vivo.",
+				"3": "El centro con paneles solares y un mástil meteorológico en el tejado, unido a un invernadero de cristal con plantones."
 			}
 		},
 		"forest": {
@@ -1283,7 +1287,6 @@
 		"gateAnimals": "{biome} con {health}% de salud y {animals} de sus animales de vuelta (ahora {currentHealth}%, {currentAnimals} de vuelta)",
 		"adds": "El nivel {tier} añade",
 		"build": "Construir nivel {tier}",
-		"confirm": "¿Construir el nivel {tier} de {name}? Usa los materiales indicados, primero de tu cesta y luego de tus cofres.",
 		"maxed": "{name} está completa.",
 		"lessonSoon": "Pronto podrás usar esto."
 	},
@@ -1351,8 +1354,7 @@
 		"yes": "Eso es.",
 		"notQuite": "No exactamente.",
 		"card": "Tarjeta {n} de {total}",
-		"sorted": "Todo ordenado.",
-		"inJournal": "Guardado en tu diario, en Lecciones."
+		"sorted": "Todo ordenado."
 	},
 	"journalLessons": {
 		"intro": "Actividades cortas en cada estación. Termina una para guardar aquí lo que aprendiste.",
@@ -1541,11 +1543,11 @@
 			},
 			"roundUp": {
 				"name": "Reunir",
-				"blurb": "Mientras caminas, los puntos de recolección listos junto a tu camino se recogen solos, siempre que quepa en tu cesta."
+				"blurb": "De vez en cuando, mientras caminas, se recoge solo un punto de recolección listo junto a tu camino, si cabe en tu cesta. Después de cada uno, espera unos 20 segundos."
 			},
 			"keenNose": {
 				"name": "Buen olfato",
-				"blurb": "Los lugares listos para recolectar cerca se marcan, así ves qué recoger."
+				"blurb": "Un olfato de trabajo encuentra más: cualquier lugar de recolección a veces da uno extra, y los lugares listos cercanos se marcan para que nunca pases de largo."
 			},
 			"waterWork": {
 				"name": "Trabajo en el agua",
@@ -1601,7 +1603,6 @@
 		"doneTitle": "{name} ya está en casa",
 		"doneHome": "{name} camina contigo por ahora.",
 		"doneHow": "Mantén pulsado interactuar junto a {name} para dejarlo recorrer la reserva, y otra vez cuando lo encuentres para que vuelva contigo.",
-		"atHouse": "tu casa",
 		"waiting": "Dos perros esperan para conocerte.",
 		"meetButton": "Conocer a los perros"
 	},

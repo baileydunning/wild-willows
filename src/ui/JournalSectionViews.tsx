@@ -4,11 +4,11 @@ import { Icon, ObjectIcon } from './icons';
 import { STATION_BIOMES, type StationBiome } from '../structures';
 import { LIVE_STATIONS, STATIONS, fixturesAddedAt, stationTier } from '../stations';
 import type { GameData } from '../types';
-import { LESSONS, lessonTier, lessonsDone } from '../lessons';
+import { LESSONS, lessonById, lessonTier, lessonsDone } from '../lessons';
 import { LessonRunner } from './Lesson';
 import { useState, type ReactNode } from 'react';
 import { DOG_BIOMES, DOG_SOURCES, breedById, type DogBreedDef } from '../dogs';
-import { dogPortraitDataUri, dogSpriteDataUri, stationSpriteDataUri } from '../game/sprites';
+import { dogPortraitDataUri, stationSpriteDataUri } from '../game/sprites';
 import { getDogName } from '../dogNames';
 
 // The journal's sections other than Animals (src/ui/journalSections.ts lists
@@ -243,6 +243,17 @@ export function LessonsSection({ item, open }: { item?: string; open: (item?: st
 						</p>
 						<h3>{t('panels.lesson.takeawayTitle')}</h3>
 						<p>{t(`narrative.lessons.${picked.id}.takeaway`)}</p>
+						<p className="small muted">
+							{t('panels.lesson.sources')}:{' '}
+							{(lessonById(picked.id)?.sources || []).map((s, i) => (
+								<span key={s.url}>
+									{i > 0 && ', '}
+									<a href={s.url} target="_blank" rel="noopener noreferrer">
+										{s.name}
+									</a>
+								</span>
+							))}
+						</p>
 						<div className="lesson-nav">
 							<button onClick={() => setAgain(picked.id)}>{t('panels.lesson.again')}</button>
 						</div>
@@ -492,7 +503,6 @@ function DogRecord({
 					<div className="muted small">{t('panels.journalDogs.lives', { name: shown })}</div>
 				</div>
 			</div>
-			<img className="dog-side" src={dogSpriteDataUri(breed.id) || ''} alt="" />
 			<dl className="dog-facts">
 				<dt>{t('panels.journalDogs.origin')}</dt>
 				<dd>{t(`${k}.origin`)}</dd>

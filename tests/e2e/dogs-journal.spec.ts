@@ -98,9 +98,9 @@ async function contrastOf(locator: import('@playwright/test').Locator) {
 
 test('the first dog: announced, adopted, read about, and counted', async ({ page }) => {
 	await newSolo(page);
-	await dev(page, 'Build: Log Cabin');
+	await dev(page, 'Stations up one tier');
 
-	// Building the house opens the meadow pair, and the card announces it.
+	// The Meadow Ecology Center's first upgrade opens the meadow pair, and the card announces it.
 	await expect(page.getByRole('heading', { name: 'Meet your dogs' })).toBeVisible({ timeout: 20_000 });
 	await shot(page, '01-adopt-intro');
 	await page.getByRole('button', { name: 'Meet them' }).click();
@@ -187,7 +187,7 @@ test('every journal section opens, and fits, with the stations raised', async ({
 
 test('the Dogs section reads in Spanish', async ({ page }) => {
 	await newSolo(page, 'es');
-	await dev(page, 'Build: Log Cabin');
+	await dev(page, 'Stations up one tier');
 	await expect(page.getByRole('heading', { name: 'Conoce a tus perros' })).toBeVisible({ timeout: 20_000 });
 	await page.getByRole('button', { name: 'Conocerlos' }).click();
 	await page.getByRole('button', { name: 'Elegir: Perro de montaña de los Pirineos' }).click();

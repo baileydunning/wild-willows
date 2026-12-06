@@ -67,7 +67,7 @@ export const LIGHT_SHAPES = new Set(['mushroomlamp', 'glowjar', 'lamp', 'lightho
 type Slot = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'W1' | 'W2' | 'W3' | 'W4';
 
 const THEMES: Record<StationBiome, Record<Slot, string>> = {
-	// A barn and greenhouse: straw wreaths, potted plants, a quilt-like hanging.
+	// A nature center and greenhouse: straw wreaths, potted plants, a woven hanging.
 	meadow: {
 		F1: 'potplant',
 		F2: 'stool',

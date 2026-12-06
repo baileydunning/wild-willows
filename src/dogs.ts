@@ -48,6 +48,10 @@ export interface DogPowerDef {
 	chance?: number;
 	/** Animals that may come home on one change, beyond the usual one. */
 	extraReturns?: number;
+	/** For Keen Nose: how far out ready gathering spots are marked, in tiles. */
+	reach?: number;
+	/** For Round-Up: the wait after each pickup before the next, in ms. */
+	everyMs?: number;
 }
 
 export const DOG_POWERS: Record<DogPowerId, DogPowerDef> = {
@@ -58,11 +62,14 @@ export const DOG_POWERS: Record<DogPowerId, DogPowerDef> = {
 	steadyGuardian: { id: 'steadyGuardian', amount: 50, extraReturns: 1 },
 	/** Gathering spots come back this much sooner after you use them. */
 	workDrive: { id: 'workDrive', amount: 0.15 },
-	/** As you walk, ready gathering spots right beside your path are collected for
-	 *  you, within the basket's room. `amount` is the reach, in tiles. */
-	roundUp: { id: 'roundUp', amount: 1 },
-	/** Ready gathering spots in your area are marked, out to this many tiles. */
-	keenNose: { id: 'keenNose', amount: 8 },
+	/** Now and then as you walk, a ready gathering spot right beside your path is
+	 *  collected for you, within the basket's room. `amount` is the reach, in
+	 *  tiles; `everyMs` is the wait after each pickup, so it helps without doing
+	 *  the gathering for you. */
+	roundUp: { id: 'roundUp', amount: 1, everyMs: 20_000 },
+	/** A nose for what is there: sometimes one extra from any gathering spot, and
+	 *  ready spots are marked out to `reach` tiles so none get walked past. */
+	keenNose: { id: 'keenNose', amount: 1, chance: 1 / 4, reach: 10 },
 	/** Sometimes one extra from gathering at the water's edge. */
 	waterWork: {
 		id: 'waterWork',
@@ -269,18 +276,25 @@ export interface DogSave {
 	dogsLater?: string[];
 }
 
-/** The station tier at which a station biome's pair of dogs becomes available. */
-export const DOG_STATION_TIER = 2;
-
 /**
- * Whether this biome's dogs can be adopted yet: the meadow's once the house is
- * built (a dog needs a home), every other biome's once its station reaches
- * Tier 2.
+ * The station tier at which each biome's pair of dogs can be met: the first
+ * upgrade (Tier 2) in the meadow, the forest and the wetland, and the second
+ * (Tier 3, the top) in the desert, the mountains and on the coast, so the later
+ * dogs come with the later work.
  */
+export const DOG_UNLOCK_TIER: Record<DogBiome, number> = {
+	meadow: 2,
+	forest: 2,
+	wetland: 2,
+	desert: 3,
+	alpine: 3,
+	coastal: 3,
+};
+
+/** Whether this biome's dogs can be adopted yet: its station is at DOG_UNLOCK_TIER. */
 export function dogsUnlocked(save: DogSave | null | undefined, biome: string): boolean {
 	if (!save || !isDogBiome(biome)) return false;
-	if (biome === 'meadow') return !!save.home?.styleLocked;
-	return stationTier(save, biome) >= DOG_STATION_TIER;
+	return stationTier(save, biome) >= DOG_UNLOCK_TIER[biome];
 }
 
 /** The biomes with a dog ready to adopt and not adopted yet, in DOG_BIOMES order. */
@@ -364,6 +378,10 @@ export function gatherExtra(save: DogSave | null | undefined, resourceId: string
 		const p = DOG_POWERS[id];
 		if (dogPower(save, id) && p.resources?.includes(resourceId) && roll < (p.chance ?? 1)) return p.amount;
 	}
+	// Keen Nose works on every gathering spot, at a smaller chance. One extra at
+	// most: with two of these dogs, a lucky roll still finds one more, not two.
+	const nose = DOG_POWERS.keenNose;
+	if (dogPower(save, 'keenNose') && roll < (nose.chance ?? 0)) return nose.amount;
 	return 0;
 }
 

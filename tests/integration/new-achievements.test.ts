@@ -76,7 +76,7 @@ describe('station achievements', () => {
 
 describe('dog achievements', () => {
 	it('Good Company comes with the first adoption, through the endpoint', async () => {
-		await holder.db.Player.patch(pid, { home: { style: 'cabin', styleLocked: true } });
+		await holder.db.Player.patch(pid, { stations: { meadow: 2 } });
 		await post('AdoptDog', { playerId: pid, biome: 'meadow', breed: 'border-collie' });
 		const ids = await earned();
 		expect(ids).toContain('first-dog');

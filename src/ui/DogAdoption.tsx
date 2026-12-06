@@ -33,7 +33,7 @@ export function DogAdoptionPanel() {
 	const pair = breedsIn(biome);
 	const chosen = breed ? breedById(breed) : undefined;
 	const breedName = (id: string) => t(`panels.dogs.breeds.${id}.name`);
-	const home = biome === 'meadow' ? t('panels.dogAdopt.atHouse') : t(`panels.stations.${biome}.name`);
+	const home = t(`panels.stations.${biome}.name`);
 	const close = () => setPanel(null);
 	const later = async () => {
 		await deferDog(biome);

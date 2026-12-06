@@ -441,11 +441,13 @@
 		"areaLocked": "Not yet opened",
 		"group": {
 			"preserve": "The preserve",
+			"structures": "Structures",
 			"making": "Making",
 			"kit": "Kit & guides",
 			"journal": "Field journal",
-			"honors": "Home & honors",
-			"byArea": "By area"
+			"honors": "Honors",
+			"byArea": "By area",
+			"byStructure": "By structure"
 		},
 		"row": {
 			"animals": "Animals welcomed",
@@ -454,7 +456,7 @@
 			"stations": "Field station tiers",
 			"recipes": "Recipes crafted",
 			"habitat": "Habitat standing",
-			"plants": "Plant species grown",
+			"plants": "Plants grown",
 			"tools": "Tools at top tier",
 			"guides": "Field guides",
 			"lessons": "Lessons finished",
@@ -462,7 +464,9 @@
 			"dogs": "Dogs adopted",
 			"achievements": "Achievements",
 			"secret": "Still to discover"
-		}
+		},
+		"homeLevel": "{done} of {total} upgrades",
+		"stationTier": "Tier {tier} of {total}"
 	},
 	"tutorial": {
 		"gettingStarted": "Getting started",
@@ -1024,9 +1028,9 @@
 		"meadow": {
 			"name": "Meadow Ecology Center",
 			"tiers": {
-				"1": "A red garden shed with a window box, and a birdhouse on a pole beside it.",
-				"2": "A small red barn with a hayloft, a seed room beside the main room, and beehives out front.",
-				"3": "The barn and a glass greenhouse wing full of seedlings, with a weather vane on the roof."
+				"1": "A trailhead kiosk with a map board and a bench, under a roof where wildflowers grow.",
+				"2": "A cedar nature center on a stone base, with a wall of windows, a seed room and a living roof.",
+				"3": "The center with solar panels and a weather mast on its roof, joined to a glass greenhouse of seedlings."
 			}
 		},
 		"forest": {
@@ -1285,7 +1289,6 @@
 		"gateAnimals": "{biome} at {health}% health with {animals} of its animals back (now {currentHealth}%, {currentAnimals} back)",
 		"adds": "Tier {tier} adds",
 		"build": "Build Tier {tier}",
-		"confirm": "Build Tier {tier} of the {name}? This uses the materials shown, from your basket first and then your chests.",
 		"maxed": "The {name} is fully developed.",
 		"lessonSoon": "You'll be able to use this soon."
 	},
@@ -1353,8 +1356,7 @@
 		"yes": "That's it.",
 		"notQuite": "Not quite.",
 		"card": "Card {n} of {total}",
-		"sorted": "All sorted.",
-		"inJournal": "Saved to your journal under Lessons."
+		"sorted": "All sorted."
 	},
 	"journalLessons": {
 		"intro": "Short activities at each station. Finish one to keep what you learned here.",
@@ -1543,11 +1545,11 @@
 			},
 			"roundUp": {
 				"name": "Round-Up",
-				"blurb": "As you walk, ready gathering spots right beside your path are collected for you, as long as your basket has room."
+				"blurb": "Now and then as you walk, a ready gathering spot right beside your path is collected for you, if your basket has room. After each one, it waits about 20 seconds."
 			},
 			"keenNose": {
 				"name": "Keen Nose",
-				"blurb": "Ready gathering spots nearby are marked, so you see what to pick up."
+				"blurb": "A working nose finds more: any gathering spot sometimes gives one extra, and ready spots nearby are marked so you never walk past one."
 			},
 			"waterWork": {
 				"name": "Water Work",
@@ -1603,7 +1605,6 @@
 		"doneTitle": "{name} is home",
 		"doneHome": "{name} is walking with you for now.",
 		"doneHow": "Hold interact beside {name} to let it roam the preserve, and again when you meet it to bring it along.",
-		"atHouse": "house",
 		"waiting": "Two dogs are waiting to meet you.",
 		"meetButton": "Meet the dogs"
 	},

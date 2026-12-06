@@ -3471,20 +3471,6 @@
 					"title": "Busy flowers",
 					"text": "Many animals visit flowers, but not all of them come for nectar. Some carry pollen from bloom to bloom. Others come to hunt, or to eat the plant itself."
 				},
-				"visitors": {
-					"q": "Why is each one on the flower?",
-					"bins": {
-						"pollen": "Carries pollen",
-						"hunt": "Hunts aphids",
-						"leaves": "Eats the leaves"
-					},
-					"items": {
-						"bee": "A bumblebee dusted with yellow pollen",
-						"monarch": "A monarch sipping nectar",
-						"ladybug": "A ladybug on a milkweed stem",
-						"grasshopper": "A grasshopper chewing a leaf"
-					}
-				},
 				"milkweed": {
 					"text": "Monarch caterpillars are picky eaters.",
 					"q": "Which plant do they need?",
@@ -3500,6 +3486,24 @@
 						"grass": {
 							"label": "Grass",
 							"why": "Grass feeds grasshoppers and voles, not monarch caterpillars."
+						}
+					}
+				},
+				"buzz": {
+					"text": "Tomato, blueberry and some wild flowers keep their pollen locked inside tiny tubes. It only comes out when the flower is shaken hard.",
+					"q": "How does a bumblebee get the pollen out?",
+					"opts": {
+						"buzz": {
+							"label": "It hums and shakes the flower",
+							"why": "A bumblebee grabs the flower and vibrates its flight muscles without flapping. The buzz shakes the pollen loose. Honey bees cannot do this, so these plants depend on bumblebees and other buzzing bees."
+						},
+						"bite": {
+							"label": "It bites the tubes open",
+							"why": "Bees do not chew flowers open for pollen. They shake it out."
+						},
+						"wait": {
+							"label": "It waits for the wind",
+							"why": "Wind cannot shake these flowers hard enough. They rely on a bee that can."
 						}
 					}
 				}

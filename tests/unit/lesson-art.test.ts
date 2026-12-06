@@ -37,15 +37,32 @@ describe('lesson art', () => {
 		for (const k of Object.keys(l.art || {})) expect(names.has(k), `${l.id} ${k}`).toBe(true);
 	});
 
-	it.each(LESSONS.map((l) => [l.id, l] as const))('%s: every choice and every card has a picture', (_id, l) => {
+	it.each(LESSONS.map((l) => [l.id, l] as const))('%s: every choice, card and group has a picture', (_id, l) => {
 		for (const s of l.steps) {
 			const need =
-				s.kind === 'choice' ? s.options : s.kind === 'sort' ? Object.keys(s.items) : s === l.steps[0] ? [''] : [];
+				s.kind === 'choice'
+					? s.options
+					: s.kind === 'sort'
+						? [...Object.keys(s.items), ...s.bins]
+						: s === l.steps[0]
+							? ['']
+							: [];
 			for (const n of need) {
 				const k = n ? `${s.id}.${n}` : s.id;
 				expect(l.art?.[k], `${l.id} ${k}`).toBeTruthy();
 			}
 		}
+	});
+
+	it('no group in a sort shares a picture with a card, so the pictures never give the answer away', () => {
+		const same: string[] = [];
+		for (const l of LESSONS)
+			for (const s of l.steps) {
+				if (s.kind !== 'sort') continue;
+				const cards = new Set(Object.keys(s.items).map((i) => l.art?.[`${s.id}.${i}`]));
+				for (const b of s.bins) if (cards.has(l.art?.[`${s.id}.${b}`])) same.push(`${l.id} ${s.id}.${b}`);
+			}
+		expect(same).toEqual([]);
 	});
 
 	it('every picture is one the game can draw', () => {

@@ -77,18 +77,19 @@ describe('LessonRunner', () => {
 		expect(byText('Next').disabled).toBe(false);
 	});
 
-	it('ends on the takeaway and its sources, and Finish reports back', () => {
+	it('ends on its last question: Finish there reports back, with no card after', () => {
 		const onFinish = vi.fn();
 		act(() => root.render(<LessonRunner id="research-desk" onFinish={onFinish} />));
 		click(byText('Next'));
 		click(byText('Not enough yet'));
 		expect(host.textContent).toContain("That's it.");
 		click(byText('Next'));
-		click(byText('Next'));
-		expect(host.textContent).toContain('Good surveys repeat');
-		expect(host.querySelector('a')?.getAttribute('href')).toBe('https://www.nps.gov/');
+		// the last step: its button finishes the lesson
+		expect(byText('Finish')).toBeTruthy();
+		expect(buttons().some((b) => b.textContent === 'Next')).toBe(false);
 		click(byText('Finish'));
 		expect(onFinish).toHaveBeenCalledTimes(1);
+		expect(host.textContent).not.toContain('Good surveys repeat'); // no takeaway card
 	});
 
 	it('can step back without losing an answer', () => {

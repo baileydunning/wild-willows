@@ -1854,7 +1854,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			await act(
 				() => api.deferDog(biome),
 				() => {
-					const where = biome === 'meadow' ? t('panels.dogAdopt.atHouse') : t(`panels.stations.${biome}.name`);
+					const where = t(`panels.stations.${biome}.name`);
 					toast(t('app.toast.dogLater', { place: where }), 'info');
 				},
 				{

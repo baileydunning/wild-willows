@@ -72,8 +72,10 @@ describe('AdoptDog', () => {
 		});
 	});
 
-	it('opens the meadow pair once the house is built', async () => {
+	it('opens the meadow pair with the Meadow Ecology Center at Tier 2', async () => {
 		await holder.db.Player.patch(pid, { home: { style: 'cabin', styleLocked: true } });
+		await expect(adopt('meadow', 'great-pyrenees')).rejects.toMatchObject({ code: 'server.err.dogNotYet' });
+		await holder.db.Player.patch(pid, { stations: { meadow: 2 } });
 		expect((await adopt('meadow', 'great-pyrenees')).adopted.breed).toBe('great-pyrenees');
 	});
 });

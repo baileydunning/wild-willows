@@ -36,6 +36,8 @@ import {
 	wallTilesOf,
 } from './home';
 import { roomsOf } from '../src/homePlan';
+import { STATION_SITES } from '../src/structures';
+import { dimsOf, keepClear, nearGate } from '../src/game/worldRules';
 import { readCoziness, storedCozy } from './cozy';
 import { awardWorldAchievements } from './achievements';
 import type { CustomGoal } from './tasks';
@@ -524,6 +526,56 @@ async function repairGateTrails(worldId: string, d: any): Promise<number> {
 }
 
 /**
+ * Clear the Meadow Ecology Center's grounds in a save that built there first.
+ *
+ * Placements on the grounds move to the nearest tile that is free (not reserved,
+ * not the camp, not the gate opening, not already holding something), searching
+ * outward ring by ring, so a garden lands as close as it can to where it was.
+ * Tiles dug, watered or flooded there go back to grass: shaped ground cannot be
+ * carried, and nothing may be shaped on station grounds. Returns how many rows
+ * changed, so the caller can recount the meadow when any did.
+ */
+export async function clearMeadowStationGrounds(worldId: string): Promise<number> {
+	const t = db();
+	const g = STATION_SITES.meadow.grounds;
+	const inside = (x: number, y: number) => x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1;
+	let changed = 0;
+	for (const tile of await byWorld(t.TerrainTile, worldId)) {
+		if (tile?.area !== 'meadow' || tile.scenery || !inside(tile.x, tile.y)) continue;
+		await t.TerrainTile.delete(tile.id);
+		changed++;
+	}
+	const rows = (await byWorld(t.Placement, worldId)).filter((p: any) => p?.area === 'meadow');
+	const stranded = rows.filter((p: any) => inside(p.x, p.y));
+	if (!stranded.length) return changed;
+	const dims = dimsOf('meadow', biomesData.records);
+	const taken = new Set(rows.filter((p: any) => !inside(p.x, p.y)).map((p: any) => `${p.x},${p.y}`));
+	const free = (x: number, y: number) =>
+		x >= 1 &&
+		y >= dims.playTop + 1 &&
+		x <= dims.landRight - 2 &&
+		y <= dims.rows - 2 &&
+		!taken.has(`${x},${y}`) &&
+		!keepClear('meadow', x, y) &&
+		!nearGate(x, y, dims);
+	for (const p of stranded) {
+		let spot: { x: number; y: number } | null = null;
+		for (let r = 1; r <= 30 && !spot; r++)
+			for (let dy = -r; dy <= r && !spot; dy++)
+				for (let dx = -r; dx <= r && !spot; dx++)
+					if (Math.max(Math.abs(dx), Math.abs(dy)) === r && free(p.x + dx, p.y + dy))
+						spot = { x: p.x + dx, y: p.y + dy };
+		if (!spot) continue;
+		taken.add(`${spot.x},${spot.y}`);
+		await t.Placement.patch(p.id, { x: spot.x, y: spot.y });
+		changed++;
+	}
+	if (changed)
+		console.error(`save repair: cleared the meadow station grounds (${changed} row(s)) for world ${worldId}`);
+	return changed;
+}
+
+/**
  * Give a pre-coziness save the reading its room already earns.
  *
  * Idempotent and near-free: a save whose stored score already matches what the
@@ -691,11 +743,15 @@ export const rehangWallDecor = reflowInterior;
 // area unlocked from here on is seeded when it opens; an area this save opened
 // before the expansion needs the same water laid down once. It counts toward
 // nothing, so this does not join the recalc condition.
+// REV 12: the Meadow Ecology Center arrived on the west side of Willow Meadow,
+// where a save may already have built, planted or dug. Its grounds are reserved
+// from now on, so whatever stands there is moved to the nearest free tile, and
+// dug or flooded ground there goes back to grass (clearMeadowStationGrounds).
 // REV 11: the journal gained a Flora section, which keeps the first time each
 // plant species was grown (player.found.flora, written by Plant). A save that
 // grew plants before it existed has them standing and an empty section; the
 // plantings still in the ground say which species, and when. backfillFlora.
-export const REPAIR_REV = 11;
+export const REPAIR_REV = 12;
 
 /**
  * Fill player.found.flora from the plantings standing in this world: each
@@ -783,6 +839,7 @@ export async function repairSave(
 		const dropped = await pruneUnknownDiscoveries(worldId, d);
 		const refiled = await reconcileDiscoveryBiomes(worldId, d);
 		const unblocked = await repairGateTrails(worldId, d);
+		const cleared = await clearMeadowStationGrounds(worldId);
 		await migrateFieldJournal(playerId, d, opts.player);
 		// Purely cosmetic — it moves furniture inside one room and touches no
 		// biome, so it deliberately does NOT join the recalc condition below.
@@ -816,7 +873,7 @@ export async function repairSave(
 		const states = await byWorld(db().BiomeState, worldId);
 		for (const b of states) if (b.unlocked) await seedSceneryTerrain(worldId, playerId, b.biomeId);
 		const missingWater = states.some((b: any) => b.unlocked && d.biome.get(b.biomeId) && !b.playerWater);
-		if (renamed || dropped || refiled || unblocked || missingWater)
+		if (renamed || dropped || refiled || unblocked || cleared || missingWater)
 			await recalcRepairedBiomes(worldId, playerId, d, states);
 		await patchPlayer(playerId, { repairRev: REPAIR_REV });
 	} catch (e: any) {

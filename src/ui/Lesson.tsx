@@ -33,7 +33,9 @@ export function LessonRunner({ id, onFinish }: { id: string; onFinish: () => voi
 	if (!lesson) return null;
 
 	const base = `narrative.lessons.${lesson.id}`;
-	const total = lesson.steps.length + 1; // the steps, then the takeaway
+	// It ends on its last question: Finish there closes it, with no card after.
+	const total = lesson.steps.length;
+	const last = at >= total - 1;
 	const step: LessonStep | undefined = lesson.steps[at];
 	const key = (s: LessonStep, rest: string) => `${base}.steps.${s.id}.${rest}`;
 	const opt = (k: string) => (hasKey(k) ? t(k) : null);
@@ -93,28 +95,7 @@ export function LessonRunner({ id, onFinish }: { id: string; onFinish: () => voi
 					)}
 					{answered && opt(key(step, 'after')) && <p className="lesson-after">{t(key(step, 'after'))}</p>}
 				</div>
-			) : (
-				<div className="lesson-step lesson-takeaway">
-					<div className="lesson-hero lesson-hero-done">
-						<ObjectIcon shape={shape} size={84} />
-						<span className="lesson-burst" aria-hidden="true" />
-					</div>
-					<h3>{t('panels.lesson.takeawayTitle')}</h3>
-					<p className="lesson-keep">{t(`${base}.takeaway`)}</p>
-					<p className="small muted">{t('panels.lesson.inJournal')}</p>
-					<p className="small muted">
-						{t('panels.lesson.sources')}:{' '}
-						{lesson.sources.map((s, i) => (
-							<span key={s.url}>
-								{i > 0 && ', '}
-								<a href={s.url} target="_blank" rel="noopener noreferrer">
-									{s.name}
-								</a>
-							</span>
-						))}
-					</p>
-				</div>
-			)}
+			) : null}
 
 			<div className="lesson-nav">
 				{at > 0 && (
@@ -123,15 +104,9 @@ export function LessonRunner({ id, onFinish }: { id: string; onFinish: () => voi
 					</button>
 				)}
 				<span className="grow" />
-				{step ? (
-					<button className="on lesson-next" disabled={!ready} onClick={() => setAt(at + 1)}>
-						{t('panels.lesson.next')}
-					</button>
-				) : (
-					<button className="on lesson-next" onClick={onFinish}>
-						{t('panels.lesson.finish')}
-					</button>
-				)}
+				<button className="on lesson-next" disabled={!ready} onClick={() => (last ? onFinish() : setAt(at + 1))}>
+					{t(last ? 'panels.lesson.finish' : 'panels.lesson.next')}
+				</button>
 			</div>
 		</div>
 	);
@@ -312,42 +287,26 @@ function Deal({
 }
 
 /**
- * A lesson fixture inside a station: the activity, then a finished card with the
- * takeaway and a way to go through it again. Finishing records it once
- * (completeLesson); later runs are for the player and change nothing.
+ * A lesson fixture inside a station. Finishing records it once (completeLesson)
+ * and closes the panel: the lesson ends on its last question. What it taught is
+ * kept in the journal's Lessons section, where it can be gone through again.
  */
-export function LessonFixture({ id, complete }: { id: string; complete: (id: string) => Promise<void> }) {
-	const { t } = useI18n();
-	const [finished, setFinished] = useState(false);
-	const [run, setRun] = useState(0);
-	if (finished)
-		return (
-			<div className="lesson lesson-takeaway">
-				<div className="lesson-hero lesson-hero-done">
-					<ObjectIcon shape={lessonFixtureShape(id)} size={72} />
-				</div>
-				<h3>{t('panels.lesson.takeawayTitle')}</h3>
-				<p className="lesson-keep">{t(`narrative.lessons.${id}.takeaway`)}</p>
-				<div className="lesson-nav">
-					<button
-						onClick={() => {
-							setRun((r) => r + 1);
-							setFinished(false);
-						}}
-					>
-						{t('panels.lesson.again')}
-					</button>
-				</div>
-			</div>
-		);
+export function LessonFixture({
+	id,
+	complete,
+	onDone,
+}: {
+	id: string;
+	complete: (id: string) => Promise<void>;
+	onDone: () => void;
+}) {
 	return (
 		<LessonRunner
-			key={run}
 			id={id}
 			onFinish={() => {
-				setFinished(true);
 				sfx('craft');
 				void complete(id);
+				onDone();
 			}}
 		/>
 	);
