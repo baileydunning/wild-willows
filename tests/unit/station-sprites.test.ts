@@ -29,6 +29,15 @@ describe('station sprites', () => {
 	});
 });
 
+describe('dog sprites', () => {
+	it('every breed has a sprite, and the bigger breeds are drawn bigger', async () => {
+		const { DOG_SPRITES } = await import('../../src/game/sprites/dogs');
+		const { DOG_BREEDS } = await import('../../src/dogs');
+		for (const b of DOG_BREEDS) expect(DOG_SPRITES[`dog-${b.id}`], b.id).toBeTruthy();
+		expect(DOG_SPRITES['dog-saint-bernard'].h).toBeGreaterThan(DOG_SPRITES['dog-border-collie'].h);
+	});
+});
+
 describe('plantCostFor (the Seed Library)', () => {
 	const tree = { plantable: true, plantCost: { seeds: 2, sand: 1 } };
 	const open = (desert: number) => ({ unlockedBiomes: ['meadow', 'desert'], stations: { desert } });

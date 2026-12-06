@@ -1438,5 +1438,29 @@
 				"blurb": "Dos animales más se acomodan a tu alrededor cuando te quedas quieto."
 			}
 		}
+	},
+	"dogAdopt": {
+		"title": "Conoce a tus perros",
+		"intro": "Dos perros están listos para conocerte, y puedes adoptar a uno de ellos.",
+		"howTitle": "Cómo funcionan los perros",
+		"howHome": "Tu perro vive en: {place}.",
+		"howCome": "Pídele que te acompañe y caminará contigo. Mándalo a casa cuando quieras.",
+		"howPet": "Pulsa interactuar junto a tu perro para acariciarlo. Mantén pulsado interactuar para abrir su menú.",
+		"howPower": "Su poder es tuyo para siempre y se suma al de todos tus otros perros.",
+		"howWildlife": "Los perros se quedan cerca de ti y nunca persiguen a los animales silvestres.",
+		"oneOfTwo": "Eliges uno de los dos, y la elección es para siempre. Aun así aprenderás sobre los dos en el diario.",
+		"meet": "Conocerlos",
+		"later": "Elegir más tarde",
+		"choose": "Elegir: {breed}",
+		"nameLabel": "Ponle nombre a tu {breed}",
+		"nameNote": "El nombre se queda en este dispositivo. Déjalo vacío para usar el nombre de la raza.",
+		"forGood": "Adoptar a tu {breed} es para siempre.",
+		"adopt": "Adoptar a {name}",
+		"doneTitle": "{name} ya está en casa",
+		"doneHome": "{name} vive ahora en: {place}.",
+		"doneHow": "Visita a {name} allí para acariciarlo o pedirle que te acompañe.",
+		"atHouse": "tu casa",
+		"waiting": "Dos perros esperan para conocerte.",
+		"meetButton": "Conocer a los perros"
 	}
 }

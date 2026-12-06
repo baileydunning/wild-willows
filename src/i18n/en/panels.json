@@ -1440,5 +1440,29 @@
 				"blurb": "Two more animals settle around you when you sit still."
 			}
 		}
+	},
+	"dogAdopt": {
+		"title": "Meet your dogs",
+		"intro": "Two dogs are ready to meet you, and you can adopt one of them.",
+		"howTitle": "How dogs work",
+		"howHome": "Your dog lives at the {place}.",
+		"howCome": "Ask it to come along and it walks with you. Send it home any time.",
+		"howPet": "Press interact beside your dog to pet it. Hold interact to open its menu.",
+		"howPower": "Its power is yours for good, and it adds to every other dog's power.",
+		"howWildlife": "Dogs stay close to you and never chase wildlife.",
+		"oneOfTwo": "You choose one of the two, and the choice is for good. You will still learn about both in the journal.",
+		"meet": "Meet them",
+		"later": "Choose later",
+		"choose": "Choose the {breed}",
+		"nameLabel": "Name your {breed}",
+		"nameNote": "The name stays on this device. Leave it empty to use the breed name.",
+		"forGood": "Adopting the {breed} is for good.",
+		"adopt": "Adopt {name}",
+		"doneTitle": "{name} is home",
+		"doneHome": "{name} lives at the {place} now.",
+		"doneHow": "Visit {name} there to pet it, or ask it to come along.",
+		"atHouse": "house",
+		"waiting": "Two dogs are waiting to meet you.",
+		"meetButton": "Meet the dogs"
 	}
 }

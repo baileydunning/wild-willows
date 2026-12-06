@@ -36,7 +36,8 @@ import { Confetti } from './ui/Confetti';
 import { MobileControls } from './ui/MobileControls';
 import { MirrorPanel, SettingsPanel } from './ui/Settings';
 import { ActivityLog, FeedPanel, Toolbelt } from './ui/Toolbelt';
-import { Tutorial } from './ui/Tutorial';
+import { Tutorial, tutorialActive } from './ui/Tutorial';
+import { dogsToAnnounce } from './dogs';
 import { CoachTips, dismissCoachTip } from './ui/CoachTips';
 import { ConfirmHost, confirmAsync } from './ui/ConfirmDialog';
 import { GamepadLayer } from './gamepad/GamepadLayer';
@@ -147,6 +148,7 @@ const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.Fin
 const DiscoveryPanel = lazyPanel(() => import('./ui/Discovery').then((m) => m.DiscoveryPanel));
 const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
 const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
+const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
 const AchievementsPanel = lazyPanel(() => import('./ui/Achievements').then((m) => m.AchievementsPanel));
@@ -435,6 +437,25 @@ function GameScreen() {
 	const [clickedBed, setClickedBed] = useState<ClickedBed | null>(null);
 	const [devOpen, setDevOpen] = useState(false);
 
+	// A biome's dogs are announced the moment they become available (the house
+	// for the meadow, station Tier 2 elsewhere; src/dogs.ts), rather than a dog
+	// standing at the station waiting to be noticed. It waits for a quiet moment:
+	// no menu or card open, not placing anything, not in the tutorial. Closing the
+	// card without choosing brings it back next session; "Choose later" stops it.
+	const dogsAnnounced = useRef(new Set<string>());
+	const dogSave = game.state?.player;
+	const dogNext = dogSave && !tutorialActive(game.state) ? dogsToAnnounce(dogSave)[0] : undefined;
+	const dogQuiet = !panel && !game.helpOpen && !placementObjectId && !game.goalsUnlocked && !game.demoNudge;
+	useEffect(() => {
+		if (!dogNext || !dogQuiet || dogsAnnounced.current.has(dogNext)) return;
+		const id = window.setTimeout(() => {
+			dogsAnnounced.current.add(dogNext);
+			game.openDogAdoption(dogNext);
+		}, 1200);
+		return () => window.clearTimeout(id);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dogNext, dogQuiet]);
+
 	// Tell the Phaser world when a modal overlay is open so it swallows world
 	// clicks (no moving/placing "through" a panel, card, help, or plant menu).
 	useEffect(() => {
@@ -683,6 +704,7 @@ function GameScreen() {
 				{panel === 'discovery' && <DiscoveryPanel />}
 				{panel === 'station' && <StationPanel />}
 				{panel === 'stationFixture' && <StationFixturePanel />}
+				{panel === 'dogAdopt' && <DogAdoptionPanel />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}
 				{panel === 'weather' && <WeatherPanel />}

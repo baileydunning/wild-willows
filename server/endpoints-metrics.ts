@@ -99,6 +99,7 @@ const MENU_PANELS = new Set([
 	// A station's menu, and the things inside it to use.
 	'station',
 	'stationFixture',
+	'dogAdopt',
 	'help',
 ]);
 /** At most this many opens of one menu per beat — a beat covers ~90s, so a

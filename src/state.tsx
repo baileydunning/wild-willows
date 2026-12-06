@@ -17,6 +17,7 @@ import {
 	exportDemoSave,
 	type SaveMode,
 } from './api';
+import { setDogName } from './dogNames';
 import { DEMO, DEMO_FOREST_BIOME } from './demo';
 import { DEMO_BUDGET_MS, readDemoBudgetMs, watchDemoBudget } from './demoBudget';
 import { watchDemoNudge } from './demoNudge';
@@ -105,6 +106,15 @@ interface Ctx {
 	/** Record a station lesson as finished (CompleteActivity). Going through one
 	 *  again changes nothing. */
 	completeLesson: (id: string) => Promise<void>;
+	/** The biome whose dogs the adoption card is showing (src/ui/DogAdoption.tsx). */
+	dogAdoptBiome: string | null;
+	/** Open the adoption card for a biome's dogs. */
+	openDogAdoption: (biome: string) => void;
+	/** Adopt one of a biome's dogs, and keep its name on this device. Resolves
+	 *  true when the adoption went through. */
+	adoptDog: (biome: string, breed: string, name: string) => Promise<boolean>;
+	/** Put a biome's dogs off until later (DeferDog). */
+	deferDog: (biome: string) => Promise<void>;
 	/** The station whose menu (or one of whose fixtures) is open, if any. */
 	stationView: { biome: string; fixture: string | null } | null;
 	openStation: (biome: string) => void;
@@ -1805,6 +1815,54 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		[act, setPanel],
 	);
 
+	// Dogs (src/dogs.ts). The adoption card is a panel; which biome it is
+	// showing lives here, like the station view.
+	const [dogAdoptBiome, setDogAdoptBiome] = useState<string | null>(null);
+	const openDogAdoption = useCallback(
+		(biome: string) => {
+			setDogAdoptBiome(biome);
+			setPanel('dogAdopt');
+		},
+		[setPanel],
+	);
+	const adoptDog = useCallback(
+		async (biome: string, breed: string, name: string) => {
+			let ok = false;
+			await act(
+				() => api.adoptDog(biome, breed),
+				(r) => {
+					ok = !!r?.ok;
+					const playerId = bridge.shared.state?.player.id;
+					// The name never leaves the device (src/dogNames.ts).
+					const named = playerId ? setDogName(playerId, biome, name) : null;
+					toast(t('app.toast.dogAdopted', { name: named || t(`panels.dogs.breeds.${breed}.name`) }), 'unlock');
+					bridge.emit('dogs-changed');
+				},
+				{
+					apply: (r, prev) =>
+						r?.dogs ? { ...prev, player: { ...prev.player, dogs: r.dogs, dogsLater: r.dogsLater } } : null,
+				},
+			);
+			return ok;
+		},
+		[act, toast],
+	);
+	const deferDog = useCallback(
+		async (biome: string) => {
+			await act(
+				() => api.deferDog(biome),
+				() => {
+					const where = biome === 'meadow' ? t('panels.dogAdopt.atHouse') : t(`panels.stations.${biome}.name`);
+					toast(t('app.toast.dogLater', { place: where }), 'info');
+				},
+				{
+					apply: (r, prev) => (r?.dogsLater ? { ...prev, player: { ...prev.player, dogsLater: r.dogsLater } } : null),
+				},
+			);
+		},
+		[act, toast],
+	);
+
 	// A finished lesson. Patched in place from the reply, which carries the whole
 	// `lessons` record; a repeat run sends nothing, since the server would answer
 	// the same and write nothing.
@@ -2080,6 +2138,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			discovery,
 			openDiscovery,
 			completeLesson,
+			dogAdoptBiome,
+			openDogAdoption,
+			adoptDog,
+			deferDog,
 			stationView,
 			openStation,
 			openStationFixture,
@@ -2147,6 +2209,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			discovery,
 			openDiscovery,
 			completeLesson,
+			dogAdoptBiome,
+			openDogAdoption,
+			adoptDog,
+			deferDog,
 			stationView,
 			openStation,
 			openStationFixture,

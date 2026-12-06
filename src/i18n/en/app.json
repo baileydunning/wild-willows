@@ -106,7 +106,9 @@
 		"goalUnlockKit": "That kit is part of unlocking a biome — it's already on your board.",
 		"basketOverflow": "Your basket was full, so the rest of the {name} went to your nearest chest.",
 		"bedReadyPad": "Bed ready. Walk up and press {a} to plant.",
-		"stationUpgraded": "The {name} is now Tier {tier}."
+		"stationUpgraded": "The {name} is now Tier {tier}.",
+		"dogAdopted": "{name} is part of the preserve now.",
+		"dogLater": "The dogs will wait for you. Meet them any time at the {place}."
 	},
 	"feed": {
 		"demoNudgeIdle": "The preserve waited quietly while you were away.",

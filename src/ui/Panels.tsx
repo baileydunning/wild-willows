@@ -30,6 +30,7 @@ import { confirmAsync } from './ConfirmDialog';
 import { BIOME_LORE, loreStage } from './lore';
 import { stories, story, type StoryId } from './stories';
 import { StoryCover, StoryPlate } from './storyArt';
+import { dogsWaiting } from '../dogs';
 
 function Panel({
 	title,
@@ -1182,7 +1183,7 @@ export function BiomesPanel() {
 }
 
 export function HomePanel() {
-	const { data, state, setPanel, upgradeHome, setHomeStyle, addGoal } = useGame();
+	const { data, state, setPanel, upgradeHome, setHomeStyle, addGoal, openDogAdoption } = useGame();
 	// The target buttons only exist once the player can actually set goals.
 	const canSetGoals = customGoalsUnlocked(state);
 	const { t, content } = useI18n();
@@ -1336,6 +1337,15 @@ export function HomePanel() {
 							</span>
 						</div>
 					))}
+				</div>
+			)}
+			{dogsWaiting(state.player).includes('meadow') && (
+				<div className="guide-upsell small">
+					<Icon name="paw" size={13} />
+					<span>{t('panels.dogAdopt.waiting')}</span>
+					<button className="link" onClick={() => openDogAdoption('meadow')}>
+						{t('panels.dogAdopt.meetButton')}
+					</button>
 				</div>
 			)}
 			<h3>{t('panels.home.upgrades')}</h3>

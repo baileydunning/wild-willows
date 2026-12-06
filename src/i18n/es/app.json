@@ -106,7 +106,9 @@
 		"goalUnlockKit": "Ese kit es parte de desbloquear un bioma — ya está en tu tablero.",
 		"basketOverflow": "Tu cesta estaba llena, así que el resto de {name} fue a tu cofre más cercano.",
 		"bedReadyPad": "Bancal listo. Acércate y pulsa {a} para plantar.",
-		"stationUpgraded": "{name} ya está en el nivel {tier}."
+		"stationUpgraded": "{name} ya está en el nivel {tier}.",
+		"dogAdopted": "{name} ya forma parte de la reserva.",
+		"dogLater": "Los perros te esperarán. Conócelos cuando quieras en: {place}."
 	},
 	"feed": {
 		"demoNudgeIdle": "La reserva esperó en silencio mientras no estabas.",

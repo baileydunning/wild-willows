@@ -1,6 +1,7 @@
 import { useGame } from '../state';
 import { plantCostFor } from '../stations';
 import { lessonById } from '../lessons';
+import { dogsWaiting } from '../dogs';
 import { LessonFixture } from './Lesson';
 import { useI18n } from '../i18n/react';
 import { content as contentOf } from '../i18n';
@@ -78,7 +79,7 @@ export function TierPips({ tier }: { tier: number }) {
  * what the caretaker can spend.
  */
 export function StationPanel() {
-	const { data, state, setPanel, stationView, upgradeStation } = useGame();
+	const { data, state, setPanel, stationView, upgradeStation, openDogAdoption } = useGame();
 	const { t } = useI18n();
 	const linked = useLinkedChests();
 	if (!data || !state || !stationView || !isStationBiome(stationView.biome)) return null;
@@ -124,6 +125,15 @@ export function StationPanel() {
 				</div>
 			</div>
 
+			{dogsWaiting(state.player).includes(biome) && (
+				<div className="guide-upsell small">
+					<Icon name="paw" size={13} />
+					<span>{t('panels.dogAdopt.waiting')}</span>
+					<button className="link" onClick={() => openDogAdoption(biome)}>
+						{t('panels.dogAdopt.meetButton')}
+					</button>
+				</div>
+			)}
 			<h3>{t('panels.station.insideNow')}</h3>
 			<ul className="station-fixtures">
 				{tierDef(biome, tier).fixtures.map((f) => (
