@@ -1091,6 +1091,11 @@ async function metricsRollup(target?: any): Promise<{
 			builtHome: all.filter((v) => v.activation?.builtHome || did(v, 'homesBuilt')).length,
 			upgradedHome: all.filter((v) => v.activation?.upgradedHome || did(v, 'homeUpgrades')).length,
 			unlockedSecondBiome: all.filter((v) => v.activation?.unlockedSecondBiome || (v.unlockedBiomes || 0) >= 2).length,
+			// The stations, dogs and journal update. Counted from the action
+			// counters alone: every save that did these did them after counting
+			// shipped, so there is no legacy flag to fall back on.
+			upgradedStation: all.filter((v) => did(v, 'stationUpgrades')).length,
+			adoptedDog: all.filter((v) => did(v, 'dogsAdopted')).length,
 		};
 		const funnelPct = {
 			collected: pct(funnel.collected),
@@ -1103,7 +1108,36 @@ async function metricsRollup(target?: any): Promise<{
 			builtHome: pct(funnel.builtHome),
 			upgradedHome: pct(funnel.upgradedHome),
 			unlockedSecondBiome: pct(funnel.unlockedSecondBiome),
+			upgradedStation: pct(funnel.upgradedStation),
+			adoptedDog: pct(funnel.adoptedDog),
 		};
+
+		/* The stations, dogs and journal update, one row per new system: how many
+		 * saves have tried it, and how much they use it. `players` is the reach and
+		 * `perPlayer` the depth among those who tried, so a system everyone opens
+		 * once reads differently from one a few people use a lot. */
+		const FEATURE_COUNTERS = ['stationUpgrades', 'dogsAdopted', 'specimensFound', 'floraGrown', 'lessonsCompleted'];
+		const features: Record<string, { players: number; pct: number; total: number; perPlayer: number }> = {};
+		for (const key of FEATURE_COUNTERS) {
+			const who = all.filter((v) => did(v, key));
+			const total = who.reduce((acc, v) => acc + (v.counts[key] || 0), 0);
+			features[key] = {
+				players: who.length,
+				pct: pct(who.length),
+				total,
+				perPlayer: who.length ? Math.round((total / who.length) * 10) / 10 : 0,
+			};
+		}
+		/* Which breed each adoption chose, from the `dog:<breed>` tallies: how many
+		 * saves picked each one. The dashboard draws them in biome pairs, so the
+		 * question it answers is which of the two a biome's players take home. */
+		const dogBreeds: Record<string, number> = {};
+		for (const v of all) {
+			for (const [k, val] of Object.entries(v.counts || {})) {
+				if (k.startsWith('dog:') && ((val as number) || 0) > 0)
+					dogBreeds[k.slice(4)] = (dogBreeds[k.slice(4)] || 0) + 1;
+			}
+		}
 
 		// The starter chain, and the conversion it exists to produce.
 		//
@@ -1977,6 +2011,8 @@ async function metricsRollup(target?: any): Promise<{
 				settings,
 				funnel,
 				funnelPct,
+				features,
+				dogBreeds,
 				starterChain,
 				actionTotals,
 				achievements: achievementsSummary,
