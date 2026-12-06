@@ -107,6 +107,29 @@ describe('gathering', () => {
 		vi.spyOn(Math, 'random').mockReturnValue(0.9);
 		expect((await collect('reeds', 'r1', 'wetland')).dogBonus).toBeUndefined();
 	});
+
+	it('Keen Nose sometimes adds one at any gathering spot, at a smaller chance', async () => {
+		await holder.db.Player.patch(pid, { dogs: own('forest', 'german-shepherd') });
+		const roll = vi.spyOn(Math, 'random').mockReturnValue(0.2); // under one in four
+		expect((await collect('seeds', 's1')).dogBonus).toBe(1);
+		roll.mockReturnValue(0.3); // a roll Water Work would win, Keen Nose does not
+		expect((await collect('branches', 'b1')).dogBonus).toBeUndefined();
+	});
+
+	it('Net Hauler sometimes adds one along the shore, and nothing inland', async () => {
+		await holder.db.Player.patch(pid, {
+			dogs: own('coastal', 'newfoundland'),
+			unlockedBiomes: ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal'],
+		});
+		vi.spyOn(Math, 'random').mockReturnValue(0.1);
+		expect((await collect('kelp', 'k1', 'coastal')).dogBonus).toBe(1);
+		expect((await collect('seeds', 's1')).dogBonus).toBeUndefined();
+	});
+
+	it('no dog, no extra, however lucky the roll', async () => {
+		vi.spyOn(Math, 'random').mockReturnValue(0);
+		expect((await collect('seeds', 's1')).dogBonus).toBeUndefined();
+	});
 });
 
 describe('comfort', () => {

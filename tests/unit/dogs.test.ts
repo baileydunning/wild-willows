@@ -20,7 +20,8 @@ import {
 	ridesLight,
 	walkScale,
 } from '../../src/dogs';
-import { approachMaxFor, roundUpPick } from '../../src/game/worldRules';
+import { APPROACH_MAX, approachMaxFor, roundUpPick } from '../../src/game/worldRules';
+import { hearthAbilitiesOf } from '../../src/homeAbilities';
 import { harvestReadyAt } from '../../src/types';
 import { DOG_NAME_MAX, cleanDogName, getDogName, setDogName } from '../../src/dogNames';
 import resources from '../../data/resources.json';
@@ -201,6 +202,17 @@ describe('what each power changes', () => {
 		expect(regrowScaleFor(storm, {})).toBe(1); // not a weather collector
 		expect(walkScale(owns('desert', 'dalmatian'))).toBeCloseTo(1.08);
 		expect(approachMaxFor({ tolling: 1 })).toBe(approachMaxFor({}) + 1);
+	});
+
+	it('gives Tolling from owning the dog alone, before any house is built', () => {
+		const tolling = owns('coastal', 'nova-scotia-duck-tolling-retriever');
+		// still in the tent: no house style chosen, so none of the house's abilities
+		expect(hearthAbilitiesOf({ ...tolling, home: null }, null)).toEqual({ tolling: 1 });
+		expect(hearthAbilitiesOf({ ...tolling, home: { styleLocked: false } }, {})).toEqual({ tolling: 1 });
+		expect(approachMaxFor(hearthAbilitiesOf({ ...tolling, home: null }, null))).toBe(APPROACH_MAX + 1);
+		// and without the dog, nothing extra
+		expect(hearthAbilitiesOf({ dogs: {}, home: null }, null)).toEqual({});
+		expect(approachMaxFor(hearthAbilitiesOf({ dogs: {}, home: null }, null))).toBe(APPROACH_MAX);
 	});
 
 	it('gives the extra-item powers on a lucky roll, for their own materials only', () => {

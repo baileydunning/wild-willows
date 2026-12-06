@@ -153,6 +153,7 @@
 		"notALight": "Eso no es algo que puedas encender.",
 		"unknownStation": "Aquí no hay una estación así",
 		"stationMaxed": "Esta estación ya está completa",
+		"stationAlreadyBuilt": "Esta estación ya está en el nivel {tier}",
 		"stationGateHealth": "Primero restaura {biome} al {health}% de salud",
 		"stationGateAnimals": "Primero restaura {biome} al {health}% de salud con {animals} de sus animales de vuelta",
 		"stationMadeStays": "Eso pertenece a la estación y se queda donde está",

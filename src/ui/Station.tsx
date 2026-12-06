@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useGame } from '../state';
 import { plantCostFor } from '../stations';
 import { lessonById } from '../lessons';
@@ -81,6 +82,7 @@ export function StationPanel() {
 	const { data, state, setPanel, stationView, upgradeStation, openDogAdoption } = useGame();
 	const { t } = useI18n();
 	const linked = useLinkedChests();
+	const [building, setBuilding] = useState(false);
 	if (!data || !state || !stationView || !isStationBiome(stationView.biome)) return null;
 	const biome: StationBiome = stationView.biome;
 
@@ -101,10 +103,16 @@ export function StationPanel() {
 	const adds = next ? fixturesAddedAt(biome, next.tier) : [];
 
 	const build = async () => {
-		if (!next) return;
+		if (!next || building) return;
 		// The Build button names the tier and the materials are shown beside it, so
-		// pressing it builds: no second question.
-		await upgradeStation(biome);
+		// pressing it builds: no second question. It names the tier it builds from,
+		// so a second press that lands before the first answer builds nothing.
+		setBuilding(true);
+		try {
+			await upgradeStation(biome, tier);
+		} finally {
+			setBuilding(false);
+		}
 	};
 
 	return (
@@ -197,7 +205,7 @@ export function StationPanel() {
 						)}
 					</div>
 					<div className="recipe-actions">
-						<button disabled={!gateOk || !afford} onClick={build}>
+						<button disabled={!gateOk || !afford || building} onClick={() => void build()}>
 							{t('panels.station.build', { tier: next.tier })}
 						</button>
 					</div>

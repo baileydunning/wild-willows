@@ -462,6 +462,14 @@ export class DogWalker {
 		l.shadow.setPosition(l.x, l.y - 1);
 	}
 
+	/** The dogs drawn here (not the ones walking off), and the areas they roam. */
+	shown(): { roams: string[]; dogs: { biome: string; companion: boolean; x: number; y: number }[] } {
+		const dogs = [...this.live.values()]
+			.filter((l) => !l.leaving)
+			.map((l) => ({ biome: l.dog.biome, companion: l.dog.companion, x: l.x, y: l.y }));
+		return { roams: [...this.areas], dogs };
+	}
+
 	/** The dog nearest the caretaker within `reach` pixels, for the interact key. */
 	nearest(
 		px: number,

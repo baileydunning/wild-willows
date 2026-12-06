@@ -112,6 +112,46 @@ describe('UpgradeStation', () => {
 		await holder.db.Player.patch(pid, { stations: { forest: 3 } });
 		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.stationMaxed' });
 	});
+
+	it('spends nothing and changes no tier whenever it refuses', async () => {
+		const plenty = { ...T2, ...T3, branches: 40, stones: 20, bark: 40 };
+		const unchanged = async (stations: Record<string, number> | undefined) => {
+			const row = await holder.db.Player.get(pid);
+			expect(row.inventory).toEqual(plenty);
+			expect(row.stations).toEqual(stations);
+		};
+		// locked biome
+		await holder.db.Player.patch(pid, { inventory: { ...plenty } });
+		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.biomeLocked' });
+		await unchanged(undefined);
+		// health gate
+		await forestAt(44);
+		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.stationGateHealth' });
+		await unchanged(undefined);
+		// animals gate
+		await forestAt(80, 14);
+		await holder.db.Player.patch(pid, { stations: { forest: 2 } });
+		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.stationGateAnimals' });
+		await unchanged({ forest: 2 });
+		// already at the top
+		await forestAt(100, 25);
+		await holder.db.Player.patch(pid, { stations: { forest: 3 } });
+		await expect(upgrade()).rejects.toMatchObject({ code: 'server.err.stationMaxed' });
+		await unchanged({ forest: 3 });
+	});
+
+	it('builds one tier for a repeated request, even with the materials and gates for the next', async () => {
+		await forestAt(100, 25);
+		await holder.db.Player.patch(pid, { inventory: { ...T2, ...T3, bark: 32 } });
+		const press = () => post('UpgradeStation', { playerId: pid, biome: 'forest', fromTier: 1 });
+		const [first, second] = await Promise.allSettled([press(), press()]);
+		expect(first).toMatchObject({ status: 'fulfilled', value: { upgraded: { biome: 'forest', tier: 2 } } });
+		expect(second).toMatchObject({ status: 'rejected', reason: { code: 'server.err.stationAlreadyBuilt' } });
+		const row = await holder.db.Player.get(pid);
+		expect(row.stations).toEqual({ forest: 2 });
+		// the Tier 3 materials are all still there
+		expect(row.inventory).toEqual({ ...T3 });
+	});
 });
 
 describe('stepping inside', () => {

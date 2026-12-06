@@ -142,4 +142,107 @@ describe('clearMeadowStationGrounds', () => {
 		expect(await holder.db.TerrainTile.get(`${pid}:meadow:${g.x0 + 1}:${g.y0 + 1}`)).toBeFalsy();
 		expect((await holder.db.Player.get(pid)).repairRev).toBe(m.worlds.REPAIR_REV);
 	});
+
+	it('moves a chest on the grounds with its contents, keeping the chest record on the same tile', async () => {
+		const g = STATION_SITES.meadow.grounds;
+		const id = `${pid}:meadow:chest-on-grounds`;
+		const at = { x: g.x0 + 1, y: g.y0 + 1 };
+		await holder.db.Placement.put({ id, worldId: pid, playerId: pid, objectId: 'medium-chest', area: 'meadow', ...at });
+		await holder.db.Chest.put({
+			id,
+			worldId: pid,
+			playerId: pid,
+			area: 'meadow',
+			...at,
+			size: 'medium-chest',
+			capacity: 40,
+			contents: { branches: 7, seeds: 3 },
+		});
+		await holder.db.Player.patch(pid, { repairRev: 11 });
+		await m.worlds.repairSave(pid, pid, await m.worlds.defs());
+
+		const placed = await holder.db.Placement.get(id);
+		const chest = await holder.db.Chest.get(id);
+		expect(placed.x >= g.x0 && placed.x <= g.x1 && placed.y >= g.y0 && placed.y <= g.y1).toBe(false);
+		expect([chest.x, chest.y]).toEqual([placed.x, placed.y]);
+		expect(chest).toMatchObject({ size: 'medium-chest', capacity: 40, contents: { branches: 7, seeds: 3 } });
+	});
+
+	it('never moves anything onto open water', async () => {
+		const g = STATION_SITES.meadow.grounds;
+		const id = `${pid}:meadow:by-the-pond`;
+		await holder.db.Placement.put({
+			id,
+			worldId: pid,
+			playerId: pid,
+			objectId: 'wildflower-patch',
+			area: 'meadow',
+			x: g.x1,
+			y: g.y0,
+		});
+		// a ring of water all round the grounds, two tiles deep
+		for (let x = g.x0 - 2; x <= g.x1 + 2; x++)
+			for (let y = g.y0 - 2; y <= g.y1 + 2; y++) {
+				const ring = x < g.x0 || x > g.x1 || y < g.y0 || y > g.y1;
+				if (ring)
+					await holder.db.TerrainTile.put({
+						id: `${pid}:meadow:${x}:${y}`,
+						worldId: pid,
+						playerId: pid,
+						area: 'meadow',
+						x,
+						y,
+						type: 'water',
+					});
+			}
+		await holder.db.Player.patch(pid, { repairRev: 11 });
+		await m.worlds.repairSave(pid, pid, await m.worlds.defs());
+		const placed = await holder.db.Placement.get(id);
+		const tile = await holder.db.TerrainTile.get(`${pid}:meadow:${placed.x}:${placed.y}`);
+		expect(tile?.type === 'water').toBe(false);
+		expect(placed.x >= g.x0 && placed.x <= g.x1 && placed.y >= g.y0 && placed.y <= g.y1).toBe(false);
+	});
+
+	it('leaves the repair open when a full meadow has nowhere to put a piece, and finishes once there is room', async () => {
+		const g = STATION_SITES.meadow.grounds;
+		const defs = await m.worlds.defs();
+		const id = `${pid}:meadow:no-room`;
+		await holder.db.Placement.put({
+			id,
+			worldId: pid,
+			playerId: pid,
+			objectId: 'wildflower-patch',
+			area: 'meadow',
+			x: g.x0,
+			y: g.y0,
+		});
+		// every other tile of the meadow already has something on it
+		const fillers: string[] = [];
+		for (let x = 0; x < 44; x++)
+			for (let y = 0; y < 26; y++) {
+				if (x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1) continue;
+				const fid = `${pid}:meadow:fill-${x}-${y}`;
+				fillers.push(fid);
+				await holder.db.Placement.put({
+					id: fid,
+					worldId: pid,
+					playerId: pid,
+					objectId: 'wildflower-patch',
+					area: 'meadow',
+					x,
+					y,
+				});
+			}
+		await holder.db.Player.patch(pid, { repairRev: 11 });
+		await m.worlds.repairSave(pid, pid, defs);
+		expect(await holder.db.Placement.get(id)).toMatchObject({ x: g.x0, y: g.y0 });
+		expect((await holder.db.Player.get(pid)).repairRev).toBe(11); // tried again on the next write
+
+		// the player clears a tile: the next pass moves the piece and closes the repair
+		await holder.db.Placement.delete(fillers[Math.floor(fillers.length / 2)]);
+		await m.worlds.repairSave(pid, pid, defs);
+		const placed = await holder.db.Placement.get(id);
+		expect(placed.x >= g.x0 && placed.x <= g.x1 && placed.y >= g.y0 && placed.y <= g.y1).toBe(false);
+		expect((await holder.db.Player.get(pid)).repairRev).toBe(m.worlds.REPAIR_REV);
+	});
 });

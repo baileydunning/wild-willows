@@ -185,6 +185,86 @@ test('every journal section opens, and fits, with the stations raised', async ({
 	await expect(journalSection(page, 'Dogs')).toHaveCount(0);
 });
 
+/** What the dev panel says the world is drawing of your dogs right here. */
+async function dogsHere(page: Page) {
+	// Any card still closing swallows the shortcut, so wait for a clear screen
+	// and press again until the dev panel is up.
+	await expect(page.locator('.panel')).toHaveCount(0);
+	const line = page.getByTestId('dev-dogs');
+	await expect(async () => {
+		if (!(await line.count())) await page.keyboard.press('Control+Shift+Backspace');
+		await expect(line).toBeVisible({ timeout: 1500 });
+	}).toPass({ timeout: 10_000 });
+	const text = (await line.textContent()) || '';
+	await page.locator('.panel-head button[aria-label="Close"]').first().click();
+	await expect(page.locator('.panel-head h2', { hasText: 'Dev tools' })).toHaveCount(0);
+	return text;
+}
+
+/** Travel with the dev panel (its travel buttons close it), and wait for the HUD to name the place. */
+async function travel(page: Page, button: string, place: string) {
+	await expect(page.locator('.panel')).toHaveCount(0);
+	await page.keyboard.press('Control+Shift+Backspace');
+	await page.getByRole('button', { name: button }).click();
+	await expect(page.locator('.hud-area-name')).toContainText(place, { timeout: 20_000 });
+	await expect(page.locator('.panel')).toHaveCount(0);
+}
+
+/** Wait for the world to draw the dogs as expected, reading the dev panel. */
+async function expectDogs(page: Page, re: RegExp) {
+	await expect.poll(() => dogsHere(page), { timeout: 30_000, intervals: [700] }).toMatch(re);
+}
+
+test('your dog keeps up across areas, stations and a newly opened biome', async ({ page }) => {
+	test.setTimeout(150_000);
+	await newSolo(page);
+	await dev(page, 'Stations up one tier');
+	await page.getByRole('button', { name: 'See the dogs' }).click();
+	await page.getByRole('button', { name: 'Choose the Great Pyrenees' }).click();
+	await page.getByRole('button', { name: /^Adopt / }).click();
+	await expect(page.getByRole('heading', { name: /is home$/ })).toBeVisible();
+	await page.getByRole('button', { name: 'Done' }).click();
+
+	// A new dog starts out roaming, and only the meadow is open.
+	await expectDogs(page, /Roams: meadow\.$/);
+	await expect.poll(() => dogsHere(page)).not.toMatch(/with you/);
+
+	// Opening a biome restarts nothing, yet the dog adds it to where it roams.
+	await dev(page, 'Unlock next area');
+	await expectDogs(page, /Roams: meadow, forest\.$/);
+
+	// Asked along from the journal, it walks beside you.
+	await page.keyboard.press('j');
+	await journalSection(page, 'Dogs').click();
+	await page.locator('.dog-face').first().click();
+	await page.getByRole('button', { name: /^Open .*'s menu$/ }).click();
+	await page.getByRole('button', { name: 'Come along' }).click();
+	await page.keyboard.press('Escape');
+	await page.keyboard.press('Escape');
+	await expect(page.locator('.panel')).toHaveCount(0);
+	await expectDogs(page, /Dogs here: meadow with you [0-3] tiles\./);
+
+	// Into the next biome, inside its station, and back out: it is beside you each time.
+	await travel(page, 'Go to Old Hollow Forest', 'Old Hollow Forest');
+	await expectDogs(page, /Dogs here: meadow with you [0-3] tiles\./);
+	await travel(page, 'Inside the forest station', 'Wildlife Observatory');
+	await expectDogs(page, /Dogs here: meadow with you [0-3] tiles\./);
+	await travel(page, 'Go to Old Hollow Forest', 'Old Hollow Forest');
+	await expectDogs(page, /Dogs here: meadow with you [0-3] tiles\./);
+
+	// Let go, it roams the open air: a station interior has no roaming dogs.
+	await page.keyboard.press('j');
+	await journalSection(page, 'Dogs').click();
+	await page.locator('.dog-face').first().click();
+	await page.getByRole('button', { name: /^Open .*'s menu$/ }).click();
+	await page.getByRole('button', { name: 'Let it roam' }).click();
+	await page.keyboard.press('Escape');
+	await page.keyboard.press('Escape');
+	await expect(page.locator('.panel')).toHaveCount(0);
+	await travel(page, 'Inside the forest station', 'Wildlife Observatory');
+	await expectDogs(page, /Dogs here: none\. Roams: meadow, forest\.$/);
+});
+
 test('the Dogs section reads in Spanish', async ({ page }) => {
 	await newSolo(page, 'es');
 	await dev(page, 'Stations up one tier');

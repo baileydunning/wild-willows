@@ -1150,4 +1150,7 @@ actual hits, not assumed), and ones that are deliberate style here.
 | The plants track counts species ever grown | It reads the journal's Flora record, so pulling up the last plant of a kind does not lower completion | — |
 | Breed choices are a tally, not an action | `dog:<breed>` rides on `dogsAdopted` like `gathered:<id>` rides on gathering, so adopting counts once in a player's actions | — |
 | The Meadow Ecology Center stands on the meadow's west side, and the save repair moves anything already built there to the nearest free tile | The meadow stays the same size as every other area; a save's own things are moved, never deleted, and nothing is lost | — |
+| The meadow repair moves a chest's record with its placement, never onto water, and stays open while anything is left on the grounds | A chest keeps its own copy of where it stands; a save with no free tile is tried again on the next write instead of being marked done | — |
+| UpgradeStation takes the tier the caretaker built from, and refuses if the station has moved on | A double press or a retry builds one tier, never two, and spends nothing the second time | — |
+| Each achievement's `req` and its server trigger are checked against each other | The panel shows the `req`, the server awards by the trigger; a test builds a save that meets each `req` exactly and one a step short | — |
 | The journal's Dogs section lists only your own dogs | The dogs are a surprise, and the section is about the dogs you live with; each gets a full breed page instead | — |

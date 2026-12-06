@@ -26,7 +26,7 @@ import { DOG_BIOMES } from '../src/dogs';
 // Reaching the grasshopper step means the caretaker worked through the guide.
 const TUTORIAL_GRASSHOPPER_STEP = 14;
 
-interface AchCtx {
+export interface AchCtx {
 	counts: Record<string, number>;
 	health: (b: string) => number;
 	returned: (b: string) => number;
@@ -50,7 +50,10 @@ interface AchCtx {
 	unlockedHealthy: (h: number) => boolean;
 }
 
-const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
+/** One predicate per achievement in data/achievements.json; each must agree with
+ *  that achievement's `req`, which is what the Achievements panel shows the player
+ *  (tests/integration/achievement-parity.test.ts holds the two together). */
+export const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 	// Earned the moment the grasshopper comes home — the payoff of the whole
 	// starter loop (you can only get here by gathering, crafting, and placing).
 	'welcome-grasshopper': (c) => !!c.disc('grasshopper'),
@@ -66,10 +69,12 @@ const ACHIEVEMENT_TRIGGERS: Record<string, (c: AchCtx) => boolean> = {
 	'meadow-reborn': (c) => c.returned('meadow') >= 25,
 
 	'forest-understory': (c) => c.returned('forest') >= 10,
+	// The cavity nesters that move into the woodpecker's old holes. (The goshawk
+	// builds a stick nest, and hunts by day, so it is in neither of these.)
 	'forest-cavities': (c) =>
 		!!c.disc('pileated-woodpecker') &&
-		(!!c.disc('wood-duck') || !!c.disc('flying-squirrel') || !!c.disc('great-horned-owl') || !!c.disc('goshawk')),
-	'forest-night-shift': (c) => !!c.disc('great-horned-owl') && !!c.disc('goshawk') && !!c.disc('skunk'),
+		(!!c.disc('wood-duck') || !!c.disc('flying-squirrel') || !!c.disc('great-horned-owl')),
+	'forest-night-shift': (c) => !!c.disc('great-horned-owl') && !!c.disc('skunk'),
 	'forest-canopy': (c) => c.health('forest') >= 80,
 	'forest-reborn': (c) => c.returned('forest') >= 25,
 

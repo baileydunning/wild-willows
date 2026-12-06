@@ -288,6 +288,17 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 							</button>
 						))}
 					</div>
+					{/* What the world is drawing of your dogs right here (bridge.shared.dogs). */}
+					<p className="dev-note" data-testid="dev-dogs">
+						{(() => {
+							const d = bridge.shared.dogs;
+							if (!d) return 'Dogs here: (no world)';
+							const here = d.shown.length
+								? d.shown.map((s) => `${s.biome} ${s.companion ? 'with you' : 'roaming'} ${s.tiles} tiles`).join('; ')
+								: 'none';
+							return `Dogs here: ${here}. Roams: ${d.roams.join(', ') || 'none'}.`;
+						})()}
+					</p>
 
 					<h3>
 						<Icon name="gear" size={15} /> Whole preserve

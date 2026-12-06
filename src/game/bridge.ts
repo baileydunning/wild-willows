@@ -48,6 +48,10 @@ class Bridge {
 		// Where that thing is on the canvas, in canvas (game) pixels, written by the
 		// world each frame. `lift` is how far above the point the arrow should float.
 		tutorialPoint: { x: number; y: number; lift: number } | null;
+		// The dogs the world is drawing here, and the areas they roam, written a few
+		// times a second by WorldScene. Read by the dev panel, which shows it so a
+		// test can check the dogs across area changes.
+		dogs: { roams: string[]; shown: { biome: string; companion: boolean; tiles: number }[] } | null;
 	} = {
 		data: null,
 		state: null,
@@ -61,6 +65,7 @@ class Bridge {
 		iconSources: {},
 		tutorialWorld: null,
 		tutorialPoint: null,
+		dogs: null,
 	};
 
 	on(event: string, fn: Handler) {

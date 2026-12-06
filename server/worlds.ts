@@ -535,44 +535,65 @@ async function repairGateTrails(worldId: string, d: any): Promise<number> {
  * carried, and nothing may be shaped on station grounds. Returns how many rows
  * changed, so the caller can recount the meadow when any did.
  */
-export async function clearMeadowStationGrounds(worldId: string): Promise<number> {
+export async function clearMeadowStationGrounds(worldId: string): Promise<{ changed: number; stranded: string[] }> {
 	const t = db();
 	const g = STATION_SITES.meadow.grounds;
 	const inside = (x: number, y: number) => x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1;
 	let changed = 0;
-	for (const tile of await byWorld(t.TerrainTile, worldId)) {
+	const terrain = await byWorld(t.TerrainTile, worldId);
+	for (const tile of terrain) {
 		if (tile?.area !== 'meadow' || tile.scenery || !inside(tile.x, tile.y)) continue;
 		await t.TerrainTile.delete(tile.id);
 		changed++;
 	}
 	const rows = (await byWorld(t.Placement, worldId)).filter((p: any) => p?.area === 'meadow');
-	const stranded = rows.filter((p: any) => inside(p.x, p.y));
-	if (!stranded.length) return changed;
+	const toMove = rows.filter((p: any) => inside(p.x, p.y));
+	if (!toMove.length) return { changed, stranded: [] };
 	const dims = dimsOf('meadow', biomesData.records);
 	const taken = new Set(rows.filter((p: any) => !inside(p.x, p.y)).map((p: any) => `${p.x},${p.y}`));
+	// Open water only takes a bridge, so nothing is moved onto it, the player's
+	// or the meadow's own.
+	const water = new Set(
+		terrain
+			.filter((tt: any) => tt?.area === 'meadow' && tt.type === 'water' && !inside(tt.x, tt.y))
+			.map((tt: any) => `${tt.x},${tt.y}`),
+	);
 	const free = (x: number, y: number) =>
 		x >= 1 &&
 		y >= dims.playTop + 1 &&
 		x <= dims.landRight - 2 &&
 		y <= dims.rows - 2 &&
+		!inside(x, y) &&
 		!taken.has(`${x},${y}`) &&
+		!water.has(`${x},${y}`) &&
 		!keepClear('meadow', x, y) &&
 		!nearGate(x, y, dims);
-	for (const p of stranded) {
+	const stranded: string[] = [];
+	for (const p of toMove) {
 		let spot: { x: number; y: number } | null = null;
 		for (let r = 1; r <= 30 && !spot; r++)
 			for (let dy = -r; dy <= r && !spot; dy++)
 				for (let dx = -r; dx <= r && !spot; dx++)
 					if (Math.max(Math.abs(dx), Math.abs(dy)) === r && free(p.x + dx, p.y + dy))
 						spot = { x: p.x + dx, y: p.y + dy };
-		if (!spot) continue;
+		if (!spot) {
+			stranded.push(p.id);
+			continue;
+		}
 		taken.add(`${spot.x},${spot.y}`);
 		await t.Placement.patch(p.id, { x: spot.x, y: spot.y });
+		// A chest keeps its own copy of where it stands (the move endpoint patches
+		// both too); its contents stay as they are.
+		if (await findInWorld(t.Chest, worldId, p.id)) await t.Chest.patch(p.id, { x: spot.x, y: spot.y });
 		changed++;
 	}
 	if (changed)
 		console.error(`save repair: cleared the meadow station grounds (${changed} row(s)) for world ${worldId}`);
-	return changed;
+	if (stranded.length)
+		console.error(
+			`save repair: ${stranded.length} meadow placement(s) found no free tile off the station grounds for world ${worldId}: ${stranded.join(', ')}`,
+		);
+	return { changed, stranded };
 }
 
 /**
@@ -839,7 +860,8 @@ export async function repairSave(
 		const dropped = await pruneUnknownDiscoveries(worldId, d);
 		const refiled = await reconcileDiscoveryBiomes(worldId, d);
 		const unblocked = await repairGateTrails(worldId, d);
-		const cleared = await clearMeadowStationGrounds(worldId);
+		const grounds = await clearMeadowStationGrounds(worldId);
+		const cleared = grounds.changed > 0;
 		await migrateFieldJournal(playerId, d, opts.player);
 		// Purely cosmetic — it moves furniture inside one room and touches no
 		// biome, so it deliberately does NOT join the recalc condition below.
@@ -875,7 +897,9 @@ export async function repairSave(
 		const missingWater = states.some((b: any) => b.unlocked && d.biome.get(b.biomeId) && !b.playerWater);
 		if (renamed || dropped || refiled || unblocked || cleared || missingWater)
 			await recalcRepairedBiomes(worldId, playerId, d, states);
-		await patchPlayer(playerId, { repairRev: REPAIR_REV });
+		// A placement still on the meadow station grounds leaves the repair open, so
+		// it is tried again on the next write (once the player has made room).
+		if (!grounds.stranded.length) await patchPlayer(playerId, { repairRev: REPAIR_REV });
 	} catch (e: any) {
 		// Same contract as the key migration: a failed repair must never break the
 		// action that triggered it. The save stays unrepaired and we try again on

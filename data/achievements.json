@@ -404,7 +404,7 @@
         "t": "animal",
         "ids": [
           "rattlesnake",
-          "coyote"
+          "mountain-lion"
         ],
         "mode": "any"
       }
@@ -710,7 +710,7 @@
       "req": {
         "t": "stations",
         "tier": 3,
-        "n": 5
+        "n": 6
       }
     },
     {

@@ -119,7 +119,8 @@ interface Ctx {
 	stationView: { biome: string; fixture: string | null } | null;
 	openStation: (biome: string) => void;
 	openStationFixture: (biome: string, fixture: string) => void;
-	upgradeStation: (biome: string) => Promise<void>;
+	/** `fromTier` is the tier the caretaker saw: the server builds nothing if it has moved on. */
+	upgradeStation: (biome: string, fromTier?: number) => Promise<void>;
 	placementObjectId: string | null;
 	startPlacement: (objectId: string) => void;
 	cancelPlacement: () => void;
@@ -1892,9 +1893,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		[setPanel],
 	);
 	const upgradeStation = useCallback(
-		(biome: string) =>
+		(biome: string, fromTier?: number) =>
 			act(
-				() => api.upgradeStation(biome),
+				() => api.upgradeStation(biome, fromTier),
 				(r) => {
 					toast(
 						t('app.toast.stationUpgraded', {

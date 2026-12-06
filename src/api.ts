@@ -598,7 +598,8 @@ export const api = {
 		session((playerId) => post<any>('/MoveObject/', { playerId, placementId, x, y, rotation })),
 	upgradeTool: (toolId: string) => session((playerId) => post<any>('/UpgradeTool/', { playerId, toolId })),
 	upgradeHome: (track: string) => session((playerId) => post<any>('/UpgradeHome/', { playerId, track })),
-	upgradeStation: (biome: string) => session((playerId) => post<any>('/UpgradeStation/', { playerId, biome })),
+	upgradeStation: (biome: string, fromTier?: number) =>
+		session((playerId) => post<any>('/UpgradeStation/', { playerId, biome, fromTier })),
 	setHomeStyle: (style: string) => session((playerId) => post<any>('/SetHomeStyle/', { playerId, style })),
 	rest: () => session((playerId) => post<any>('/Rest/', { playerId })),
 	// `room` is a room id from the current floor plan — paint lands on that room

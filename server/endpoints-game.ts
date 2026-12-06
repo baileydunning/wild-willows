@@ -2929,7 +2929,7 @@ export async function buildStationExtras(wid: string, playerId: string, biome: a
  */
 export class UpgradeStation extends PublicEndpoint {
 	async post(data: any) {
-		const { playerId, biome } = await bodyOf(data, this);
+		const { playerId, biome, fromTier } = await bodyOf(data, this);
 		return withPlayerLock(playerId, async () => {
 			const t = db();
 			const d = await defs();
@@ -2945,6 +2945,11 @@ export class UpgradeStation extends PublicEndpoint {
 					403,
 					'server.err.biomeLocked',
 				);
+			// The tier the caretaker pressed Build from. A repeat of a request that
+			// already went through (a double press, a retry) finds the station moved on
+			// and builds nothing, rather than spending the next tier's materials too.
+			if (fromTier !== undefined && fromTier !== null && Number(fromTier) !== tier)
+				throw new GameError(tr('server.err.stationAlreadyBuilt', { tier }), 409, 'server.err.stationAlreadyBuilt');
 			if (tier >= 3) throw new GameError(tr('server.err.stationMaxed'), 400, 'server.err.stationMaxed');
 
 			const next = tierDef(biome, tier + 1);

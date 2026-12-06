@@ -61,7 +61,7 @@ import { getBindings, keyCodeFor, keyLabel } from '../keybindings';
 import { getInputMode, subscribePad } from '../gamepad/pad';
 import { padCap } from '../gamepad/glyphs';
 import { gearOn, subscribe as subscribeGear } from '../gear';
-import { BRISK_STEP_SPEED, cozyOptsFor, hasHomeAbility } from '../homeAbilities';
+import { BRISK_STEP_SPEED, cozyOptsFor, hasHomeAbility, hearthAbilitiesOf } from '../homeAbilities';
 import { isTypingTarget } from '../typing';
 import { scheduleFlush, cancelFlush } from '../perf';
 import { harvestReadyAt, harvestWeatherOk } from '../types';
@@ -1053,10 +1053,22 @@ export class WorldScene extends Phaser.Scene {
 		);
 	}
 
-	/** Bring the dogs in line with the save, this area and who is walking with you. */
+	/** The opened areas, as the dogs last heard them (see the world-dirty flush). */
+	private dogAreasSynced = '';
+	private dogAreasKey() {
+		return (bridge.shared.state?.player.unlockedBiomes || ['meadow']).join(',');
+	}
+
+	/**
+	 * Bring the dogs in line with the save, this area and who is walking with you.
+	 * Every area change (another biome, a station, the home, a tent) restarts the
+	 * scene, and create() calls this through installDogs(); adopting, a dog asked
+	 * along or let go, and a biome opening call it in place.
+	 */
 	private syncDogs() {
 		const st = bridge.shared.state;
 		if (!this.dogWalker || !st) return;
+		this.dogAreasSynced = this.dogAreasKey();
 		const pid = st.player.id;
 		const along = getCompanion(pid);
 		const dogs = Object.entries(st.player.dogs || {}).flatMap(([biome, owned]) =>
@@ -1141,6 +1153,26 @@ export class WorldScene extends Phaser.Scene {
 	 * picks up what you pass rather than emptying the map around you. Water you
 	 * dug is never rounded up: you would fill the basket walking along a stream.
 	 */
+	/** What the dev panel shows of the dogs here (bridge.shared.dogs), a few times a second. */
+	private dogsAt = 0;
+	private publishDogs() {
+		if (this.frameTime - this.dogsAt < 300) return;
+		this.dogsAt = this.frameTime;
+		if (!this.dogWalker) {
+			bridge.shared.dogs = null;
+			return;
+		}
+		const { roams, dogs } = this.dogWalker.shown();
+		bridge.shared.dogs = {
+			roams,
+			shown: dogs.map((d) => ({
+				biome: d.biome,
+				companion: d.companion,
+				tiles: Math.round(Math.hypot(d.x - this.player.x, d.y - this.player.y) / TILE),
+			})),
+		};
+	}
+
 	private roundUpAt = 0;
 	private roundUpFrom = { x: 0, y: 0 };
 	private roundUpAsked = new Map<string, number>();
@@ -1543,6 +1575,9 @@ export class WorldScene extends Phaser.Scene {
 					this.refreshDynamic();
 					this.updateNodeVisuals();
 					this.applyWeather();
+					// Opening a biome restarts nothing, so the dogs hear about the new
+					// area here: they add it to the places they roam.
+					if (this.dogAreasKey() !== this.dogAreasSynced) this.syncDogs();
 				});
 			}),
 		);
@@ -1703,6 +1738,7 @@ export class WorldScene extends Phaser.Scene {
 		this.alive = false;
 		this.dogWalker?.destroy();
 		this.dogWalker = null;
+		bridge.shared.dogs = null;
 		// The scene's own objects go with it; forget the references so a restart
 		// does not hold dead marks.
 		this.noseMarks.clear();
@@ -4998,16 +5034,8 @@ export class WorldScene extends Phaser.Scene {
 	 * and per idle-stop; never per frame.
 	 */
 	private hearth(): HearthAbilities {
-		const st = bridge.shared.state;
-		const tracks = bridge.shared.data?.homeTracks;
-		const home = st?.player?.home;
-		if (!home?.styleLocked || !tracks) return {};
-		return {
-			openHearth: hasHomeAbility(home, tracks, 'openHearth'),
-			hearthsong: hasHomeAbility(home, tracks, 'hearthsong'),
-			emberWatch: hasHomeAbility(home, tracks, 'emberWatch'),
-			tolling: dogPower(st?.player, 'tolling'), // src/dogs.ts
-		};
+		// The house's abilities and the Tolling dog's, which needs no house.
+		return hearthAbilitiesOf(bridge.shared.state?.player, bridge.shared.data?.homeTracks);
 	}
 
 	/**
@@ -7133,6 +7161,7 @@ export class WorldScene extends Phaser.Scene {
 		}
 		this.handleGhost();
 		this.dogWalker?.update(dt, this.player);
+		this.publishDogs();
 		this.roundUp();
 		this.keenNose();
 		this.handleInteraction();
