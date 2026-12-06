@@ -1323,5 +1323,18 @@
 		"notYet": "{station}, nivel {tier}",
 		"notOpen": "Llega con esta estación: {station}",
 		"all": "Todas las lecciones"
+	},
+	"journalFlora": {
+		"intro": "Todas las plantas que puedes cultivar, bioma por bioma. Planta una para añadir sus notas aquí.",
+		"all": "Toda la flora",
+		"firstGrown": "Cultivada por primera vez el {date}",
+		"neededBy": "Animales que la necesitan",
+		"neededByNone": "Ningún animal depende de ella, pero suma a la salud del bioma.",
+		"notBack": {
+			"one": "{count} animal que aún no ha vuelto",
+			"other": "{count} animales que aún no han vuelto"
+		},
+		"locked": "Abre {biome} para cultivar sus plantas.",
+		"notYet": "aún sin cultivar"
 	}
 }

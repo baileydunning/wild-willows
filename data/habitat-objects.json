@@ -42,7 +42,7 @@
 		},
 		{
 			"id": "wildflower-patch",
-			"name": "Wildflower Patch",
+			"name": "Blanket Flower",
 			"placement": "outdoor",
 			"biomes": [
 				"meadow"
@@ -59,7 +59,7 @@
 				"seeds": 2
 			},
 			"growSeconds": 45,
-			"description": "Mixed native wildflowers in a loose, unplanned drift. A wide splash of colour you can pick out from a long way off.",
+			"description": "A native daisy with red petals tipped in yellow. It blooms all summer, and bees and butterflies spot it from a long way off.",
 			"matureHours": 2,
 			"matureBonus": 1,
 			"yield": {
@@ -335,7 +335,7 @@
 		},
 		{
 			"id": "berry-bush",
-			"name": "Berry Bush",
+			"name": "Serviceberry",
 			"placement": "outdoor",
 			"biomes": [
 				"meadow",
@@ -354,7 +354,7 @@
 				"berries": 2
 			},
 			"growSeconds": 70,
-			"description": "A native thimbleberry and wild rose thicket — prickly, as most native brambles are, and heavy with fruit by late summer. Sow it in a watered bed from seeds and a few berries.",
+			"description": "A native shrub with white flowers in early spring and dark purple berries by early summer. Songbirds, bears and many other animals eat the fruit.",
 			"matureHours": 4,
 			"matureBonus": 1,
 			"yield": {
@@ -870,7 +870,7 @@
 		},
 		{
 			"id": "cactus-patch",
-			"name": "Cactus Patch",
+			"name": "Hedgehog Cactus",
 			"placement": "outdoor",
 			"biomes": [
 				"desert"
@@ -882,7 +882,7 @@
 			],
 			"shape": "cactus",
 			"color": "#5e8a4a",
-			"description": "Transplanted native pad and barrel cactus. Fruit, moisture and a spiny fortress in one — though nothing this short can hold a cavity.",
+			"description": "Low clumps of spiny stems with bright magenta flowers in spring, followed by red fruit that birds and small mammals eat.",
 			"plantable": true,
 			"plantCost": {
 				"cactus-fruit": 2
@@ -898,7 +898,7 @@
 		},
 		{
 			"id": "desert-brush",
-			"name": "Desert Brush",
+			"name": "Brittlebush",
 			"placement": "outdoor",
 			"biomes": [
 				"desert"
@@ -910,7 +910,7 @@
 			],
 			"shape": "brush",
 			"color": "#8a8a4e",
-			"description": "A mixed stand of bursage and brittlebush — the low scrub that fills the gaps between the bigger shrubs.",
+			"description": "A rounded shrub with silvery, fuzzy leaves that reflect the sun, covered in yellow daisies after spring rains. It fills the gaps between the bigger shrubs.",
 			"plantable": true,
 			"plantCost": {
 				"sand": 2
@@ -936,7 +936,7 @@
 		},
 		{
 			"id": "alpine-wildflower-patch",
-			"name": "Alpine Wildflower Patch",
+			"name": "Alpine Forget-me-not",
 			"placement": "outdoor",
 			"biomes": [
 				"alpine"
@@ -948,7 +948,7 @@
 			],
 			"shape": "alpineflowers",
 			"color": "#9d86d9",
-			"description": "Tough little high-country forbs, low and tight to the ground, flowering all at once in the short summer. Nectar, seed and green leaf — forage, not shelter.",
+			"description": "Tight cushions low to the ground, covered in tiny sky-blue flowers in the short alpine summer. Hugging the ground keeps it out of the wind.",
 			"plantable": true,
 			"plantCost": {
 				"alpine-flowers": 2
@@ -1957,7 +1957,7 @@
 		},
 		{
 			"id": "beach-shrub",
-			"name": "Beach Shrub",
+			"name": "Coyote Brush",
 			"placement": "outdoor",
 			"biomes": [
 				"coastal"
@@ -1975,7 +1975,7 @@
 				"driftwood": 1
 			},
 			"growSeconds": 55,
-			"description": "A salt-hardy grey-green coastal scrub of the back dune and bluff, wind-pruned flat on top and dense underneath.",
+			"description": "A tough evergreen shrub of the coastal bluffs, wind-pruned low and dense underneath. It flowers in fall, when little else does, and feeds many insects.",
 			"matureHours": 4,
 			"matureBonus": 1,
 			"zone": "backdune",

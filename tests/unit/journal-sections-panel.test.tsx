@@ -22,8 +22,29 @@ const game: any = {
 	data: {
 		biomes: biomes.records,
 		tools: tools.records,
-		animals: [],
-		habitatObjects: [],
+		animals: [
+			{ id: 'bluebird', name: 'Bluebird', biome: 'meadow', requirements: { objects: { 'berry-bush': 1 } } },
+			{ id: 'black-bear', name: 'Black Bear', biome: 'forest', requirements: { objects: { 'berry-bush': 2 } } },
+		],
+		habitatObjects: [
+			{
+				id: 'berry-bush',
+				name: 'Serviceberry',
+				plantable: true,
+				biomes: ['meadow', 'forest'],
+				shape: 'berrybush',
+				description: 'White flowers in spring.',
+			},
+			{
+				id: 'wildflower-patch',
+				name: 'Blanket Flower',
+				plantable: true,
+				biomes: ['meadow'],
+				shape: 'wildflowers',
+				description: '',
+			},
+			{ id: 'oak-bench', name: 'Bench', biomes: ['meadow'], shape: 'bench' },
+		],
 		homeStyles: { cabin: { name: 'Cabin' } },
 		homeTracks: {
 			space: { name: 'Space', blurb: '', levels: [{}, {}, {}] },
@@ -36,11 +57,11 @@ const game: any = {
 			unlockedBiomes: ['meadow', 'forest'],
 			stations: { forest: 2 },
 			stationHistory: { forest: { 2: Date.UTC(2026, 10, 1) } },
-			found: { specimens: [sketched.id] },
+			found: { specimens: [sketched.id], flora: { 'berry-bush': Date.UTC(2026, 9, 1) } },
 			tools: {},
 			home: { style: 'cabin', space: 2, comfort: 1, decor: 1, light: 1, styleLocked: true },
 		},
-		discoveries: [],
+		discoveries: [{ animalId: 'bluebird' }],
 		biomeStates: [],
 		customGoals: [],
 	},
@@ -123,6 +144,21 @@ describe('the journal sections', () => {
 		const link = Array.from(host.querySelectorAll<HTMLButtonElement>('.journal-section button.link'))[0];
 		click(link);
 		expect(host.querySelector('.finds-source')?.getAttribute('href')).toBe(sketched.source.url);
+	});
+
+	it('Flora lists every plant by biome and opens the ones grown', async () => {
+		await render();
+		click(sectionButton('Flora'));
+		expect(heading()).toContain('(1/2)'); // the serviceberry counts once, though it grows in two biomes
+		expect(host.textContent).toContain('Blanket Flower · not grown yet');
+		const link = Array.from(host.querySelectorAll<HTMLButtonElement>('.journal-section button.link')).find(
+			(b) => b.textContent === 'Serviceberry',
+		)!;
+		click(link);
+		expect(host.textContent).toContain('White flowers in spring.');
+		expect(host.textContent).toContain('Bluebird'); // back, so named
+		expect(host.textContent).toContain('1 animal not back yet'); // the bear, not named
+		expect(host.textContent).not.toContain('Black Bear');
 	});
 
 	it('reopens on the section it was closed on', async () => {

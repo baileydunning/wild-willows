@@ -14,7 +14,7 @@ import {
 	sectionTally,
 	type JournalSectionId,
 } from './journalSections';
-import { LessonsSection, NotebookSection, StationsSection } from './JournalSectionViews';
+import { FloraSection, LessonsSection, NotebookSection, StationsSection } from './JournalSectionViews';
 import { effort } from './journalSort';
 import { placedCount, waterShape } from '../recipes';
 import { guessFor, guessOptions, guessTally, recordGuess, signatureObject, useFieldGuesses } from '../fieldGuess';
@@ -930,7 +930,12 @@ export function JournalPanel() {
 		setItem(undefined);
 		setSection(next);
 	};
-	const sectionCount = !isAnimals ? sectionTally(section, state, data.animals.length) : null;
+	const sectionCount = !isAnimals
+		? sectionTally(section, state, {
+				animals: data.animals.length,
+				plants: data.habitatObjects.filter((o) => o.plantable).map((o) => o.id),
+			})
+		: null;
 
 	return (
 		<div className="panel-backdrop" onClick={() => setPanel(null)}>
@@ -978,6 +983,8 @@ export function JournalPanel() {
 							<StationsSection item={item} open={openItem} />
 						) : section === 'lessons' ? (
 							<LessonsSection item={item} open={openItem} />
+						) : section === 'flora' ? (
+							<FloraSection item={item} open={openItem} />
 						) : (
 							<NotebookSection item={item} open={openItem} />
 						)}

@@ -41,40 +41,53 @@ describe('the section list', () => {
 	it('only shows sections that have something to read', () => {
 		expect(isLiveSection('stations')).toBe(true);
 		expect(isLiveSection('notebook')).toBe(true);
+		expect(isLiveSection('flora')).toBe(true);
 		expect(isLiveSection('dogs')).toBe(false);
 		expect(isLiveSection('nonsense')).toBe(false);
 	});
 });
 
+const NONE = { animals: 0, plants: [] };
+
 describe('sectionTally', () => {
 	const save = (player: any, discoveries: { animalId: string }[] = []) => ({ player, discoveries });
 
 	it('counts animals returned of all animals', () => {
-		expect(sectionTally('animals', save({}, [{ animalId: 'a' }, { animalId: 'b' }]), 300)).toEqual({
+		expect(
+			sectionTally('animals', save({}, [{ animalId: 'a' }, { animalId: 'b' }]), { animals: 300, plants: [] }),
+		).toEqual({
 			done: 2,
 			total: 300,
 		});
 	});
 
 	it('counts station tiers standing: none while locked, Tier 1 once a biome is open', () => {
-		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow'] }), 0)).toEqual({ done: 0, total: 15 });
-		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest'] }), 0)?.done).toBe(1);
+		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow'] }), NONE)).toEqual({ done: 0, total: 15 });
+		expect(sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest'] }), NONE)?.done).toBe(1);
 		expect(
-			sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest', 'desert'], stations: { forest: 3 } }), 0)
+			sectionTally('stations', save({ unlockedBiomes: ['meadow', 'forest', 'desert'], stations: { forest: 3 } }), NONE)
 				?.done,
 		).toBe(4);
 	});
 
 	it('counts specimens sketched, ignoring ids that are not specimens', () => {
 		const ids = SPECIMENS.slice(0, 3).map((s) => s.id);
-		expect(sectionTally('notebook', save({ found: { specimens: [...ids, 'old-place'] } }), 0)).toEqual({
+		expect(sectionTally('notebook', save({ found: { specimens: [...ids, 'old-place'] } }), NONE)).toEqual({
 			done: 3,
 			total: SPECIMENS.length,
 		});
 	});
 
+	it('counts plant species grown at least once, of every plant', () => {
+		const totals = { animals: 0, plants: ['serviceberry', 'oak', 'fern'] };
+		expect(sectionTally('flora', save({ found: { flora: { oak: 1, retired: 2 } } }), totals)).toEqual({
+			done: 1,
+			total: 3,
+		});
+	});
+
 	it('has nothing to count for a section that is not live yet', () => {
-		expect(sectionTally('dogs', save({}), 0)).toBeNull();
+		expect(sectionTally('dogs', save({}), NONE)).toBeNull();
 	});
 });
 

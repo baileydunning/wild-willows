@@ -1325,5 +1325,18 @@
 		"notYet": "At the {station}, Tier {tier}",
 		"notOpen": "Opens with the {station}",
 		"all": "All lessons"
+	},
+	"journalFlora": {
+		"intro": "Every plant you can grow, biome by biome. Plant one to add its notes here.",
+		"all": "All flora",
+		"firstGrown": "First grown {date}",
+		"neededBy": "Animals that need it",
+		"neededByNone": "No animal here depends on it, but it still adds to the biome's health.",
+		"notBack": {
+			"one": "{count} animal not back yet",
+			"other": "{count} animals not back yet"
+		},
+		"locked": "Open {biome} to grow its plants.",
+		"notYet": "not grown yet"
 	}
 }

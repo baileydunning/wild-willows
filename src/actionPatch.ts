@@ -91,7 +91,7 @@ export function applyCollectResult(r: any, prev: GameState, area: string): GameS
 }
 
 /**
- * `POST /Plant/` -> `{ ok, placement, inventory, usedFrom, perkGrowth, ...recalc }`.
+ * `POST /Plant/` -> `{ ok, placement, inventory, usedFrom, perkGrowth, found?, ...recalc }`.
  *
  * Sowing CONSUMES the watered bed it went into, and the response does not name
  * the tile it removed — only the placement it created. The bed is at the
@@ -108,7 +108,9 @@ export function applyPlantResult(r: any, prev: GameState): GameState | null {
 		...prev,
 		terrain,
 		placements: withPlacement(prev, p),
-		player: { ...prev.player, inventory: r.inventory },
+		// `found` comes back only when this was the first of its species grown
+		// (the journal's Flora section).
+		player: { ...prev.player, inventory: r.inventory, ...(r.found ? { found: r.found } : {}) },
 	};
 	return withBiomeState(prev, next, r);
 }

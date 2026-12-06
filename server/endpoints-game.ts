@@ -87,6 +87,7 @@ import {
 	HAT_STYLES,
 	OUTFIT_COLORS,
 	SKIN_TONES,
+	getPlayer,
 	hashPasscode,
 	patchPlayer,
 	requirePlayer,
@@ -2017,12 +2018,30 @@ export class Plant extends PublicEndpoint {
 		// A planting is both: it is standing, and it is planted. The grow goals ask
 		// the second question and the build goals the first.
 		await bumpStanding(player, { objectId: plantId, placed: 1, planted: 1 });
+		// The journal's Flora section keeps the first time each species was grown.
+		// Read fresh: recalcBiome and bumpStanding above both wrote the row.
+		const live = (await getPlayer(playerId)) || player;
+		const floraBefore: Record<string, number> = { ...live.found?.flora };
+		let found: any;
+		if (!floraBefore[plantId]) {
+			found = { ...live.found, flora: { ...floraBefore, [plantId]: now } };
+			await patchPlayer(playerId, { found });
+			await bumpMetrics(player, { floraGrown: 1 });
+		}
 		await awardWorldAchievements(wid, playerId, {
 			addDiscoveries: recalc.newAnimals,
 			freshBiomeStates: [recalc.biomeState],
 			discoveries,
 		});
-		return { ok: true, placement, inventory, usedFrom, perkGrowth: headStart || undefined, ...recalc };
+		return {
+			ok: true,
+			placement,
+			inventory,
+			usedFrom,
+			perkGrowth: headStart || undefined,
+			...(found ? { found } : {}),
+			...recalc,
+		};
 	}
 }
 

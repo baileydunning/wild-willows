@@ -691,7 +691,32 @@ export const rehangWallDecor = reflowInterior;
 // area unlocked from here on is seeded when it opens; an area this save opened
 // before the expansion needs the same water laid down once. It counts toward
 // nothing, so this does not join the recalc condition.
-export const REPAIR_REV = 10;
+// REV 11: the journal gained a Flora section, which keeps the first time each
+// plant species was grown (player.found.flora, written by Plant). A save that
+// grew plants before it existed has them standing and an empty section; the
+// plantings still in the ground say which species, and when. backfillFlora.
+export const REPAIR_REV = 11;
+
+/**
+ * Fill player.found.flora from the plantings standing in this world: each
+ * plantable species, with the earliest planting date found. Merges, keeping any
+ * date already recorded, so it is safe to run again. Something planted and since
+ * dug up left no row and cannot be recovered; it is recorded the next time it is
+ * planted.
+ */
+export async function backfillFlora(worldId: string, playerId: string, d: any): Promise<void> {
+	const earliest: Record<string, number> = {};
+	for (const p of await byWorld(db().Placement, worldId)) {
+		if (!p?.objectId || typeof p.plantedAt !== 'number') continue;
+		if (!d.object.get(p.objectId)?.plantable) continue;
+		const at = Math.max(0, p.plantedAt);
+		if (!(p.objectId in earliest) || at < earliest[p.objectId]) earliest[p.objectId] = at;
+	}
+	if (!Object.keys(earliest).length) return;
+	const row = await getPlayer(playerId);
+	const flora: Record<string, number> = { ...earliest, ...row?.found?.flora };
+	await patchPlayer(playerId, { found: { ...row?.found, flora } });
+}
 
 /**
  * Work out a save's standing tallies from its own placements and write them.
@@ -768,6 +793,8 @@ export async function repairSave(
 		// a chair. One read of one room puts that right, once. Also does NOT join
 		// the recalc condition: the home interior is not a biome.
 		await backfillCoziness(worldId, playerId, d);
+		// The Flora section's record of what has been grown. Not a biome change.
+		await backfillFlora(worldId, playerId, d);
 		// Any of those three changes which animals count as home, and
 		// BiomeState.returnedCount is a stored number that only recalcBiome
 		// recomputes. Left alone the HUD reads "24 of 25 animals returned" for a

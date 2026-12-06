@@ -2071,8 +2071,8 @@
 				"name": "Kit de Restauración Alpino"
 			},
 			"alpine-wildflower-patch": {
-				"description": "Pequeñas y resistentes flores de las alturas para los polinizadores alpinos.",
-				"name": "Parche de Flores Silvestres Alpinas"
+				"description": "Cojines apretados pegados al suelo, cubiertos de diminutas flores azul cielo en el corto verano alpino. Al pegarse al suelo se libra del viento.",
+				"name": "Nomeolvides alpino"
 			},
 			"bald-cypress": {
 				"description": "Un imponente ciprés de pantano con agujas plumosas y una base ensanchada de raíces en rodilla.",
@@ -2087,12 +2087,12 @@
 				"name": "Caja para Murciélagos"
 			},
 			"beach-shrub": {
-				"description": "Un arbusto costero verde grisáceo resistente a la sal.",
-				"name": "Arbusto de Playa"
+				"description": "Un arbusto resistente de hoja perenne de los acantilados de la costa, podado bajo por el viento y denso por dentro. Florece en otoño, cuando casi nada más florece, y alimenta a muchos insectos.",
+				"name": "Arbusto coyote"
 			},
 			"berry-bush": {
-				"description": "Un arbusto de bayas nativo sin espinas. Lo visitan aves cantoras, conejos, venados y osos. Siémbralo en un bancal regado a partir de semillas y unas cuantas bayas.",
-				"name": "Arbusto de Bayas"
+				"description": "Un arbusto nativo con flores blancas a principios de primavera y bayas de color morado oscuro a principios de verano. Aves cantoras, osos y muchos otros animales comen su fruto.",
+				"name": "Guillomo"
 			},
 			"birch-tree": {
 				"description": "Un esbelto abedul de corteza blanca cultivado en un bancal regado.",
@@ -2131,8 +2131,8 @@
 				"name": "Flores para Mariposas"
 			},
 			"cactus-patch": {
-				"description": "Cactus nativo trasplantado. Fruto, humedad y fortaleza en uno.",
-				"name": "Parche de Cactus"
+				"description": "Matas bajas de tallos espinosos con flores de color magenta intenso en primavera y, después, frutos rojos que comen aves y mamíferos pequeños.",
+				"name": "Cactus erizo"
 			},
 			"campfire": {
 				"description": "Una fogata crepitante rodeada de piedras: el corazón del campamento.",
@@ -2171,8 +2171,8 @@
 				"name": "Parche de Margaritas"
 			},
 			"desert-brush": {
-				"description": "Matorral resistente que arroja una sombra preciosa.",
-				"name": "Matorral del Desierto"
+				"description": "Un arbusto redondeado de hojas plateadas y aterciopeladas que reflejan el sol, cubierto de margaritas amarillas tras las lluvias de primavera. Llena los huecos entre los arbustos más grandes.",
+				"name": "Incienso"
 			},
 			"desert-ironwood": {
 				"description": "Un palo fierro denso y de crecimiento lento: un árbol nodriza vital en el desierto abierto.",
@@ -2763,8 +2763,8 @@
 				"name": "Reserva de Semillas de Pino Albar"
 			},
 			"wildflower-patch": {
-				"description": "Flores silvestres nativas variadas. Los polinizadores lo divisan desde lejos.",
-				"name": "Parche de Flores Silvestres"
+				"description": "Una margarita nativa de pétalos rojos con la punta amarilla. Florece todo el verano, y las abejas y mariposas la ven desde lejos.",
+				"name": "Gallardía"
 			},
 			"willow-tree": {
 				"description": "El homónimo de la reserva: un elegante sauce crecido en un bancal regado.",
@@ -3769,7 +3769,7 @@
 				"name": "Kit de Restauración Alpino"
 			},
 			"alpine-wildflower-patch": {
-				"name": "Parche de Flores Silvestres Alpinas"
+				"name": "Nomeolvides alpino"
 			},
 			"basking-log": {
 				"name": "Tronco para Asolearse"
@@ -3778,7 +3778,7 @@
 				"name": "Caja para Murciélagos"
 			},
 			"berry-bush": {
-				"name": "Arbusto de Bayas"
+				"name": "Guillomo"
 			},
 			"bird-bath": {
 				"name": "Bebedero para Aves"
@@ -3802,7 +3802,7 @@
 				"name": "Flores para Mariposas"
 			},
 			"cactus-patch": {
-				"name": "Parche de Cactus"
+				"name": "Cactus erizo"
 			},
 			"campfire": {
 				"name": "Fogata"
@@ -3826,7 +3826,7 @@
 				"name": "Manantial de Deshielo Cristalino"
 			},
 			"desert-brush": {
-				"name": "Matorral del Desierto"
+				"name": "Incienso"
 			},
 			"dew-basin": {
 				"name": "Pileta de Rocío"
@@ -4204,7 +4204,7 @@
 				"name": "Reserva de Semillas de Pino Albar"
 			},
 			"wildflower-patch": {
-				"name": "Parche de Flores Silvestres"
+				"name": "Gallardía"
 			},
 			"wind-chimes": {
 				"name": "Campanillas de Viento"

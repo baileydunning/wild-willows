@@ -38,7 +38,7 @@
 		},
 		{
 			"id": "wildflower-patch",
-			"name": "Wildflower Patch",
+			"name": "Blanket Flower",
 			"category": "habitat",
 			"unlockBiome": "meadow",
 			"unlock": {
@@ -115,7 +115,7 @@
 		},
 		{
 			"id": "berry-bush",
-			"name": "Berry Bush",
+			"name": "Serviceberry",
 			"category": "habitat",
 			"unlockBiome": "meadow",
 			"unlock": {
@@ -711,7 +711,7 @@
 		},
 		{
 			"id": "cactus-patch",
-			"name": "Cactus Patch",
+			"name": "Hedgehog Cactus",
 			"category": "habitat",
 			"unlockBiome": "desert",
 			"output": {
@@ -726,7 +726,7 @@
 		},
 		{
 			"id": "desert-brush",
-			"name": "Desert Brush",
+			"name": "Brittlebush",
 			"category": "habitat",
 			"unlockBiome": "desert",
 			"output": {
@@ -759,7 +759,7 @@
 		},
 		{
 			"id": "alpine-wildflower-patch",
-			"name": "Alpine Wildflower Patch",
+			"name": "Alpine Forget-me-not",
 			"category": "habitat",
 			"unlockBiome": "alpine",
 			"output": {
@@ -3918,7 +3918,7 @@
 					"objectId": "cactus-patch",
 					"count": 2
 				},
-				"label": "Restore Redstone Scrubland to 7% health and have 2 Cactus Patches growing in Redstone Scrubland"
+				"label": "Restore Redstone Scrubland to 7% health and have 2 Hedgehog Cacti growing in Redstone Scrubland"
 			},
 			"output": {
 				"itemId": "creosote-bush",

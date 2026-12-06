@@ -503,9 +503,15 @@ export interface Player {
 	unlockedBiomes: string[];
 	/** Areas the player has physically walked into at least once (enables fast-travel). */
 	visitedBiomes?: string[];
-	/** Specimens sketched into the notebook (src/structures.ts, RecordFind).
-	 *  Absent on a save that has found nothing yet. */
-	found?: { specimens?: string[] };
+	/** Specimens sketched into the notebook (src/structures.ts, RecordFind), and
+	 *  plant species grown (the journal's Flora section). Absent on a save that has
+	 *  found nothing yet. */
+	found?: {
+		specimens?: string[];
+		/** Plant species grown, by habitat-object id, with when first planted
+		 *  (epoch ms). Written by Plant; backfilled by repairSave REV 11. */
+		flora?: Record<string, number>;
+	};
 	/** Station tiers bought, by biome (src/stations.ts). Tier 1 is never written:
 	 *  an open biome with no entry has its station at Tier 1. */
 	stations?: Partial<Record<string, number>>;

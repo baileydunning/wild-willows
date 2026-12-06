@@ -2543,8 +2543,8 @@
 				"name": "Alpine Turf Mat"
 			},
 			"alpine-wildflower-patch": {
-				"description": "Tough little high-country forbs, low and tight to the ground, flowering all at once in the short summer. Nectar, seed and green leaf — forage, not shelter.",
-				"name": "Alpine Wildflower Patch"
+				"description": "Tight cushions low to the ground, covered in tiny sky-blue flowers in the short alpine summer. Hugging the ground keeps it out of the wind.",
+				"name": "Alpine Forget-me-not"
 			},
 			"bald-cypress": {
 				"description": "A towering swamp cypress with a flared, knee-rooted base — a southeastern bottomland tree, planted here as an ornamental. It is outside its natural range in a northern emergent marsh.",
@@ -2587,8 +2587,8 @@
 				"name": "Maternity Roost"
 			},
 			"beach-shrub": {
-				"description": "A salt-hardy grey-green coastal scrub of the back dune and bluff, wind-pruned flat on top and dense underneath.",
-				"name": "Beach Shrub"
+				"description": "A tough evergreen shrub of the coastal bluffs, wind-pruned low and dense underneath. It flowers in fall, when little else does, and feeds many insects.",
+				"name": "Coyote Brush"
 			},
 			"beaver-canal": {
 				"description": "A shallow dug channel running out from the pond into the marsh, just deep enough to float a branch down. It keeps open water connected right through a dry summer.",
@@ -2603,8 +2603,8 @@
 				"name": "Muddy Seabed"
 			},
 			"berry-bush": {
-				"description": "A native thimbleberry and wild rose thicket — prickly, as most native brambles are, and heavy with fruit by late summer. Sow it in a watered bed from seeds and a few berries.",
-				"name": "Berry Bush"
+				"description": "A native shrub with white flowers in early spring and dark purple berries by early summer. Songbirds, bears and many other animals eat the fruit.",
+				"name": "Serviceberry"
 			},
 			"binoculars": {
 				"description": "Hand-ground lenses in a woven grip. Once crafted they're yours for good — animals you haven't recorded in your journal yet catch the light with a soft glint.",
@@ -2711,8 +2711,8 @@
 				"name": "Butterfly Flowers"
 			},
 			"cactus-patch": {
-				"description": "Transplanted native pad and barrel cactus. Fruit, moisture and a spiny fortress in one — though nothing this short can hold a cavity.",
-				"name": "Cactus Patch"
+				"description": "Low clumps of spiny stems with bright magenta flowers in spring, followed by red fruit that birds and small mammals eat.",
+				"name": "Hedgehog Cactus"
 			},
 			"caliche-shelter-cave": {
 				"description": "A hollow eroded into a hard caliche bank on a rocky slope — a ready-made chamber with a solid roof, and no digging required.",
@@ -2867,8 +2867,8 @@
 				"name": "Deep Snow Den"
 			},
 			"desert-brush": {
-				"description": "A mixed stand of bursage and brittlebush — the low scrub that fills the gaps between the bigger shrubs.",
-				"name": "Desert Brush"
+				"description": "A rounded shrub with silvery, fuzzy leaves that reflect the sun, covered in yellow daisies after spring rains. It fills the gaps between the bigger shrubs.",
+				"name": "Brittlebush"
 			},
 			"desert-ironwood": {
 				"description": "A dense, slow-growing ironwood — a vital nurse tree in the open desert.",
@@ -4259,8 +4259,8 @@
 				"name": "Wild Grape Tangle"
 			},
 			"wildflower-patch": {
-				"description": "Mixed native wildflowers in a loose, unplanned drift. A wide splash of colour you can pick out from a long way off.",
-				"name": "Wildflower Patch"
+				"description": "A native daisy with red petals tipped in yellow. It blooms all summer, and bees and butterflies spot it from a long way off.",
+				"name": "Blanket Flower"
 			},
 			"willow-basin-thicket": {
 				"description": "Planeleaf and snow willow filling a sheltered basin, low and dense and buried by drifts each winter. Its buds and twigs stay reachable when everything else this high is under snow.",
@@ -4337,7 +4337,7 @@
 				"name": "Alpine Turf Mat"
 			},
 			"alpine-wildflower-patch": {
-				"name": "Alpine Wildflower Patch"
+				"name": "Alpine Forget-me-not"
 			},
 			"bare-ground-patch": {
 				"name": "Open Bare Ground"
@@ -4376,7 +4376,7 @@
 				"name": "Muddy Seabed"
 			},
 			"berry-bush": {
-				"name": "Berry Bush"
+				"name": "Serviceberry"
 			},
 			"binoculars": {
 				"name": "Field Binoculars"
@@ -4451,7 +4451,7 @@
 				"name": "Butterfly Flowers"
 			},
 			"cactus-patch": {
-				"name": "Cactus Patch"
+				"name": "Hedgehog Cactus"
 			},
 			"caliche-shelter-cave": {
 				"name": "Caliche Den"
@@ -4562,7 +4562,7 @@
 				"name": "Deep Snow Den"
 			},
 			"desert-brush": {
-				"name": "Desert Brush"
+				"name": "Brittlebush"
 			},
 			"desert-mistletoe": {
 				"name": "Desert Mistletoe"
@@ -5531,7 +5531,7 @@
 				"name": "Wild Celery Bed"
 			},
 			"wildflower-patch": {
-				"name": "Wildflower Patch"
+				"name": "Blanket Flower"
 			},
 			"willow-basin-thicket": {
 				"name": "Willow Basin Thicket"

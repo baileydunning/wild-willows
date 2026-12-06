@@ -346,3 +346,113 @@ export function LessonsSection({ item, open }: { item?: string; open: (item?: st
 		</div>
 	);
 }
+
+/**
+ * Flora: every plant that can be grown, biome by biome, with the ones grown at
+ * least once opened up. A grown plant opens to its description, where it grows,
+ * when it was first planted, and the animals that need it. Animals not back yet
+ * are counted, not named, the same as everywhere else in the journal.
+ *
+ * A plant that grows in two biomes is listed under both, and counts once in the
+ * section's total.
+ */
+export function FloraSection({ item, open }: { item?: string; open: (item?: string) => void }) {
+	const { data, state } = useGame();
+	const { t, content } = useI18n();
+	if (!data || !state) return null;
+	const grown = state.player.found?.flora || {};
+	const unlocked = state.player.unlockedBiomes || [];
+	const plants = data.habitatObjects.filter((o) => o.plantable);
+	const plantName = (o: (typeof plants)[number]) => content('habitatObject', o.id, 'name', o.name);
+
+	const picked = item && grown[item] ? plants.find((o) => o.id === item) : undefined;
+	if (picked) {
+		const back = new Set(state.discoveries.map((d) => d.animalId));
+		const needers = data.animals.filter((a) => a.requirements?.objects?.[picked.id]);
+		const known = needers.filter((a) => back.has(a.id));
+		const unknown = needers.length - known.length;
+		return (
+			<div className="journal-section">
+				<button className="link" onClick={() => open()}>
+					← {t('panels.journalFlora.all')}
+				</button>
+				<div className="station-head">
+					<ObjectIcon shape={picked.shape} color={picked.color} size={64} />
+					<div>
+						<h3 className="station-tier">{plantName(picked)}</h3>
+						<div className="muted small">
+							{(picked.biomes || []).map((b) => biomeName(data, content, b)).join(' · ')}
+						</div>
+						<div className="muted small">
+							{t('panels.journalFlora.firstGrown', { date: new Date(grown[picked.id]).toLocaleDateString() })}
+						</div>
+					</div>
+				</div>
+				<p>{content('habitatObject', picked.id, 'description', picked.description || '')}</p>
+				<h3>{t('panels.journalFlora.neededBy')}</h3>
+				{needers.length === 0 ? (
+					<p className="muted small">{t('panels.journalFlora.neededByNone')}</p>
+				) : (
+					<ul className="station-fixtures">
+						{known.map((a) => (
+							<li key={a.id}>
+								<Icon name="paw" size={14} /> {content('animal', a.id, 'name', a.name)}
+							</li>
+						))}
+						{unknown > 0 && (
+							<li className="muted small">
+								<Icon name="paw" size={14} /> {t('panels.journalFlora.notBack', { count: unknown })}
+							</li>
+						)}
+					</ul>
+				)}
+			</div>
+		);
+	}
+
+	const biomes = [...data.biomes].sort((a, b) => a.order - b.order);
+	return (
+		<div className="journal-section">
+			<p className="muted small">{t('panels.journalFlora.intro')}</p>
+			{biomes.map((b) => {
+				const here = plants.filter((o) => (o.biomes || []).includes(b.id));
+				if (!here.length) return null;
+				const done = here.filter((o) => grown[o.id]).length;
+				const where = content('biome', b.id, 'name', b.name);
+				return (
+					<div key={b.id}>
+						<h3>
+							{where}{' '}
+							<span className="guide-count">
+								({done}/{here.length})
+							</span>
+						</h3>
+						{!unlocked.includes(b.id) ? (
+							<p className="muted small">
+								<Icon name="lock" size={11} /> {t('panels.journalFlora.locked', { biome: where })}
+							</p>
+						) : (
+							<ul className="station-fixtures">
+								{here.map((o) =>
+									grown[o.id] ? (
+										<li key={o.id}>
+											<ObjectIcon shape={o.shape} color={o.color} size={22} />
+											<button className="link" onClick={() => open(o.id)}>
+												{plantName(o)}
+											</button>
+										</li>
+									) : (
+										<li key={o.id} className="muted small">
+											<ObjectIcon shape={o.shape} color={o.color} size={22} /> {plantName(o)} ·{' '}
+											{t('panels.journalFlora.notYet')}
+										</li>
+									),
+								)}
+							</ul>
+						)}
+					</div>
+				);
+			})}
+		</div>
+	);
+}
