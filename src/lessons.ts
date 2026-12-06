@@ -24,7 +24,15 @@
  * The lesson's title is its fixture's name (panels.stations.fixtures.<id>.name).
  */
 
-import { CORNELL, NPS, USFS, type Source } from './structures';
+import { BLM, CORNELL, FWS, NOAA, NPS, USFS, type Source } from './structures';
+
+/** Water science: the water cycle, dissolved oxygen, snowmelt. */
+const USGS: Source = {
+	name: 'U.S. Geological Survey, Water Science School',
+	url: 'https://www.usgs.gov/water-science-school',
+};
+/** Wetland types, and how wetlands clean water. */
+const EPA: Source = { name: 'U.S. Environmental Protection Agency, Wetlands', url: 'https://www.epa.gov/wetlands' };
 import { STATIONS, stationTier, type StationBiome } from './stations';
 
 export type LessonStep =
@@ -151,6 +159,336 @@ export const LESSONS: LessonDef[] = [
 			choice('forgotten', ['sprouts', 'rots', 'gone'], 'sprouts'),
 		],
 		sources: [CORNELL, USFS],
+	},
+
+	// ── Wetland Research Station, Rushwater Wetland ──
+	{
+		id: 'sample-jars',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			choice('mayflies', ['clean', 'dirty', 'nothing'], 'clean'),
+			choice('nymph', ['water', 'air', 'mud'], 'water'),
+		],
+		sources: [EPA, FWS],
+	},
+	{
+		id: 'reed-bed-model',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			choice('muddy', ['drops', 'faster', 'same'], 'drops'),
+			choice('blackbird', ['safe', 'warm', 'food'], 'safe'),
+		],
+		sources: [FWS, CORNELL],
+	},
+	{
+		id: 'water-bench',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			choice('oxygen', ['cold', 'warm', 'same'], 'cold'),
+			choice('gulping', ['low', 'food', 'play'], 'low'),
+		],
+		sources: [USGS],
+	},
+	{
+		id: 'pond-web',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			sort('roles', ['producer', 'grazer', 'predator', 'decomposer'], {
+				algae: 'producer',
+				muskrat: 'grazer',
+				heron: 'predator',
+				bacteria: 'decomposer',
+			}),
+			choice('start', ['sun', 'mud', 'fish'], 'sun'),
+		],
+		sources: [FWS],
+	},
+	{
+		id: 'water-cycle-model',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			sort('stages', ['evaporation', 'condensation', 'precipitation', 'infiltration'], {
+				rises: 'evaporation',
+				clouds: 'condensation',
+				rain: 'precipitation',
+				soaks: 'infiltration',
+			}),
+			choice('sponge', ['holds', 'blocks', 'drains'], 'holds'),
+		],
+		sources: [USGS, EPA],
+	},
+	{
+		id: 'filtration-experiment',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			choice('nutrients', ['bloom', 'healthy', 'nothing'], 'bloom'),
+			choice('raft', ['roots', 'leaves', 'raft'], 'roots'),
+		],
+		sources: [EPA],
+	},
+	{
+		id: 'habitat-compare',
+		biome: 'wetland',
+		steps: [
+			read('intro'),
+			sort('types', ['marsh', 'swamp', 'bog', 'fen'], {
+				cattails: 'marsh',
+				trees: 'swamp',
+				rainfed: 'bog',
+				spring: 'fen',
+			}),
+			choice('peat', ['moss', 'trees', 'sand'], 'moss'),
+		],
+		sources: [EPA],
+	},
+
+	// ── Desert Field Station, Redstone Scrubland ──
+	{
+		id: 'shade-thermometers',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			choice('noon', ['burrow', 'rock', 'open'], 'burrow'),
+			choice('when', ['night', 'noon', 'all'], 'night'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'adaptation-shelf',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			sort('ways', ['water', 'heat'], {
+				wax: 'water',
+				seeds: 'water',
+				ears: 'heat',
+				pale: 'heat',
+			}),
+			choice('pleats', ['swell', 'shade', 'spines'], 'swell'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'erosion-tray',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			choice('trays', ['bare', 'planted', 'same'], 'bare'),
+			choice('storms', ['runoff', 'gentle', 'rare'], 'runoff'),
+		],
+		sources: [NPS, BLM],
+	},
+	{
+		id: 'who-uses-what',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			sort('homes', ['cholla', 'saguaro', 'burrow'], {
+				wren: 'cholla',
+				elfowl: 'saguaro',
+				tortoise: 'burrow',
+			}),
+			choice('hole', ['woodpecker', 'owl', 'wind'], 'woodpecker'),
+		],
+		sources: [CORNELL, NPS],
+	},
+	{
+		id: 'pollination-puzzle',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			choice('redtube', ['hummingbird', 'bat', 'beetle'], 'hummingbird'),
+			choice('saguaro', ['bats', 'wind', 'ants'], 'bats'),
+		],
+		sources: [NPS, FWS],
+	},
+	{
+		id: 'camouflage-board',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			choice('lizard', ['still', 'run', 'blood'], 'still'),
+			choice('pale', ['blend', 'warm', 'young'], 'blend'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'disturbance-model',
+		biome: 'desert',
+		steps: [
+			read('intro'),
+			choice('crust', ['holds', 'nothing', 'dirt'], 'holds'),
+			choice('walk', ['rock', 'crust', 'anywhere'], 'rock'),
+		],
+		sources: [NPS],
+	},
+
+	// ── Alpine Refuge, Graywind Heights ──
+	{
+		id: 'elevation-model',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			choice('climb', ['colder', 'warmer', 'same'], 'colder'),
+			choice('treeline', ['cold', 'rock', 'animals'], 'cold'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'refuge-logbook',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			choice('clouds', ['down', 'summit', 'wait'], 'down'),
+			choice('note', ['search', 'rule', 'nothing'], 'search'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'microclimate-station',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			choice('pika', ['talus', 'meadow', 'summit'], 'talus'),
+			choice('cushion', ['wind', 'water', 'animals'], 'wind'),
+		],
+		sources: [NPS],
+	},
+	{
+		id: 'snowpack-core',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			choice('under', ['near', 'colder', 'frozen'], 'near'),
+			choice('melt', ['rivers', 'nothing', 'floods'], 'rivers'),
+		],
+		sources: [NPS, USGS],
+	},
+	{
+		id: 'bands-diorama',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			sort('zones', ['forest', 'treeline', 'tundra'], {
+				marten: 'forest',
+				nutcracker: 'treeline',
+				ptarmigan: 'tundra',
+				goat: 'tundra',
+			}),
+			choice('pines', ['plants', 'harms', 'nothing'], 'plants'),
+		],
+		sources: [NPS, USFS],
+	},
+	{
+		id: 'survival-specimens',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			sort('winter', ['sleeps', 'white', 'stored'], {
+				marmot: 'sleeps',
+				ptarmigan: 'white',
+				hare: 'white',
+				pika: 'stored',
+			}),
+			choice('feet', ['snowshoes', 'swimming', 'digging'], 'snowshoes'),
+		],
+		sources: [CORNELL, NPS],
+	},
+	{
+		id: 'warming-model',
+		biome: 'alpine',
+		steps: [
+			read('intro'),
+			choice('shift', ['up', 'down', 'stay'], 'up'),
+			choice('pika', ['top', 'fast', 'fine'], 'top'),
+		],
+		sources: [NPS],
+	},
+
+	// ── Coastal Discovery Center, Pelican Shore ──
+	{
+		id: 'shell-table',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			sort('shells', ['one', 'two', 'borrowed'], {
+				snail: 'one',
+				mussel: 'two',
+				hermit: 'borrowed',
+			}),
+			choice('leave', ['homes', 'ugly', 'nothing'], 'homes'),
+		],
+		sources: [NOAA, NPS],
+	},
+	{
+		id: 'wrack-line-board',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			choice('eats', ['hoppers', 'gulls', 'nobody'], 'hoppers'),
+			choice('rake', ['food', 'tidy', 'same'], 'food'),
+		],
+		sources: [NOAA],
+	},
+	{
+		id: 'tide-model',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			sort('zones', ['high', 'middle', 'low'], {
+				barnacles: 'high',
+				mussels: 'middle',
+				stars: 'low',
+			}),
+			choice('pull', ['moon', 'wind', 'whales'], 'moon'),
+		],
+		sources: [NOAA],
+	},
+	{
+		id: 'shorebird-scope',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			choice('runner', ['sanderling', 'pelican', 'gull'], 'sanderling'),
+			choice('plover', ['space', 'feed', 'move'], 'space'),
+		],
+		sources: [CORNELL, FWS],
+	},
+	{
+		id: 'touch-table',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			choice('rock', ['back', 'keep', 'leave'], 'back'),
+			choice('arm', ['regrow', 'dies', 'nothing'], 'regrow'),
+		],
+		sources: [NPS, NOAA],
+	},
+	{
+		id: 'migration-map',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			choice('lagoons', ['calves', 'food', 'cold'], 'calves'),
+			choice('brant', ['eelgrass', 'rest', 'fish'], 'eelgrass'),
+		],
+		sources: [NOAA, CORNELL],
+	},
+	{
+		id: 'dune-to-sea-model',
+		biome: 'coastal',
+		steps: [
+			read('intro'),
+			choice('otters', ['barrens', 'more', 'same'], 'barrens'),
+			choice('dunes', ['roots', 'pretty', 'nothing'], 'roots'),
+		],
+		sources: [NOAA, FWS],
 	},
 ];
 

@@ -2385,6 +2385,1186 @@
 				}
 			},
 			"takeaway": "Los animales que esconden comida para el invierno también plantan árboles con la que olvidan."
+		},
+		"sample-jars": {
+			"steps": {
+				"intro": {
+					"title": "Vida en un frasco",
+					"text": "Mira a contraluz un frasco de agua del estanque y está lleno de movimiento: pulgas de agua, huevos de caracol, escarabajos y las crías de muchos insectos. Algunos de estos animales solo pueden vivir en agua limpia, así que lo que hay en el frasco dice algo del estanque."
+				},
+				"mayflies": {
+					"text": "Tu frasco tiene muchas crías de efímera y de plecóptero.",
+					"q": "¿Qué indica eso sobre el agua?",
+					"opts": {
+						"clean": {
+							"label": "Que está bastante limpia",
+							"why": "Las efímeras y los plecópteros necesitan agua limpia y bien oxigenada. Encontrar muchos es buena señal."
+						},
+						"dirty": {
+							"label": "Que está contaminada",
+							"why": "Estos insectos son de los primeros en desaparecer cuando el agua se contamina, así que indican lo contrario."
+						},
+						"nothing": {
+							"label": "Que no dice nada",
+							"why": "Los científicos usan estos insectos a propósito como señales de la calidad del agua, porque son muy sensibles."
+						}
+					}
+				},
+				"nymph": {
+					"q": "¿Dónde pasa una libélula la mayor parte de su vida?",
+					"opts": {
+						"water": {
+							"label": "Bajo el agua, como ninfa",
+							"why": "Las ninfas de libélula cazan bajo el agua durante meses o incluso años antes de salir y hacerse adultas."
+						},
+						"air": {
+							"label": "Volando, como adulta",
+							"why": "La adulta voladora es lo que la gente ve, pero suele vivir solo semanas o pocos meses."
+						},
+						"mud": {
+							"label": "Enterrada en el barro como huevo",
+							"why": "Los huevos eclosionan bastante rápido. La etapa larga es la de ninfa."
+						}
+					}
+				}
+			},
+			"takeaway": "Los animales pequeños de un estanque dicen lo sana que está su agua."
+		},
+		"reed-bed-model": {
+			"steps": {
+				"intro": {
+					"title": "Raíces en el barro",
+					"text": "Las espadañas, los carrizos y los juncos crecen en matas densas en la orilla del humedal. Sus raíces sujetan el barro y sus tallos frenan el agua que pasa entre ellos."
+				},
+				"muddy": {
+					"q": "Agua rápida y turbia entra en un carrizal denso. ¿Qué pasa?",
+					"opts": {
+						"drops": {
+							"label": "Se frena y suelta el barro",
+							"why": "El agua lenta no puede llevar tanto barro, así que este se asienta entre los tallos y el agua sale más clara."
+						},
+						"faster": {
+							"label": "Va más rápido",
+							"why": "Los tallos estorban, así que el agua se frena en vez de acelerar."
+						},
+						"same": {
+							"label": "No cambia nada",
+							"why": "Un carrizal cambia mucho el agua. Es una de las razones por las que los humedales importan río abajo."
+						}
+					}
+				},
+				"blackbird": {
+					"q": "¿Por qué un tordo sargento haría su nido en las espadañas sobre el agua?",
+					"opts": {
+						"safe": {
+							"label": "Es más difícil que lleguen los depredadores",
+							"why": "Un nido tejido entre tallos sobre el agua queda fuera del alcance de muchos animales que cazan en tierra."
+						},
+						"warm": {
+							"label": "El agua calienta el nido",
+							"why": "El agua no calienta el nido. La seguridad es la razón principal."
+						},
+						"food": {
+							"label": "Las espadañas son su comida",
+							"why": "Los tordos comen insectos y semillas, no tallos de espadaña, pero los tallos sostienen el nido."
+						}
+					}
+				}
+			},
+			"takeaway": "Las plantas del humedal frenan el agua, asientan su barro y dan refugio a los animales que viven allí."
+		},
+		"water-bench": {
+			"steps": {
+				"intro": {
+					"title": "Medir el agua",
+					"text": "Los científicos del agua revisan unas pocas cosas sencillas: qué tan templada está, qué tan clara es y cuánto oxígeno lleva disuelto. Los peces, los insectos y los renacuajos respiran ese oxígeno disuelto."
+				},
+				"oxygen": {
+					"q": "¿Cuál puede llevar más oxígeno disuelto?",
+					"opts": {
+						"cold": {
+							"label": "El agua fría",
+							"why": "El agua fría puede llevar más oxígeno disuelto que la templada. Por eso muchos peces viven mejor en arroyos frescos."
+						},
+						"warm": {
+							"label": "El agua templada",
+							"why": "El agua templada lleva menos oxígeno, y por eso los veranos calurosos son duros para los estanques."
+						},
+						"same": {
+							"label": "Llevan lo mismo",
+							"why": "La temperatura cambia mucho las cosas. El agua fría lleva más."
+						}
+					}
+				},
+				"gulping": {
+					"text": "En una tarde calurosa y sin viento, los peces se juntan en la superficie y boquean.",
+					"q": "¿Cuál es la razón más probable?",
+					"opts": {
+						"low": {
+							"label": "Al agua le falta oxígeno",
+							"why": "El agua templada y quieta puede quedarse sin oxígeno, y los peces suben a la superficie, donde hay un poco más."
+						},
+						"food": {
+							"label": "Están cazando insectos",
+							"why": "Los peces sí comen en la superficie, pero amontonarse y boquear en un día caluroso indica poco oxígeno."
+						},
+						"play": {
+							"label": "Están jugando",
+							"why": "Boquear en la superficie es señal de problemas, no de juego."
+						}
+					}
+				}
+			},
+			"takeaway": "El agua templada y quieta lleva menos oxígeno, y los animales que viven en ella lo notan."
+		},
+		"pond-web": {
+			"steps": {
+				"intro": {
+					"title": "La red del estanque",
+					"text": "Un estanque tiene las mismas partes que cualquier red alimentaria: lo que fabrica su propio alimento con la luz del sol, los animales que se lo comen, los animales que se comen a esos y los descomponedores que deshacen lo que muere."
+				},
+				"roles": {
+					"q": "Clasifica cada uno según su papel.",
+					"bins": {
+						"producer": "Fabrica su alimento",
+						"grazer": "Come plantas",
+						"predator": "Come animales",
+						"decomposer": "Descompone lo muerto"
+					},
+					"items": {
+						"algae": "Algas verdes",
+						"muskrat": "Rata almizclera",
+						"heron": "Garza azul",
+						"bacteria": "Bacterias del barro del fondo"
+					}
+				},
+				"start": {
+					"q": "¿Dónde empieza casi toda la energía de este estanque?",
+					"opts": {
+						"sun": {
+							"label": "En la luz del sol que captan plantas y algas",
+							"why": "Las plantas y las algas convierten la luz del sol en alimento, y al final todos los animales del estanque dependen de eso."
+						},
+						"mud": {
+							"label": "En el barro",
+							"why": "El barro guarda nutrientes que usan las plantas, pero la energía viene del sol."
+						},
+						"fish": {
+							"label": "En los peces",
+							"why": "Los peces pasan la energía. No la fabrican."
+						}
+					}
+				}
+			},
+			"takeaway": "Todos los animales de un estanque funcionan con la luz del sol que antes captaron plantas y algas."
+		},
+		"water-cycle-model": {
+			"steps": {
+				"intro": {
+					"title": "Adónde va el agua",
+					"text": "La misma agua da vueltas por el mundo una y otra vez. El sol la sube al aire, cae como lluvia o nieve, y corre o se filtra hasta que el sol la vuelve a subir."
+				},
+				"stages": {
+					"q": "Une cada momento con su parte del ciclo del agua.",
+					"bins": {
+						"evaporation": "Evaporación",
+						"condensation": "Condensación",
+						"precipitation": "Precipitación",
+						"infiltration": "Infiltración"
+					},
+					"items": {
+						"rises": "El sol calienta el estanque y el agua sube como vapor",
+						"clouds": "El vapor se enfría en gotitas que forman nubes",
+						"rain": "La lluvia cae sobre la marisma",
+						"soaks": "El agua se filtra en el suelo"
+					}
+				},
+				"sponge": {
+					"q": "¿Por qué ayudan los humedales en una inundación?",
+					"opts": {
+						"holds": {
+							"label": "Guardan el agua y la sueltan poco a poco",
+							"why": "Los humedales absorben el agua de la crecida como una esponja y la sueltan durante días y semanas, así que menos agua baja de golpe."
+						},
+						"blocks": {
+							"label": "Bloquean toda el agua",
+							"why": "No la detienen del todo. La frenan y la guardan."
+						},
+						"drains": {
+							"label": "La drenan rápido",
+							"why": "Hacen lo contrario. Drenar humedales es una de las cosas que empeoran las inundaciones."
+						}
+					}
+				}
+			},
+			"takeaway": "El agua sigue dando vueltas, y los humedales la frenan por el camino."
+		},
+		"filtration-experiment": {
+			"steps": {
+				"intro": {
+					"title": "Cómo limpia el agua un humedal",
+					"text": "Cuando el agua pasa por un humedal, el barro se asienta, las plantas absorben los nutrientes que sobran y seres diminutos en las raíces y el suelo deshacen otra contaminación. El agua que sale está más limpia que la que entró."
+				},
+				"nutrients": {
+					"q": "Entra fertilizante en un estanque. ¿Por qué es un problema que sea demasiado?",
+					"opts": {
+						"bloom": {
+							"label": "Alimenta un crecimiento enorme de algas",
+							"why": "Los nutrientes de más pueden causar una proliferación de algas. Cuando las algas mueren y se pudren, la descomposición gasta el oxígeno que necesitan los peces."
+						},
+						"healthy": {
+							"label": "Hace el estanque más sano",
+							"why": "Un poco está bien, pero demasiado desequilibra el estanque."
+						},
+						"nothing": {
+							"label": "En el agua no hace nada",
+							"why": "El fertilizante también funciona en el agua. Ese es el problema."
+						}
+					}
+				},
+				"raft": {
+					"q": "Un humedal flotante es una balsa de plantas con las raíces colgando en el agua. ¿Cómo limpia el agua?",
+					"opts": {
+						"roots": {
+							"label": "Con sus raíces colgantes",
+							"why": "Las raíces absorben nutrientes directamente del agua, y los seres diminutos que viven en ellas ayudan a deshacer la contaminación."
+						},
+						"leaves": {
+							"label": "Con sus hojas",
+							"why": "Las hojas están en el aire. La limpieza ocurre abajo, en las raíces."
+						},
+						"raft": {
+							"label": "La balsa la filtra",
+							"why": "La balsa solo mantiene las plantas a flote."
+						}
+					}
+				}
+			},
+			"takeaway": "Los humedales limpian el agua asentando el barro y dejando que plantas y microbios absorban lo que sobra."
+		},
+		"habitat-compare": {
+			"steps": {
+				"intro": {
+					"title": "Cuatro tipos de humedal",
+					"text": "No todos los humedales son iguales. Se distinguen por lo que crece en ellos y por de dónde viene su agua."
+				},
+				"types": {
+					"q": "Une cada descripción con su tipo de humedal.",
+					"bins": {
+						"marsh": "Marisma",
+						"swamp": "Pantano",
+						"bog": "Turbera",
+						"fen": "Ciénaga"
+					},
+					"items": {
+						"cattails": "Plantas de tallo blando como espadañas y hierbas",
+						"trees": "Árboles y arbustos metidos en el agua",
+						"rainfed": "Turba esponjosa que recibe agua casi solo de la lluvia y la nieve",
+						"spring": "Turba alimentada por agua subterránea que brota desde abajo"
+					}
+				},
+				"peat": {
+					"q": "¿De qué está hecha la turba?",
+					"opts": {
+						"moss": {
+							"label": "De musgo y plantas a medio pudrir",
+							"why": "En suelos fríos, húmedos y con poco oxígeno, el musgo y las plantas muertas se pudren muy despacio y se acumulan como turba."
+						},
+						"trees": {
+							"label": "De árboles enteros enterrados",
+							"why": "La turba es sobre todo musgo y plantas pequeñas, no árboles enteros."
+						},
+						"sand": {
+							"label": "De arena y grava",
+							"why": "La turba está hecha de plantas. La arena y la grava son roca."
+						}
+					}
+				}
+			},
+			"takeaway": "Marismas, pantanos, turberas y ciénagas son humedales que se distinguen por sus plantas y su agua."
+		},
+		"shade-thermometers": {
+			"steps": {
+				"intro": {
+					"title": "Sol y sombra",
+					"text": "En una tarde de verano, el suelo desnudo del desierto a pleno sol puede calentarse mucho más que el aire. A pocos pasos, a la sombra de un arbusto o un poco dentro de una madriguera, hace mucho menos calor."
+				},
+				"noon": {
+					"q": "¿Dónde está una rata canguro al mediodía en verano?",
+					"opts": {
+						"burrow": {
+							"label": "Dentro de su madriguera",
+							"why": "Las ratas canguro pasan los días calurosos bajo tierra, donde está mucho más fresco, y salen de noche."
+						},
+						"rock": {
+							"label": "Tomando el sol en una roca",
+							"why": "Algunas lagartijas toman el sol, pero una rata canguro se sobrecalentaría. Espera bajo tierra a que pase el día."
+						},
+						"open": {
+							"label": "Fuera, recogiendo semillas",
+							"why": "Recoge semillas de noche, cuando hace fresco y es más seguro."
+						}
+					}
+				},
+				"when": {
+					"q": "¿Cuándo andan fuera la mayoría de los animales del desierto en verano?",
+					"opts": {
+						"night": {
+							"label": "De noche, al amanecer y al anochecer",
+							"why": "Muchos animales del desierto evitan el calor moviéndose cuando el sol está bajo o se ha puesto."
+						},
+						"noon": {
+							"label": "A mediodía",
+							"why": "El mediodía es el momento más caluroso y duro, así que casi todos descansan."
+						},
+						"all": {
+							"label": "Todo el día",
+							"why": "Pocos animales del desierto aguantan activos una tarde de verano."
+						}
+					}
+				}
+			},
+			"takeaway": "En el desierto, la sombra, las madrigueras y la noche son la forma de vencer al calor."
+		},
+		"adaptation-shelf": {
+			"steps": {
+				"intro": {
+					"title": "Hechos para el calor seco",
+					"text": "La vida del desierto tiene dos grandes problemas: no perder agua y librarse del calor. Plantas y animales los resuelven de muchas maneras."
+				},
+				"ways": {
+					"q": "Clasifica cada uno según el problema que ayuda a resolver.",
+					"bins": {
+						"water": "No perder agua",
+						"heat": "Librarse del calor"
+					},
+					"items": {
+						"wax": "Una capa cerosa en la piel del cactus",
+						"seeds": "Una rata canguro que obtiene el agua que necesita de semillas secas",
+						"ears": "Las orejas enormes y finas de una liebre de cola negra",
+						"pale": "Pelaje o piel clara que refleja la luz del sol"
+					}
+				},
+				"pleats": {
+					"q": "Un saguaro tiene pliegues profundos a lo largo del tronco. ¿Para qué sirven?",
+					"opts": {
+						"swell": {
+							"label": "Para hincharse de agua",
+							"why": "Después de la lluvia los pliegues se abren como un acordeón y el cactus puede guardar mucha agua."
+						},
+						"shade": {
+							"label": "Solo para dar sombra",
+							"why": "Los pliegues dan algo de sombra, pero su función principal es dejar que el cactus se hinche."
+						},
+						"spines": {
+							"label": "Para sostener las espinas",
+							"why": "Las espinas crecen en las crestas, pero los pliegues existen para que el tronco se expanda."
+						}
+					}
+				}
+			},
+			"takeaway": "La vida del desierto está hecha para ahorrar agua y soltar calor."
+		},
+		"erosion-tray": {
+			"steps": {
+				"intro": {
+					"title": "Sujetar el suelo",
+					"text": "Dos bandejas de tierra del desierto, una desnuda y otra con plantas, reciben la misma lluvia fuerte. Las raíces sujetan la tierra y las plantas amortiguan el golpe de las gotas."
+				},
+				"trays": {
+					"q": "¿Qué bandeja pierde más tierra?",
+					"opts": {
+						"bare": {
+							"label": "La bandeja desnuda",
+							"why": "Sin nada que la sujete, la tierra desnuda se va con el agua que corre."
+						},
+						"planted": {
+							"label": "La bandeja con plantas",
+							"why": "Las raíces y los tallos sujetan la tierra, así que pierde mucho menos."
+						},
+						"same": {
+							"label": "Pierden lo mismo",
+							"why": "Las plantas cambian mucho cuánta tierra se lleva el agua."
+						}
+					}
+				},
+				"storms": {
+					"q": "¿Por qué las tormentas del desierto son tan duras para el suelo desnudo?",
+					"opts": {
+						"runoff": {
+							"label": "La lluvia corta y fuerte corre rápido",
+							"why": "Las tormentas del desierto suelen dejar mucha lluvia de golpe. Poca se filtra, y el resto baja corriendo, se lleva tierra y a veces causa crecidas repentinas."
+						},
+						"gentle": {
+							"label": "La lluvia es suave",
+							"why": "La lluvia del desierto suele llegar en ráfagas cortas y fuertes, no en lloviznas suaves."
+						},
+						"rare": {
+							"label": "Allí nunca llueve",
+							"why": "Los desiertos son secos, pero sí llueve, y cuando llueve puede ser fuerte."
+						}
+					}
+				}
+			},
+			"takeaway": "Las plantas sujetan la tierra del desierto cuando llegan las pocas lluvias fuertes."
+		},
+		"who-uses-what": {
+			"steps": {
+				"intro": {
+					"title": "Quién vive dónde",
+					"text": "Los animales del desierto dependen de plantas y lugares concretos. Si uno desaparece, los animales que lo usan se quedan sin casa."
+				},
+				"homes": {
+					"q": "Une cada animal con el lugar donde anida o se refugia.",
+					"bins": {
+						"cholla": "Dentro de una cholla espinosa",
+						"saguaro": "En un agujero viejo de un saguaro",
+						"burrow": "En una madriguera que excava"
+					},
+					"items": {
+						"wren": "Cucarachero desértico",
+						"elfowl": "Tecolote elfo",
+						"tortoise": "Tortuga del desierto"
+					}
+				},
+				"hole": {
+					"q": "¿Quién hizo el agujero del saguaro que usa el tecolote elfo?",
+					"opts": {
+						"woodpecker": {
+							"label": "Un pájaro carpintero",
+							"why": "Los carpinteros excavan nidos en los saguaros. Después, los tecolotes elfo y otros animales se mudan a los viejos."
+						},
+						"owl": {
+							"label": "El propio tecolote",
+							"why": "Los tecolotes elfo no pueden excavar. Dependen de los carpinteros."
+						},
+						"wind": {
+							"label": "El viento",
+							"why": "El viento no talla estos agujeros redondos. Los hacen los carpinteros."
+						}
+					}
+				}
+			},
+			"takeaway": "El trabajo de un animal, como el agujero de un carpintero, puede ser la casa de otro."
+		},
+		"pollination-puzzle": {
+			"steps": {
+				"intro": {
+					"title": "Flores y visitantes",
+					"text": "La forma, el color, el olor y la hora a la que se abre una flor suelen encajar con los animales que llevan su polen. Si lees la flor, puedes adivinar quién la visita."
+				},
+				"redtube": {
+					"q": "Una flor rojo vivo, en forma de tubo largo y casi sin olor. ¿Quién la poliniza probablemente?",
+					"opts": {
+						"hummingbird": {
+							"label": "Un colibrí",
+							"why": "Los colibríes ven bien el rojo, alcanzan tubos profundos con su pico largo y se guían más por la vista que por el olfato."
+						},
+						"bat": {
+							"label": "Un murciélago",
+							"why": "Las flores de murciélago suelen ser claras, abrirse de noche y oler fuerte."
+						},
+						"beetle": {
+							"label": "Un escarabajo",
+							"why": "Las flores de escarabajo suelen ser cuencos abiertos con olor fuerte."
+						}
+					}
+				},
+				"saguaro": {
+					"q": "Las grandes flores blancas del saguaro se abren de noche. ¿Quién las visita primero?",
+					"opts": {
+						"bats": {
+							"label": "Murciélagos que comen néctar",
+							"why": "Los murciélagos toman el néctar del saguaro de noche. Las flores siguen abiertas al día siguiente, así que también llegan aves y abejas."
+						},
+						"wind": {
+							"label": "Nadie, lo hace el viento",
+							"why": "Los saguaros dependen de animales para mover su polen, no del viento."
+						},
+						"ants": {
+							"label": "Las hormigas",
+							"why": "Puede entrar alguna hormiga, pero no son las polinizadoras principales."
+						}
+					}
+				}
+			},
+			"takeaway": "La forma, el color y la hora de una flor dicen a quién está esperando."
+		},
+		"camouflage-board": {
+			"steps": {
+				"intro": {
+					"title": "Escondidos a la vista",
+					"text": "Muchos animales del desierto tienen el color del suelo donde viven. Quedarse quieto y parecerse a la arena y la roca suele ser la mejor defensa."
+				},
+				"lizard": {
+					"q": "Un lagarto cornudo ve un halcón en el cielo. ¿Qué suele hacer primero?",
+					"opts": {
+						"still": {
+							"label": "Se queda quieto y se confunde con el suelo",
+							"why": "Sus colores y su forma plana se parecen al suelo, así que quedarse quieto es su primera y mejor defensa."
+						},
+						"run": {
+							"label": "Corre a esconderse",
+							"why": "Los lagartos cornudos son lentos. Correr solo llamaría la atención del halcón."
+						},
+						"blood": {
+							"label": "Lanza sangre por los ojos",
+							"why": "Algunos lagartos cornudos pueden hacerlo, pero es un último recurso, sobre todo contra animales como los coyotes."
+						}
+					}
+				},
+				"pale": {
+					"q": "¿Por qué tantos animales del desierto son claros o color arena?",
+					"opts": {
+						"blend": {
+							"label": "Los esconde y refleja la luz del sol",
+							"why": "Los colores arena se confunden con el suelo, y los colores claros además reflejan más calor del sol."
+						},
+						"warm": {
+							"label": "Los mantiene calientes",
+							"why": "Los colores claros hacen lo contrario. Reflejan el calor."
+						},
+						"young": {
+							"label": "Son todos animales jóvenes",
+							"why": "Los adultos también son color arena. Les ayuda a cualquier edad."
+						}
+					}
+				}
+			},
+			"takeaway": "En terreno abierto, parecerse al suelo y quedarse quieto mantiene vivos a los animales."
+		},
+		"disturbance-model": {
+			"steps": {
+				"intro": {
+					"title": "Un suelo vivo",
+					"text": "En muchos desiertos el suelo está cubierto por una costra oscura y abultada. Está viva: es una mezcla de cianobacterias diminutas, líquenes y musgos que sujeta la tierra. Una sola pisada puede aplastarla, y puede tardar muchos años en volver a crecer."
+				},
+				"crust": {
+					"q": "¿Qué hace esta costra del suelo?",
+					"opts": {
+						"holds": {
+							"label": "Sujeta la tierra y alimenta a las plantas",
+							"why": "La costra impide que el viento y el agua se lleven la tierra, y aporta nutrientes que necesitan las plantas."
+						},
+						"nothing": {
+							"label": "Nada importante",
+							"why": "Es una de las partes más importantes del desierto, aunque sea fácil no verla."
+						},
+						"dirt": {
+							"label": "Es solo arena sucia",
+							"why": "Parece tierra, pero está hecha de seres vivos."
+						}
+					}
+				},
+				"walk": {
+					"q": "Tienes que cruzar una zona cubierta de costra. ¿Por dónde caminas?",
+					"opts": {
+						"rock": {
+							"label": "Por el sendero, la roca desnuda o los cauces de arena",
+							"why": "En esas superficies no hay costra que aplastar. Los parques del suroeste piden a los excursionistas que caminen por ellas."
+						},
+						"crust": {
+							"label": "Directamente sobre la costra",
+							"why": "Una sola pasada puede dejar huellas que duran años."
+						},
+						"anywhere": {
+							"label": "Por cualquier sitio, vuelve a crecer rápido",
+							"why": "La costra crece muy despacio, durante años o incluso décadas."
+						}
+					}
+				}
+			},
+			"takeaway": "El suelo del desierto está vivo, así que camina por senderos, roca y cauces."
+		},
+		"elevation-model": {
+			"steps": {
+				"intro": {
+					"title": "Subir la montaña",
+					"text": "Al subir una montaña, el aire se enfría, el verano se acorta y el viento sopla más fuerte. Las plantas y los animales cambian con ello, una franja tras otra."
+				},
+				"climb": {
+					"q": "Subes 1.000 metros. ¿Qué suele pasar con la temperatura?",
+					"opts": {
+						"colder": {
+							"label": "Baja, unos 6 grados Celsius",
+							"why": "El aire se enfría al subir y expandirse, más o menos 6,5 grados Celsius por cada 1.000 metros."
+						},
+						"warmer": {
+							"label": "Sube",
+							"why": "Estás un poco más cerca del sol, pero el aire fino guarda menos calor, así que hace más frío."
+						},
+						"same": {
+							"label": "Sigue igual",
+							"why": "La altura cambia mucho las cosas. Por eso las cumbres tienen nieve cuando los valles no."
+						}
+					}
+				},
+				"treeline": {
+					"q": "¿Por qué los árboles dejan de crecer a partir de cierta altura?",
+					"opts": {
+						"cold": {
+							"label": "Hace demasiado frío y viento, y el verano es muy corto",
+							"why": "Por encima del límite arbóreo el verano es demasiado corto y frío para que crezcan árboles, y el viento los seca y los rompe."
+						},
+						"rock": {
+							"label": "Solo hay roca",
+							"why": "Sobre el límite arbóreo hay suelo. Crecen plantas bajas, pero no árboles."
+						},
+						"animals": {
+							"label": "Los animales se los comen",
+							"why": "No son los animales los que frenan a los árboles. Es el clima."
+						}
+					}
+				}
+			},
+			"takeaway": "Subir una montaña es como viajar al norte: más frío, más viento y un verano más corto."
+		},
+		"refuge-logbook": {
+			"steps": {
+				"intro": {
+					"title": "El tiempo en la montaña",
+					"text": "El libro está lleno de notas de gente que pasó por aquí. Muchas dicen lo mismo: el tiempo en la montaña cambia rápido. En verano, las mañanas despejadas suelen acabar en tormentas por la tarde."
+				},
+				"clouds": {
+					"text": "Es media mañana en una cresta. Sobre los picos crecen nubes altas y oscuras.",
+					"q": "¿Qué es lo más seguro?",
+					"opts": {
+						"down": {
+							"label": "Bajar de la cresta ya",
+							"why": "Las nubes que crecen son un aviso. Los rayos son un peligro serio en terreno alto y abierto, así que lo más seguro es bajar pronto."
+						},
+						"summit": {
+							"label": "Correr a la cumbre primero",
+							"why": "La cumbre es el sitio más expuesto en una tormenta. Subir lo empeora."
+						},
+						"wait": {
+							"label": "Esperar en la cresta a ver",
+							"why": "Las tormentas pueden llegar antes de lo que crees. Esperar en terreno abierto es arriesgado."
+						}
+					}
+				},
+				"note": {
+					"q": "¿Por qué la gente apunta adónde va antes de salir?",
+					"opts": {
+						"search": {
+							"label": "Para que alguien sepa dónde buscar si tardan",
+							"why": "Si algo sale mal, un plan dejado a alguien dice a los rescatistas por dónde empezar."
+						},
+						"rule": {
+							"label": "Es solo una norma",
+							"why": "Es un hábito con una razón real: puede hacer que la ayuda llegue antes."
+						},
+						"nothing": {
+							"label": "Da igual",
+							"why": "Importa mucho cuando alguien no vuelve a tiempo."
+						}
+					}
+				}
+			},
+			"takeaway": "En la montaña, sal temprano, mira el cielo y cuenta tu plan a alguien."
+		},
+		"microclimate-station": {
+			"steps": {
+				"intro": {
+					"title": "Lugares pequeños, grandes diferencias",
+					"text": "Dos sensores a pocos pasos pueden medir cosas muy distintas. Detrás de una roca, a resguardo del viento, o dentro de un montón de piedras, el aire puede estar mucho más tranquilo, fresco o templado que al descubierto."
+				},
+				"pika": {
+					"q": "Las pikas aguantan muy mal el calor. ¿Dónde pasan las tardes calurosas de verano?",
+					"opts": {
+						"talus": {
+							"label": "En los huecos frescos de un pedregal",
+							"why": "Las pikas viven en pedregales, donde los espacios entre las rocas se mantienen frescos en los días templados."
+						},
+						"meadow": {
+							"label": "En el prado soleado",
+							"why": "Las pikas recogen plantas en los prados, pero se refugian entre las rocas cuando hace calor."
+						},
+						"summit": {
+							"label": "En la cumbre desnuda",
+							"why": "Una cumbre abierta no protege ni del sol ni del viento."
+						}
+					}
+				},
+				"cushion": {
+					"q": "Muchas plantas alpinas crecen en cojines bajos y apretados. ¿Por qué?",
+					"opts": {
+						"wind": {
+							"label": "Para librarse del viento y guardar calor",
+							"why": "Pegadas al suelo evitan el viento más fuerte, y su forma apretada guarda un poco de calor dentro."
+						},
+						"water": {
+							"label": "Para atrapar la lluvia",
+							"why": "La forma ayuda algo con la humedad, pero la razón principal es el viento y el frío."
+						},
+						"animals": {
+							"label": "Para esconderse de los animales",
+							"why": "Los animales las encuentran igual. La forma tiene que ver con el tiempo."
+						}
+					}
+				}
+			},
+			"takeaway": "En la alta montaña, el rincón adecuado marca la diferencia entre demasiado calor, demasiado frío y lo justo."
+		},
+		"snowpack-core": {
+			"steps": {
+				"intro": {
+					"title": "Leer la nieve",
+					"text": "Un tubo de nieve sacado del manto muestra capas, una por cada tormenta, con costras de los días de sol entre ellas. La nieve también es una manta: atrapa aire y evita que el suelo de debajo se enfríe tanto como el aire de arriba."
+				},
+				"under": {
+					"q": "En una noche de invierno muy fría, ¿cómo está el fondo de un manto de nieve profundo?",
+					"opts": {
+						"near": {
+							"label": "Cerca de cero grados, y estable",
+							"why": "Bajo la nieve profunda el suelo se queda cerca de 0 grados Celsius aunque el aire esté mucho más frío. Animales pequeños como los topillos viven allí todo el invierno."
+						},
+						"colder": {
+							"label": "Más frío que el aire",
+							"why": "La nieve aísla, así que debajo hace menos frío que al aire libre."
+						},
+						"frozen": {
+							"label": "Congelado por completo",
+							"why": "Junto al suelo queda un espacio pequeño donde los animales se mueven y comen todo el invierno."
+						}
+					}
+				},
+				"melt": {
+					"q": "¿Por qué importa la nieve de la montaña a la gente que vive muy río abajo?",
+					"opts": {
+						"rivers": {
+							"label": "Su deshielo lento alimenta los ríos en verano",
+							"why": "El manto de nieve funciona como un embalse: se derrite despacio y mantiene arroyos y ríos con agua en los meses secos."
+						},
+						"nothing": {
+							"label": "No importa",
+							"why": "En muchos lugares del oeste, el deshielo da buena parte del agua que usa la gente."
+						},
+						"floods": {
+							"label": "Solo causa inundaciones",
+							"why": "Un deshielo rápido puede inundar, pero casi todos los años es el deshielo lento el que mantiene los ríos."
+						}
+					}
+				}
+			},
+			"takeaway": "La nieve es una manta de invierno para los animales pequeños y una reserva de agua de verano para los ríos."
+		},
+		"bands-diorama": {
+			"steps": {
+				"intro": {
+					"title": "Franjas en la montaña",
+					"text": "Una montaña está apilada en pisos de vida: bosque abajo, árboles retorcidos cerca del límite arbóreo y tundra alpina abierta encima. Cada piso tiene animales que encajan en él."
+				},
+				"zones": {
+					"q": "Pon cada animal en el piso donde más vive.",
+					"bins": {
+						"forest": "Bosque bajo el límite arbóreo",
+						"treeline": "En el límite arbóreo",
+						"tundra": "Tundra alpina y riscos de arriba"
+					},
+					"items": {
+						"marten": "Marta americana",
+						"nutcracker": "Cascanueces de Clark, recogiendo semillas de pino",
+						"ptarmigan": "Lagópodo coliblanco",
+						"goat": "Cabra de las Rocosas"
+					}
+				},
+				"pines": {
+					"q": "Los cascanueces de Clark entierran miles de semillas de pino cada otoño. ¿Qué hace eso por los pinos?",
+					"opts": {
+						"plants": {
+							"label": "Planta pinos nuevos",
+							"why": "Las semillas que las aves no vuelven a buscar pueden brotar. El pino de corteza blanca depende de los cascanueces para dispersar sus semillas."
+						},
+						"harms": {
+							"label": "Solo los perjudica",
+							"why": "Las aves comen muchas semillas, pero también plantan las que olvidan."
+						},
+						"nothing": {
+							"label": "Nada",
+							"why": "Algunos pinos dependen casi por completo de estas aves para extenderse."
+						}
+					}
+				}
+			},
+			"takeaway": "Cada franja de la montaña tiene sus animales, y algunos, como el cascanueces, ayudan a construirla."
+		},
+		"survival-specimens": {
+			"steps": {
+				"intro": {
+					"title": "Pasar el invierno",
+					"text": "El invierno en la montaña es largo, frío y con poca comida. Los animales alpinos tienen tres formas principales de superarlo."
+				},
+				"winter": {
+					"q": "Clasifica cada animal según cómo pasa el invierno.",
+					"bins": {
+						"sleeps": "Lo pasa durmiendo",
+						"white": "Se vuelve blanco para esconderse en la nieve",
+						"stored": "Sigue despierto con comida guardada"
+					},
+					"items": {
+						"marmot": "Marmota de vientre amarillo",
+						"ptarmigan": "Lagópodo coliblanco",
+						"hare": "Liebre americana",
+						"pika": "Pika americana"
+					}
+				},
+				"feet": {
+					"q": "Las patas de un lagópodo están cubiertas de plumas. ¿Por qué?",
+					"opts": {
+						"snowshoes": {
+							"label": "Funcionan como raquetas de nieve calientes",
+							"why": "Las patas emplumadas mantienen calientes los dedos y reparten su peso para que no se hunda en la nieve."
+						},
+						"swimming": {
+							"label": "Para nadar",
+							"why": "Los lagópodos no nadan. Sus patas están hechas para la nieve."
+						},
+						"digging": {
+							"label": "Para excavar madrigueras",
+							"why": "Los lagópodos pueden meterse en la nieve para abrigarse, pero las plumas sirven sobre todo para el calor y para andar sobre la nieve."
+						}
+					}
+				}
+			},
+			"takeaway": "Los animales alpinos duermen, se esconden o hacen reservas para superar el invierno."
+		},
+		"warming-model": {
+			"steps": {
+				"intro": {
+					"title": "Una montaña que se calienta",
+					"text": "A medida que el clima se calienta, los pisos de vida de una montaña se desplazan. Las plantas y los animales que necesitan frío tienen que subir más para encontrarlo."
+				},
+				"shift": {
+					"q": "Si una montaña se calienta, ¿hacia dónde se mueven los pisos de vida?",
+					"opts": {
+						"up": {
+							"label": "Montaña arriba",
+							"why": "Las condiciones que necesita cada piso se encuentran más arriba, así que plantas y animales suben la ladera con el tiempo."
+						},
+						"down": {
+							"label": "Montaña abajo",
+							"why": "Más abajo hace todavía más calor, así que se mueven al revés."
+						},
+						"stay": {
+							"label": "Se quedan donde están",
+							"why": "Los pisos siguen a la temperatura, y la temperatura está cambiando."
+						}
+					}
+				},
+				"pika": {
+					"q": "¿Por qué es difícil para las pikas?",
+					"opts": {
+						"top": {
+							"label": "Ya viven cerca de la cima",
+							"why": "La montaña tiene un límite. Al subir los lugares frescos, las pikas tienen menos espacio, y aguantan muy mal el calor."
+						},
+						"fast": {
+							"label": "No pueden moverse rápido",
+							"why": "La velocidad no es el problema. Lo es quedarse sin lugares frescos."
+						},
+						"fine": {
+							"label": "No les resulta difícil",
+							"why": "Las pikas son de los animales que los científicos siguen más de cerca en las montañas que se calientan."
+						}
+					}
+				}
+			},
+			"takeaway": "Cuando las montañas se calientan, la vida que necesita frío sube hasta que no hay más arriba adonde ir."
+		},
+		"shell-table": {
+			"steps": {
+				"intro": {
+					"title": "¿Quién hizo esta concha?",
+					"text": "Las conchas las fabrican unos animales llamados moluscos, con minerales del agua de mar. Algunos tienen una sola concha, otros tienen dos mitades, y algunos animales solo toman prestada la concha que hizo otro."
+				},
+				"shells": {
+					"q": "Clasifica cada uno según su concha.",
+					"bins": {
+						"one": "Una concha",
+						"two": "Dos mitades",
+						"borrowed": "Toma prestada una concha"
+					},
+					"items": {
+						"snail": "Un caracol de mar",
+						"mussel": "Un mejillón",
+						"hermit": "Un cangrejo ermitaño"
+					}
+				},
+				"leave": {
+					"q": "¿Por qué muchos parques piden dejar las conchas en la playa?",
+					"opts": {
+						"homes": {
+							"label": "Los animales las necesitan",
+							"why": "Los cangrejos ermitaños necesitan conchas vacías para vivir, y las conchas se deshacen y devuelven minerales a la costa. En los parques nacionales no se permite recogerlas."
+						},
+						"ugly": {
+							"label": "Las conchas recogidas quedan peor",
+							"why": "No es por cómo se ven. Las conchas tienen su función en la playa."
+						},
+						"nothing": {
+							"label": "Da igual",
+							"why": "Con muchos visitantes, llevarse conchas suma muy rápido."
+						}
+					}
+				}
+			},
+			"takeaway": "Cada concha la hizo un animal, y una vacía sigue siendo útil en la playa."
+		},
+		"wrack-line-board": {
+			"steps": {
+				"intro": {
+					"title": "Lo que deja la marea",
+					"text": "La línea de resaca es la franja de algas y otros restos que deja la marea alta en la arena. Parece desorden, pero es comida y refugio para toda una comunidad de la playa."
+				},
+				"eats": {
+					"q": "¿Quién se come las algas que se pudren en la resaca?",
+					"opts": {
+						"hoppers": {
+							"label": "Las pulgas de playa y otros animales diminutos",
+							"why": "Las pulgas de playa y algunas moscas comen las algas, y las aves playeras vienen a comérselas a ellas."
+						},
+						"gulls": {
+							"label": "Las gaviotas se comen las algas",
+							"why": "Las gaviotas pueden curiosear, pero las algas las comen sobre todo animales pequeños."
+						},
+						"nobody": {
+							"label": "Nadie",
+							"why": "La resaca está llena de vida, sobre todo de noche."
+						}
+					}
+				},
+				"rake": {
+					"q": "¿Por qué algunas playas dejan la resaca en vez de rastrillarla?",
+					"opts": {
+						"food": {
+							"label": "Alimenta la red alimentaria de la playa",
+							"why": "Rastrillar quita la comida de la que viven las pulgas de playa, y las aves que se las comen también salen perdiendo."
+						},
+						"tidy": {
+							"label": "Para ahorrar en limpieza",
+							"why": "La razón principal son los animales que dependen de ella."
+						},
+						"same": {
+							"label": "No cambia nada",
+							"why": "Las playas rastrilladas y las que no pueden tener cantidades de vida muy distintas."
+						}
+					}
+				}
+			},
+			"takeaway": "La línea desordenada que deja la marea es comida para toda la playa."
+		},
+		"tide-model": {
+			"steps": {
+				"intro": {
+					"title": "Marea alta, marea baja",
+					"text": "En esta costa, el mar suele subir y bajar dos veces al día. La orilla entre la marca alta y la baja se divide en zonas, y cada una tiene animales que aguantan el tiempo que pasa fuera del agua."
+				},
+				"zones": {
+					"q": "Pon cada uno en la zona donde suele vivir.",
+					"bins": {
+						"high": "Zona alta, seca casi siempre",
+						"middle": "Zona media",
+						"low": "Zona baja, al descubierto solo en las mareas más bajas"
+					},
+					"items": {
+						"barnacles": "Bellotas de mar pequeñas",
+						"mussels": "Bancos densos de mejillones",
+						"stars": "Estrellas de mar y erizos"
+					}
+				},
+				"pull": {
+					"q": "¿Qué causa principalmente las mareas?",
+					"opts": {
+						"moon": {
+							"label": "La gravedad de la luna",
+							"why": "La atracción de la luna, con ayuda de la del sol, levanta abultamientos de agua por los que la Tierra pasa al girar cada día."
+						},
+						"wind": {
+							"label": "El viento",
+							"why": "El viento hace olas y puede empujar un poco el agua, pero no causa las mareas diarias."
+						},
+						"whales": {
+							"label": "Las ballenas al moverse",
+							"why": "Hasta las ballenas son demasiado pequeñas para mover así el océano."
+						}
+					}
+				}
+			},
+			"takeaway": "La luna mueve las mareas, y cada franja de la orilla tiene animales hechos para su parte de aire y agua."
+		},
+		"shorebird-scope": {
+			"steps": {
+				"intro": {
+					"title": "El pico lo cuenta",
+					"text": "Las aves playeras comparten la misma playa comiendo de maneras distintas. El pico de un ave y su forma de moverse dicen qué está cazando."
+				},
+				"runner": {
+					"text": "Un ave pequeña y clara corre de un lado a otro con cada ola y se para a clavar su pico corto en la arena mojada.",
+					"q": "¿Qué ave es?",
+					"opts": {
+						"sanderling": {
+							"label": "Playero blanco",
+							"why": "Los playeros blancos persiguen las olas al ir y venir, buscando animales diminutos que el agua deja al descubierto."
+						},
+						"pelican": {
+							"label": "Pelícano pardo",
+							"why": "Los pelícanos son grandes y se zambullen en el mar para pescar."
+						},
+						"gull": {
+							"label": "Gaviota occidental",
+							"why": "Las gaviotas son mucho más grandes y comen casi de todo, pero no persiguen cada ola así."
+						}
+					}
+				},
+				"plover": {
+					"q": "Los chorlitos nevados anidan en pequeñas hondonadas en la arena abierta. ¿Qué es lo que más les ayuda?",
+					"opts": {
+						"space": {
+							"label": "Dar espacio a las zonas de nidos y llevar a los perros con correa",
+							"why": "Los huevos y los pollos son fáciles de pisar y de espantar. Las zonas valladas y los perros con correa les dan una oportunidad."
+						},
+						"feed": {
+							"label": "Darles de comer",
+							"why": "Buscan su propia comida. Lo que necesitan es que los dejen tranquilos mientras anidan."
+						},
+						"move": {
+							"label": "Llevar los huevos a un sitio más seguro",
+							"why": "Mover huevos no es seguro ni legal. Proteger el lugar funciona mejor."
+						}
+					}
+				}
+			},
+			"takeaway": "Cada ave playera tiene su forma de comer, y las que anidan necesitan espacio."
+		},
+		"touch-table": {
+			"steps": {
+				"intro": {
+					"title": "Modales en las pozas de marea",
+					"text": "Los animales de las pozas son lo bastante fuertes para vivir entre las olas, pero es fácil hacerles daño. Mira de cerca, toca con suavidad con un dedo mojado si acaso, y deja todo donde lo encontraste."
+				},
+				"rock": {
+					"q": "Levantas una piedra y hay cangrejos debajo. ¿Qué haces después?",
+					"opts": {
+						"back": {
+							"label": "La dejas con cuidado, del mismo lado",
+							"why": "Los animales de debajo necesitan esa sombra y humedad. Dada la vuelta, pueden morir los de los dos lados."
+						},
+						"keep": {
+							"label": "Te llevas un cangrejo a casa",
+							"why": "Los animales de las pozas mueren lejos de la costa, y en los parques no se permite llevárselos."
+						},
+						"leave": {
+							"label": "Dejas la piedra dada la vuelta",
+							"why": "Los animales de debajo se secan al sol, y los que vivían encima quedan enterrados."
+						}
+					}
+				},
+				"arm": {
+					"q": "¿Qué pasa si una estrella de mar pierde un brazo?",
+					"opts": {
+						"regrow": {
+							"label": "Puede volver a crecerle",
+							"why": "Las estrellas de mar pueden regenerar brazos perdidos, aunque tardan mucho y les cuesta mucha energía."
+						},
+						"dies": {
+							"label": "Siempre muere",
+							"why": "Perder un brazo es duro para una estrella de mar, pero puede sobrevivir y regenerarlo."
+						},
+						"nothing": {
+							"label": "Nada, no lo necesita",
+							"why": "Las estrellas de mar usan todos sus brazos para moverse y comer."
+						}
+					}
+				}
+			},
+			"takeaway": "Mira de cerca, toca con suavidad y deja cada piedra como la encontraste."
+		},
+		"migration-map": {
+			"steps": {
+				"intro": {
+					"title": "Viajes largos",
+					"text": "Algunos animales de esta costa recorren miles de kilómetros al año. Las ballenas grises nadan entre sus zonas de alimentación del Ártico y lagunas templadas de México, una de las migraciones más largas de cualquier mamífero."
+				},
+				"lagoons": {
+					"q": "¿Por qué las ballenas grises viajan cada invierno a lagunas de México?",
+					"opts": {
+						"calves": {
+							"label": "Para tener sus crías en agua templada y resguardada",
+							"why": "Las lagunas son tranquilas y templadas, un lugar seguro para que nazcan y crezcan las crías antes del viaje al norte."
+						},
+						"food": {
+							"label": "Para comer",
+							"why": "Las ballenas grises comen sobre todo en el norte. Durante la migración y en las lagunas comen poco."
+						},
+						"cold": {
+							"label": "Para buscar agua más fría",
+							"why": "Las lagunas son más templadas que el Ártico. Eso es parte de su valor para las crías."
+						}
+					}
+				},
+				"brant": {
+					"q": "Las barnaclas carinegras son gansos pequeños que paran en las bahías durante su migración. ¿Por qué?",
+					"opts": {
+						"eelgrass": {
+							"label": "Para comer zostera",
+							"why": "Las barnaclas dependen mucho de la zostera, una hierba que crece bajo el agua en las bahías poco profundas."
+						},
+						"rest": {
+							"label": "Solo para descansar",
+							"why": "Descansan, sí, pero lo que más importa de las bahías es su comida."
+						},
+						"fish": {
+							"label": "Para pescar",
+							"why": "Las barnaclas comen plantas, sobre todo zostera, no peces."
+						}
+					}
+				}
+			},
+			"takeaway": "Los animales que migran necesitan lugares sanos en todo su camino, no solo al principio y al final."
+		},
+		"dune-to-sea-model": {
+			"steps": {
+				"intro": {
+					"title": "De las dunas al bosque de algas",
+					"text": "Esta maqueta corta la costa desde las dunas traseras, pasando por la playa y las pozas, hasta el bosque de algas. Cada parte está unida a la siguiente."
+				},
+				"otters": {
+					"q": "Las nutrias marinas comen erizos, y los erizos comen algas. ¿Qué pasa si desaparecen las nutrias?",
+					"opts": {
+						"barrens": {
+							"label": "Los erizos se multiplican y se comen las algas",
+							"why": "Sin nutrias, los erizos pueden multiplicarse y dejar pelado un bosque de algas, lo que los científicos llaman un páramo de erizos."
+						},
+						"more": {
+							"label": "Las algas crecen todavía más",
+							"why": "Pasa lo contrario. Menos nutrias significa más erizos y menos algas."
+						},
+						"same": {
+							"label": "No cambia nada",
+							"why": "Las nutrias influyen tanto en los bosques de algas que los científicos las llaman especie clave."
+						}
+					}
+				},
+				"dunes": {
+					"q": "¿Por qué los parques piden no pisar las plantas de las dunas?",
+					"opts": {
+						"roots": {
+							"label": "Sus raíces sujetan las dunas",
+							"why": "Las plantas de duna atrapan la arena que vuela y la sujetan con sus raíces, y las dunas protegen de las tormentas la tierra que hay detrás."
+						},
+						"pretty": {
+							"label": "Para que sigan bonitas",
+							"why": "Las plantas hacen un trabajo real sujetando la arena."
+						},
+						"nothing": {
+							"label": "No cambia nada",
+							"why": "Si se pisotean las plantas, una duna puede volarse con el viento."
+						}
+					}
+				}
+			},
+			"takeaway": "De las dunas a las algas, cada parte de la costa sostiene a la siguiente, y un solo animal puede cambiarlo todo."
 		}
 	}
 }

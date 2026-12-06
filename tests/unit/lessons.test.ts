@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { LESSONS, lessonById, lessonOpen, lessonTier, lessonsIn } from '../../src/lessons';
-import { STATIONS } from '../../src/stations';
+import { LIVE_STATIONS, STATIONS } from '../../src/stations';
 import en from '../../src/i18n/en/narrative.json';
 import es from '../../src/i18n/es/narrative.json';
 
@@ -21,13 +21,15 @@ describe('lesson structure', () => {
 		}
 	});
 
-	it('covers every lesson fixture in the forest', () => {
-		// each tier lists everything inside at that tier, so a fixture repeats up the tiers
-		const fixtures = new Set(
-			STATIONS.forest.tiers.flatMap((t) => t.fixtures.filter((f) => f.kind === 'lesson').map((f) => f.id)),
-		);
-		const ids = lessonsIn('forest').map((l) => l.id);
-		expect(ids.sort()).toEqual([...fixtures].sort());
+	it('covers every lesson fixture in every station', () => {
+		for (const b of LIVE_STATIONS) {
+			// each tier lists everything inside at that tier, so a fixture repeats up the tiers
+			const fixtures = new Set(
+				STATIONS[b].tiers.flatMap((t) => t.fixtures.filter((f) => f.kind === 'lesson').map((f) => f.id)),
+			);
+			const ids = lessonsIn(b).map((l) => l.id);
+			expect(ids.sort(), b).toEqual([...fixtures].sort());
+		}
 	});
 
 	it('steers each choice toward options it actually offers, and sorts every item into a real group', () => {
