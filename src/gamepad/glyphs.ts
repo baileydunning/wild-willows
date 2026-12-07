@@ -34,8 +34,10 @@ const CAPS: Record<PadFamily, Record<BtnName, string>> = {
 		RB: 'R1',
 		LT: 'L2',
 		RT: 'R2',
-		VIEW: '⧉',
-		MENU: '☰',
+		// PadCap draws the Deck's View and Menu icons; in running text the
+		// buttons go by their names, since ⧉ and ☰ aren't in every font.
+		VIEW: 'View',
+		MENU: 'Menu',
 		LS: 'L3',
 		RS: 'R3',
 		UP: '↑',

@@ -9209,10 +9209,20 @@ kbd.pad-cap.pad-cap-system {
 		0 1px 2px rgba(0, 0, 0, 0.25);
 }
 /* View / Menu: a small pill, wide enough for a word on Xbox ("Menu") or a
-   symbol on a Deck (☰). */
+   icon on a Deck. */
 kbd.pad-cap.pad-cap-system {
 	padding: 0 calc(7px * var(--ui-scale));
 	font-size: calc(11px * var(--ui-scale));
+}
+/* Deck View / Menu: drawn as the icons printed on the buttons, not text. */
+kbd.pad-cap .pad-cap-svg {
+	display: block;
+	width: 1.25em;
+	height: 1.25em;
+}
+.hud-menu-pad-hint kbd.pad-cap .pad-cap-svg {
+	width: 1.15em;
+	height: 1.15em;
 }
 /* Xbox and PlayStation colour their face buttons; a Deck and a Switch don't. */
 kbd.pad-cap-face[data-family='xbox'][data-btn='A'] {
@@ -9304,10 +9314,11 @@ kbd.pad-cap.pad-cap-dpad {
 	border-right: 1.5px solid var(--line);
 }
 .hud-menu-pad-label {
-	font-size: calc(11px * var(--ui-scale));
-	font-weight: 700;
-	color: var(--bubble-ink, var(--ink));
-	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+	font-size: calc(12px * var(--ui-scale));
+	font-weight: 800;
+	/* Sits inside the menu bar's own panel, so it takes the panel's ink (dark
+	   on cream by day, light at night), not the bubble ink. */
+	color: var(--ink);
 	white-space: nowrap;
 }
 .hud-menu-pad-hint kbd.pad-cap.pad-cap-system {
