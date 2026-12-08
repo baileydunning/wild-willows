@@ -134,6 +134,18 @@ export const SITE_PAGES = [
 		redirect: true,
 		sitemap: true,
 	},
+	// The press kit: fact sheet, key art, screenshots, logos, and the one zip
+	// (/press-kit.zip) that carries the full-size files. Linked from every footer.
+	{
+		key: 'press',
+		group: 'press',
+		locale: 'en',
+		const: 'pressHtml',
+		src: 'public/press.html',
+		path: '/press',
+		redirect: true,
+		sitemap: true,
+	},
 	// The teachers section: a hub and its two kits, all three under one resource.
 	//
 	// /teachers is extensionless on purpose — it is not a store-listing URL that

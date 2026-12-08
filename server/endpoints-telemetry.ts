@@ -414,6 +414,13 @@ const LANDING_CLICK_TARGETS = new Set([
 	// and whether anyone reads the page once they land on it.
 	'about',
 	'about-page',
+	// /press, on the same pattern as /about: 'press' is the footer link,
+	// 'press-page' the page reporting itself once per session, 'press-kit' the
+	// zip download, 'youtube' the channel link.
+	'press',
+	'press-page',
+	'press-kit',
+	'youtube',
 	'pdf-guide',
 	'pdf-worksheets',
 	'school-copy',

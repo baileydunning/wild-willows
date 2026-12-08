@@ -132,6 +132,9 @@ const PUBLIC = [
 	'age-rating',
 	'support',
 	'about',
+	'press', // /press — the press kit page
+	'press-kit', // /press-kit.zip — the press kit download
+	'press-kit.zip',
 	'teachers',
 	'es', // /es/ — the Spanish site
 	'learn', // /learn/<slug> — the classroom student pages

@@ -9,6 +9,7 @@ export const pageLastmod: Record<string, string> = {
 	"/age-rating.html": "2026-12-08",
 	"/support.html": "2026-12-08",
 	"/about": "2026-12-08",
+	"/press": "2026-12-08",
 	"/teachers": "2026-12-08",
 	"/teachers/science": "2026-12-08",
 	"/teachers/coding": "2026-12-08",
