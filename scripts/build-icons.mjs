@@ -31,11 +31,9 @@ const BUILD = join(ROOT, 'build');
 const SRC = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, 'build', 'icon-source.png');
 
 // ---------------------------------------------------------------- framing
-// The source artwork is a wide camp scene; the icon wants the tent, campfire and
-// frog filling the frame rather than a lot of empty sky. Square crop, in source
-// pixels, centered on the tent. Tuned by eye at 64px — the size that actually has
-// to read in the Dock.
-const CROP = { side: 1450, cx: 1024, cy: 1170 };
+// The source artwork is the banded leaf, drawn full-bleed on a 2048 square, so the
+// crop is the whole image. Change this only if the source gains extra margin.
+const CROP = { side: 2048, cx: 1024, cy: 1024 };
 
 // ------------------------------------------------------------- icon shape
 const CANVAS = 1024;
