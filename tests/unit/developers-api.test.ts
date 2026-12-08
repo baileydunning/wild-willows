@@ -285,7 +285,7 @@ describe('the docs say how to get the data corrected', () => {
 	it('names the inbox it goes to', () => {
 		const i = html.indexOf('id="corrections"');
 		const section = html.slice(i, html.indexOf('id="terms"'));
-		expect(section).toContain('wildwillowsgame@gmail.com');
+		expect(section).toContain('bailey@wildwillows.app');
 	});
 
 	it('asks for the four things that make a correction actionable', () => {

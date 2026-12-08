@@ -3,7 +3,7 @@
 **Effective date:** July 3, 2026
 **Last updated:** August 19, 2026
 **Developer:** Bailey Dunning
-**Contact:** wildwillowsgame@gmail.com
+**Contact:** bailey@wildwillows.app
 
 Wild Willows is a cozy nature-restoration game. It is designed to work fully offline, requires no account, and collects as little as possible. This policy explains exactly what data the game handles, what (if anything) leaves your device, and how to reach me about it. The canonical, always-current copy of this policy is the published page at https://wildwillows.app/privacy.html. This file is the same policy in the repository; if the two ever disagree, the published page is the one that is right.
 
@@ -82,7 +82,7 @@ Gameplay snapshots and feedback are stored in my database on my hosting provider
 
 ## Retention and deletion
 
-Gameplay snapshots are kept so long-term trends stay visible; each save slot has exactly one row that is overwritten by its latest snapshot. Feedback is kept until it has been read and acted on. To have either deleted, email **wildwillowsgame@gmail.com** — include your save's name (and, if you can find it, the save-slot ID) for snapshots, or the approximate date and message for feedback, and I'll remove it. Deleting the app from your device stops all collection immediately.
+Gameplay snapshots are kept so long-term trends stay visible; each save slot has exactly one row that is overwritten by its latest snapshot. Feedback is kept until it has been read and acted on. To have either deleted, email **bailey@wildwillows.app** — include your save's name (and, if you can find it, the save-slot ID) for snapshots, or the approximate date and message for feedback, and I'll remove it. Deleting the app from your device stops all collection immediately.
 
 ## Children
 
@@ -100,4 +100,4 @@ If the game's data practices ever change, I will update this policy, revise the 
 
 ## Contact
 
-Questions, concerns, or deletion requests: **wildwillowsgame@gmail.com**.
+Questions, concerns, or deletion requests: **bailey@wildwillows.app**.

@@ -58,7 +58,7 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 <main>
 	<div class="card">
 		<h1>Wild Willows — Privacy Policy</h1>
-		<p class="meta">Effective July 3, 2026 · Developer: Bailey Dunning · <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a></p>
+		<p class="meta">Effective July 3, 2026 · Developer: Bailey Dunning · <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a></p>
 
 		<p>Wild Willows is a cozy nature-restoration game. It is designed to work fully offline, requires no account, and collects as little as possible. This page explains exactly what data the game handles, what (if anything) leaves your device, and how to reach me about it.</p>
 
@@ -95,7 +95,7 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 		<p>Gameplay snapshots and feedback are stored in my database on my hosting provider's infrastructure, which processes the data only on my behalf. Data is transmitted over HTTPS.</p>
 
 		<h2>Retention and deletion</h2>
-		<p>Gameplay snapshots are kept so long-term trends stay visible; each save slot has exactly one row that is overwritten by its latest snapshot. Feedback is kept until it has been read and acted on. To have either deleted, email <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a> — include your save's name for snapshots, or the approximate date and message for feedback, and I'll remove it. Deleting the app from your device stops all collection immediately.</p>
+		<p>Gameplay snapshots are kept so long-term trends stay visible; each save slot has exactly one row that is overwritten by its latest snapshot. Feedback is kept until it has been read and acted on. To have either deleted, email <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a> — include your save's name for snapshots, or the approximate date and message for feedback, and I'll remove it. Deleting the app from your device stops all collection immediately.</p>
 
 		<h2>Children</h2>
 		<p>Wild Willows is suitable for all ages. I do not knowingly collect personal information from children; the game never asks for a real name, and the only free-text personal data anywhere is the optional feedback email. If you believe a child has submitted personal information through the feedback form, contact me and I will delete it.</p>
@@ -107,7 +107,7 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 		<p>If the game's data practices ever change, I will update this policy, revise the effective date above, and note the change in the game's release notes. Material changes will be called out in-game.</p>
 
 		<h2>Contact</h2>
-		<p>Questions, concerns, or deletion requests: <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a>.</p>
+		<p>Questions, concerns, or deletion requests: <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a>.</p>
 	</div>
 	<p class="footer">Wild Willows 🌿 · <a href="/age-rating.html">Age Suitability</a></p>
 </main>
@@ -182,7 +182,7 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 <main>
 	<div class="card">
 		<h1>Wild Willows — Age Suitability</h1>
-		<p class="meta">Effective July 3, 2026 · Developer: Bailey Dunning · <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a></p>
+		<p class="meta">Effective July 3, 2026 · Developer: Bailey Dunning · <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a></p>
 
 		<p>Wild Willows is a cozy nature-restoration game: you gather fallen materials, craft and plant habitat, and watch real animals return as the land recovers. It is designed to be <strong>suitable for all ages</strong>.</p>
 
@@ -218,7 +218,7 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 		<p>If a future update enables the optional co-op mode (web version), players join a shared world only by invite code with the host's explicit approval, and other players see just a chosen caretaker name and character — there is no chat system.</p>
 
 		<h2>For parents</h2>
-		<p>Wild Willows has no mechanisms that pressure play: no timers that punish absence (a world you leave is exactly where you left it), no daily-login streaks to lose, no purchases to make, and no strangers to encounter. If you have any questions, email <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a>.</p>
+		<p>Wild Willows has no mechanisms that pressure play: no timers that punish absence (a world you leave is exactly where you left it), no daily-login streaks to lose, no purchases to make, and no strangers to encounter. If you have any questions, email <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a>.</p>
 	</div>
 	<p class="footer">Wild Willows 🌿 · <a href="/privacy.html">Privacy Policy</a></p>
 </main>
@@ -299,13 +299,13 @@ import{r as fa,s as pa,t as h,i as mt,w as Ht,g as wa,W as ga,S as ya,n as Ue,a 
 <main>
 	<div class="card">
 		<h1>Wild Willows — Support</h1>
-		<p class="meta">Developer: Bailey Dunning · <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a></p>
+		<p class="meta">Developer: Bailey Dunning · <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a></p>
 
 		<p>Wild Willows is a cozy nature-restoration game: gather fallen materials, craft and plant habitat, and welcome real animals back as the land recovers. If something isn't working — or you just have a question — here's how to get help.</p>
 
 		<h2>Contact</h2>
 		<div class="contact">
-			<p style="margin:0"><strong>Email:</strong> <a href="mailto:wildwillowsgame@gmail.com">wildwillowsgame@gmail.com</a> — I read everything and reply as quickly as I can.</p>
+			<p style="margin:0"><strong>Email:</strong> <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a> — I read everything and reply as quickly as I can.</p>
 		</div>
 		<p>You can also send feedback <strong>from inside the game</strong>: open <strong>Settings</strong> (press <kbd>G</kbd>) and use the feedback form. Include your email if you'd like a reply. It works offline too — the message is kept on your device and sent automatically once you're connected.</p>
 
