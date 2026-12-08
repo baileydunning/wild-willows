@@ -611,13 +611,13 @@ export function CraftingPanel() {
 							const defName = def ? content('habitatObject', def.id, 'name', def.name) : id;
 							const indoorOK = def?.placement === 'indoor' || def?.placement === 'both';
 							// a trail-tent interior follows home rules at the starter size (space 1)
-							const inTent = player.area.startsWith('tent-');
-							const indoors = player.area === 'home' || inTent;
+							const inTent = currentArea.startsWith('tent-');
+							const indoors = currentArea === 'home' || inTent;
 							const space = inTent ? 1 : player.home?.space || 1;
 							const homeBigEnough = !def?.homeMin || space >= def.homeMin;
 							const here = indoors
 								? indoorOK && homeBigEnough
-								: (def?.biomes || []).includes(player.area) && def?.placement !== 'indoor';
+								: (def?.biomes || []).includes(currentArea) && def?.placement !== 'indoor';
 							if (!here) {
 								const msg = indoors
 									? !indoorOK
