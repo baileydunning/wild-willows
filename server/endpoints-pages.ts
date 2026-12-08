@@ -19,6 +19,7 @@ import {
 	learnIndexHtml,
 	learnWebDevelopmentHtml,
 	ogImageB64,
+	pressHtml,
 	privacyHtml,
 	supportHtml,
 	teachersCodingHtml,
@@ -220,6 +221,37 @@ export class SupportPage extends PublicEndpoint {
 	}
 }
 
+/** GET /press — the press kit page: fact sheet, images, logos and the zip. */
+export class PressPage extends PublicEndpoint {
+	async get() {
+		return htmlPage(this, 'press', pressHtml);
+	}
+}
+
+/**
+ * GET /press-kit.zip — every full-size press asset in one download. Inlined like
+ * the PDFs (see server/press-assets.ts). A day's cache: the zip changes rarely,
+ * and its name does not, so it cannot be immutable.
+ */
+export class PressKitZip extends PublicEndpoint {
+	async get() {
+		let body = decodedBinaries.get('press-kit');
+		if (!body) {
+			const { pressKitZipB64 } = await import('./press-assets');
+			body = decodedBinary('press-kit', pressKitZipB64);
+		}
+		return {
+			status: 200,
+			headers: {
+				'content-type': 'application/zip',
+				'cache-control': 'public, max-age=86400',
+				'content-disposition': 'attachment; filename="Wild-Willows-Press-Kit.zip"',
+			},
+			body,
+		};
+	}
+}
+
 /** GET /about — who makes the game: background, why it is slow, and the dog. */
 export class AboutPage extends PublicEndpoint {
 	async get() {
@@ -388,9 +420,15 @@ export class SpanishPage extends PublicEndpoint {
 // The game's leaf mark, served as a real favicon so it shows in browser tabs and
 // (crawled from /favicon.ico) in Google's search results. SVG scales to any size.
 const FAVICON_SVG =
-	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
-	'<circle cx="12" cy="12" r="11" fill="#4a7c59"/>' +
-	'<path d="M7 17C7 10.5 11 7.5 17 7.2c.3 6-2.7 10-10 9.8" fill="#d8eec2"/></svg>';
+	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 110 860 860">' +
+	'<path d="M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z" fill="#E3A35B"/>' +
+	'<path d="M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z" fill="#8DBA4F"/>' +
+	'<path d="M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z" fill="#4F7A55"/>' +
+	'<path d="M460 291 412 328 373 364 695 655 727 609 758 559Z" fill="#46AE8C"/>' +
+	'<path d="M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z" fill="#4F8AC9"/>' +
+	'<path d="M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z" fill="#A7BBCF"/>' +
+	'<path d="M 256 832 L 168 930" stroke="#C4C8CC" stroke-width="28" stroke-linecap="round" fill="none"/>' +
+	'<path d="M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404" stroke="#C4C8CC" stroke-width="27" stroke-linecap="round" fill="none"/></svg>';
 
 /** GET /favicon.ico · /favicon.svg — the site favicon (Harper strips the extension). */
 export class Favicon extends PublicEndpoint {

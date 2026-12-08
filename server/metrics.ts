@@ -11,6 +11,7 @@ import biomesData from '../data/biomes.json';
 import { clamp } from './core';
 import { getPlayer, patchPlayer } from './player';
 import { starterChainMetrics } from './tasks';
+import { LIVE_STATIONS, stationTier } from '../src/stations';
 
 // Biome ids for the weather block (weather is per-biome; climate differs by
 // biome). Derived once from the static seed data so the weather snapshot stays
@@ -456,7 +457,43 @@ export function metricsView(player: any) {
 		demoPlaySeconds: m.demoPlaySeconds ?? null,
 		demoSessions: m.demoSessions ?? null,
 		demoActions: m.demoActions ?? null,
+		...stationsDogsLessons(player),
 	};
+}
+
+/**
+ * Where each field station stands, which lessons are done, and which dog went
+ * home from each biome — per biome and dated, for the dashboard's Field
+ * stations section and the per-caretaker modal.
+ *
+ * The completion tracker already reports these as three totals ("9 of 18
+ * station tiers"), which says how far a save got and not WHERE. These are the
+ * same facts the totals are summed from, so the two can never disagree. Like
+ * everything else here they ride on the solo uplink's snapshot for free.
+ *
+ *   stations       biome -> tier (0 locked, 1 open, 2-3 built)
+ *   stationHistory biome -> { tier: epoch ms } for every tier bought
+ *   lessonsDone    lesson id -> epoch ms first finished
+ *   dogs           biome -> { breed, adoptedAt } — the breed only; dog names
+ *                  never leave the device (src/dogNames.ts)
+ */
+export function stationsDogsLessons(player: any) {
+	const stations: Record<string, number> = {};
+	for (const b of LIVE_STATIONS) stations[b] = stationTier(player || {}, b);
+	const stationHistory: Record<string, Record<string, number>> = {};
+	for (const [b, tiers] of Object.entries((player?.stationHistory || {}) as Record<string, any>)) {
+		if (!tiers || typeof tiers !== 'object') continue;
+		const row: Record<string, number> = {};
+		for (const [tier, at] of Object.entries(tiers)) if (Number(at) > 0) row[tier] = Number(at);
+		if (Object.keys(row).length) stationHistory[b] = row;
+	}
+	const lessonsDone: Record<string, number> = {};
+	for (const [id, at] of Object.entries((player?.lessons?.done || {}) as Record<string, any>))
+		if (Number(at) > 0) lessonsDone[id] = Number(at);
+	const dogs: Record<string, { breed: string; adoptedAt: number | null }> = {};
+	for (const [b, d] of Object.entries((player?.dogs || {}) as Record<string, any>))
+		if (d && d.breed) dogs[b] = { breed: String(d.breed), adoptedAt: Number(d.adoptedAt) || null };
+	return { stations, stationHistory, lessonsDone, dogs };
 }
 
 /**

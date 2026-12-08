@@ -812,6 +812,124 @@
 				color: var(--accent-dark);
 				background: var(--accent-soft);
 			}
+			.pring {
+				--p: 0;
+				width: 74px;
+				height: 74px;
+				flex: none;
+				border-radius: 50%;
+				display: grid;
+				place-items: center;
+				background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--rule) 0);
+			}
+			.pring span {
+				width: 58px;
+				height: 58px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: var(--card, #fff);
+				font-weight: 700;
+				font-size: 1.05rem;
+			}
+			.pring small {
+				font-size: 0.65rem;
+			}
+			.psnap {
+				display: flex;
+				gap: 0.9rem;
+				align-items: center;
+				margin-bottom: 0.8rem;
+			}
+			.psnap .hint {
+				font-size: 0.78rem;
+				color: var(--muted);
+			}
+			.psnap-big {
+				font-weight: 700;
+			}
+			.tpips {
+				display: inline-flex;
+				gap: 3px;
+			}
+			.tpip {
+				width: 18px;
+				height: 18px;
+				border-radius: 4px;
+				display: grid;
+				place-items: center;
+				font-size: 0.62rem;
+				font-weight: 700;
+				color: var(--faint);
+				border: 1px solid var(--rule);
+				cursor: default;
+			}
+			.tpip.on {
+				color: #fff;
+				background: var(--accent);
+				border-color: var(--accent);
+			}
+			.tbl tr.pidrow {
+				cursor: pointer;
+			}
+			.tbl tr.pidrow:hover td,
+			.tbl tr.pidrow:focus-visible td {
+				background: var(--accent-soft);
+			}
+			.sstack {
+				display: flex;
+				height: 10px;
+				border-radius: 5px;
+				overflow: hidden;
+				background: var(--rule);
+				margin-bottom: 0.2rem;
+			}
+			.sseg.t1 {
+				background: var(--gold);
+			}
+			.sseg.t2 {
+				background: var(--sky);
+			}
+			.sseg.t3 {
+				background: var(--accent);
+			}
+			details.lsgroup {
+				border-top: 1px solid var(--rule);
+				padding: 0.5rem 0;
+			}
+			details.lsgroup summary {
+				cursor: pointer;
+			}
+			details.lsgroup .tbl {
+				margin-top: 0.5rem;
+			}
+			.hourcols .dcol {
+				flex-basis: 10px;
+			}
+			.hourcols .dcol.nowh .dbar {
+				background: var(--sky);
+			}
+			.stbl tr.locked td {
+				opacity: 0.5;
+			}
+			.stbl td {
+				vertical-align: middle;
+			}
+			.stbl th:last-child,
+			.stbl td:last-child,
+			.wktbl th:last-child,
+			.wktbl td:last-child {
+				padding-left: 1rem;
+			}
+			.hledi .hlver {
+				text-transform: none;
+				font-weight: 600;
+				opacity: 0.85;
+				margin-left: 0.3rem;
+				padding-left: 0.3rem;
+				border-left: 1px solid currentColor;
+			}
 			/* A save the report treats as an open window rather than play. */
 			.hlidle {
 				font-size: 0.6rem;
@@ -1569,6 +1687,27 @@
 				background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
 				transition: height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 			}
+			.dcol .dstack {
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				max-width: 22px;
+				border-radius: 3px 3px 0 0;
+				overflow: hidden;
+			}
+			.dcol .dseg {
+				display: block;
+				width: 100%;
+			}
+			.dcol .dseg.back {
+				background: var(--sky);
+			}
+			.dcol .dseg.fresh {
+				background: var(--accent);
+			}
+			.dcol.floor .dstack {
+				opacity: 0.4;
+			}
 			/* A day with nobody is drawn as a flat tick, not nothing — an absent bar
 			   and a missing day look identical otherwise. */
 			.dcol .dbar.zero {
@@ -1739,11 +1878,11 @@
 		<link
 			rel="icon"
 			type="image/svg+xml"
-			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%234a7c59'/%3E%3Cpath d='M7 17C7 10.5 11 7.5 17 7.2c.3 6-2.7 10-10 9.8' fill='%23d8eec2'/%3E%3C/svg%3E"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
 		/>
 		<link
 			rel="apple-touch-icon"
-			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%234a7c59'/%3E%3Cpath d='M7 17C7 10.5 11 7.5 17 7.2c.3 6-2.7 10-10 9.8' fill='%23d8eec2'/%3E%3C/svg%3E"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
 		/>
 	</head>
 	<body>
@@ -2529,6 +2668,84 @@
 				['Coast', [['newfoundland', 'Newfoundland'], ['nova-scotia-duck-tolling-retriever', 'Nova Scotia Duck Tolling Retriever']]],
 			];
 
+			/* The field stations and their lessons, for the Field stations section and
+			 * the per-caretaker Stations & dogs card. Station names mirror
+			 * stations.<biome>.name in src/i18n/en/panels.json; each lesson row is
+			 * [id, biome, tier that adds it, name] from LESSONS and lessonTier in
+			 * src/lessons.ts (names from stations.fixtures.<id>.name). A lesson missing
+			 * here still counts under its station, drawn under its un-slugged id;
+			 * tests/unit/dashboard-counters.test.ts keeps the two lists in step. */
+			const STATION_ORDER = ['meadow', 'forest', 'wetland', 'desert', 'alpine', 'coastal'];
+			const STATION_NAMES = {
+				meadow: 'Meadow Ecology Center',
+				forest: 'Wildlife Observatory',
+				wetland: 'Wetland Research Station',
+				desert: 'Desert Field Station',
+				alpine: 'Mountain Refuge',
+				coastal: 'Coastal Discovery Center',
+			};
+			const LESSON_CATALOG = [
+				['pollinator-board', 'meadow', 1, 'Pollinator Board'],
+				['seed-table', 'meadow', 1, 'Seed Sorting Table'],
+				['soil-core', 'meadow', 2, 'Soil Core'],
+				['grassland-food-web', 'meadow', 2, 'Grassland Food Web'],
+				['bee-hotel', 'meadow', 2, 'Bee Hotel'],
+				['monarch-map', 'meadow', 3, 'Monarch Migration Map'],
+				['fire-model', 'meadow', 3, 'Fire and Grazing Model'],
+				['burrow-diorama', 'meadow', 3, 'Burrow Diorama'],
+				['track-plate', 'forest', 1, 'Track Plate'],
+				['forest-layers', 'forest', 1, 'Forest Layers Poster'],
+				['food-web-table', 'forest', 2, 'Food Web Table'],
+				['decomposition-shelf', 'forest', 2, 'Decomposition Shelf'],
+				['clue-cards', 'forest', 2, 'Clue Cards'],
+				['research-desk', 'forest', 3, 'Research Desk'],
+				['night-scope', 'forest', 3, 'Night Scope'],
+				['caching-diorama', 'forest', 3, 'Caching Diorama'],
+				['sample-jars', 'wetland', 1, 'Sample Jars'],
+				['reed-bed-model', 'wetland', 1, 'Reed Bed Model'],
+				['water-bench', 'wetland', 2, 'Water Bench'],
+				['pond-web', 'wetland', 2, 'Pond Web'],
+				['water-cycle-model', 'wetland', 3, 'Water Cycle Model'],
+				['filtration-experiment', 'wetland', 3, 'Filtration Experiment'],
+				['habitat-compare', 'wetland', 3, 'Habitat Compare'],
+				['shade-thermometers', 'desert', 1, 'Shade Thermometers'],
+				['adaptation-shelf', 'desert', 1, 'Adaptation Shelf'],
+				['erosion-tray', 'desert', 2, 'Erosion Tray'],
+				['who-uses-what', 'desert', 2, 'Who Uses What'],
+				['pollination-puzzle', 'desert', 3, 'Pollination Puzzle'],
+				['camouflage-board', 'desert', 3, 'Camouflage Board'],
+				['disturbance-model', 'desert', 3, 'Disturbance Model'],
+				['elevation-model', 'alpine', 1, 'Elevation Model'],
+				['refuge-logbook', 'alpine', 1, 'Refuge Logbook'],
+				['microclimate-station', 'alpine', 2, 'Microclimate Station'],
+				['snowpack-core', 'alpine', 2, 'Snowpack Core'],
+				['bands-diorama', 'alpine', 3, 'Life Zones Diorama'],
+				['survival-specimens', 'alpine', 3, 'Winter Survival'],
+				['warming-model', 'alpine', 3, 'Warming Model'],
+				['shell-table', 'coastal', 1, 'Shell Table'],
+				['wrack-line-board', 'coastal', 1, 'Wrack Line Board'],
+				['tide-model', 'coastal', 2, 'Tide Model'],
+				['shorebird-scope', 'coastal', 2, 'Shorebird Scope'],
+				['touch-table', 'coastal', 3, 'Touch Table'],
+				['migration-map', 'coastal', 3, 'Migration Map'],
+				['dune-to-sea-model', 'coastal', 3, 'Dune to Sea Model'],
+			];
+			const LESSON_BY_ID = Object.fromEntries(LESSON_CATALOG.map(([id, biome, tier, name]) => [id, { id, biome, tier, name }]));
+			const lessonName = (id) =>
+				(LESSON_BY_ID[id] && LESSON_BY_ID[id].name) || String(id).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+			/* Breed id -> [biome id, breed name], from DOG_PAIRS. */
+			const BREED_INFO = {};
+			DOG_PAIRS.forEach(([, pair], i) => pair.forEach(([id, label]) => (BREED_INFO[id] = [STATION_ORDER[i], label])));
+
+			/* Demo or full, and the build it last synced from, as one pill. The
+			 * version sits in its own span so the pill's uppercase does not turn
+			 * "v0.5.0" into "V0.5.0". */
+			function ediPill(p) {
+				const edi = p && p.edition === 'demo' ? 'demo' : 'full';
+				const ver = p && p.version ? `<span class="hlver">v${esc(p.version)}</span>` : '';
+				return `<span class="hledi ${edi}" title="${edi === 'demo' ? 'Demo' : 'Full game'}${p && p.version ? ` · version ${esc(p.version)}` : ''}">${edi}${ver}</span>`;
+			}
+
 			/* Counters that are tallies rather than actions, and are not shown.
 			 *
 			 * `gathered:<resource>` is a LIFETIME per-resource total that rides along
@@ -2670,6 +2887,50 @@
 				);
 			}
 
+			/* The same dense day chart, with each column split in two: the players
+			 * who were new that day at the foot, the ones back from an earlier day
+			 * stacked on top. Days before `floorBefore` are drawn faded — the server
+			 * only knew each save's first and last day then, so those bars are a
+			 * floor. The first child of every column is still the count, which is
+			 * what fitDayCharts() measures. */
+			function dayColsStacked(days, floorBefore) {
+				if (!days.length) return `<div class="emptynote">No days in this range.</div>`;
+				const max = Math.max(...days.map((d) => n(d.active)), 1);
+				const fmtDay = (iso) => {
+					const [, m, dd] = iso.split('-');
+					return `${MONTHS[Number(m) - 1]} ${Number(dd)}`;
+				};
+				const bars = days
+					.map((d) => {
+						const total = n(d.active);
+						const back = Math.min(n(d.returning), total);
+						const fresh = total - back;
+						const h = (v) => (v ? Math.max(2, (v / max) * 96) : 0);
+						const floor = floorBefore && d.day < floorBefore;
+						const tip = `${fmtDay(d.day)} · ${fmt(total)} ${total === 1 ? 'player' : 'players'} · ${fmt(fresh)} new · ${fmt(back)} returning${floor ? ' · at least (before daily tracking began)' : ''}`;
+						return (
+							`<div class="dcol${floor ? ' floor' : ''}" title="${esc(tip)}">` +
+							`<span class="dn">${total ? fmt(total) : ''}</span>` +
+							(total
+								? `<span class="dstack"><span class="dseg back" style="height:${h(back)}px"></span><span class="dseg fresh" style="height:${h(fresh)}px"></span></span>`
+								: `<span class="dbar zero"></span>`) +
+							`<span class="dl">${esc(fmtDay(d.day))}</span></div>`
+						);
+					})
+					.join('');
+				return (
+					`<div class="dcolwrap"><div class="dmax">${fmt(max)}</div>` +
+					`<div class="dscroll"><div class="dcols">${bars}</div></div>` +
+					`<p class="dhint">Scroll sideways for the rest of the range.</p></div>` +
+					`<div class="legend"><span class="li"><span class="sw" style="background:var(--accent)"></span>New that day</span>` +
+					`<span class="li"><span class="sw" style="background:var(--sky)"></span>Returning</span>` +
+					(floorBefore && days.some((d) => d.day < floorBefore)
+						? `<span class="li"><span class="sw" style="background:var(--rule)"></span>Faded: before ${esc(fmtDay(floorBefore))}, a floor</span>`
+						: '') +
+					`</div>`
+				);
+			}
+
 			/* Fit every day chart to the width it was actually given.
 			 *
 			 * Column width is not knowable when the markup is built — it depends on the
@@ -2766,10 +3027,24 @@
 				// it is the day each save was LAST active — not daily actives — and a
 				// second chart of it next to this one invited exactly the misreading it
 				// was captioned to prevent. Left in the API for anything that wants it.
+				/* Players per day, under the saves created: everyone who played that
+				 * day, new and returning. Same range as the chart above (one picker
+				 * drives both), so the two always line up column for column. */
+				const hasActive = (daily.days || []).some((d) => d.active != null);
+				let returningDays = 0;
+				for (const d of shown) returningDays += n(d.returning);
+				const peak = shown.slice().sort((a, b) => n(b.active) - n(a.active))[0];
+				const activeSub = shown.length
+					? `${fmt(returningDays)} ${returningDays === 1 ? 'time' : 'times'} a caretaker came back in range` +
+						(peak && peak.active ? ` · busiest ${esc(peak.day)} with ${fmt(peak.active)}` : '')
+					: 'no days in this range';
+				const playersCard = hasActive
+					? `<div style="margin-top:.8rem">${cardTitled('Players per day', activeSub, dayColsStacked(shown, daily.activeSince))}</div>`
+					: '';
 				return sec(
 					'New caretakers per day',
-					'this chart only — the rest of the page is all-time',
-					picker + cardTitled('Saves created', sub, dayCols(shown, 'created')),
+					'these charts only — the rest of the page is all-time',
+					picker + cardTitled('Saves created', sub, dayCols(shown, 'created')) + playersCard,
 				);
 			}
 
@@ -2907,6 +3182,7 @@
 			let PLAYERS_BY_ID = {};
 			let modalEl = null;
 			let LANDING = null; // latest GET /LandingStats/ payload (null until loaded / if unavailable)
+			let LANDING_LABELS = null; // the landing section's label maps, for the Visits today popup
 			let CLASSROOM = null; // latest GET /LessonStats/ payload (same contract)
 			let SAVEHEALTH = null; // latest GET /SaveHealth/ payload — records that would not decode
 			let GAMEPLAYHEALTH = null; // latest GET /GameplayHealth/ payload — refusals + interface crashes
@@ -2984,6 +3260,160 @@
 					'Settings & accessibility',
 					a11yOn ? 'using accessibility options' : 'all accessibility options off',
 					checks + list,
+				);
+			}
+
+			/* One save's stations, lessons and dogs, from the per-biome blocks a
+			 * snapshot carries since the stations update (stationsDogsLessons in
+			 * server/metrics.ts). `known` is false on a save that last synced from an
+			 * older build: then only the totals are knowable — tiers and lessons from
+			 * the completion tracker, dogs from the per-breed counters — and the card
+			 * says so rather than drawing six empty stations. */
+			function stationDetail(p) {
+				const counts = p.counts || {};
+				const known = !!(p.stations && typeof p.stations === 'object' && Object.keys(p.stations).length);
+				const stations = known ? p.stations : {};
+				const history = p.stationHistory || {};
+				const done = p.lessonsDone || {};
+				const tierCounts = { 1: 0, 2: 0, 3: 0 };
+				let lessonsOpen = 0;
+				for (const b of STATION_ORDER) {
+					const t = n(stations[b]);
+					for (let k = 1; k <= Math.min(3, t); k++) tierCounts[k]++;
+					lessonsOpen += LESSON_CATALOG.filter(([, lb, lt]) => lb === b && lt <= t).length;
+				}
+				// Dogs: the per-biome block when there is one, else the breed counters.
+				const dogs = {};
+				for (const [b, d] of Object.entries(p.dogs || {})) if (d && d.breed) dogs[b] = d;
+				if (!Object.keys(dogs).length)
+					for (const [id, info] of Object.entries(BREED_INFO))
+						if (n(counts[`dog:${id}`]) > 0) dogs[info[0]] = { breed: id, adoptedAt: null };
+				const tracks = (p.completion && p.completion.tracks) || {};
+				return {
+					known,
+					stations,
+					history,
+					done,
+					dogs,
+					tierCounts,
+					lessonsOpen,
+					dogCount: Object.keys(dogs).length,
+					lessonsDoneCount: known
+						? Object.keys(done).length
+						: n((tracks.lessons || {}).cur) || n(counts.lessonsCompleted),
+					tiersBuilt: known
+						? STATION_ORDER.reduce((a, b) => a + n(stations[b]), 0)
+						: n((tracks.stations || {}).cur),
+					tiersTarget: known ? STATION_ORDER.length * 3 : n((tracks.stations || {}).target) || STATION_ORDER.length * 3,
+					lessonsTarget: n((tracks.lessons || {}).target) || LESSON_CATALOG.length,
+				};
+			}
+
+			const shortDay = (ts) => new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+			/* PERFECTION AT A GLANCE — the card that sits up top beside the stations.
+			 * The full Perfection card further down has every track; this is the
+			 * read-it-in-two-seconds version: the headline, how each group of tracks
+			 * is going, and where they are on the road of milestones (the last one
+			 * reached and the next one waiting). Milestones come from achievement
+			 * dates, so they are there even on a save too old to report the tracker. */
+			function perfectionSnapshotHTML(p, milestoneRows) {
+				const comp = p.completion || null;
+				const reached = milestoneRows.filter(([, d]) => d);
+				const lastReached = reached[reached.length - 1];
+				const next = milestoneRows.find(([, d]) => !d);
+				const tracks = Object.entries((comp && comp.tracks) || {}).filter(([, t]) => t && n(t.target) > 0);
+				const groups = COMPLETION_GROUPS.map(([gid, glabel]) => {
+					const rows = tracks.filter(([id]) => (COMPLETION_TRACK_GROUPS[id] || 'other') === gid);
+					if (!rows.length) return null;
+					const pct = Math.round(rows.reduce((a, [, t]) => a + Math.min(100, n(t.pct)), 0) / rows.length);
+					return [glabel, pct];
+				}).filter(Boolean);
+				const pct = comp ? Math.max(0, Math.min(100, n(comp.overallPct))) : null;
+				const ring =
+					pct == null
+						? ''
+						: `<div class="pring" style="--p:${pct}"><span>${pct}<small>%</small></span></div>`;
+				const head =
+					pct == null
+						? `<p class="emptynote" style="margin:0 0 .6rem">This save last synced from a build without the completion tracker, so only its milestones are known.</p>`
+						: `<div class="psnap">${ring}<div>` +
+							`<div class="psnap-big">${n(comp.tracksDone)} of ${n(comp.tracksTotal)} tracks finished</div>` +
+							`<div class="hint">${reached.length} of ${milestoneRows.length} milestones reached</div>` +
+							(lastReached
+								? `<div class="hint">Latest: <b>${esc(lastReached[0])}</b> · ${esc(lastReached[1])}</div>`
+								: '') +
+							(next ? `<div class="hint">Next up: <b>${esc(next[0])}</b></div>` : `<div class="hint">Every milestone reached</div>`) +
+							`</div></div>`;
+				const bars = groups.length
+					? barRows(groups, { cls: 'sky', max: 100, fmtNum: (v) => `${v}%` })
+					: `<div class="checklist">${milestoneRows
+							.map(
+								([l, d]) =>
+									`<span class="checkitem"><span class="ck ${d ? 'on' : 'off'}">${d ? '✓' : '·'}</span>${esc(l)}</span>`,
+							)
+							.join('')}</div>`;
+				return cardTitled('Perfection snapshot', pct == null ? 'milestones only' : 'by group of tracks', head + bars);
+			}
+
+			/* Station by station: the tier it stands at and when each tier went up,
+			 * the lessons finished there out of the ones its tier has opened, and the
+			 * dog that came home from that biome. One row per biome because that is
+			 * how the game lays them out — a station, its lessons and its dog all
+			 * live in the same place. */
+			function stationsDogsCardHTML(p, sd) {
+				const tag = `${fmt(sd.tiersBuilt)}/${fmt(sd.tiersTarget)} tiers · ${fmt(sd.lessonsDoneCount)} lessons · ${sd.dogCount}/6 dogs`;
+				if (!sd.known) {
+					const dogs = STATION_ORDER.filter((b) => sd.dogs[b]).map(
+						(b) => `${esc((BREED_INFO[sd.dogs[b].breed] || [, sd.dogs[b].breed])[1])} <span class="hint" style="display:inline">(${esc(AREA_LABELS[b] || b)})</span>`,
+					);
+					return cardTitled(
+						'Stations & dogs',
+						tag,
+						`<div class="grid kpis">${[
+							kpi(`${fmt(sd.tiersBuilt)}<small>/${fmt(sd.tiersTarget)}</small>`, 'Station tiers'),
+							kpi(`${fmt(sd.lessonsDoneCount)}<small>/${fmt(sd.lessonsTarget)}</small>`, 'Lessons'),
+							kpi(`${sd.dogCount}<small>/6</small>`, 'Dogs'),
+						].join('')}</div>` +
+							(dogs.length ? `<p style="margin:.6rem 0 0">${dogs.join(', ')}</p>` : '') +
+							`<p class="emptynote" style="margin-top:.6rem">Per-station detail arrives once this save syncs from a build that reports it.</p>`,
+					);
+				}
+				const rows = STATION_ORDER.map((b) => {
+					const tier = n(sd.stations[b]);
+					const hist = sd.history[b] || {};
+					const pips = [1, 2, 3]
+						.map((k) => {
+							const on = tier >= k;
+							const when = k > 1 && hist[k] ? shortDay(hist[k]) : '';
+							return `<span class="tpip${on ? ' on' : ''}" title="Tier ${k}${when ? ` · built ${when}` : on && k === 1 ? ' · biome open' : ''}">${k}</span>`;
+						})
+						.join('');
+					const open = LESSON_CATALOG.filter(([, lb, lt]) => lb === b && lt <= tier);
+					const doneHere = LESSON_CATALOG.filter(([id, lb]) => lb === b && sd.done[id]).length;
+					const totalHere = LESSON_CATALOG.filter(([, lb]) => lb === b).length;
+					const dog = sd.dogs[b];
+					const dogName = dog ? (BREED_INFO[dog.breed] || [, dog.breed])[1] : null;
+					const lastBuilt = Object.entries(hist).sort((a, c) => n(c[1]) - n(a[1]))[0];
+					return (
+						`<tr${tier ? '' : ' class="locked"'}><td><b>${esc(STATION_NAMES[b])}</b><br><small>${esc(AREA_LABELS[b] || b)}${
+							tier ? '' : ' · not open yet'
+						}${lastBuilt ? ` · T${esc(lastBuilt[0])} ${esc(shortDay(lastBuilt[1]))}` : ''}</small></td>` +
+						`<td><span class="tpips">${pips}</span></td>` +
+						`<td class="num" title="${fmt(open.length)} open at this tier · ${fmt(totalHere)} in all">${fmt(doneHere)}<small>/${fmt(open.length)}</small></td>` +
+						`<td>${dogName ? `${esc(dogName)}${dog.adoptedAt ? `<br><small>${esc(shortDay(dog.adoptedAt))}</small>` : ''}` : '<span style="color:var(--faint)">—</span>'}</td></tr>`
+					);
+				}).join('');
+				const lessonList = Object.entries(sd.done)
+					.sort((a, c) => n(c[1]) - n(a[1]))
+					.slice(0, 6)
+					.map(([id, at]) => `<div class="recrow"><b>${esc(lessonName(id))}</b><span>${esc(shortDay(at))}</span></div>`)
+					.join('');
+				return cardTitled(
+					'Stations & dogs',
+					tag,
+					`<table class="tbl stbl"><thead><tr><th>Station</th><th>Tier</th><th class="num">Lessons</th><th>Dog</th></tr></thead><tbody>${rows}</tbody></table>` +
+						(lessonList ? `<h4 class="sub-h" style="margin-top:.8rem">Latest lessons</h4><div class="reclist">${lessonList}</div>` : ''),
 				);
 			}
 
@@ -3114,6 +3544,7 @@
 					: '';
 
 				const cdid = (k) => n(counts[k]) > 0;
+				const sd = stationDetail(p);
 				const flags = [
 					['Collected a resource', act.collected || cdid('resourcesCollected')],
 					['Terraformed the land', act.terraformed || cdid('terraformActions')],
@@ -3125,9 +3556,16 @@
 					['Built a home', act.builtHome || cdid('homesBuilt')],
 					['Upgraded a home', act.upgradedHome || cdid('homeUpgrades')],
 					['Unlocked 2nd biome', act.unlockedSecondBiome || n(p.unlockedBiomes || bs.biomesUnlocked) >= 2],
-					['Upgraded a station', cdid('stationUpgrades')],
-					['Adopted a dog', cdid('dogsAdopted')],
-				];
+					['Upgraded a station', cdid('stationUpgrades') || !!earnedAt['first-upgrade'] || sd.tierCounts[2] > 0],
+					['A station at Tier 3', sd.known ? sd.tierCounts[3] > 0 : null],
+					['Every station upgraded', sd.known ? sd.tierCounts[2] >= STATION_ORDER.length : null],
+					['Every station at Tier 3', !!earnedAt['stations-complete'] || (sd.known && sd.tierCounts[3] >= STATION_ORDER.length)],
+					['Finished a lesson', cdid('lessonsCompleted') || sd.lessonsDoneCount > 0],
+					['Finished every lesson open to them', sd.known && sd.lessonsOpen > 0 ? sd.lessonsDoneCount >= sd.lessonsOpen : null],
+					['Adopted a dog', cdid('dogsAdopted') || sd.dogCount > 0],
+					['Dogs in three biomes', sd.dogCount >= 3],
+					['A dog in every biome', !!earnedAt['all-dogs'] || sd.dogCount >= STATION_ORDER.length],
+				].filter(([, on]) => on !== null);
 				// Demo players get one more: did they reach the end of the demo? The demo
 				// stops itself after DEMO_FOREST_MINUTES spent standing in the forest
 				// (src/demo.ts), so forest dwell time IS the finish line — several saves
@@ -3271,9 +3709,12 @@
 				 * whichever bucket looks emptiest. */
 				const channel = p.channel ? CHANNEL_LABELS[p.channel] || p.channel : null;
 				const meta = esc(
-					[p.platform, p.os, p.version, LANG_LABELS[p.language] || p.language, channel].filter(Boolean).join(' · '),
+					[p.platform, p.os, LANG_LABELS[p.language] || p.language, channel].filter(Boolean).join(' · '),
 				);
-				const when = [joined, last].filter(Boolean).join(' · ');
+				// Days played, once the server has been recording them for this save.
+				const daysPlayed = Array.isArray(p.activeDays) && p.activeDaysSince ? p.activeDays.length : null;
+				const playedOn = daysPlayed ? `played on ${daysPlayed} ${daysPlayed === 1 ? 'day' : 'days'}` : '';
+				const when = [joined, last, playedOn].filter(Boolean).join(' · ');
 				/* Carried over from the demo. Spelled out here rather than left as a
 				 * chip: the modal is where you go to find out what actually happened,
 				 * and "1h 46m in the demo, then bought it" is the story. */
@@ -3286,9 +3727,10 @@
 				return (
 					`<button class="modal-close" data-close aria-label="Close">×</button>` +
 					`<div class="modal-head"><div class="mav">${avatarSVG(p.appearance)}</div><div><h2>${esc(p.name || 'Unnamed')}</h2>` +
-					`<div class="msub"><span class="hledi ${edi}">${edi}</span>${mconv}${p.idle ? `<span class="hlidle" title="Over ${n(p.playMinutes)} minutes at ${n(p.actionsPerMinute)} actions/min — counted as a window left open, not play">idle window</span>` : ''}${meta ? `<span>${meta}</span>` : ''}${when ? `<span>${when}</span>` : ''}</div></div></div>` +
+					`<div class="msub">${ediPill(p)}${mconv}${p.idle ? `<span class="hlidle" title="Over ${n(p.playMinutes)} minutes at ${n(p.actionsPerMinute)} actions/min — counted as a window left open, not play">idle window</span>` : ''}${meta ? `<span>${meta}</span>` : ''}${when ? `<span>${when}</span>` : ''}</div></div></div>` +
 					kpis +
 					`<div class="grid two" style="margin-top:.8rem">${progress}${checklist}</div>` +
+					`<div class="grid two" style="margin-top:.8rem">${perfectionSnapshotHTML(p, milestoneRows)}${stationsDogsCardHTML(p, sd)}</div>` +
 					(compCard ? `<div style="margin-top:.8rem">${compCard}</div>` : '') +
 					`<div style="margin-top:.8rem">${actionsCard}</div>` +
 					// Where the time went, side by side: the world on the left, the
@@ -3377,16 +3819,14 @@
 				const rows = live
 					.map((p) => {
 						const chan = CHANNEL_LABELS[p.channel || 'unknown'] || p.channel || 'Unknown';
-						const edi = p.edition === 'demo' ? 'demo' : 'full';
 						const plat = p.platform === 'desktop' ? 'Desktop app' : 'Browser';
 						const area = p.currentArea || '';
 						const where = area ? AREA_LABELS[area] || (area.startsWith('tent-') ? 'a trail tent' : area) : null;
 						const bits = [
 							`<span class="acchan">${esc(chan)}</span>`,
-							`<span class="hledi ${edi}">${edi}</span>`,
+							ediPill(p),
 							`<span class="actag">${esc(plat)}</span>`,
 							p.os ? `<span class="actag">${esc(OS_LABELS[p.os] || p.os)}</span>` : '',
-							p.version ? `<span class="actag">v${esc(p.version)}</span>` : '',
 						]
 							.filter(Boolean)
 							.join('');
@@ -3427,6 +3867,157 @@
 					(chips ? `<div class="acchips">${chips}</div>` : '') +
 					(rows || `<div class="emptynote">Nobody is playing at this exact moment.</div>`)
 				);
+			}
+
+			/* VISITS TODAY, opened from the Landing page tile.
+			 *
+			 * The tile says how many; this is everything the day's LandingStat row
+			 * can say about them — new against returning, where they arrived from,
+			 * which pages they went on to read and which links they took, any PDF
+			 * downloads, what hour the traffic came in, and how today stands against
+			 * yesterday and the week before it.
+			 *
+			 * "Today" is the UTC day, because that is how LandingStat rows are keyed;
+			 * the subtitle says so. Hours are recorded in UTC and shown here in the
+			 * reader's own time zone. Days before the hour counter shipped have no
+			 * hours and the card says so instead of drawing an empty chart. */
+			function visitsTodayModalHTML() {
+				const L = LANDING || {};
+				const lab = LANDING_LABELS || { CLICK_LABELS: {}, SOURCE_LABELS: {}, DL_LABELS: {}, mergeCtaClicks: (c) => c || {} };
+				const days = L.days || [];
+				const today = days.find((d) => d.day === L.today) || { day: L.today, clicks: {}, sources: {}, downloads: {}, hours: {} };
+				const idx = days.indexOf(today);
+				const prior = (idx >= 0 ? days.slice(0, idx) : days).slice(-7);
+				const yesterday = prior[prior.length - 1] || null;
+				const avg7 = prior.length ? prior.reduce((a, d) => a + n(d.visits), 0) / prior.length : null;
+				const visits = n(today.visits),
+					firsts = n(today.uniques),
+					back = Math.max(0, visits - firsts);
+				const clicks = lab.mergeCtaClicks(today.clicks || {});
+				// Page self-reports ("…-page") are views of another page on the site;
+				// everything else is a link someone took. Two questions, two lists.
+				const isView = (k) => /-page$/.test(k);
+				const linkRows = objToEntries(Object.fromEntries(Object.entries(clicks).filter(([k]) => !isView(k))));
+				const viewRows = objToEntries(Object.fromEntries(Object.entries(clicks).filter(([k]) => isView(k))));
+				const linkTotal = linkRows.reduce((a, r) => a + n(r[1]), 0);
+				const delta = (now, then) => {
+					if (then == null) return '';
+					const d = Math.round(now - then);
+					return d === 0 ? 'same as' : `${d > 0 ? '+' : ''}${fmt(d)} vs`;
+				};
+				const fmtDay = (iso) => {
+					const [, m, dd] = String(iso).split('-');
+					return `${MONTHS[Number(m) - 1]} ${Number(dd)}`;
+				};
+				const kpis = `<div class="grid kpis">${[
+					kpi(
+						`<span class="accent">${fmt(visits)}</span>`,
+						'Visits',
+						yesterday ? `${delta(visits, n(yesterday.visits))} yesterday (${fmt(yesterday.visits)})` : 'first day on record',
+					),
+					kpi(fmt(firsts), 'First-time visitors', visits ? `${Math.round((firsts / visits) * 100)}% of visits` : '—'),
+					kpi(fmt(back), 'Returning visitors', 'been here before'),
+					kpi(
+						fmt(linkTotal),
+						'Links clicked',
+						visits ? `${Math.round((linkTotal / visits) * 100) / 100} per visit` : '—',
+					),
+				].join('')}</div>`;
+				const vsWeek =
+					avg7 != null
+						? `<p class="hint" style="margin:.6rem 0 0;color:var(--muted)">The ${prior.length}-day average before today is <b>${Math.round(avg7 * 10) / 10}</b> visits a day — today is ${
+								avg7 ? `<b>${Math.round((visits / avg7) * 100)}%</b> of that` : 'the first day with any'
+							}${visits && L.generatedAt ? ', and the day is not over yet' : ''}.</p>`
+						: '';
+				// Hours: stored as UTC hours, drawn in the reader's local hours.
+				const hours = today.hours || {};
+				const hasHours = Object.keys(hours).length > 0;
+				const offH = -new Date().getTimezoneOffset() / 60;
+				const hourCols = (() => {
+					if (!hasHours) return `<div class="emptynote">Visits by hour start recording once this change is deployed.</div>`;
+					const local = [];
+					for (let h = 0; h < 24; h++) {
+						const lh = (((h + offH) % 24) + 24) % 24;
+						local.push([lh, n(hours[String(h)])]);
+					}
+					local.sort((a, b) => a[0] - b[0]);
+					const max = Math.max(...local.map((x) => x[1]), 1);
+					const nowH = new Date().getHours();
+					const lbl = (h) => (h === 0 ? '12a' : h < 12 ? `${h}a` : h === 12 ? '12p' : `${h - 12}p`);
+					const peak = local.slice().sort((a, b) => b[1] - a[1])[0];
+					return (
+						`<div class="dcolwrap"><div class="dmax">${fmt(max)}</div><div class="dscroll"><div class="dcols hourcols">${local
+							.map(
+								([h, v]) =>
+									`<div class="dcol${h === Math.floor(nowH) ? ' nowh' : ''}" title="${lbl(Math.floor(h))} · ${fmt(v)} ${v === 1 ? 'visit' : 'visits'}"><span class="dn">${v ? fmt(v) : ''}</span>` +
+									`<span class="dbar${v ? '' : ' zero'}" style="height:${v ? Math.max(2, (v / max) * 96) : 0}px"></span><span class="dl">${Math.floor(h) % 3 === 0 ? lbl(Math.floor(h)) : ''}</span></div>`,
+							)
+							.join('')}</div></div></div>` +
+						(peak && peak[1] ? `<p class="hint" style="margin:.4rem 0 0;color:var(--muted)">Busiest hour so far: ${lbl(Math.floor(peak[0]))} with ${fmt(peak[1])}.</p>` : '')
+					);
+				})();
+				const dlRows = objToEntries(today.downloads || {});
+				const weekRows = [...prior, today]
+					.slice(-8)
+					.reverse()
+					.map((d) => {
+						const lc = Object.entries(lab.mergeCtaClicks(d.clicks || {}))
+							.filter(([k]) => !isView(k))
+							.reduce((a, [, v]) => a + n(v), 0);
+						const top = Object.entries(d.sources || {}).sort((a, b) => n(b[1]) - n(a[1]))[0];
+						return (
+							`<tr${d === today ? ' style="font-weight:700"' : ''}><td>${d === today ? 'Today' : esc(fmtDay(d.day))}</td>` +
+							`<td class="num">${fmt(d.visits)}</td><td class="num">${fmt(d.uniques)}</td><td class="num">${fmt(lc)}</td>` +
+							`<td class="num">${fmt(n(d.totalDownloads))}</td><td>${top ? esc(lab.SOURCE_LABELS[top[0]] || top[0]) : '<span style="color:var(--faint)">—</span>'}</td></tr>`
+						);
+					})
+					.join('');
+				return (
+					`<button class="modal-close" data-close aria-label="Close">×</button>` +
+					`<div class="modal-head"><div><h2>Visits today</h2>` +
+					`<div class="msub"><span>wildwillows.app</span><span>${esc(fmtDay(today.day || L.today || ''))} · UTC day</span>${
+						L.generatedAt ? `<span>as of ${new Date(L.generatedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>` : ''
+					}</div></div></div>` +
+					kpis +
+					vsWeek +
+					`<div class="grid two" style="margin-top:.8rem">` +
+					cardTitled(
+						'Links clicked',
+						`${fmt(linkTotal)} today`,
+						linkRows.length ? barRows(linkRows, { labelMap: lab.CLICK_LABELS, cls: 'gold' }) : `<div class="emptynote">No links clicked yet today.</div>`,
+					) +
+					cardTitled(
+						'Where they came from',
+						'arrivals today',
+						Object.keys(today.sources || {}).length
+							? barRows(objToEntries(today.sources), { labelMap: lab.SOURCE_LABELS, cls: 'sky' })
+							: `<div class="emptynote">No arrivals recorded yet today.</div>`,
+					) +
+					`</div>` +
+					`<div class="grid two" style="margin-top:.8rem">` +
+					cardTitled(
+						'Other pages they read',
+						'policy, about, press and teacher pages',
+						viewRows.length ? barRows(viewRows, { labelMap: lab.CLICK_LABELS }) : `<div class="emptynote">No other pages viewed yet today.</div>`,
+					) +
+					cardTitled(
+						'Downloads',
+						'classroom PDFs, counted by the server',
+						dlRows.length ? barRows(dlRows, { labelMap: lab.DL_LABELS, cls: 'gold' }) : `<div class="emptynote">No downloads yet today.</div>`,
+					) +
+					`</div>` +
+					`<div style="margin-top:.8rem">${cardTitled('When they came', 'visits by hour, your time', hourCols)}</div>` +
+					`<div style="margin-top:.8rem">${cardTitled(
+						'Today against the week',
+						'the last eight days',
+						`<table class="tbl wktbl"><thead><tr><th>Day</th><th class="num">Visits</th><th class="num">First-time</th><th class="num">Links</th><th class="num">Downloads</th><th>Top source</th></tr></thead><tbody>${weekRows}</tbody></table>`,
+					)}</div>`
+				);
+			}
+
+			function openVisitsTodayModal() {
+				showModal(visitsTodayModalHTML());
+				fitDayCharts();
 			}
 
 			function openActiveNowModal() {
@@ -4182,6 +4773,10 @@
 						'rating-page': 'Age suitability (viewed)',
 						about: 'About page (link)',
 						'about-page': 'About the developer (viewed)',
+						press: 'Press page (link)',
+						'press-page': 'Press kit (viewed)',
+						'press-kit': 'Press kit zip (download)',
+						youtube: 'YouTube channel',
 						'pdf-guide': 'Educator guide (click)',
 						'pdf-worksheets': 'Worksheets (click)',
 						'school-copy': 'Classroom copy request',
@@ -4237,6 +4832,7 @@
 						direct: 'Direct or bookmarked',
 						other: 'Somewhere else',
 					};
+					LANDING_LABELS = { CLICK_LABELS, SOURCE_LABELS, DL_LABELS, mergeCtaClicks };
 					const srcTotal = Object.values(lt.sources || {}).reduce((a, v) => a + n(v), 0);
 					const sourcesCard = cardTitled(
 						'Where visitors come from',
@@ -4270,7 +4866,8 @@
 							kpi(
 								`<span class="accent">${fmt(todayRow.visits)}</span>`,
 								'Visits today',
-								`${fmt(todayRow.totalClicks)} link ${n(todayRow.totalClicks) === 1 ? 'click' : 'clicks'} today`,
+								`${fmt(todayRow.totalClicks)} link ${n(todayRow.totalClicks) === 1 ? 'click' : 'clicks'} today · click for more`,
+								'visits-today',
 							),
 							kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons'),
 							kpi(
@@ -4621,7 +5218,6 @@
 					const cards = pageRows
 						.map((p) => {
 							const bs = p.biomeSummary || {};
-							const edi = p.edition === 'demo' ? 'demo' : 'full';
 							const live = isActiveNow(p);
 							const tags = (supTags.get(p) || [])
 								.slice(0, 2)
@@ -4699,7 +5295,7 @@
 								compPct == null
 									? ''
 									: `<div class="hlchain comp${compPct >= 100 ? ' done' : ''}" title="${n(compData.tracksDone)} of ${n(compData.tracksTotal)} completion tracks finished — the headline is the mean of all ${n(compData.tracksTotal)}, so every track counts once"><span class="lab">Completion</span><span class="track"><span class="fill" style="width:${compPct}%"></span></span><span class="num">${compPct}%</span></div>`;
-							return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}<span class="hledi ${edi}">${edi}</span></div><div class="hlstats">${[
+							return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}${ediPill(p)}</div><div class="hlstats">${[
 								stat(fmtDur(p.playSeconds), 'played'),
 								stat(fmtShort(n(p.sessions)), n(p.sessions) === 1 ? 'session' : 'sessions'),
 								stat(`<span title="${fmt(n(p.totalActions))} actions">${fmtShort(n(p.totalActions))}</span>`, 'actions'),
@@ -5396,10 +5992,88 @@
 						'90-99',
 						'100',
 					];
+					/* The rest of the Perfection section is read off the caretaker rows
+					 * the page already holds, so it follows the same filters as
+					 * everything else. Idle windows are left out, as on the wall. */
+					const perfRows = players.filter((p) => p && !p.idle);
+					const withPerf = perfRows.filter((p) => p.completion && n(p.completion.tracksTotal) > 0);
+					const avgOf = (list) =>
+						list.length ? Math.round((list.reduce((a, p) => a + n(p.completion.overallPct), 0) / list.length) * 10) / 10 : null;
+					// The road of milestones: how many caretakers reached each one, and
+					// how many days into the save they did (median, from its creation).
+					const median = (arr) => {
+						if (!arr.length) return null;
+						const a = arr.slice().sort((x, y) => x - y);
+						const m = Math.floor(a.length / 2);
+						return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+					};
+					const roadRows = PERFECTION_MILESTONES.map(([id, label]) => {
+						const got = perfRows.filter((p) => p.achievements && p.achievements.earnedAt && p.achievements.earnedAt[id]);
+						const days = got
+							.map((p) => (n(p.achievements.earnedAt[id]) - n(p.createdAt)) / 86400000)
+							.filter((d) => d >= 0);
+						const med = median(days);
+						return { label, got: got.length, pct: perfRows.length ? Math.round((got.length / perfRows.length) * 100) : 0, med };
+					});
+					const roadCard = cardTitled(
+						'The road to a finished preserve',
+						`${fmt(perfRows.length)} caretakers · % who reached each milestone`,
+						`<table class="tbl"><thead><tr><th>Milestone</th><th class="num">Reached</th><th class="num">Share</th><th class="num">Median day</th></tr></thead><tbody>` +
+							roadRows
+								.map(
+									(r) =>
+										`<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.got)}</td><td class="num">${r.pct}%</td><td class="num">${
+											r.med == null ? '<span style="color:var(--faint)">—</span>' : r.med < 1 ? 'day 1' : `day ${Math.round(r.med) + 1}`
+										}</td></tr>`,
+								)
+								.join('') +
+							`</tbody></table>`,
+					);
+					// Each group of tracks as one bar: the mean of its tracks' averages.
+					const groupBars = COMPLETION_GROUPS.map(([gid, glabel]) => {
+						const ts = compTracks.filter((t) => (COMPLETION_TRACK_GROUPS[t.id] || 'other') === gid);
+						if (!ts.length) return null;
+						return [glabel, Math.round(ts.reduce((a, t) => a + n(t.avgPct), 0) / ts.length)];
+					}).filter(Boolean);
+					// How perfection grows with time played — whether hours turn into
+					// progress, or the curve flattens where the game runs out of road.
+					const HOUR_BANDS = [
+						['Under 1h', 0, 1],
+						['1–3h', 1, 3],
+						['3–10h', 3, 10],
+						['10–25h', 10, 25],
+						['25h+', 25, Infinity],
+					];
+					const bandRows = HOUR_BANDS.map(([label, lo, hi]) => {
+						const inBand = withPerf.filter((p) => n(p.playSeconds) / 3600 >= lo && n(p.playSeconds) / 3600 < hi);
+						return inBand.length ? [`${label} · ${fmt(inBand.length)}`, avgOf(inBand)] : null;
+					}).filter(Boolean);
+					const edAvg = (ed) => avgOf(withPerf.filter((p) => (p.edition === 'demo' ? 'demo' : 'full') === ed));
+					const leaders = withPerf
+						.slice()
+						.sort((a, b) => n(b.completion.overallPct) - n(a.completion.overallPct) || n(a.playSeconds) - n(b.playSeconds))
+						.slice(0, 8);
+					const leaderCard = cardTitled(
+						'Closest to perfect',
+						'click a caretaker for their breakdown',
+						leaders.length
+							? `<table class="tbl"><thead><tr><th>Caretaker</th><th class="num">Perfection</th><th class="num">Tracks</th><th class="num">Played</th></tr></thead><tbody>` +
+									leaders
+										.map(
+											(p) =>
+												`<tr class="pidrow" data-open-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="Open ${esc(p.name || 'this caretaker')}"><td>${esc(p.name || 'Unnamed')} ${ediPill(p)}</td>` +
+												`<td class="num">${n(p.completion.overallPct)}%</td><td class="num">${n(p.completion.tracksDone)}/${n(p.completion.tracksTotal)}</td><td class="num">${fmtDur(p.playSeconds)}</td></tr>`,
+										)
+										.join('') +
+									`</tbody></table>`
+							: `<div class="emptynote">No saves report the tracker yet.</div>`,
+					);
+					const demoAvg = edAvg('demo'),
+						fullAvg = edAvg('full');
 					out.push(
 						sec(
-							'Completion',
-							'how much of the preserve caretakers have seen',
+							'Perfection',
+							'how close caretakers are to a finished preserve — every track, every milestone',
 							`<div class="grid two">` +
 								cardTitled(
 									'Totals',
@@ -5440,7 +6114,28 @@
 										{ cls: 'gold', max: 100, labelMap: COMPLETION_TRACK_LABELS, fmtNum: (v) => `${v}%` },
 									),
 								) +
-								`</div>`,
+								`</div>` +
+								`<div class="grid two" style="margin-top:.8rem">` +
+								roadCard +
+								cardTitled(
+									'By group of tracks',
+									'average progress, the way the game groups them',
+									barRows(groupBars, { cls: 'sky', max: 100, fmtNum: (v) => `${v}%` }) +
+										`<h4 class="sub-h" style="margin-top:1rem">By time played <span style="color:var(--faint)">avg perfection</span></h4>` +
+										barRows(bandRows, { cls: '', max: 100, fmtNum: (v) => `${v}%` }) +
+										(demoAvg != null || fullAvg != null
+											? `<h4 class="sub-h" style="margin-top:1rem">By edition</h4>` +
+												barRows(
+													[
+														demoAvg != null ? ['Demo', demoAvg] : null,
+														fullAvg != null ? ['Full game', fullAvg] : null,
+													],
+													{ cls: 'gold', max: 100, fmtNum: (v) => `${v}%` },
+												)
+											: ''),
+								) +
+								`</div>` +
+								`<div style="margin-top:.8rem">${leaderCard}</div>`,
 						),
 					);
 				}
@@ -5494,6 +6189,178 @@
 								`</div>`,
 						),
 					);
+				}
+
+				/* ---- Field stations ----
+				 *
+				 * How each biome's station has been built up, and which lessons people
+				 * actually do once a station opens them. Read off the caretaker rows,
+				 * so it follows the page's filters. The per-biome detail comes from the
+				 * stations / stationHistory / lessonsDone blocks a snapshot carries
+				 * since the stations update; a save on an older build still counts in
+				 * the totals (from its completion tracks) and is named in the note.
+				 *
+				 * A lesson's rate is out of the caretakers whose station has OPENED it,
+				 * not out of everyone: a Tier 3 lesson nobody can reach yet is not a
+				 * lesson nobody wants, and dividing by everyone would make every
+				 * upper-tier lesson look skipped.
+				 */
+				{
+					const stRows = players.filter((p) => p && !p.idle);
+					const detailed = stRows.filter((p) => p.stations && Object.keys(p.stations).length);
+					const tracked = stRows.filter((p) => p.completion && p.completion.tracks && p.completion.tracks.stations);
+					if (detailed.length || tracked.length) {
+						const median = (arr) => {
+							if (!arr.length) return null;
+							const a = arr.slice().sort((x, y) => x - y);
+							const m = Math.floor(a.length / 2);
+							return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+						};
+						const dayStr = (d) => (d == null ? '<span style="color:var(--faint)">—</span>' : d < 1 ? '&lt;1 day' : `${Math.round(d)}d`);
+						const avgTiers = tracked.length
+							? Math.round((tracked.reduce((a, p) => a + n(p.completion.tracks.stations.cur), 0) / tracked.length) * 10) / 10
+							: null;
+						const tiersTarget = tracked.reduce((m, p) => Math.max(m, n(p.completion.tracks.stations.target)), 0) || 18;
+						const lessonTracked = stRows.filter((p) => p.completion && p.completion.tracks && p.completion.tracks.lessons);
+						const avgLessons = lessonTracked.length
+							? Math.round((lessonTracked.reduce((a, p) => a + n(p.completion.tracks.lessons.cur), 0) / lessonTracked.length) * 10) / 10
+							: null;
+						const upgraded = stRows.filter(
+							(p) =>
+								n((p.counts || {}).stationUpgrades) > 0 ||
+								(p.achievements && p.achievements.earnedAt && p.achievements.earnedAt['first-upgrade']),
+						).length;
+						const maxed = stRows.filter((p) => p.achievements && p.achievements.earnedAt && p.achievements.earnedAt['stations-complete']).length;
+						const pctOf = (k, d) => (d ? Math.round((k / d) * 100) : 0);
+
+						// Per station.
+						const byBiome = STATION_ORDER.map((b) => {
+							const open = detailed.filter((p) => n(p.stations[b]) >= 1);
+							const t2 = open.filter((p) => n(p.stations[b]) >= 2).length;
+							const t3 = open.filter((p) => n(p.stations[b]) >= 3).length;
+							const avgTier = open.length ? Math.round((open.reduce((a, p) => a + n(p.stations[b]), 0) / open.length) * 10) / 10 : null;
+							const daysTo = (k) =>
+								median(
+									detailed
+										.map((p) => (p.stationHistory && p.stationHistory[b] && p.stationHistory[b][k] ? (n(p.stationHistory[b][k]) - n(p.createdAt)) / 86400000 : null))
+										.filter((d) => d != null && d >= 0),
+								);
+							const lessonsHere = LESSON_CATALOG.filter(([, lb]) => lb === b);
+							let doneSum = 0,
+								openSum = 0;
+							for (const p of open) {
+								const tier = n(p.stations[b]);
+								for (const [id, , lt] of lessonsHere) {
+									if (lt <= tier) openSum++;
+									if (p.lessonsDone && p.lessonsDone[id]) doneSum++;
+								}
+							}
+							const dogs = open.filter((p) => p.dogs && p.dogs[b]).length;
+							return { b, open: open.length, t1: open.length - t2, t2: t2 - t3, t3, avgTier, d2: daysTo(2), d3: daysTo(3), doneSum, openSum, dogs };
+						});
+						const seg = (v, tot, cls, label) =>
+							v ? `<span class="sseg ${cls}" style="width:${(v / tot) * 100}%" title="${esc(label)}: ${fmt(v)}"></span>` : '';
+						const biomeTable =
+							`<table class="tbl stbl"><thead><tr><th>Station</th><th class="num">Open</th><th style="min-width:9rem;padding-left:1rem">Tier 1 · 2 · 3</th><th class="num">Avg tier</th>` +
+							`<th class="num" title="Median days from starting the save">To T2</th><th class="num" title="Median days from starting the save">To T3</th>` +
+							`<th class="num" title="Lessons finished, out of the lessons their station tier has opened">Lessons</th><th class="num">Dog</th></tr></thead><tbody>` +
+							byBiome
+								.map(
+									(r) =>
+										`<tr><td><b>${esc(STATION_NAMES[r.b])}</b><br><small>${esc(AREA_LABELS[r.b] || r.b)}</small></td>` +
+										`<td class="num">${fmt(r.open)}</td>` +
+										`<td style="padding-left:1rem">${
+											r.open
+												? `<span class="sstack">${seg(r.t1, r.open, 't1', 'At Tier 1')}${seg(r.t2, r.open, 't2', 'At Tier 2')}${seg(r.t3, r.open, 't3', 'At Tier 3')}</span>` +
+													`<small>${fmt(r.t1)} · ${fmt(r.t2)} · ${fmt(r.t3)}</small>`
+												: '<span style="color:var(--faint)">nobody yet</span>'
+										}</td>` +
+										`<td class="num">${r.avgTier == null ? '—' : r.avgTier}</td>` +
+										`<td class="num">${dayStr(r.d2)}</td><td class="num">${dayStr(r.d3)}</td>` +
+										`<td class="num">${r.openSum ? `${pctOf(r.doneSum, r.openSum)}%<br><small>${fmt(r.doneSum)}/${fmt(r.openSum)}</small>` : '—'}</td>` +
+										`<td class="num">${r.open ? `${pctOf(r.dogs, r.open)}%` : '—'}</td></tr>`,
+								)
+								.join('') +
+							`</tbody></table>`;
+
+						// Per lesson.
+						const lessonStats = LESSON_CATALOG.map(([id, b, tier, name]) => {
+							const opened = detailed.filter((p) => n(p.stations[b]) >= tier).length;
+							const done = detailed.filter((p) => p.lessonsDone && p.lessonsDone[id]).length;
+							return { id, b, tier, name, opened, done, rate: opened ? Math.round((done / opened) * 100) : null };
+						});
+						const anyLessons = lessonStats.some((l) => l.done);
+						const top = lessonStats
+							.filter((l) => l.done)
+							.sort((a, b) => b.done - a.done || n(b.rate) - n(a.rate))
+							.slice(0, 10);
+						const skipped = lessonStats
+							.filter((l) => l.opened >= 3)
+							.sort((a, b) => n(a.rate) - n(b.rate) || b.opened - a.opened)
+							.slice(0, 8);
+						const lessonBars = (list) =>
+							barRows(
+								list.map((l) => [`${l.name} · T${l.tier}`, l.rate == null ? 0 : l.rate]),
+								{ cls: 'sky', max: 100, fmtNum: (v) => `${v}%` },
+							);
+						const fullLessons = STATION_ORDER.map((b) => {
+							const ls = lessonStats.filter((l) => l.b === b);
+							const done = ls.reduce((a, l) => a + l.done, 0);
+							return (
+								`<details class="lsgroup"><summary><b>${esc(STATION_NAMES[b])}</b> <span class="tag">${fmt(done)} ${done === 1 ? 'finish' : 'finishes'} across ${ls.length} lessons</span></summary>` +
+								`<table class="tbl"><thead><tr><th>Lesson</th><th class="num">Tier</th><th class="num">Open to</th><th class="num">Finished</th><th class="num">Rate</th></tr></thead><tbody>` +
+								ls
+									.map(
+										(l) =>
+											`<tr><td>${esc(l.name)}</td><td class="num">${l.tier}</td><td class="num">${fmt(l.opened)}</td><td class="num">${fmt(l.done)}</td><td class="num">${l.rate == null ? '—' : `${l.rate}%`}</td></tr>`,
+									)
+									.join('') +
+								`</tbody></table></details>`
+							);
+						}).join('');
+						const older = stRows.length - detailed.length;
+						out.push(
+							sec(
+								'Field stations',
+								'how each biome’s station gets built up, and which lessons people do',
+								`<div class="grid kpis">${[
+									kpi(`${pctOf(upgraded, stRows.length)}<small>%</small>`, 'Upgraded a station', `${fmt(upgraded)} of ${fmt(stRows.length)} caretakers`),
+									kpi(
+										avgTiers == null ? '—' : `${avgTiers}<small>/${tiersTarget}</small>`,
+										'Avg tiers standing',
+										'every station counts tier 1 once its biome opens',
+									),
+									kpi(
+										avgLessons == null ? '—' : `${avgLessons}<small>/${LESSON_CATALOG.length}</small>`,
+										'Avg lessons finished',
+										`${fmt(lessonStats.reduce((a, l) => a + l.done, 0))} finishes in all`,
+									),
+									kpi(fmt(maxed), 'Every station at Tier 3', `${pctOf(maxed, stRows.length)}% of caretakers`),
+								].join('')}</div>` +
+									(detailed.length
+										? `<div style="margin-top:.8rem">${cardTitled('Station by station', `${fmt(detailed.length)} saves reporting per-station detail`, biomeTable)}</div>` +
+											`<div class="grid two" style="margin-top:.8rem">` +
+											cardTitled(
+												'Most-finished lessons',
+												'% of caretakers who had it open',
+												anyLessons ? lessonBars(top) : `<div class="emptynote">No lessons finished yet.</div>`,
+											) +
+											cardTitled(
+												'Open but skipped',
+												'lowest finish rate · opened by 3+ caretakers',
+												skipped.length ? lessonBars(skipped) : `<div class="emptynote">Not enough caretakers have these open yet.</div>`,
+											) +
+											`</div>` +
+											`<div style="margin-top:.8rem">${cardTitled('Every lesson', 'by station', fullLessons)}</div>`
+										: '') +
+									(older > 0
+										? `<div class="hint" style="color:var(--faint);font-size:.76rem;margin-top:.8rem">${fmt(older)} ${older === 1 ? 'save' : 'saves'} last synced from a build that reports only totals, not where — ${
+												older === 1 ? 'it counts' : 'they count'
+											} in the tiles above and will join the station-by-station detail on ${older === 1 ? 'its' : 'their'} next sync from a newer build.</div>`
+										: ''),
+							),
+						);
+					}
 				}
 
 				/* ---- Most-earned achievements ---- */
@@ -6303,13 +7170,22 @@
 			});
 
 			rootEl.addEventListener('click', (e) => {
+				const pidRow = e.target.closest && e.target.closest('[data-open-pid]');
+				if (pidRow) return openPlayerModal(pidRow.getAttribute('data-open-pid'));
 				const card = e.target.closest && e.target.closest('.hlcard[data-pid]');
 				if (card) return openPlayerModal(card.getAttribute('data-pid'));
 				const tile = e.target.closest && e.target.closest('.kpi-click[data-kpi="active-now"]');
-				if (tile) openActiveNowModal();
+				if (tile) return openActiveNowModal();
+				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
+				if (vtile) openVisitsTodayModal();
 			});
 			rootEl.addEventListener('keydown', (e) => {
 				if (e.key !== 'Enter' && e.key !== ' ') return;
+				const pidRow = e.target.closest && e.target.closest('[data-open-pid]');
+				if (pidRow) {
+					e.preventDefault();
+					return openPlayerModal(pidRow.getAttribute('data-open-pid'));
+				}
 				const card = e.target.closest && e.target.closest('.hlcard[data-pid]');
 				if (card) {
 					e.preventDefault();
@@ -6318,7 +7194,12 @@
 				const tile = e.target.closest && e.target.closest('.kpi-click[data-kpi="active-now"]');
 				if (tile) {
 					e.preventDefault();
-					openActiveNowModal();
+					return openActiveNowModal();
+				}
+				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
+				if (vtile) {
+					e.preventDefault();
+					openVisitsTodayModal();
 				}
 			});
 			document.addEventListener('keydown', (e) => {

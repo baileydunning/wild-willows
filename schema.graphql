@@ -189,7 +189,8 @@ type PlayerNameIndex @table(database: "wildwillows") { id: ID @primaryKey } # id
 # ListMailingList reader: the site no longer collects an email address by any
 # route, so the landing page holds no personal data at all.
 # LandingStat : ONE row per UTC day (`day:YYYY-MM-DD`) · day, visits, uniques,
-#               clicks { target: n }, downloads { which: n }, updatedAt.
+#               clicks { target: n }, downloads { which: n }, sources { bucket: n },
+#               hours { utcHour: visits }, updatedAt.
 #               Aggregate counters only — the LandingStats rollup serves these
 #               to the /dashboard landing section.
 type LandingStat @table(database: "wildwillows") { id: ID @primaryKey }

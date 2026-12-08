@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 import { serverSource } from '../serverSource';
 import { DOG_BREEDS } from '../../src/dogs';
 import { completionTracks } from '../../src/completion';
+import { LESSONS, lessonTier } from '../../src/lessons';
+import { LIVE_STATIONS } from '../../src/stations';
 
 // Every counter the server keeps has a name on the dashboard. An unlabeled
 // counter still draws, under its raw key, so nothing breaks; this is about the
@@ -72,5 +74,29 @@ describe('the per-caretaker Perfection card', () => {
 		const listed = [...block('const PERFECTION_MILESTONES = [', '];').matchAll(/\['([a-z-]+)', '/g)].map((m) => m[1]);
 		expect(listed.length).toBeGreaterThan(5);
 		for (const id of listed) expect(ids.has(id), id).toBe(true);
+	});
+});
+
+describe('the Field stations section and the Stations & dogs card', () => {
+	const panels = JSON.parse(readFileSync(resolve(root, 'src/i18n/en/panels.json'), 'utf8'));
+
+	it('lists every lesson under its own station, tier and English name', () => {
+		const rows = [
+			...block('const LESSON_CATALOG = [', '];').matchAll(/\['([a-z-]+)', '([a-z]+)', (\d), '([^']+)'\]/g),
+		].map((m) => ({ id: m[1], biome: m[2], tier: Number(m[3]), name: m[4] }));
+		expect(rows.map((r) => r.id).sort()).toEqual(LESSONS.map((l) => l.id).sort());
+		for (const l of LESSONS) {
+			const r = rows.find((x) => x.id === l.id)!;
+			expect(r.biome, l.id).toBe(l.biome);
+			expect(r.tier, l.id).toBe(lessonTier(l.id));
+			expect(r.name, l.id).toBe(panels.stations.fixtures[l.id].name);
+		}
+	});
+
+	it('names every live station, in the order the dog pairs are listed', () => {
+		const order = [...block('const STATION_ORDER = [', '];').matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+		expect(order).toEqual([...LIVE_STATIONS]);
+		const names = block('const STATION_NAMES = {');
+		for (const b of LIVE_STATIONS) expect(names, b).toContain(`${b}: '${panels.stations[b].name}'`);
 	});
 });

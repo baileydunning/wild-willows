@@ -61,6 +61,8 @@ export const GENERATED = new Set([
 	'img-assets.ts',
 	'pdf-assets.ts',
 	'theme-audio.ts',
+	// The press kit zip, from press/wild-willows-press-kit.zip.
+	'press-assets.ts',
 	'page-lastmod.ts',
 	// The URL table, generated from scripts/site-pages.mjs.
 	'site-pages.ts',

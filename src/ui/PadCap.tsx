@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { padCap, usePadState } from '../gamepad/glyphs';
 import type { BtnName } from '../gamepad/pad';
 
@@ -28,9 +29,40 @@ const KIND: Record<BtnName, 'face' | 'shoulder' | 'system' | 'stick' | 'dpad'> =
  */
 export function PadCap({ btn, className = '' }: { btn: BtnName; className?: string }) {
 	const { family } = usePadState();
+	const icon = family === 'deck' ? DECK_ICONS[btn] : undefined;
 	return (
 		<kbd className={`pad-cap pad-cap-${KIND[btn]} ${className}`} data-family={family} data-btn={btn} aria-hidden="true">
-			{padCap(btn)}
+			{icon ?? padCap(btn)}
 		</kbd>
 	);
 }
+
+/** The Steam Deck prints icons, not words, on its View and Menu buttons:
+ *  two overlapping windows for View, three bars for Menu. */
+const DECK_ICONS: Partial<Record<BtnName, ReactElement>> = {
+	VIEW: (
+		<svg
+			className="pad-cap-svg"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinejoin="round"
+		>
+			<rect x="7" y="3.5" width="10" height="8" rx="1.6" />
+			<rect x="3" y="8.5" width="10" height="8" rx="1.6" fill="currentColor" />
+		</svg>
+	),
+	MENU: (
+		<svg
+			className="pad-cap-svg"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+		>
+			<path d="M4 6h12M4 10h12M4 14h12" />
+		</svg>
+	),
+};

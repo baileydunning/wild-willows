@@ -58,6 +58,13 @@ export const PUBLIC_PAGES: Record<string, SitePage> = {
 		"redirect": true,
 		"sitemap": true
 	},
+	"press": {
+		"group": "press",
+		"locale": "en",
+		"path": "/press",
+		"redirect": true,
+		"sitemap": true
+	},
 	"teachers": {
 		"group": "teachers",
 		"locale": "en",

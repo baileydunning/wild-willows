@@ -213,6 +213,32 @@ describe('the per-day series', () => {
 		expect(d.days.map((x: any) => x.lastSeen)).toEqual([0, 0, 0, 3]);
 		expect(d.note).toContain('not daily active players');
 	});
+
+	it('counts players per day, new and returning, from the days each save was played', async () => {
+		const d = (await w.get('MetricsSummary')).summary.daily;
+		// Two saves made on day 1 and seen again on day 4; one made on day 4.
+		expect(d.days.map((x: any) => x.active)).toEqual([2, 0, 0, 3]);
+		expect(d.days.map((x: any) => x.returning)).toEqual([0, 0, 0, 2]);
+	});
+
+	it('keeps every played day on the server, and ignores a list the client sends', async () => {
+		// Day 2 and day 3 for slot-0, reported in order — and a forged list along
+		// with them, which must not land.
+		for (const day of [1, 2])
+			await w.post('SyncMetrics', {
+				clientId: 'slot-0',
+				name: 'C0',
+				snapshot: {
+					...snap({ name: 'C0', createdAt: base, lastSeenAt: base + day * DAY }),
+					activeDays: ['1999-01-01'],
+				},
+			});
+		const row = (await w.get('MetricsPlayers', 'solo:slot-0')).player;
+		expect(row.activeDays).toEqual(['2026-07-01', '2026-07-02', '2026-07-03', '2026-07-04']);
+		expect(typeof row.activeDaysSince).toBe('string');
+		const d = (await w.get('MetricsSummary')).summary.daily;
+		expect(d.days.map((x: any) => x.active)).toEqual([2, 1, 1, 3]);
+	});
 });
 
 describe('demo → full carry-over', () => {

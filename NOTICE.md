@@ -31,7 +31,7 @@ or fair dealing.
 
 Any of the above may still be possible with a separate written licence,
 including commercial use, classroom use, and contributing a change. Ask:
-**wildwillowsgame@gmail.com**.
+**bailey@wildwillows.app**.
 
 ## What this covers
 

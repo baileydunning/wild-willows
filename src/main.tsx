@@ -9,9 +9,13 @@ import { reportAppOpen } from './solo/appOpen';
 import { watchDesktopSaveRecovery } from './solo/saveIncident';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { installGlobalErrorReporting } from './clientErrors';
+import { installDomGuard } from './domGuard';
 
 // Before anything renders, so a crash during boot is reported too.
 installGlobalErrorReporting();
+// Also before anything renders: a translator or extension rewriting the page's
+// text must not be able to take the interface down (see domGuard.ts).
+installDomGuard();
 
 function mount() {
 	ReactDOM.createRoot(document.getElementById('root')!).render(

@@ -404,6 +404,8 @@ const DASHBOARD_CACHE_MS = 30_000;
  * dashboard aggregates over. The expensive half of GET /Metrics/ — everything
  * downstream of this is cheap filtering and summing over the result.
  */
+const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
 async function buildDashboardRows(): Promise<any[]> {
 	const now = Date.now();
 	const t = db();
@@ -538,6 +540,13 @@ async function buildDashboardRows(): Promise<any[]> {
 				starterDone: s.starterDone === true,
 				starterLegacy: s.starterLegacy === true,
 				goalsCreated: s.goalsCreated || (s.counts?.goalsCreated as number) || 0,
+				// Days played (see mergeActiveDays in endpoints-telemetry.ts). A row
+				// that has not synced since recording began knows only its first and
+				// last day, and says so with a null `activeDaysSince`.
+				activeDays: Array.isArray(s.activeDays)
+					? s.activeDays
+					: [...new Set([createdAt, lastSeenAt].filter(Boolean).map((ms: number) => dayOf(ms)))].sort(),
+				activeDaysSince: typeof s.activeDaysSince === 'string' ? s.activeDaysSince : null,
 			};
 		})
 		.sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0) || b.playSeconds - a.playSeconds);
@@ -998,7 +1007,25 @@ async function metricsRollup(target?: any): Promise<{
 				if (v.lastSeenAt > lastMs) lastMs = v.lastSeenAt;
 			}
 		}
-		const days: Array<{ day: string; created: number; lastSeen: number }> = [];
+		/* PLAYERS PER DAY — everyone who played that day, split into the saves
+		 * created that day and the ones back from an earlier day. Read off each
+		 * row's activeDays. Before `activeSince` (the earliest day complete
+		 * recording began on any save) a row only knows its first and last day,
+		 * so those days are a floor: the dashboard shades them differently. */
+		const activeByDay: Record<string, number> = {};
+		const returningByDay: Record<string, number> = {};
+		let activeSince = '';
+		for (const v of all) {
+			const created = v.createdAt ? dayKeyOf(v.createdAt) : '';
+			for (const d of v.activeDays || []) {
+				activeByDay[d] = (activeByDay[d] || 0) + 1;
+				if (d !== created) returningByDay[d] = (returningByDay[d] || 0) + 1;
+				const dm = Date.parse(`${d}T00:00:00Z`);
+				if (dm > lastMs) lastMs = dm;
+			}
+			if (v.activeDaysSince && (!activeSince || v.activeDaysSince < activeSince)) activeSince = v.activeDaysSince;
+		}
+		const days: Array<{ day: string; created: number; lastSeen: number; active: number; returning: number }> = [];
 		if (firstMs) {
 			// Walk by UTC day index rather than adding 86_400_000 to a timestamp, so a
 			// leap second or a DST-adjacent value can't skip or repeat a day.
@@ -1006,14 +1033,22 @@ async function metricsRollup(target?: any): Promise<{
 			const endDay = Math.floor((lastMs || firstMs) / DAY_MS);
 			for (let d = startDay; d <= endDay && days.length < 1200; d++) {
 				const key = dayKeyOf(d * DAY_MS);
-				days.push({ day: key, created: createdByDay[key] || 0, lastSeen: lastSeenByDay[key] || 0 });
+				days.push({
+					day: key,
+					created: createdByDay[key] || 0,
+					lastSeen: lastSeenByDay[key] || 0,
+					active: activeByDay[key] || 0,
+					returning: returningByDay[key] || 0,
+				});
 			}
 		}
 		const daily = {
 			days,
 			firstDay: days.length ? days[0].day : null,
 			lastDay: days.length ? days[days.length - 1].day : null,
-			note: 'created is exact; lastSeen is the day of each save’s most recent activity, not daily active players',
+			// The first day players-per-day is complete; days before it are a floor.
+			activeSince: activeSince || null,
+			note: 'created is exact; active counts every save played that day (a floor before activeSince); lastSeen is the day of each save’s most recent activity, not daily active players',
 		};
 
 		// Composition breakdowns straight off the uplink envelope.
