@@ -24,6 +24,26 @@ describe('new-system metrics', () => {
 		expect(after.totalActions - (before.totalActions || 0)).toBe(1);
 	});
 
+	it('reports each station, lesson and dog by biome in the metrics view the uplink sends', async () => {
+		const { playerId } = await w.post('CreatePlayer', { name: 'Pyr', passcode: '1234', appearance });
+		await w.db.Player.patch(playerId, {
+			stations: { meadow: 2 },
+			stationHistory: { meadow: { 2: 1_700_000_000_000 } },
+			lessons: { done: { 'pollinator-board': 1_700_000_100_000 } },
+		});
+		await w.post('AdoptDog', { playerId, biome: 'meadow', breed: 'great-pyrenees' });
+		const view = (await w.get<any>('Metrics', playerId)).player;
+
+		// Meadow is open and at Tier 2; every other biome is still locked.
+		expect(view.stations).toEqual({ meadow: 2, forest: 0, wetland: 0, desert: 0, alpine: 0, coastal: 0 });
+		expect(view.stationHistory).toEqual({ meadow: { 2: 1_700_000_000_000 } });
+		expect(view.lessonsDone).toEqual({ 'pollinator-board': 1_700_000_100_000 });
+		expect(view.dogs.meadow.breed).toBe('great-pyrenees');
+		expect(view.dogs.meadow.adoptedAt).toBeGreaterThan(0);
+		// The breed only — a dog's name never leaves the device.
+		expect(Object.keys(view.dogs.meadow).sort()).toEqual(['adoptedAt', 'breed']);
+	});
+
 	it('reports reach, depth and the breeds chosen in the summary', async () => {
 		const uplink = (clientId: string, counts: Record<string, number>) =>
 			w.post('SyncMetrics', {

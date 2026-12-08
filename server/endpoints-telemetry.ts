@@ -123,6 +123,55 @@ export class ListFeedback extends Resource {
 
 const METRICS_SNAPSHOT_MAX_BYTES = 24_000;
 
+/** At most this many played days are kept per save — over a year of daily play. */
+const ACTIVE_DAYS_MAX = 400;
+const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/**
+ * WHICH DAYS A SAVE WAS PLAYED ON, for the dashboard's players-per-day chart.
+ *
+ * A snapshot holds one lastSeenAt, so a caretaker who played every day for a
+ * week used to leave a trace on one day only, and "how many people played
+ * today, and how many of them were back from an earlier day" had no answer.
+ * This keeps the answer as a short list of UTC days on the save's own row.
+ *
+ * Kept on the server and never read from the client: each sync carries the
+ * previous row's list forward and adds the day of the snapshot's last activity
+ * (its lastSeenAt — a report sent from an open title screen does not move it,
+ * so it is not counted as play). A list the client sends is ignored, so an old
+ * build and a new one record exactly the same thing and nothing has to ship in
+ * the game for this to start.
+ *
+ * The first time a row is seen, the list is seeded with the two days that were
+ * already knowable — the day the save was created and the day it was last
+ * active — and `activeDaysSince` marks where complete recording began. The
+ * dashboard reads days before that as a floor, not a count.
+ */
+export function mergeActiveDays(existing: any, snapshot: any): { activeDays: string[]; activeDaysSince: string } {
+	let prev: any = {};
+	if (existing?.snapshot) {
+		try {
+			prev = typeof existing.snapshot === 'string' ? JSON.parse(existing.snapshot) : existing.snapshot;
+		} catch {
+			prev = {};
+		}
+	}
+	const now = Date.now();
+	const days = new Set<string>(
+		Array.isArray(prev?.activeDays) ? prev.activeDays.filter((d: any) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) : [],
+	);
+	const since = typeof prev?.activeDaysSince === 'string' ? prev.activeDaysSince : utcDay(now);
+	if (!prev?.activeDays) {
+		const created = Number(prev?.createdAt || snapshot?.createdAt || existing?.createdAt) || 0;
+		const lastSeen = Number(prev?.lastSeenAt) || 0;
+		if (created) days.add(utcDay(created));
+		if (lastSeen) days.add(utcDay(lastSeen));
+	}
+	const seen = Math.min(Number(snapshot?.lastSeenAt) || 0, now);
+	if (seen > 0) days.add(utcDay(seen));
+	return { activeDays: [...days].sort().slice(-ACTIVE_DAYS_MAX), activeDaysSince: since };
+}
+
 /**
  * POST /SyncMetrics/ {clientId, name?, platform?, build?, snapshot} — upsert
  * one solo save's metrics view. `clientId` is the save slot's UUID, so the
@@ -143,13 +192,15 @@ export class SyncMetrics extends PublicEndpoint {
 		// typed (positional structon encoding), which cannot safely hold a nested
 		// object — a scalar string round-trips cleanly. Read back with JSON.parse
 		// in the /MetricsSummary/ roll-up.
-		const snapshotJson = JSON.stringify(snapshot);
-		if (snapshotJson.length > METRICS_SNAPSHOT_MAX_BYTES)
+		if (JSON.stringify(snapshot).length > METRICS_SNAPSHOT_MAX_BYTES)
 			throw new GameError(tr('server.err.snapshotTooLarge'), 400, 'server.err.snapshotTooLarge');
 
 		const t = db();
 		const id = `solo:${clientId}`;
 		const existing = await safeGet(t.SoloMetrics, id);
+		// The days this save was played, kept HERE rather than sent by the client
+		// (see mergeActiveDays) and written into the stored snapshot beside it.
+		const snapshotJson = JSON.stringify({ ...snapshot, ...mergeActiveDays(existing, snapshot) });
 		await t.SoloMetrics.put({
 			id,
 			clientId,
@@ -514,6 +565,7 @@ async function buildLandingStats(): Promise<any> {
 		downloads: r.downloads || {},
 		totalDownloads: sumValues(r.downloads),
 		sources: r.sources || {},
+		hours: r.hours || {},
 	}));
 	return {
 		generatedAt: now,
@@ -577,6 +629,7 @@ async function bumpLandingStat(mutate: (row: any) => void): Promise<void> {
 			clicks: countMap(stored?.clicks),
 			downloads: countMap(stored?.downloads),
 			sources: countMap(stored?.sources),
+			hours: countMap(stored?.hours),
 		};
 		mutate(row);
 		row.updatedAt = now;
@@ -634,6 +687,12 @@ export class LandingEvent extends PublicEndpoint {
 				r.visits = (r.visits || 0) + 1;
 				if (body.first === true) r.uniques = (r.uniques || 0) + 1;
 				if (from) r.sources[from] = (r.sources[from] || 0) + 1;
+				// The UTC hour of the visit, so the dashboard's Visits today popup can
+				// say WHEN today's traffic came — a spike at 3pm after a post is a
+				// different story from a steady trickle. An hour of the day, not a
+				// timestamp: 24 counters per day, nothing that identifies a visit.
+				const hr = String(new Date().getUTCHours());
+				r.hours[hr] = (r.hours[hr] || 0) + 1;
 			});
 		} else {
 			const raw = String(body.target || '')
