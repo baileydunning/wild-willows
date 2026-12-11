@@ -26,6 +26,7 @@ import { GameProvider, useGame, useGameFeed } from './state';
 import { useI18n } from './i18n/react';
 import { liveDayPhase, liveWeatherType } from './weather';
 import { harvestReadyAt, harvestWeatherOk } from './types';
+import { serverNow } from './serverClock';
 import { placedCount } from './recipes';
 import { isTypingTarget } from './typing';
 import { HelpModal } from './ui/Help';
@@ -347,7 +348,7 @@ function PlacementMenu({ item, onClose }: { item: ClickedPlacement; onClose: () 
 	// falling. Offer the action only when the server would honor it, so the menu
 	// never dangles a harvest that comes back as an error.
 	const weatherHere = liveWeatherType(state?.worldId, item.area || state?.player?.area || '', state?.weather);
-	const canHarvest = readyAt != null && Date.now() >= readyAt && harvestWeatherOk(def, weatherHere);
+	const canHarvest = readyAt != null && serverNow() >= readyAt && harvestWeatherOk(def, weatherHere);
 	// Lights: the menu is where you FIND OUT you can light things. Walking up and
 	// reading the prompt works, but a lantern gives no sign that it is waiting to
 	// be lit, and a player who never presses the key next to one would never learn

@@ -324,6 +324,9 @@
 		"placingNearWater": "Tiene que ir justo al lado del agua abierta.",
 		"stopPlacing": "dejar de colocar",
 		"dayTimerTitle": "El reloj de la reserva — un día completo pasa en unos 24 minutos.",
+		"demoCountdown": "Demo: quedan {time}",
+		"demoCountdownPaused": "en pausa",
+		"demoCountdownTitle": "Tiempo que queda de la demo. El reloj solo corre mientras juegas.",
 		"demoGoal": "Demo · {returned}/{total} animales en casa",
 		"demoGoalTitle": "Da la bienvenida a los animales a la pradera para completar la demo gratuita.",
 		"placingHintPad": "· {a} sobre la casilla marcada"

@@ -11,6 +11,14 @@ rest: true
 graphqlSchema:
   files: 'schema.graphql'
 
+# Server-side secrets, as process.env. deploy.sh writes this .env into the
+# STAGED component from CI secrets; it is never in the repo, and a deploy
+# without it simply has no file to load. Listed before jsResource so the
+# variables exist by the time resources.js runs. Today it carries one value:
+# CLOUDFLARE_ANALYTICS_TOKEN, read by /CloudflareStats/ (server/endpoints-cloudflare.ts).
+loadEnv:
+  files: '.env'
+
 jsResource:
   files: 'resources.js'
 

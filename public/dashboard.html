@@ -175,12 +175,53 @@
 				padding: 0.3rem 0.9rem;
 				cursor: pointer;
 			}
+			body[data-view='overview'] section[data-view]:not([data-view='overview']),
 			body[data-view='game'] section[data-view]:not([data-view='game']),
 			body[data-view='website'] section[data-view]:not([data-view='website']),
 			body[data-view='harper'] section[data-view]:not([data-view='harper']),
+			body[data-view='cloudflare'] section[data-view]:not([data-view='cloudflare']),
 			body[data-view='problems'] section[data-view]:not([data-view='problems']) {
 				display: none;
 			}
+			/* ---- Overview view ---- */
+			.ovfoot {
+				display: flex;
+				margin-top: 0.6rem;
+			}
+			.ovgo {
+				margin-left: auto;
+				font: inherit;
+				font-size: 0.82rem;
+				font-weight: 700;
+				color: var(--accent-dark);
+				background: none;
+				border: none;
+				cursor: pointer;
+				padding: 0.2rem 0;
+			}
+			.ovgo:hover,
+			.ovgo:focus-visible {
+				text-decoration: underline;
+			}
+			.ovhealth {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 0.8rem;
+			}
+			.ovhealth .card p {
+				margin: 0.25rem 0 0;
+				color: var(--muted);
+				font-size: 0.86rem;
+			}
+			.ovhealth .ok {
+				color: var(--accent-dark);
+				font-weight: 700;
+			}
+			.ovhealth .bad {
+				color: var(--rose, #b5707a);
+				font-weight: 700;
+			}
+
 			/* A view whose sections all failed to load should say so rather than
 			   showing an empty page that looks broken. */
 			.viewempty {
@@ -251,6 +292,19 @@
 			/* Right-aligned and allowed to wrap onto its own lines: on a narrow window
 			   the filters take the width they need and the identity stays put, rather
 			   than the two fighting over one line. */
+			/* The filters only shape the Game view's numbers, so they only show there.
+			   Elsewhere, a filter left on is named in #filter-note instead, so an
+			   Overview read under a filter never passes for the whole picture. */
+			body:not([data-view='game']) .metafilters .vfilter {
+				display: none;
+			}
+			#filter-note {
+				font-size: 0.85rem;
+				color: var(--ink-soft, #75765f);
+			}
+			body[data-view='game'] #filter-note {
+				display: none;
+			}
 			.metafilters {
 				display: flex;
 				flex-wrap: wrap;
@@ -498,6 +552,72 @@
 
 			.two {
 				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			}
+
+			/* ---- Cloudflare view ---- */
+			.cfgeo {
+				display: grid;
+				grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+				gap: 1rem;
+				align-items: start;
+			}
+			@media (max-width: 900px) {
+				.cfgeo {
+					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+			.cfmapwrap {
+				min-height: 8rem;
+			}
+			.cfmap,
+			.cfseries {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			.cfmap path:hover {
+				stroke: var(--ink);
+				stroke-width: 0.8;
+			}
+			.cfmaptools {
+				display: flex;
+				gap: 0.35rem;
+				margin: 0 0 0.6rem;
+			}
+			.cfmaptools .chip,
+			.cfrange .chip {
+				cursor: pointer;
+				font-family: inherit;
+			}
+			.cfrange {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+				margin: 0 0 0.8rem;
+			}
+			.cfrange .chip[disabled] {
+				opacity: 0.6;
+				cursor: progress;
+			}
+			.cfcountries {
+				max-height: 26rem;
+				overflow-y: auto;
+			}
+			.cflegend {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				margin-top: 0.4rem;
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+			.cflegend i {
+				display: inline-block;
+				width: 0.7rem;
+				height: 0.7rem;
+				border-radius: 2px;
+				margin-right: 0.3rem;
+				vertical-align: -0.05rem;
 			}
 			.three {
 				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1705,9 +1825,6 @@
 			.dcol .dseg.fresh {
 				background: var(--accent);
 			}
-			.dcol.floor .dstack {
-				opacity: 0.4;
-			}
 			/* A day with nobody is drawn as a flat tick, not nothing — an absent bar
 			   and a missing day look identical otherwise. */
 			.dcol .dbar.zero {
@@ -1900,10 +2017,14 @@
 					</div>
 				</div>
 				<div class="views" id="view-tabs" role="tablist" aria-label="What to show" hidden>
-					<button type="button" class="chip on" role="tab" data-view-tab="game" aria-selected="true">Game</button>
+					<button type="button" class="chip on" role="tab" data-view-tab="overview" aria-selected="true">Overview</button>
+					<button type="button" class="chip" role="tab" data-view-tab="game" aria-selected="false">Game</button>
 					<button type="button" class="chip" role="tab" data-view-tab="website" aria-selected="false">Website</button>
 					<button type="button" class="chip" role="tab" data-view-tab="harper" aria-selected="false">
 						<span id="tab-harper-label">Harper</span>
+					</button>
+					<button type="button" class="chip" role="tab" data-view-tab="cloudflare" aria-selected="false" hidden>
+						<span id="tab-cloudflare-label">Cloudflare</span>
 					</button>
 					<button type="button" class="chip" role="tab" data-view-tab="problems" aria-selected="false">
 						<span id="tab-problems-label">Problems</span>
@@ -1953,6 +2074,7 @@
 					     same panels. The chips won — they name all four views in one place
 					     — and the badges moved onto them, so a bad day still announces
 					     itself without a second row of controls to read past. -->
+					<span id="filter-note" hidden></span>
 					<button class="refresh" id="refresh" type="button">↻ Refresh</button>
 					</div>
 				</div>
@@ -2417,23 +2539,21 @@
 			/* Which view is showing. Remembered, because whoever opens this page at
 			   3am to find out why it is on fire wants Problems, and should not have to
 			   choose it every time. */
-			const VIEW_KEY = 'wwDashboardView';
-			const VIEWS = ['game', 'website', 'harper', 'problems'];
+			const VIEWS = ['overview', 'game', 'website', 'harper', 'cloudflare', 'problems'];
 
 			function applyView(view) {
-				if (VIEWS.indexOf(view) === -1) view = 'game';
+				if (VIEWS.indexOf(view) === -1) view = 'overview';
 				document.body.setAttribute('data-view', view);
 				document.querySelectorAll('[data-view-tab]').forEach((b) => {
 					const on = b.getAttribute('data-view-tab') === view;
 					b.classList.toggle('on', on);
 					b.setAttribute('aria-selected', on ? 'true' : 'false');
 				});
-				try {
-					localStorage.setItem(VIEW_KEY, view);
-				} catch (e) {
-					/* private window — the choice just does not persist */
-				}
 				noteEmptyView(view);
+				if (view === 'cloudflare' || view === 'overview') drawWorld();
+				// Day charts in a hidden view measure zero wide and are skipped, so the
+				// one that just became visible gets fitted now.
+				fitDayCharts();
 			}
 
 			/* An empty view is ambiguous: it looks the same whether there is nothing
@@ -2445,9 +2565,11 @@
 				if (old) old.remove();
 				if (!host.querySelector('section[data-view="' + view + '"]')) {
 					const LABEL = {
+						overview: 'Nothing to summarize yet.',
 						game: 'No gameplay metrics yet.',
 						website: 'No website or classroom numbers yet — /LandingStats/ and /LessonStats/ may not be deployed on this instance.',
 						harper: 'No Harper telemetry — /ServerHealth/ could not be read.',
+						cloudflare: 'No Cloudflare numbers — /CloudflareStats/ could not be read.',
 						problems: 'Nothing is going wrong. Refusals, crashes and save failures all report here.',
 					};
 					const p = document.createElement('div');
@@ -2467,7 +2589,11 @@
 			});
 
 			function sec(title, sub, body, view) {
-				return `<section data-view="${view || 'game'}"><div class="sec-head"><h2>${title}</h2>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${body}</section>`;
+				view = view || 'game';
+				// An id per section, scoped by view, so two views can both have an
+				// "Overview" and a section can still be linked to directly.
+				const id = `sec-${view}-${String(title).replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+				return `<section data-view="${view}" id="${id}"><div class="sec-head"><h2>${title}</h2>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${body}</section>`;
 			}
 			function card(inner) {
 				return `<div class="card">${inner}</div>`;
@@ -2817,7 +2943,7 @@
 				)}</div>`;
 			}
 
-			/* New caretakers per day.
+			/* Players per day.
 			 *
 			 * The range control here scopes THIS CHART ONLY, and the subtitle says so.
 			 * It deliberately does not filter the rest of the page: almost every number
@@ -2889,11 +3015,9 @@
 
 			/* The same dense day chart, with each column split in two: the players
 			 * who were new that day at the foot, the ones back from an earlier day
-			 * stacked on top. Days before `floorBefore` are drawn faded — the server
-			 * only knew each save's first and last day then, so those bars are a
-			 * floor. The first child of every column is still the count, which is
-			 * what fitDayCharts() measures. */
-			function dayColsStacked(days, floorBefore) {
+			 * stacked on top. The first child of every column is still the count,
+			 * which is what fitDayCharts() measures. */
+			function dayColsStacked(days) {
 				if (!days.length) return `<div class="emptynote">No days in this range.</div>`;
 				const max = Math.max(...days.map((d) => n(d.active)), 1);
 				const fmtDay = (iso) => {
@@ -2906,10 +3030,9 @@
 						const back = Math.min(n(d.returning), total);
 						const fresh = total - back;
 						const h = (v) => (v ? Math.max(2, (v / max) * 96) : 0);
-						const floor = floorBefore && d.day < floorBefore;
-						const tip = `${fmtDay(d.day)} · ${fmt(total)} ${total === 1 ? 'player' : 'players'} · ${fmt(fresh)} new · ${fmt(back)} returning${floor ? ' · at least (before daily tracking began)' : ''}`;
+						const tip = `${fmtDay(d.day)} · ${fmt(total)} ${total === 1 ? 'player' : 'players'} · ${fmt(fresh)} new · ${fmt(back)} returning`;
 						return (
-							`<div class="dcol${floor ? ' floor' : ''}" title="${esc(tip)}">` +
+							`<div class="dcol" title="${esc(tip)}">` +
 							`<span class="dn">${total ? fmt(total) : ''}</span>` +
 							(total
 								? `<span class="dstack"><span class="dseg back" style="height:${h(back)}px"></span><span class="dseg fresh" style="height:${h(fresh)}px"></span></span>`
@@ -2923,11 +3046,7 @@
 					`<div class="dscroll"><div class="dcols">${bars}</div></div>` +
 					`<p class="dhint">Scroll sideways for the rest of the range.</p></div>` +
 					`<div class="legend"><span class="li"><span class="sw" style="background:var(--accent)"></span>New that day</span>` +
-					`<span class="li"><span class="sw" style="background:var(--sky)"></span>Returning</span>` +
-					(floorBefore && days.some((d) => d.day < floorBefore)
-						? `<span class="li"><span class="sw" style="background:var(--rule)"></span>Faded: before ${esc(fmtDay(floorBefore))}, a floor</span>`
-						: '') +
-					`</div>`
+					`<span class="li"><span class="sw" style="background:var(--sky)"></span>Returning</span></div>`
 				);
 			}
 
@@ -3007,9 +3126,12 @@
 			function dailyHTML(s) {
 				const daily = s.daily;
 				if (!daily || !daily.days || !daily.days.length) return '';
+				/* Everyone who played each day, new and returning. It used to sit under
+				 * a "Saves created" chart, which is the same audience question asked less
+				 * well (it only counts the day a save began), so that chart is gone. An
+				 * instance too old to send per-day actives has nothing to draw here. */
+				if (!daily.days.some((d) => d.active != null)) return '';
 				const shown = visibleDays(daily);
-				const totalNew = shown.reduce((a, d) => a + n(d.created), 0);
-				const busiest = shown.slice().sort((a, b) => n(b.created) - n(a.created))[0];
 				/* The pickers' min/max come from the payload's own firstDay/lastDay when
 				 * it has them — those can reach further back than the rows it shipped. */
 				const picker = dayRangePicker(
@@ -3017,34 +3139,23 @@
 					DAY_RANGE,
 					shown,
 					{ first: daily.firstDay, last: daily.lastDay },
-					'Date range for new caretakers per day',
+					'Date range for players per day',
 				);
-				const sub = shown.length
-					? `${fmt(totalNew)} new in ${fmt(shown.length)} ${shown.length === 1 ? 'day' : 'days'}` +
-						(busiest && busiest.created ? ` · busiest ${esc(busiest.day)} with ${fmt(busiest.created)}` : '')
-					: 'no days in this range';
-				// Saves created only. The payload also carries a per-day `lastSeen`, but
-				// it is the day each save was LAST active — not daily actives — and a
-				// second chart of it next to this one invited exactly the misreading it
-				// was captioned to prevent. Left in the API for anything that wants it.
-				/* Players per day, under the saves created: everyone who played that
-				 * day, new and returning. Same range as the chart above (one picker
-				 * drives both), so the two always line up column for column. */
-				const hasActive = (daily.days || []).some((d) => d.active != null);
-				let returningDays = 0;
-				for (const d of shown) returningDays += n(d.returning);
+				let newPlayers = 0,
+					returningDays = 0;
+				for (const d of shown) {
+					returningDays += n(d.returning);
+					newPlayers += Math.max(0, n(d.active) - n(d.returning));
+				}
 				const peak = shown.slice().sort((a, b) => n(b.active) - n(a.active))[0];
 				const activeSub = shown.length
-					? `${fmt(returningDays)} ${returningDays === 1 ? 'time' : 'times'} a caretaker came back in range` +
+					? `${fmt(newPlayers)} new · ${fmt(returningDays)} ${returningDays === 1 ? 'return' : 'returns'} in ${fmt(shown.length)} ${shown.length === 1 ? 'day' : 'days'}` +
 						(peak && peak.active ? ` · busiest ${esc(peak.day)} with ${fmt(peak.active)}` : '')
 					: 'no days in this range';
-				const playersCard = hasActive
-					? `<div style="margin-top:.8rem">${cardTitled('Players per day', activeSub, dayColsStacked(shown, daily.activeSince))}</div>`
-					: '';
 				return sec(
-					'New caretakers per day',
-					'these charts only — the rest of the page is all-time',
-					picker + cardTitled('Saves created', sub, dayCols(shown, 'created')) + playersCard,
+					'Players per day',
+					'this chart only — the rest of the page is all-time',
+					picker + cardTitled('New and returning', activeSub, dayColsStacked(shown)),
 				);
 			}
 
@@ -3187,6 +3298,50 @@
 			let SAVEHEALTH = null; // latest GET /SaveHealth/ payload — records that would not decode
 			let GAMEPLAYHEALTH = null; // latest GET /GameplayHealth/ payload — refusals + interface crashes
 			let SERVERHEALTH = null; // latest GET /ServerHealth/ payload — Harper's own telemetry
+			let CLOUDFLARE = null; // latest GET /CloudflareStats/ payload — what the edge saw
+			/* How far back the Cloudflare view looks, in hours. A day: long enough to
+			 * hold a whole classroom period and the quiet around it, short enough that
+			 * the sampled datasets stay precise. The endpoint honors ?hours= up to a
+			 * week for anyone reading it directly. */
+			const CF_RANGES = [
+				{ id: 'today', label: 'Today' },
+				{ id: '7d', label: '7 days', hours: 7 * 24 },
+				{ id: '30d', label: '30 days', hours: 30 * 24 },
+				{ id: '90d', label: '90 days', hours: 90 * 24 },
+			];
+			// Remembered per browser, so the range you read last is the one you get.
+			let CF_RANGE = (() => {
+				try {
+					const v = localStorage.getItem('wwCfRange');
+					return CF_RANGES.some((r) => r.id === v) ? v : 'today';
+				} catch (e) {
+					return 'today';
+				}
+			})();
+			/** Hours to ask for. "Today" is since local midnight, to the quarter hour
+			 *  so the endpoint's five-minute cache still gets hits. */
+			function cfHours(id) {
+				const r = CF_RANGES.find((x) => x.id === id) || CF_RANGES[0];
+				if (r.hours) return r.hours;
+				const mid = new Date();
+				mid.setHours(0, 0, 0, 0);
+				const quarters = Math.floor((Date.now() - mid.getTime()) / 900000);
+				return Math.max(1, quarters) / 4;
+			}
+			function cfRangeLabel() {
+				const r = CF_RANGES.find((x) => x.id === CF_RANGE) || CF_RANGES[0];
+				return r.hours ? `last ${r.label}` : 'today';
+			}
+			function cfRangeChips() {
+				return (
+					`<div class="cfrange" role="group" aria-label="Cloudflare time range">` +
+					CF_RANGES.map(
+						(r) =>
+							`<button type="button" class="chip${r.id === CF_RANGE ? ' on' : ''}" data-cf-range="${r.id}" aria-pressed="${r.id === CF_RANGE}">${r.label}</button>`,
+					).join('') +
+					`</div>`
+				);
+			}
 			/* How far back the server view looks, in minutes.
 			 *
 			 * One hour, fixed. Not 15: Harper emits the gauges (database size,
@@ -4015,6 +4170,85 @@
 				);
 			}
 
+			/* LINK CLICKS, opened from the Link clicks tile on the Overview and the
+			 * Landing page. The tile is an all-time total; this is what it is made of:
+			 * every link by name, all-time and today, and the last four weeks of it a
+			 * day at a time. Page self-reports ("…-page") are views of another page,
+			 * not links taken, so they get their own list here exactly as they do in
+			 * Visits today. */
+			function linkClicksModalHTML() {
+				const L = LANDING || {};
+				const lab = LANDING_LABELS || { CLICK_LABELS: {}, SOURCE_LABELS: {}, DL_LABELS: {}, mergeCtaClicks: (c) => c || {} };
+				const isView = (k) => /-page$/.test(k);
+				const split = (clicks) => {
+					const merged = lab.mergeCtaClicks(clicks || {});
+					const links = Object.fromEntries(Object.entries(merged).filter(([k]) => !isView(k)));
+					const views = Object.fromEntries(Object.entries(merged).filter(([k]) => isView(k)));
+					const sum = (o) => Object.values(o).reduce((a, v) => a + n(v), 0);
+					return { links, views, total: sum(links), viewTotal: sum(views) };
+				};
+				const days = L.days || [];
+				const allTime = split((L.totals || {}).clicks);
+				const todayRow = days.find((d) => d.day === L.today) || { clicks: {} };
+				const today = split(todayRow.clicks);
+				const perDay = days.slice(-28).map((d) => ({ day: d.day, clicks: split(d.clicks).total }));
+				const week = perDay.slice(-7).reduce((a, d) => a + d.clicks, 0);
+				const top = objToEntries(allTime.links)[0];
+				const visits = n((L.totals || {}).visits);
+				return (
+					`<button class="modal-close" data-close aria-label="Close">×</button>` +
+					`<div class="modal-head"><div><h2>Link clicks</h2>` +
+					`<div class="msub"><span>wildwillows.app</span><span>links taken from the site's pages</span></div></div></div>` +
+					`<div class="grid kpis">${[
+						/* The tile's total comes from the server and can include views of
+						 * other pages, which arrive as click events too. Say so, or the two
+						 * numbers look like they disagree. */
+						kpi(
+							fmt(allTime.total),
+							'All-time',
+							[
+								visits ? `${Math.round((allTime.total / visits) * 100) / 100} per visit` : '',
+								allTime.viewTotal ? `plus ${fmt(allTime.viewTotal)} views of other pages` : '',
+							]
+								.filter(Boolean)
+								.join(' · '),
+						),
+						kpi(`<span class="accent">${fmt(today.total)}</span>`, 'Today', 'UTC day'),
+						kpi(fmt(week), 'Last 7 days'),
+						kpi(top ? esc(lab.CLICK_LABELS[top[0]] || top[0]) : '—', 'Most clicked', top ? `${fmt(top[1])} all-time` : ''),
+					].join('')}</div>` +
+					`<div class="grid two" style="margin-top:.8rem">` +
+					cardTitled(
+						'By link',
+						'all-time',
+						Object.keys(allTime.links).length
+							? barRows(objToEntries(allTime.links), { labelMap: lab.CLICK_LABELS, cls: 'gold' })
+							: `<div class="emptynote">No links clicked yet.</div>`,
+					) +
+					cardTitled(
+						'By link',
+						'today',
+						Object.keys(today.links).length
+							? barRows(objToEntries(today.links), { labelMap: lab.CLICK_LABELS, cls: 'gold' })
+							: `<div class="emptynote">No links clicked yet today.</div>`,
+					) +
+					`</div>` +
+					(perDay.length ? `<div style="margin-top:.8rem">${cardTitled('Clicks per day', 'last 28 days', dayCols(perDay, 'clicks'))}</div>` : '') +
+					(Object.keys(allTime.views).length
+						? `<div style="margin-top:.8rem">${cardTitled(
+								'Other pages they read',
+								'all-time · policy, about, press and teacher pages',
+								barRows(objToEntries(allTime.views), { labelMap: lab.CLICK_LABELS }),
+							)}</div>`
+						: '')
+				);
+			}
+
+			function openLinkClicksModal() {
+				showModal(linkClicksModalHTML());
+				fitDayCharts();
+			}
+
 			function openVisitsTodayModal() {
 				showModal(visitsTodayModalHTML());
 				fitDayCharts();
@@ -4139,25 +4373,15 @@
 				return p.length ? '?' + p.join('&') : '';
 			}
 
-			/* There used to be a MODE here as well as a VIEW: three buttons that swapped
-			 * the whole page out for the problem panels or Harper's telemetry, running
-			 * alongside the four chips that filtered the same page down to the same
-			 * panels. Two controls, one destination, and a remembered MODE could put
-			 * you on a page the chips claimed you were not on. The chips are the only
-			 * switcher now; whichever of them was last chosen is what VIEW_KEY
-			 * remembers, and the panels are ordinary sections like everything else.
-			 *
-			 * The old key is migrated once on load rather than dropped, so anyone who
-			 * left the page on Problems comes back to Problems. */
+			/* There used to be a MODE here as well as a VIEW, and later a remembered
+			 * view (wwDashboardView). The page now always opens on the Overview, so
+			 * neither is read; the old keys are cleared once so they do not linger. */
 			try {
-				const legacy = localStorage.getItem('ww-dashboard-mode');
-				if (legacy === 'problems' || legacy === 'server') {
-					localStorage.setItem(VIEW_KEY, legacy === 'server' ? 'harper' : 'problems');
-				}
+				localStorage.removeItem('wwDashboardView');
 				localStorage.removeItem('ww-dashboard-mode');
 				localStorage.removeItem('ww-dashboard-show-problems');
 			} catch {
-				/* private mode — nothing to migrate and nowhere to write it */
+				/* private mode — nothing to clear */
 			}
 
 			/* What the badge counts.
@@ -4239,11 +4463,23 @@
 					}
 				}
 
+				const ctab = document.querySelector('[data-view-tab="cloudflare"]');
+				const clabel = document.getElementById('tab-cloudflare-label');
+				if (ctab && clabel) {
+					ctab.hidden = !CLOUDFLARE;
+					if (CLOUDFLARE) {
+						const trouble = cloudflareTrouble();
+						clabel.innerHTML = 'Cloudflare' + (trouble ? `<span class="pbadge">!</span>` : '');
+						ctab.title = trouble ? `Cloudflare: ${trouble}` : 'What the edge saw — cache, errors, firewall, the demo Worker.';
+						ctab.classList.toggle('bad', !!trouble);
+					}
+				}
+
 				/* A view whose chip just disappeared must not stay on screen with no way
-				 * back to it, so fall back to Game. */
+				 * back to it, so fall back to the Overview. */
 				const current = document.body.getAttribute('data-view');
 				const chip = document.querySelector(`[data-view-tab="${current}"]`);
-				if (chip && chip.hidden) applyView('game');
+				if (chip && chip.hidden) applyView('overview');
 			}
 
 			/* The last payload, kept so the date picker can redraw without refetching.
@@ -4253,6 +4489,294 @@
 			function rerender() {
 				if (LAST_DATA) render(LAST_DATA);
 			}
+
+			/* ---- one Player highlights card ----
+			 *
+			 * Shared by the Game view's wall and the Overview's "Recently played" row,
+			 * so a caretaker looks the same in both and a change to the card is made
+			 * once. `supLabels` are the superlative badges this caretaker earned on
+			 * the wall (the Overview passes none: "Most playtime" among ten recent
+			 * players would not mean what it says). `showSince` prints how long ago
+			 * they last played, for lists ordered by recency. */
+			const hlStat = (v, l) => `<div class="hlstat"><b>${v}</b><span>${l}</span></div>`;
+			// "Active now" uses the same 5-minute window as the Overview KPI, so the two
+			// always agree about who is currently playing.
+			const hlIsActiveNow = (p) => p.minutesSinceActive != null && n(p.minutesSinceActive) <= 5;
+			function hlCardHTML(p, supLabels, showSince) {
+				const bs = p.biomeSummary || {};
+				const live = hlIsActiveNow(p);
+				const tags = (supLabels || [])
+					.slice(0, 2)
+					.map((t) => `<span class="hltag">${t}</span>`)
+					.join('');
+				// The green border is the ask, but color alone isn't a reliable cue, so the
+				// card also carries it in its tooltip and an aria-label for screen readers.
+				const liveTag = live ? `<span class="hltag hllive">Active now</span>` : '';
+				// The best thing a card can say about a player: they played the
+				// demo, bought the game, and carried this meadow across.
+				const cv = p.conversion || {};
+				const convTag = p.convertedFromDemo
+					? `<span class="hltag hlconv" title="Played the demo${cv.demoPlaySeconds ? ` for ${fmtDur(cv.demoPlaySeconds)}` : ''}, then bought the game and imported this save${cv.at ? ` · ${cv.exact ? '' : 'around '}${new Date(cv.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}">demo → full</span>`
+					: '';
+				/* When the wall is ordered by recency, the gap being sorted on should
+				 * be legible on the card — otherwise the order looks arbitrary. The
+				 * "Active now" pill already says it for the top of that list, so it
+				 * isn't printed twice, and the stats grid stays a clean 3 × 2. */
+				/* No menu-dwell pill here. It was the one tag on the card that
+				 * qualified itself rather than saying something — "12% in menus"
+				 * needs the whole tooltip to mean anything, and it rode on every
+				 * card at once. The number itself is not gone: the wall can still
+				 * be sorted by it, "Most time in menus" is still awarded, the
+				 * per-menu breakdown is still in the modal one click away, and the
+				 * site-wide "Time in menus" panel is untouched. */
+				const since = hlSinceMinutes(p);
+				const sinceTag =
+					showSince && !live
+						? `<span class="hltag hlsince" title="Time since this caretaker was last active">${isFinite(since) ? `${fmtSince(since)} ago` : 'last played unknown'}</span>`
+						: '';
+				/* How far into the ten-goal starter chain this save got.
+				 *
+				 * Drawn only for rows that carry `starterTotal` — a snapshot
+				 * uplinked before the chain existed reports starterStep 0, and a
+				 * bar pinned at 0/10 would read as "this player did nothing"
+				 * rather than "this save predates the measurement". Same reason
+				 * the funnel above excludes them from its denominator.
+				 *
+				 * A pre-chain save (`starterLegacy`) finished the old three-goal
+				 * opening and is reported as complete by the server so it doesn't
+				 * aggregate as stalled. Its bar is hatched and reads "pre-chain"
+				 * rather than "10/10", because that ten was inferred. */
+				const stTotal = n(p.starterTotal);
+				const stStep = Math.max(0, Math.min(n(p.starterStep), stTotal));
+				const stPct = stTotal ? (stStep / stTotal) * 100 : 0;
+				const chainRow = stTotal
+					? `<div class="hlchain${p.starterDone ? ' done' : ''}${p.starterLegacy ? ' legacy' : ''}" title="${
+							p.starterLegacy
+								? 'Started before the ten-goal chain shipped — it finished the old three-goal opening, so its step is inferred rather than observed.'
+								: `Claimed ${stStep} of the ${stTotal} starter goals${p.starterDone ? ' — chain finished' : ''}`
+						}"><span class="lab">Starter</span><span class="track"><span class="fill" style="width:${stPct}%"></span></span><span class="num">${
+							p.starterLegacy ? 'pre-chain' : `${stStep}/${stTotal}`
+						}</span></div>`
+					: '';
+				/* How much of the whole preserve this save has seen: the same
+				 * headline the caretaker reads on their own Completion tab, the
+				 * same one the modal opens with, and the figure the "Completion"
+				 * sort ranks this wall by.
+				 *
+				 * On the card rather than only behind a click for the reason the
+				 * recency pill exists — a wall ordered by a number nobody can see
+				 * reads as arbitrary, and this is the one sort whose value appears
+				 * nowhere in the six stats above.
+				 *
+				 * Drawn only for a save that reports the tally. A snapshot synced
+				 * from a build older than the tracker carries no completion block
+				 * at all, and a bar pinned at 0% would say "this caretaker has done
+				 * nothing" where it means "this save predates the measurement" —
+				 * the same distinction the starter row draws, and the same one the
+				 * site-wide section makes by counting those saves out of its
+				 * denominator instead of scoring them zero. */
+				const compData = p.completion || null;
+				const compPct = compData ? Math.max(0, Math.min(100, n(compData.overallPct))) : null;
+				const compRow =
+					compPct == null
+						? ''
+						: `<div class="hlchain comp${compPct >= 100 ? ' done' : ''}" title="${n(compData.tracksDone)} of ${n(compData.tracksTotal)} completion tracks finished — the headline is the mean of all ${n(compData.tracksTotal)}, so every track counts once"><span class="lab">Completion</span><span class="track"><span class="fill" style="width:${compPct}%"></span></span><span class="num">${compPct}%</span></div>`;
+				return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}${ediPill(p)}</div><div class="hlstats">${[
+					hlStat(fmtDur(p.playSeconds), 'played'),
+					hlStat(fmtShort(n(p.sessions)), n(p.sessions) === 1 ? 'session' : 'sessions'),
+					hlStat(`<span title="${fmt(n(p.totalActions))} actions">${fmtShort(n(p.totalActions))}</span>`, 'actions'),
+					hlStat(`${n(p.achievements && p.achievements.earned)}★`, 'achievements'),
+					hlStat(fmtShort(n(bs.totalAnimalsReturned)), 'animals'),
+					hlStat(fmt(n(p.unlockedBiomes || bs.biomesUnlocked)), 'biomes'),
+				].join('')}</div>${chainRow}${compRow}</div></div>`;
+			}
+
+			/* The six Engagement tiles. Shared by the Game view's Engagement section
+			 * and the Overview's, so the two can never show different numbers. */
+			function engagementKpisHTML(E, R) {
+				return `<div class="grid kpis">${[
+					kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time'),
+					kpi(`${fmt(E.avgPlayMinutesPerPlayer)}<small>min</small>`, 'Avg per caretaker'),
+					kpi(fmt(E.totalSessions), 'Sessions', `${n(E.avgSessionsPerPlayer)} avg per caretaker`),
+					kpi(`${fmt(E.avgSessionMinutes)}<small>min</small>`, 'Avg session length'),
+					kpi(fmt(E.totalActions), 'Total actions', `${fmt(E.avgActionsPerPlayer)} avg per caretaker`),
+					kpi(`<span class="accent">${pct(R.returningRatePct)}</span>`, 'Return rate', `${fmt(R.returningPlayers)} came back`),
+				].join('')}</div>`;
+			}
+
+			/* ---- the Overview view ----
+			 *
+			 * What the page opens on: the handful of numbers worth seeing first from
+			 * each of the other views, and a way into each. Nothing here is computed
+			 * that the full views do not also show, so the two can never disagree; it
+			 * is a summary of payloads already loaded, with no request of its own. */
+			function overviewHTML(s, players) {
+				const A = s.audience || {},
+					E = s.engagement || {},
+					R = s.retention || {};
+				const go = (view, label) => `<button type="button" class="ovgo" data-goto-view="${view}">${label} →</button>`;
+				const head = (title, view, label) => `<div class="ovhead"><h3>${title}</h3>${go(view, label)}</div>`;
+				const out = [];
+
+				/* Game: who is playing, and the last four weeks of it. */
+				const days = (s.daily && s.daily.days) || [];
+				const recent = days.filter((d) => d.active != null).slice(-28);
+				out.push(
+					sec(
+						'Game',
+						'who is out there right now',
+						`<div class="grid kpis kpis-6">${[
+							kpi(fmt(s.players), 'Total caretakers'),
+							kpi(
+								`<span class="accent">${fmt(A.activeNow)}</span>`,
+								'Active now',
+								n(A.activeNow) > 0 ? 'last 5 minutes · click for who' : 'last 5 minutes',
+								n(A.activeNow) > 0 ? 'active-now' : null,
+							),
+							kpi(fmt(A.activeLast24h), 'Active · 24h', `${fmt(A.activeLast7d)} in 7 days`),
+							kpi(fmt(A.newLast24h), 'New · 24h', `${fmt(A.newLast7d)} in 7 days`),
+							kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time', `${fmt(E.avgSessionMinutes)} min a session`),
+							kpi(pct(R.returningRatePct), 'Return rate', `${fmt(R.returningPlayers)} came back`),
+						].join('')}</div>` +
+							(recent.length
+								? `<div style="margin-top:.8rem">${cardTitled('Players per day', 'last 28 days', dayColsStacked(recent))}</div>`
+								: '') +
+							`<div class="ovfoot">${go('game', 'Everything about the game')}</div>`,
+						'overview',
+					),
+				);
+
+				/* Engagement: how much people play, the same six tiles the Game view
+				 * opens its Engagement section with. */
+				out.push(
+					sec(
+						'Engagement',
+						'time spent tending the wild',
+						engagementKpisHTML(E, R) + `<div class="ovfoot">${go('game', 'Session shape and achievements')}</div>`,
+						'overview',
+					),
+				);
+
+				/* Recently played: the ten caretakers seen most recently, as the same
+				 * cards the Game view's Player highlights wall draws, and held to the same
+				 * bar (over five minutes of play, not an idle window left open). */
+				const recentPlayers = (players || [])
+					.filter((p) => p && n(p.playSeconds) > 300 && !p.idle && isFinite(hlSinceMinutes(p)))
+					.sort((a, b) => hlSinceMinutes(a) - hlSinceMinutes(b))
+					.slice(0, 10);
+				if (recentPlayers.length)
+					out.push(
+						sec(
+							'Recently played',
+							`the ${recentPlayers.length === 1 ? 'caretaker' : `${fmt(recentPlayers.length)} caretakers`} seen most recently · click a card for the full breakdown`,
+							`<div class="card"><div class="hlgrid">${recentPlayers.map((p) => hlCardHTML(p, null, true)).join('')}</div>` +
+								`<div class="ovfoot">${go('game', 'All player highlights')}</div></div>`,
+							'overview',
+						),
+					);
+
+				/* Website: the landing page and the two classroom kits. */
+				if (LANDING && LANDING.totals) {
+					const lt = LANDING.totals;
+					const today = (LANDING.days || []).find((d) => d.day === LANDING.today) || {};
+					const C = (CLASSROOM && CLASSROOM.totals) || null;
+					out.push(
+						sec(
+							'Website',
+							'wildwillows.app and the classroom kits',
+							`<div class="grid kpis">${[
+								kpi(fmt(lt.visits), 'Visits', `${fmt(lt.uniques)} first-time visitors`),
+								kpi(`<span class="accent">${fmt(today.visits)}</span>`, 'Visits today', 'click for more', 'visits-today'),
+								kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons · click for more', 'link-clicks'),
+								kpi(fmt(lt.totalDownloads), 'PDF downloads', 'classroom guide & worksheets'),
+								...(CLASSROOM ? [kpi(fmt(CLASSROOM.sessions), 'Code builder sessions')] : []),
+								...(C
+									? [kpi(fmt(n(C.first_fetch_ok) + n(C.builder_first_fetch_ok)), 'Reached real data', 'students whose own fetch worked')]
+									: []),
+							].join('')}</div>` + `<div class="ovfoot">${go('website', 'Everything about the website')}</div>`,
+							'overview',
+						),
+					);
+				}
+
+				/* Cloudflare: the edge's view of the same people, plus where they are. */
+				const c = CLOUDFLARE;
+				if (c) {
+					let body;
+					if (!c.configured) body = `<p class="emptynote">Not configured on this instance yet: add the token and redeploy.</p>`;
+					else if (c.edge && c.edge.error) body = `<p class="emptynote">Could not read traffic: <b>${esc(c.edge.error)}</b></p>`;
+					else {
+						const e = c.edge || {};
+						const dd = c.daily || [];
+						const avgU = dd.length ? Math.round(dd.reduce((a, d) => a + d.uniques, 0) / dd.length) : null;
+						const sc = (e.status && e.status.classes) || {};
+						const countries = ((c.geo && c.geo.countries) || [])
+							.slice()
+							.sort((a, b) => b.visits - a.visits || b.requests - a.requests)
+							.slice(0, 6)
+							.map((r) => [countryName(r.code), r.visits || r.requests]);
+						body =
+							`<div class="grid kpis">${[
+								kpi(fmt(e.visits), 'Visits', cfRangeLabel()),
+								kpi(avgU == null ? '—' : fmt(avgU), 'Unique visitors a day'),
+								kpi(fmt(e.requests), 'Requests'),
+								kpi(e.cache && e.cache.edgeRatio != null ? ratePct(e.cache.edgeRatio * 100) : '—', 'Answered from cache'),
+								kpi(
+									n(sc['5xx']) ? `<span class="accent">${fmt(sc['5xx'])}</span>` : '0',
+									'5xx errors',
+									`${fmt(sc['4xx'])} 4xx`,
+								),
+							].join('')}</div>` +
+							(countries.length
+								? `<div class="grid two" style="margin-top:.8rem">` +
+									cardTitled('Where visitors are', 'shaded by visits', `<div class="cf-map cfmapwrap" data-metric="visits"><div class="emptynote">Drawing the map…</div></div>`) +
+									cardTitled('Top countries', 'visits', barRows(countries, { cls: 'gold' })) +
+									`</div>`
+								: '');
+					}
+					out.push(
+						sec(
+							'Cloudflare',
+							c.configured ? `what the edge saw · ${cfRangeLabel()}` : 'not configured',
+							(c.configured ? cfRangeChips() : '') + body + `<div class="ovfoot">${go('cloudflare', 'Map, traffic and everything else')}</div>`,
+							'overview',
+						),
+					);
+				}
+
+				/* Health: one line per thing that can be wrong, green when it is not. */
+				const p = problemCount();
+				const st = SERVERHEALTH ? serverTrouble() : null;
+				const ct = CLOUDFLARE ? cloudflareTrouble() : null;
+				const line = (title, okText, badText, view) =>
+					`<div class="card"><h3>${title}</h3><p class="${badText ? 'bad' : 'ok'}">${esc(badText || okText)}</p>` +
+					`<p>${go(view, 'Open')}</p></div>`;
+				const cards = [];
+				if (GAMEPLAYHEALTH || SAVEHEALTH)
+					cards.push(
+						line(
+							'Problems',
+							'No crashes or unreadable saves',
+							p.total
+								? [p.crashes && `${fmt(p.crashes)} ${p.crashes === 1 ? 'crash' : 'crashes'}`, p.badSaves && `${fmt(p.badSaves)} unreadable ${p.badSaves === 1 ? 'save' : 'saves'}`]
+										.filter(Boolean)
+										.join(' · ')
+								: null,
+							'problems',
+						),
+					);
+				if (SERVERHEALTH) cards.push(line('Harper', 'Server healthy', st, 'harper'));
+				if (CLOUDFLARE && CLOUDFLARE.configured) cards.push(line('Cloudflare', 'Edge healthy', ct, 'cloudflare'));
+				if (cards.length) out.push(sec('Health', 'anything that needs a look', `<div class="ovhealth">${cards.join('')}</div>`, 'overview'));
+				return out.join('');
+			}
+
+			document.addEventListener('click', (e) => {
+				const b = e.target.closest && e.target.closest('[data-goto-view]');
+				if (!b) return;
+				applyView(b.getAttribute('data-goto-view'));
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
 
 			function render(data) {
 				LAST_DATA = data;
@@ -4265,9 +4789,17 @@
 				const flt = (data && data.filters) || {};
 				const out = [];
 
+				/* ---- The Overview view: what the page opens on ---- */
+				out.push(overviewHTML(s, players));
+
 				/* ---- Overview KPIs ---- */
 				const versionLabel = flt.version ? `v${flt.version}${flt.versionMode === 'min' ? ' & newer' : ''}` : '';
 				const activeFilters = [versionLabel, flt.edition, flt.platform].filter(Boolean).map(esc);
+				const filterNote = document.getElementById('filter-note');
+				if (filterNote) {
+					filterNote.hidden = !activeFilters.length;
+					filterNote.innerHTML = activeFilters.length ? `Filtered to ${activeFilters.join(' · ')} · set on the Game tab` : '';
+				}
 				const overviewSub = activeFilters.length
 					? `filtered to ${activeFilters.join(' · ')}`
 					: 'who is out there right now';
@@ -4291,7 +4823,7 @@
 					),
 				);
 
-				/* ---- New caretakers per day ----
+				/* ---- Players per day ----
 				 * Directly under Overview: same audience question with a time axis, and
 				 * the 24h / 7d tiles above are two points on this line. */
 				const dailySection = dailyHTML(s);
@@ -4869,7 +5401,7 @@
 								`${fmt(todayRow.totalClicks)} link ${n(todayRow.totalClicks) === 1 ? 'click' : 'clicks'} today · click for more`,
 								'visits-today',
 							),
-							kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons'),
+							kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons · click for more', 'link-clicks'),
 							kpi(
 								fmt(lt.totalDownloads),
 								'PDF downloads',
@@ -5001,18 +5533,7 @@
 					sec(
 						'Engagement',
 						'time spent tending the wild',
-						`<div class="grid kpis">${[
-							kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time'),
-							kpi(`${fmt(E.avgPlayMinutesPerPlayer)}<small>min</small>`, 'Avg per caretaker'),
-							kpi(fmt(E.totalSessions), 'Sessions', `${n(E.avgSessionsPerPlayer)} avg per caretaker`),
-							kpi(`${fmt(E.avgSessionMinutes)}<small>min</small>`, 'Avg session length'),
-							kpi(fmt(E.totalActions), 'Total actions', `${fmt(E.avgActionsPerPlayer)} avg per caretaker`),
-							kpi(
-								`<span class="accent">${pct(R.returningRatePct)}</span>`,
-								'Return rate',
-								`${fmt(R.returningPlayers)} came back`,
-							),
-						].join('')}</div>` + sessionShapeHTML(s) + topAchievementsHTML(s) + clockNoteHTML(s),
+						engagementKpisHTML(E, R) + sessionShapeHTML(s) + topAchievementsHTML(s) + clockNoteHTML(s),
 					),
 				);
 
@@ -5200,10 +5721,6 @@
 					assignSup((p) => p.biomeSummary && p.biomeSummary.biomesFullyRestored, 'Most restored');
 					assignSup((p) => hlMenuSeconds(p), 'Most time in menus');
 
-					const stat = (v, l) => `<div class="hlstat"><b>${v}</b><span>${l}</span></div>`;
-					// "Active now" uses the same 5-minute window as the Overview KPI, so the two
-					// always agree about who is currently playing.
-					const isActiveNow = (p) => p.minutesSinceActive != null && n(p.minutesSinceActive) <= 5;
 
 					/* Page the wall. Superlatives and the sort are computed over the WHOLE
 					 * set above, so a badge still names the true leader and paging never
@@ -5215,96 +5732,7 @@
 					const pageStart = HL_PAGE.index * HL_PAGE_SIZE;
 					const pageRows = top.slice(pageStart, pageStart + HL_PAGE_SIZE);
 
-					const cards = pageRows
-						.map((p) => {
-							const bs = p.biomeSummary || {};
-							const live = isActiveNow(p);
-							const tags = (supTags.get(p) || [])
-								.slice(0, 2)
-								.map((t) => `<span class="hltag">${t}</span>`)
-								.join('');
-							// The green border is the ask, but color alone isn't a reliable cue, so the
-							// card also carries it in its tooltip and an aria-label for screen readers.
-							const liveTag = live ? `<span class="hltag hllive">Active now</span>` : '';
-							// The best thing a card can say about a player: they played the
-							// demo, bought the game, and carried this meadow across.
-							const cv = p.conversion || {};
-							const convTag = p.convertedFromDemo
-								? `<span class="hltag hlconv" title="Played the demo${cv.demoPlaySeconds ? ` for ${fmtDur(cv.demoPlaySeconds)}` : ''}, then bought the game and imported this save${cv.at ? ` · ${cv.exact ? '' : 'around '}${new Date(cv.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}">demo → full</span>`
-								: '';
-							/* When the wall is ordered by recency, the gap being sorted on should
-							 * be legible on the card — otherwise the order looks arbitrary. The
-							 * "Active now" pill already says it for the top of that list, so it
-							 * isn't printed twice, and the stats grid stays a clean 3 × 2. */
-							/* No menu-dwell pill here. It was the one tag on the card that
-							 * qualified itself rather than saying something — "12% in menus"
-							 * needs the whole tooltip to mean anything, and it rode on every
-							 * card at once. The number itself is not gone: the wall can still
-							 * be sorted by it, "Most time in menus" is still awarded, the
-							 * per-menu breakdown is still in the modal one click away, and the
-							 * site-wide "Time in menus" panel is untouched. */
-							const since = hlSinceMinutes(p);
-							const sinceTag =
-								sortCfg.key === 'recent' && !live
-									? `<span class="hltag hlsince" title="Time since this caretaker was last active">${isFinite(since) ? `${fmtSince(since)} ago` : 'last played unknown'}</span>`
-									: '';
-							/* How far into the ten-goal starter chain this save got.
-							 *
-							 * Drawn only for rows that carry `starterTotal` — a snapshot
-							 * uplinked before the chain existed reports starterStep 0, and a
-							 * bar pinned at 0/10 would read as "this player did nothing"
-							 * rather than "this save predates the measurement". Same reason
-							 * the funnel above excludes them from its denominator.
-							 *
-							 * A pre-chain save (`starterLegacy`) finished the old three-goal
-							 * opening and is reported as complete by the server so it doesn't
-							 * aggregate as stalled. Its bar is hatched and reads "pre-chain"
-							 * rather than "10/10", because that ten was inferred. */
-							const stTotal = n(p.starterTotal);
-							const stStep = Math.max(0, Math.min(n(p.starterStep), stTotal));
-							const stPct = stTotal ? (stStep / stTotal) * 100 : 0;
-							const chainRow = stTotal
-								? `<div class="hlchain${p.starterDone ? ' done' : ''}${p.starterLegacy ? ' legacy' : ''}" title="${
-										p.starterLegacy
-											? 'Started before the ten-goal chain shipped — it finished the old three-goal opening, so its step is inferred rather than observed.'
-											: `Claimed ${stStep} of the ${stTotal} starter goals${p.starterDone ? ' — chain finished' : ''}`
-									}"><span class="lab">Starter</span><span class="track"><span class="fill" style="width:${stPct}%"></span></span><span class="num">${
-										p.starterLegacy ? 'pre-chain' : `${stStep}/${stTotal}`
-									}</span></div>`
-								: '';
-							/* How much of the whole preserve this save has seen: the same
-							 * headline the caretaker reads on their own Completion tab, the
-							 * same one the modal opens with, and the figure the "Completion"
-							 * sort ranks this wall by.
-							 *
-							 * On the card rather than only behind a click for the reason the
-							 * recency pill exists — a wall ordered by a number nobody can see
-							 * reads as arbitrary, and this is the one sort whose value appears
-							 * nowhere in the six stats above.
-							 *
-							 * Drawn only for a save that reports the tally. A snapshot synced
-							 * from a build older than the tracker carries no completion block
-							 * at all, and a bar pinned at 0% would say "this caretaker has done
-							 * nothing" where it means "this save predates the measurement" —
-							 * the same distinction the starter row draws, and the same one the
-							 * site-wide section makes by counting those saves out of its
-							 * denominator instead of scoring them zero. */
-							const compData = p.completion || null;
-							const compPct = compData ? Math.max(0, Math.min(100, n(compData.overallPct))) : null;
-							const compRow =
-								compPct == null
-									? ''
-									: `<div class="hlchain comp${compPct >= 100 ? ' done' : ''}" title="${n(compData.tracksDone)} of ${n(compData.tracksTotal)} completion tracks finished — the headline is the mean of all ${n(compData.tracksTotal)}, so every track counts once"><span class="lab">Completion</span><span class="track"><span class="fill" style="width:${compPct}%"></span></span><span class="num">${compPct}%</span></div>`;
-							return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}${ediPill(p)}</div><div class="hlstats">${[
-								stat(fmtDur(p.playSeconds), 'played'),
-								stat(fmtShort(n(p.sessions)), n(p.sessions) === 1 ? 'session' : 'sessions'),
-								stat(`<span title="${fmt(n(p.totalActions))} actions">${fmtShort(n(p.totalActions))}</span>`, 'actions'),
-								stat(`${n(p.achievements && p.achievements.earned)}★`, 'achievements'),
-								stat(fmtShort(n(bs.totalAnimalsReturned)), 'animals'),
-								stat(fmt(n(p.unlockedBiomes || bs.biomesUnlocked)), 'biomes'),
-							].join('')}</div>${chainRow}${compRow}</div></div>`;
-						})
-						.join('');
+					const cards = pageRows.map((p) => hlCardHTML(p, supTags.get(p), sortCfg.key === 'recent')).join('');
 					/* Sort control. Same pill group as the per-day chart's presets, and like
 					 * that one it only reorders what is already on screen — the set of
 					 * cards shown never changes, so nothing can hide behind a sort. It
@@ -6388,20 +6816,22 @@
 				if (healthSection) out.push(healthSection);
 				if (saveSection) out.push(saveSection);
 				out.push(serverHealthHTML());
+				out.push(cloudflareHTML());
 
-				document.getElementById('root').innerHTML = out.join('');
+				const root = document.getElementById('root');
+				root.innerHTML = out.join('');
 
 				/* The tabs are hidden until there is something to switch between —
 				 * a switcher above a sign-in form is furniture. */
 				const tabs = document.getElementById('view-tabs');
 				if (tabs) tabs.hidden = false;
-				let saved = 'game';
-				try {
-					saved = localStorage.getItem(VIEW_KEY) || 'game';
-				} catch (e) {
-					/* private window — start on Game */
-				}
-				applyView(saved);
+				/* Always OPENS on the Overview. A re-render inside the session (a filter,
+				 * a date range, a cleared problem) keeps whichever view you are on. It
+				 * used to reopen on the last view used, which meant the page you meant to
+				 * glance at was wherever you happened to leave it last week. */
+				const current = document.body.getAttribute('data-view');
+				applyView(VIEWS.indexOf(current) !== -1 ? current : 'overview');
+
 
 				// Charts can only be fitted once they are in the document and measurable.
 				fitDayCharts();
@@ -6850,6 +7280,535 @@
 				);
 			}
 
+			/* What is worth a badge on the Cloudflare chip. Not "configured: false" —
+			 * that is a setup step, and the view explains it — and not a card the plan
+			 * cannot read (referrers are paid-only on Cloudflare). A 5xx rate past 1%,
+			 * a Worker throwing on more than 1% of invocations, or the core traffic
+			 * read failing outright is something to look at. */
+			function cloudflareTrouble() {
+				const c = CLOUDFLARE;
+				if (!c || !c.configured) return null;
+				const bits = [];
+				const e = c.edge || {};
+				const sc = (e.status && e.status.classes) || {};
+				if (e.requests && n(sc['5xx']) / e.requests >= 0.01) bits.push(`5xx at ${ratePct((n(sc['5xx']) / e.requests) * 100)}`);
+				const w = c.worker || {};
+				if (w.errorRate != null && w.errorRate >= 0.01) bits.push(`Worker errors at ${ratePct(w.errorRate * 100)}`);
+				if (e.error) bits.push('could not read traffic');
+				if (w.error) bits.push('could not read the Worker');
+				return bits.length ? bits.join(' · ') : null;
+			}
+
+			/* ---- the world map ----
+			 *
+			 * Natural Earth's 1:110m countries, fetched once, the first time the
+			 * Cloudflare view is opened, and only then — 800KB of outlines is not
+			 * something the Game view should pay for. They carry ISO 3166 alpha-2
+			 * codes (ISO_A2_EH, which unlike ISO_A2 fills in France and Norway), the
+			 * same codes Cloudflare reports, so nothing has to be looked up between
+			 * them. If the fetch fails, the ranked list beside the map still carries
+			 * every number; the map is a picture of the list, never the only copy. */
+			const WORLD_URL =
+				'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson';
+			let WORLD = null; // Promise of the GeoJSON, shared by every redraw
+			let CF_MAP_METRIC = 'visits';
+			const countryName = (() => {
+				let dn = null;
+				try {
+					dn = new Intl.DisplayNames(['en'], { type: 'region' });
+				} catch (e) {
+					/* an old browser: codes it is */
+				}
+				return (code) => {
+					if (code === 'XX' || code === 'T1') return code === 'T1' ? 'Tor' : 'Unknown';
+					try {
+						return (dn && dn.of(code)) || code;
+					} catch (e) {
+						return code;
+					}
+				};
+			})();
+
+			function worldSVG(geo, rows, metric) {
+				/* Miller cylindrical, cropped to 84°N–56°S: Antarctica is dropped (no one
+				 * plays from there and it would take a quarter of the height). It was
+				 * equirectangular, which is 2.6 times wider than tall and squashes every
+				 * landmass flat; Miller stretches latitude toward the poles the way a
+				 * wall map does and comes out near 2:1. Plain projection math rather
+				 * than a library, because it is a few lines and the page loads nothing
+				 * else. */
+				const W = 960,
+					N = 84,
+					S = -56;
+				const rad = Math.PI / 180;
+				const my = (lat) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * rad));
+				const yTop = my(N),
+					yBot = my(S);
+				const scale = W / (2 * Math.PI);
+				const H = Math.round((yTop - yBot) * scale);
+				const px = (lon) => (((lon + 180) / 360) * W).toFixed(1);
+				const py = (lat) => ((yTop - my(Math.max(S, Math.min(N, lat)))) * scale).toFixed(1);
+				const ring = (r) => 'M' + r.map(([lo, la]) => `${px(lo)},${py(la)}`).join('L') + 'Z';
+				const byCode = {};
+				for (const r of rows) byCode[r.code] = r;
+				const val = (r) => (r ? n(metric === 'visits' ? r.visits : r.requests) : 0);
+				const max = Math.max(1, ...rows.map(val));
+				/* Log scale: one classroom in one country would otherwise paint the
+				 * whole rest of the world the same pale shade. */
+				const shade = (v) => (v > 0 ? Math.round(18 + (Math.log1p(v) / Math.log1p(max)) * 82) : 0);
+				const paths = [];
+				for (const f of geo.features || []) {
+					const p = f.properties || {};
+					const code = /^[A-Z]{2}$/.test(p.ISO_A2_EH) ? p.ISO_A2_EH : p.ISO_A2;
+					if (code === 'AQ' || !f.geometry) continue;
+					const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+					const d = polys.map((poly) => poly.map(ring).join('')).join('');
+					const r = byCode[code];
+					const v = val(r);
+					const pctFill = shade(v);
+					const fill = pctFill ? `color-mix(in srgb, var(--green) ${pctFill}%, var(--panel))` : 'var(--paper-deep)';
+					const name = countryName(code) || p.NAME || code;
+					const tip = r
+						? `${name}: ${fmt(r.visits)} visits · ${fmt(r.requests)} requests`
+						: `${name}: no traffic in this window`;
+					paths.push(
+						`<path d="${d}" fill="${fill}" stroke="var(--panel-edge)" stroke-width=".4"><title>${esc(tip)}</title></path>`,
+					);
+				}
+				return `<svg class="cfmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="World map shaded by ${metric}">${paths.join('')}</svg>`;
+			}
+
+			/* Every .cf-map on the page: the Cloudflare view's, which follows the
+			 * Visits/Requests toggle, and the Overview's, pinned to visits by its
+			 * data-metric. Only maps in the view you can see are drawn, so the Game
+			 * view never pays for the outlines. */
+			function drawWorld() {
+				if (!CLOUDFLARE || !CLOUDFLARE.geo || !CLOUDFLARE.geo.countries) return;
+				const view = document.body.getAttribute('data-view');
+				const hosts = [...document.querySelectorAll(`section[data-view="${view}"] .cf-map`)].filter(
+					(h) => h.getAttribute('data-drawn') !== (h.getAttribute('data-metric') || CF_MAP_METRIC),
+				);
+				if (!hosts.length) return;
+				hosts.forEach((h) => h.setAttribute('data-drawn', h.getAttribute('data-metric') || CF_MAP_METRIC));
+				if (!WORLD)
+					WORLD = fetch(WORLD_URL).then((r) => {
+						if (!r.ok) throw new Error(`HTTP ${r.status}`);
+						return r.json();
+					});
+				const rows = CLOUDFLARE.geo.countries;
+				WORLD.then((geo) => {
+					for (const h of hosts) if (h.isConnected) h.innerHTML = worldSVG(geo, rows, h.getAttribute('data-metric') || CF_MAP_METRIC);
+				}).catch((err) => {
+					WORLD = null; // let the next visit try again
+					for (const h of hosts) {
+						h.removeAttribute('data-drawn');
+						h.innerHTML = `<p class="emptynote">Could not load the world outline (${esc(err.message || err)}). Every country is still in the list.</p>`;
+					}
+				});
+			}
+
+			document.addEventListener('click', (e) => {
+				const b = e.target.closest && e.target.closest('[data-cf-metric]');
+				if (!b) return;
+				CF_MAP_METRIC = b.getAttribute('data-cf-metric');
+				document.querySelectorAll('[data-cf-metric]').forEach((x) => {
+					const on = x === b;
+					x.classList.toggle('on', on);
+					x.setAttribute('aria-pressed', on ? 'true' : 'false');
+				});
+				drawWorld();
+			});
+
+			/* Switching the Cloudflare range refetches /CloudflareStats/ only; the
+			 * game numbers do not depend on it. A failed fetch keeps the range you
+			 * had, so the chips never claim a window the numbers do not cover. */
+			document.addEventListener('click', async (e) => {
+				const b = e.target.closest && e.target.closest('[data-cf-range]');
+				if (!b || b.disabled) return;
+				const id = b.getAttribute('data-cf-range');
+				if (id === CF_RANGE) return;
+				document.querySelectorAll('[data-cf-range]').forEach((x) => (x.disabled = true));
+				let next = null;
+				try {
+					const r = await fetch(`../CloudflareStats/?hours=${cfHours(id)}`, req());
+					if (r.ok) next = await r.json();
+				} catch (err) {
+					/* fall through: keep what is on screen */
+				}
+				if (next) {
+					CF_RANGE = id;
+					CLOUDFLARE = next;
+					try {
+						localStorage.setItem('wwCfRange', id);
+					} catch (err) {
+						/* private mode: the choice lasts this page only */
+					}
+				}
+				if (LAST_DATA) render(LAST_DATA);
+				syncViewBadges();
+				if (!next) {
+					document.querySelectorAll('[data-cf-range]').forEach((x) => {
+						if (x.getAttribute('data-cf-range') === id) x.title = 'Could not load this range. Try again.';
+					});
+				}
+			});
+
+			/* Requests per hour, stacked: answered at the edge underneath, sent on to
+			 * the origin on top. The origin layer is the one Harper feels. */
+			function cfSeriesSVG(hours, bucket) {
+				const daily = bucket === 'day';
+				if (!hours || !hours.length) return `<div class="emptynote">No traffic in this window.</div>`;
+				const W = 960,
+					H = 170,
+					pad = 22;
+				const max = Math.max(1, ...hours.map((h) => h.edge + h.origin));
+				const bw = W / hours.length;
+				const y = (v) => ((v / max) * (H - pad)).toFixed(1);
+				// A day comes back as a bare date (2026-12-01). Read at noon so it does
+				// not land on the previous evening west of UTC.
+				const when = (iso) =>
+					daily
+						? new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+						: new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' });
+				const bars = hours
+					.map((h, i) => {
+						const x = (i * bw + 1).toFixed(1),
+							w = Math.max(1, bw - 2).toFixed(1);
+						const he = y(h.edge),
+							ho = y(h.origin);
+						const tip = `${when(h.hour)}: ${fmt(h.edge + h.origin)} requests · ${fmt(h.edge)} from cache · ${fmt(h.origin)} to origin · ${fmt(h.visits)} visits`;
+						return (
+							`<g><title>${esc(tip)}</title>` +
+							`<rect x="${x}" y="${(H - pad - he).toFixed(1)}" width="${w}" height="${he}" fill="var(--green)"/>` +
+							`<rect x="${x}" y="${(H - pad - he - ho).toFixed(1)}" width="${w}" height="${ho}" fill="var(--gold)"/></g>`
+						);
+					})
+					.join('');
+				const label = (i, anchor) =>
+					`<text x="${anchor === 'end' ? W : 0}" y="${H - 6}" text-anchor="${anchor}" font-size="11" fill="var(--faint)">${esc(when(hours[i].hour))}</text>`;
+				return (
+					`<svg class="cfseries" viewBox="0 0 ${W} ${H}" role="img" aria-label="Requests per ${daily ? 'day' : 'hour'}, cache against origin">${bars}` +
+					label(0, 'start') +
+					label(hours.length - 1, 'end') +
+					`</svg>` +
+					`<div class="cflegend"><span><i style="background:var(--green)"></i>from cache</span><span><i style="background:var(--gold)"></i>reached the origin</span><span>peak ${fmt(max)} ${daily ? 'a day' : 'an hour'}</span></div>`
+				);
+			}
+
+			function cloudflareHTML() {
+				const c = CLOUDFLARE;
+				if (!c) return '';
+				if (!c.configured) {
+					return sec(
+						'Cloudflare',
+						'not configured',
+						card(
+							`<p class="emptynote">This instance has no Cloudflare credentials, so there is nothing to read. Missing: ` +
+								`${(c.missing || []).map((m) => `<code>${esc(m)}</code>`).join(', ')}.</p>` +
+								`<p class="emptynote">Add <code>CLOUDFLARE_ANALYTICS_TOKEN</code> as a repo secret (a read-only token with Zone Analytics Read ` +
+								`and Account Analytics Read) and redeploy. <code>deploy.sh</code> writes it into the component's <code>.env</code>.</p>`,
+						),
+						'cloudflare',
+					);
+				}
+				const bytes = (b) => {
+					const v = n(b);
+					if (v >= 1e9) return `${(v / 1e9).toFixed(2)}<small>GB</small>`;
+					if (v >= 1e6) return `${(v / 1e6).toFixed(1)}<small>MB</small>`;
+					if (v >= 1e3) return `${(v / 1e3).toFixed(1)}<small>KB</small>`;
+					return `${fmt(v)}<small>B</small>`;
+				};
+				const plainBytes = (b) => bytes(b).replace(/<\/?small>/g, '');
+				const share = (r) => (r == null ? '—' : ratePct(r * 100));
+				const failedNote = (err) => `<div class="emptynote">Cloudflare would not return this: <b>${esc(err)}</b></div>`;
+				const listCard = (title, tag, entries, err, opts) =>
+					cardTitled(title, tag, err ? failedNote(err) : entries && entries.length ? barRows(entries, opts) : `<div class="emptynote">Nothing in this window.</div>`);
+				const nameRows = (rows, key) => (rows || []).map((r) => [r.name, r[key || 'requests']]);
+				const e = c.edge || {};
+				const w = c.worker || {};
+				const f = c.firewall || {};
+				const g = c.geo || {};
+				const au = c.audience || {};
+				const ae = au.errors || {};
+				const ct = c.content || {};
+				const ce = ct.errors || {};
+				const parts = [cfRangeChips()];
+				if (c.detailHours != null && c.detailHours < c.windowHours)
+					parts.push(
+						`<p class="emptynote">The by-day totals cover the full ${esc(cfRangeLabel().replace(/^last /, ''))}. Everything else covers the last ` +
+							`${fmt(Math.round(c.detailHours / 24))} days, which is as far back as Cloudflare breaks traffic down on this plan.</p>`,
+					);
+
+				/* ---- headline ---- */
+				if (e.error) parts.push(card(`<p class="emptynote">Could not read HTTP traffic from Cloudflare: <b>${esc(e.error)}</b></p>`));
+				else {
+					const sc = (e.status && e.status.classes) || {};
+					const err5 = n(sc['5xx']);
+					const gd = e.gameData;
+					const ap = e.apex;
+					const days = c.daily || [];
+					const avgUniques = days.length ? Math.round(days.reduce((s, d) => s + d.uniques, 0) / days.length) : null;
+					parts.push(
+						`<div class="grid kpis">${[
+							kpi(fmt(e.visits), 'Visits', 'page views that came from another site or a direct link'),
+							kpi(
+								avgUniques == null ? '—' : fmt(avgUniques),
+								'Unique visitors a day',
+								days.length ? `average over ${fmt(days.length)} calendar day${days.length === 1 ? '' : 's'} (UTC)` : c.dailyError ? 'daily rollup unavailable' : '',
+							),
+							kpi(fmt(e.requests), 'Requests', 'every hostname'),
+							kpi(bytes(e.bytes), 'Data served', e.cachedBytes ? `${plainBytes(e.cachedBytes)} of it from cache` : ''),
+							kpi(share(e.cache && e.cache.edgeRatio), 'Answered from cache', 'hit, stale or updating'),
+							/* The one this view was first built for. The origin rate limit on
+							 * /GameData is sized on the edge answering nearly all of it
+							 * (ARCHITECTURE.md §5). If this falls, that assumption is broken. */
+							kpi(
+								gd && gd.requests ? (gd.edgeRatio != null && gd.edgeRatio < 0.8 ? `<span class="accent">${share(gd.edgeRatio)}</span>` : share(gd.edgeRatio)) : '—',
+								'/GameData from cache',
+								gd && gd.requests ? `${fmt(gd.reachedOrigin)} of ${fmt(gd.requests)} reached Harper` : 'no requests in this window',
+							),
+							kpi(
+								ap ? fmt(ap.reachedOrigin) : '—',
+								'Reached Harper',
+								ap && ap.requests ? `of ${fmt(ap.requests)} to wildwillows.app · the demo calls Harper directly, see its Worker card` : 'no apex traffic',
+							),
+							kpi(
+								err5 ? `<span class="accent">${ratePct(e.requests ? (err5 / e.requests) * 100 : 0)}</span>` : pct(0),
+								'5xx at the edge',
+								`${fmt(err5)} of ${fmt(e.requests)} · ${fmt(sc['4xx'])} 4xx`,
+							),
+						].join('')}</div>`,
+					);
+				}
+
+				/* ---- by site ----
+				 * One zone, two different things: the website (wildwillows.app, a
+				 * proxied CNAME in front of Harper) and the browser demo
+				 * (play.wildwillows.app, a Worker). The tiles above add them together;
+				 * this is each one on its own: traffic, errors and the pages people
+				 * opened. */
+				const SITE_NAME = { 'wildwillows.app': 'Website', 'play.wildwillows.app': 'Browser demo' };
+				const siteName = (h) => SITE_NAME[h] || h;
+				const msv = (x) =>
+					x == null ? '—' : x >= 1000 ? `${(x / 1000).toFixed(2)}<small>s</small>` : `${fmt(Math.round(x))}<small>ms</small>`;
+				const plainMs = (x) => msv(x).replace(/<\/?small>/g, '');
+				const sites = (c.sites || []).filter((x) => SITE_NAME[x.host] || x.requests >= 50);
+				if (c.sitesError && !sites.length) parts.push(`<div style="margin-top:.8rem">${cardTitled('By site', '', failedNote(c.sitesError))}</div>`);
+				else if (sites.length) {
+					const siteCard = (x) => {
+						const sc = (x.status && x.status.classes) || {};
+						const views = (x.pages || []).reduce((a, p) => a + p.views, 0);
+						const errs = n(sc['4xx']) + n(sc['5xx']);
+						const tiles = [
+							kpi(fmt(x.visits), 'Visits'),
+							kpi(x.pages ? fmt(views) : '—', 'Page views', 'HTML pages that loaded'),
+							kpi(fmt(x.requests), 'Requests', plainBytes(x.bytes) + ' served'),
+							kpi(share(x.cache && x.cache.edgeRatio), 'From cache', x.cache ? `${fmt(x.cache.reachedOrigin)} reached the origin` : ''),
+							kpi(
+								n(sc['5xx']) ? `<span class="accent">${fmt(sc['5xx'])}</span>` : '0',
+								'5xx errors',
+								`${fmt(sc['4xx'])} 4xx · ${x.requests ? ratePct((errs / x.requests) * 100) : pct(0)} of requests`,
+							),
+						];
+						return cardTitled(siteName(x.host), esc(x.host), `<div class="grid kpis">${tiles.join('')}</div>`);
+					};
+					parts.push(
+						`<div style="margin-top:.8rem"><div class="grid two">${sites.map(siteCard).join('')}</div>` +
+							`<p class="emptynote">Response times are not here: Cloudflare only gives them on Pro plans. The Harper tab has Harper's own, slowest endpoints first; the demo's are on its Worker card below.</p></div>`,
+					);
+
+					/* Pages people opened, per site. */
+					const pageCard = (x) => {
+						const rows = (x.pages || []).slice(0, 15);
+						const demoNote =
+							x.host === 'play.wildwillows.app'
+								? `<p class="emptynote">The demo is a single page, so Cloudflare sees it opened, not which screens people use inside it. The Game tab has that.</p>`
+								: '';
+						const body = c.pagesError
+							? failedNote(c.pagesError)
+							: rows.length
+								? `<table class="tbl"><thead><tr><th>Page</th><th class="num">Views</th><th class="num">Visits</th></tr></thead><tbody>${rows
+										.map((r) => `<tr><td><code>${esc(r.path)}</code></td><td class="num">${fmt(r.views)}</td><td class="num">${fmt(r.visits)}</td></tr>`)
+										.join('')}</tbody></table>`
+								: `<div class="emptynote">No pages opened in this window.</div>`;
+						return cardTitled(`Pages · ${siteName(x.host)}`, 'views include bots, which Cloudflare cannot separate on this plan', body + demoNote);
+					};
+					parts.push(`<div class="grid two" style="margin-top:.8rem">${sites.map(pageCard).join('')}</div>`);
+
+				}
+
+				/* ---- over time ---- */
+				const ser = c.series || {};
+				parts.push(
+					`<div style="margin-top:.8rem">${cardTitled(c.seriesBucket === 'day' ? 'Traffic by day' : 'Traffic by hour', c.seriesBucket === 'day' ? 'UTC days' : 'local time', ser.error ? failedNote(ser.error) : cfSeriesSVG(ser.hours, c.seriesBucket))}</div>`,
+				);
+
+				/* ---- where people are ---- */
+				if (g.countries) {
+					const rows = [...g.countries].sort((a, b) => b.visits - a.visits || b.requests - a.requests);
+					const totalReq = rows.reduce((s, r) => s + r.requests, 0) || 1;
+					const list = rows
+						.slice(0, 30)
+						.map(
+							(r) =>
+								`<tr><td>${esc(countryName(r.code))}</td><td class="num">${fmt(r.visits)}</td>` +
+								`<td class="num">${fmt(r.requests)}</td><td class="num">${ratePct((r.requests / totalReq) * 100)}</td></tr>`,
+						)
+						.join('');
+					const toggle = ['visits', 'requests']
+						.map(
+							(m) =>
+								`<button type="button" class="chip${CF_MAP_METRIC === m ? ' on' : ''}" data-cf-metric="${m}" aria-pressed="${CF_MAP_METRIC === m}">${m === 'visits' ? 'Visits' : 'Requests'}</button>`,
+						)
+						.join(' ');
+					parts.push(
+						`<div class="card" style="margin-top:.8rem"><h3>Where visitors are<span class="tag">${fmt(rows.length)} countries</span></h3>` +
+							`<div class="cfmaptools">${toggle}</div>` +
+							`<div class="cfgeo"><div class="cf-map cfmapwrap"><div class="emptynote">Drawing the map…</div></div>` +
+							`<div class="cfcountries"><table class="tbl"><thead><tr><th>Country</th><th class="num">Visits</th><th class="num">Requests</th><th class="num">Share</th></tr></thead>` +
+							`<tbody>${list || '<tr><td colspan="4">No traffic in this window.</td></tr>'}</tbody></table>` +
+							(rows.length > 30 ? `<p class="emptynote">${fmt(rows.length - 30)} more on the map.</p>` : '') +
+							`</div></div></div>`,
+					);
+				} else parts.push(`<div style="margin-top:.8rem">${cardTitled('Where visitors are', '', failedNote(g.error || 'unknown'))}</div>`);
+
+				parts.push(
+					`<div style="margin-top:.8rem">` +
+						listCard('Cloudflare data centers', 'which city answered', Object.entries(g.colos || {}).sort((a, b) => b[1] - a[1]).slice(0, 12), g.colos ? null : g.error) +
+						`</div>`,
+				);
+
+				/* ---- who they are ---- */
+				parts.push(
+					`<div class="grid three" style="margin-top:.8rem">` +
+						listCard('Devices', 'visits', nameRows(au.devices, 'visits'), ae.devices) +
+						listCard('Browsers', 'visits', nameRows(au.browsers, 'visits'), ae.browsers, { cls: 'sky' }) +
+						listCard('Operating systems', 'visits', nameRows(au.os, 'visits'), ae.os, { cls: 'sky' }) +
+						listCard('Referrers', 'where visits came from', nameRows(au.referers, 'visits'), ae.referers, { cls: 'gold' }) +
+						listCard('HTTP version', 'requests', objToEntries(au.protocols), ae.protocols) +
+						listCard('TLS version', 'requests', objToEntries(au.tls), ae.tls) +
+						`</div>`,
+				);
+
+				/* ---- what they asked for ---- */
+				const pathRows = (ct.paths || [])
+					.map(
+						(r) =>
+							`<tr><td><code>${esc(r.path)}</code></td><td>${esc(r.host.replace(/\.?wildwillows\.app$/, '') || 'apex')}</td>` +
+							`<td class="num">${fmt(r.requests)}</td><td class="num">${plainBytes(r.bytes)}</td></tr>`,
+					)
+					.join('');
+				parts.push(
+					`<div style="margin-top:.8rem">` +
+						cardTitled(
+							'Most requested paths',
+							'every hostname',
+							ce.paths
+								? failedNote(ce.paths)
+								: pathRows
+									? `<table class="tbl"><thead><tr><th>Path</th><th>Host</th><th class="num">Requests</th><th class="num">Data</th></tr></thead><tbody>${pathRows}</tbody></table>`
+									: `<div class="emptynote">Nothing in this window.</div>`,
+						) +
+						`</div>`,
+				);
+				const hostRows = Object.entries(e.hosts || {}).map(([h, v]) => [h, v.requests]);
+				const cacheRows = objToEntries(e.cache && e.cache.byStatus).slice(0, 8);
+				const codeRows = objToEntries(e.status && e.status.errorCodes).slice(0, 10);
+				parts.push(
+					`<div class="grid three" style="margin-top:.8rem">` +
+						listCard('Hostnames', 'requests', hostRows, null) +
+						listCard('Cache status', 'requests', cacheRows, null, { cls: 'sky' }) +
+						cardTitled(
+							'Error responses',
+							'by status code',
+							codeRows.length ? barRows(codeRows, { cls: 'rose' }) : `<div class="emptynote">No 4xx or 5xx in this window.</div>`,
+						) +
+						listCard('Content types', 'requests', (ct.contentTypes || []).map((r) => [r.name, r.requests]), ce.contentTypes) +
+						listCard('Methods', 'requests', objToEntries(ct.methods), ce.methods) +
+						`</div>`,
+				);
+
+				/* ---- by day ---- */
+				if (c.daily && c.daily.length) {
+					const rows = c.daily
+						.map(
+							(d) =>
+								`<tr><td>${esc(d.date)}</td><td class="num">${fmt(d.uniques)}</td><td class="num">${fmt(d.pageViews)}</td>` +
+								`<td class="num">${fmt(d.requests)}</td><td class="num">${d.requests ? ratePct((d.cachedRequests / d.requests) * 100) : '—'}</td>` +
+								`<td class="num">${plainBytes(d.bytes)}</td><td class="num">${d.threats ? `<span class="accent">${fmt(d.threats)}</span>` : 0}</td></tr>`,
+						)
+						.join('');
+					parts.push(
+						`<div style="margin-top:.8rem">` +
+							cardTitled(
+								'By day',
+								'Cloudflare daily rollup · UTC',
+								`<table class="tbl"><thead><tr><th>Date</th><th class="num">Unique visitors</th><th class="num">Page views</th><th class="num">Requests</th>` +
+									`<th class="num">Cached</th><th class="num">Data</th><th class="num">Threats</th></tr></thead><tbody>${rows}</tbody></table>` +
+									`<p class="emptynote">Unique visitors are distinct addresses per day, so a whole classroom behind one school network counts once.</p>`,
+							) +
+							`</div>`,
+					);
+				} else if (c.dailyError)
+					parts.push(`<div style="margin-top:.8rem">${cardTitled('By day', '', failedNote(c.dailyError))}</div>`);
+
+				/* ---- the Worker and the firewall ---- */
+				parts.push(`<div class="grid two" style="margin-top:.8rem">`);
+				if (w.error) parts.push(cardTitled('Demo Worker', esc(w.script || ''), failedNote(w.error)));
+				else
+					parts.push(
+						cardTitled(
+							'Demo Worker',
+							esc(w.script || ''),
+							`<div class="grid kpis">${[
+								kpi(fmt(w.requests), 'Invocations', `${fmt(w.subrequests)} subrequests`),
+								kpi(
+									w.errors ? `<span class="accent">${ratePct(n(w.errorRate) * 100)}</span>` : pct(0),
+									'Errors',
+									`${fmt(w.errors)} invocation${w.errors === 1 ? '' : 's'}`,
+								),
+								kpi(w.cpuP50Ms == null ? '—' : `${w.cpuP50Ms.toFixed(1)}<small>ms</small>`, 'CPU, typical'),
+								kpi(w.cpuP99Ms == null ? '—' : `${w.cpuP99Ms.toFixed(1)}<small>ms</small>`, 'CPU, p99'),
+								kpi(
+									w.wallP50Ms == null ? '—' : msv(w.wallP50Ms),
+									'Time per request',
+									w.wallP99Ms == null ? (w.wallError ? 'Cloudflare would not return it' : '') : `typical · ${plainMs(w.wallP99Ms)} at p99 · includes the wait on Harper`,
+								),
+							].join('')}</div>` +
+								`<p class="emptynote">Demo files under /assets and /audio are served without running the Worker, so invocations are fewer than the demo's requests.</p>` +
+								(objToEntries(w.byStatus).length > 1 ? barRows(objToEntries(w.byStatus), { cls: 'sky' }) : ''),
+						),
+					);
+				if (f.error) parts.push(cardTitled('Firewall and rate limiting', '', failedNote(f.error)));
+				else
+					parts.push(
+						cardTitled(
+							'Firewall and rate limiting',
+							`${fmt(f.events)} event${f.events === 1 ? '' : 's'}`,
+							f.events
+								? barRows(objToEntries(f.byAction), { cls: 'rose' }) +
+										`<p class="emptynote" style="margin-top:.6rem">By rule</p>` +
+										barRows(objToEntries(f.bySource).slice(0, 6)) +
+										(f.byCountry && Object.keys(f.byCountry).length
+											? `<p class="emptynote" style="margin-top:.6rem">From</p>` +
+												barRows(objToEntries(f.byCountry).slice(0, 6).map(([k, v]) => [countryName(k), v]), { cls: 'gold' })
+											: '') +
+										(f.byPath && Object.keys(f.byPath).length
+											? `<p class="emptynote" style="margin-top:.6rem">Aimed at</p>` + barRows(objToEntries(f.byPath).slice(0, 6))
+											: '')
+								: `<div class="emptynote">Nothing blocked, challenged or rate limited in this window.</div>`,
+						),
+					);
+				parts.push(`</div>`);
+
+				parts.push(
+					`<p class="emptynote">Sampled by Cloudflare, so read these as trends rather than exact counts. The top tiles, hourly chart and lists count every ` +
+						`hostname together; By site and Pages split them. Fetched ${c.cached ? 'from the five-minute cache' : 'just now'} · ` +
+						`<code>/CloudflareStats/?hours=${c.windowHours}</code></p>`,
+				);
+				return sec('Cloudflare', `what the edge saw · ${cfRangeLabel()}`, parts.join(''), 'cloudflare');
+			}
+
 			/** Who is signed in, with a way out. */
 			function syncWhoami() {
 				const el = document.getElementById('whoami');
@@ -6914,6 +7873,11 @@
 					const serverReq = fetch(`../ServerHealth/?minutes=${SERVER_WINDOW}`, req())
 						.then((r) => (r.ok ? r.json() : null))
 						.catch(() => null);
+					// What Cloudflare saw. Same best-effort contract: an instance that
+					// predates /CloudflareStats/ hides the tab rather than breaking the page.
+					const cloudflareReq = fetch(`../CloudflareStats/?hours=${cfHours(CF_RANGE)}`, req())
+						.then((r) => (r.ok ? r.json() : null))
+						.catch(() => null);
 					// Aggregates first — they render the whole page except the caretaker
 					// wall, so they are the ones worth having in flight on their own.
 					const sumRes = await fetch(`../MetricsSummary/?${qs}`, req());
@@ -6927,6 +7891,7 @@
 					SAVEHEALTH = await saveReq;
 					GAMEPLAYHEALTH = await healthReq;
 					SERVERHEALTH = await serverReq;
+					CLOUDFLARE = await cloudflareReq;
 					populateFilterOptions(data.filters);
 					render(data);
 					// After render: the badge reads the two health payloads, which only
@@ -7177,7 +8142,9 @@
 				const tile = e.target.closest && e.target.closest('.kpi-click[data-kpi="active-now"]');
 				if (tile) return openActiveNowModal();
 				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
-				if (vtile) openVisitsTodayModal();
+				if (vtile) return openVisitsTodayModal();
+				const ltile = e.target.closest && e.target.closest('.kpi-click[data-kpi="link-clicks"]');
+				if (ltile) openLinkClicksModal();
 			});
 			rootEl.addEventListener('keydown', (e) => {
 				if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -7199,7 +8166,12 @@
 				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
 				if (vtile) {
 					e.preventDefault();
-					openVisitsTodayModal();
+					return openVisitsTodayModal();
+				}
+				const ltile = e.target.closest && e.target.closest('.kpi-click[data-kpi="link-clicks"]');
+				if (ltile) {
+					e.preventDefault();
+					openLinkClicksModal();
 				}
 			});
 			document.addEventListener('keydown', (e) => {

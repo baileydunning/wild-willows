@@ -16,6 +16,13 @@
 // classroom pages fetch /GameData/ over CORS, so they work here exactly as they
 // will for a student who opens their downloaded file at home.
 //
+// The one exception is the metrics dashboard at /dashboard. Its feeds are
+// relative URLs (../DashboardAuth/, ../MetricsSummary/ and so on), which here
+// would ask this preview server, which has none of them, so the sign-in could
+// never succeed. Those paths are forwarded to the hosted Harper with your
+// Authorization header, so the dashboard signs in and shows real numbers.
+// Point it elsewhere with DASHBOARD_API=https://… npm run landing.
+//
 //   npm run landing            → http://localhost:4321
 //   npm run landing -- 8080    → a different port
 //   npm run landing -- --no-open
@@ -118,6 +125,60 @@ const localGameData = () => {
  * rewritten URL. */
 const API_ABSOLUTE = ['https://wildwillows.app/GameData/', 'https://wildwillows.app/GameData'];
 
+/* ------------------------------------------------------- dashboard feeds
+ *
+ * Every endpoint public/dashboard.html calls, forwarded to the real server.
+ * Listed by name rather than "anything capitalised" so the preview cannot quietly
+ * become a general proxy to production. ClearProblem and DeleteSoloMetrics WRITE:
+ * clicking Clear or Delete here changes production data, exactly as it would on
+ * the live dashboard, because it is the live data you are looking at.
+ *
+ * Credentials are passed through and never stored or logged: the browser keeps
+ * them in sessionStorage as it always does, and this only relays the header. */
+const DASHBOARD_API = (process.env.DASHBOARD_API || 'https://wildwillows.app').replace(/\/+$/, '');
+const DASHBOARD_FEEDS = new Set([
+	'DashboardAuth',
+	'MetricsSummary',
+	'MetricsPlayers',
+	'LandingStats',
+	'LessonStats',
+	'SaveHealth',
+	'GameplayHealth',
+	'ServerHealth',
+	'CloudflareStats',
+	'ListFeedback',
+	'ClearProblem',
+	'DeleteSoloMetrics',
+]);
+
+async function proxyDashboard(req, res, url) {
+	const headers = {};
+	for (const h of ['authorization', 'content-type', 'accept']) if (req.headers[h]) headers[h] = req.headers[h];
+	try {
+		const chunks = [];
+		for await (const c of req) chunks.push(c);
+		const upstream = await fetch(DASHBOARD_API + url.pathname + url.search, {
+			method: req.method,
+			headers,
+			body: chunks.length && req.method !== 'GET' && req.method !== 'HEAD' ? Buffer.concat(chunks) : undefined,
+			redirect: 'manual',
+			signal: AbortSignal.timeout(60_000),
+		});
+		const body = Buffer.from(await upstream.arrayBuffer());
+		res.writeHead(upstream.status, {
+			'content-type': upstream.headers.get('content-type') || 'application/json; charset=utf-8',
+			'cache-control': 'no-store',
+		});
+		res.end(body);
+	} catch (err) {
+		// A 502 with a reason, not a hang: the dashboard reports a failed feed by
+		// status, and "the preview could not reach the server" is the honest one.
+		res.writeHead(502, { 'content-type': 'application/json; charset=utf-8' });
+		res.end(JSON.stringify({ error: `preview could not reach ${DASHBOARD_API}: ${err.message}` }));
+		console.error(`  ✗ ${url.pathname} → ${DASHBOARD_API} — ${err.message}`);
+	}
+}
+
 const MIME = {
 	'.html': 'text/html; charset=utf-8',
 	'.css': 'text/css; charset=utf-8',
@@ -153,6 +214,13 @@ const server = createServer((req, res) => {
 	if (pathname === '/LessonEvent' || pathname === '/LandingEvent') {
 		res.writeHead(204, { 'access-control-allow-origin': '*' });
 		res.end();
+		return;
+	}
+
+	const firstSegment = pathname.split('/')[1] || '';
+	if (DASHBOARD_FEEDS.has(firstSegment)) {
+		// Fire and forget: proxyDashboard answers every outcome itself, errors included.
+		void proxyDashboard(req, res, url);
 		return;
 	}
 
@@ -215,6 +283,9 @@ server.listen(port, '127.0.0.1', () => {
 	console.log(`\n  Files are read fresh on every request — edit public/, then just refresh.`);
 	console.log(`  /GameData is served locally from data/*.json, and ${API_ABSOLUTE[1]} is rewritten to it`);
 	console.log(`  is rewritten to it — so the code builder works before the CORS header deploys.`);
+	console.log(
+		`  /dashboard signs in against ${DASHBOARD_API} — its feeds are forwarded there, so the numbers are live.`,
+	);
 	console.log(`  Ctrl+C to stop.\n`);
 	if (shouldOpen) {
 		const cmd = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'start' : 'xdg-open';

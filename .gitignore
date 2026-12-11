@@ -28,3 +28,7 @@ coverage/
 playwright-report/
 test-results/
 .playwright/
+
+# Server secrets for the loadEnv plugin. deploy.sh writes one into the staged
+# component; a local copy must never be committed.
+.env

@@ -3151,6 +3151,36 @@ input {
 	font-variant-numeric: tabular-nums;
 }
 
+/* DEMO only: time left after the forest unlocks (DemoCountdown in HUD.tsx). */
+.hud-demo-countdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 6px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: rgba(106, 162, 83, 0.14);
+	color: #4d7a3c;
+	font-size: calc(11.5px * var(--ui-scale));
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	transition:
+		background 0.3s,
+		color 0.3s,
+		opacity 0.3s;
+}
+.hud-demo-countdown.warn {
+	background: rgba(201, 106, 58, 0.16);
+	color: #b2552a;
+}
+.hud-demo-countdown.paused {
+	opacity: 0.6;
+}
+.hud-demo-countdown-paused {
+	font-weight: 600;
+	font-style: italic;
+}
+
 /* Full-screen confetti overlay — draws only while pieces are falling. */
 .confetti-canvas {
 	position: fixed;

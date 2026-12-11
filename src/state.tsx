@@ -30,6 +30,9 @@ import { reportCharacterCreated, reportDemoComplete, reportDemoNudge, reportSave
 import { bridge } from './game/bridge';
 import { unlockedRecipeIds } from './recipes';
 import { applyTerraformResult } from './terraformPatch';
+import { noteServerTime } from './serverClock';
+import { hasHomeAbility } from './homeAbilities';
+import { basketSurelyFull, OVERFLOW_TIER } from './game/worldRules';
 import {
 	applyCollectResult,
 	applyCraftResult,
@@ -823,6 +826,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	// action moved it (gathering, harvesting, a chest transfer, spending on a
 	// craft). On a server snapshot it's a no-op: the numbers already agree.
 	const adoptState = useCallback((s: GameState) => {
+		noteServerTime(s.serverTime); // readiness checks run on the server's clock (src/serverClock.ts)
 		const next = withHeldTaskProgress(s);
 		setState(next);
 		bridge.shared.state = next;
@@ -1373,8 +1377,21 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	);
 
 	const collect = useCallback(
-		(biomeId: string, nodeId: string, resourceId: string, alsoNodeIds?: string[]) =>
-			act(
+		(biomeId: string, nodeId: string, resourceId: string, alsoNodeIds?: string[]) => {
+			// A full basket is refused by the server unless it can spill into a chest.
+			// Say so here instead of sending a gather that can only come back
+			// basketFullStore (the second most refused action on /dashboard).
+			const snap = bridge.shared.state;
+			if (snap && basketSurelyFull(snap.player.inventory, snap.inventoryCapacity)) {
+				const canOverflow =
+					(snap.player.tools?.basket || 1) >= OVERFLOW_TIER ||
+					hasHomeAbility(snap.player.home, data?.homeTracks, 'homeOverflow');
+				if (!canOverflow) {
+					toast(t('server.err.basketFullStore'), 'error');
+					return Promise.resolve();
+				}
+			}
+			return act(
 				() => api.collect(biomeId, nodeId, resourceId, alsoNodeIds),
 				(r) => {
 					const res = data?.resources.find((x) => x.id === resourceId);
@@ -1401,7 +1418,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					});
 				},
 				{ apply: (r, prev) => applyCollectResult(r, prev, biomeId) },
-			),
+			);
+		},
 		[act, data, pushLog, toast],
 	);
 
@@ -1516,6 +1534,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					);
 					return Promise.resolve();
 				}
+			}
+			// Harvesting never spills into a chest, so a full basket is always refused.
+			if (snap && basketSurelyFull(snap.player.inventory, snap.inventoryCapacity)) {
+				toast(t('server.err.basketFullHarvest'), 'error');
+				return Promise.resolve();
 			}
 			return act(
 				() => api.harvest(placementId),
