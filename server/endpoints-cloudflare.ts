@@ -20,7 +20,7 @@
 // wrangler.jsonc already commits the account id), so they live here with an env
 // override.
 //
-// COST. Nine GraphQL requests (see GROUPS), sent in parallel and cached
+// COST. Twelve GraphQL requests (see GROUPS), sent in parallel and cached
 // in-process for five minutes per window. Cloudflare allows 300 GraphQL queries
 // per five minutes per user, so even every Harper thread on every node missing
 // the cache at once stays well inside it. A group that fails is retried node by
@@ -36,11 +36,14 @@ import {
 	SERVED_AT_EDGE,
 	hourlySeries,
 	num,
+	siteBreakdown,
+	slowPaths,
 	splitByCache,
 	statusClasses,
 	tally,
 	total,
 	workerSummary,
+	workerWall,
 } from './cloudflare-stats';
 
 const GRAPHQL_URL = 'https://api.cloudflare.com/client/v4/graphql';
@@ -112,6 +115,7 @@ async function gql(token: string, query: string, variables: Record<string, unkno
 type Node = { key: string; scope: 'zone' | 'account'; body: string };
 
 const RANGE = 'datetime_geq: $since, datetime_lt: $until';
+const PAGE_FILTER = ', edgeResponseContentTypeName: "html", edgeResponseStatus_lt: 400, requestSource: "eyeball"';
 const H = 'httpRequestsAdaptiveGroups';
 const top = (key: string, limit: number, dims: string, extra = '', sum = '') => ({
 	key,
@@ -184,7 +188,48 @@ const GROUPS: Record<string, Node[]> = {
 			body: `fwPaths: firewallEventsAdaptiveGroups(limit: 10, orderBy: [count_DESC], filter: { ${RANGE} }) { count dimensions { clientRequestPath } }`,
 		},
 	],
+	// Per hostname: wildwillows.app and play.wildwillows.app are different
+	// things on one zone, so status and cache are split by host as well.
+	sites: [
+		top('hostStatus', 80, 'clientRequestHTTPHost edgeResponseStatus'),
+		top('hostCache', 60, 'clientRequestHTTPHost cacheStatus'),
+	],
+	// Pages people opened: HTML that came back fine, to a real visitor rather than
+	// a Cloudflare-internal request. Bots are NOT filtered out: telling them apart
+	// needs Bot Management, which this zone does not have.
+	pages: [top('pages', 80, 'clientRequestHTTPHost clientRequestPath', PAGE_FILTER, 'sum { visits edgeResponseBytes }')],
+	// Timing Insights. Cloudflare offers these fields on Pro plans and up; on a
+	// Free zone every node here comes back refused and the panel says so. Each
+	// node also runs alone on failure (runGroup), so one unknown field cannot
+	// take the others with it.
+	timing: [
+		{
+			key: 'timingAvg',
+			scope: 'zone',
+			body: `timingAvg: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count avg { edgeTimeToFirstByteMs originResponseDurationMs } dimensions { clientRequestHTTPHost } }`,
+		},
+		{
+			key: 'ttfbQ',
+			scope: 'zone',
+			body: `ttfbQ: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count quantiles { edgeTimeToFirstByteMsP50 edgeTimeToFirstByteMsP95 } dimensions { clientRequestHTTPHost } }`,
+		},
+		{
+			key: 'originQ',
+			scope: 'zone',
+			body: `originQ: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count quantiles { originResponseDurationMsP50 originResponseDurationMsP95 } dimensions { clientRequestHTTPHost } }`,
+		},
+		{
+			key: 'slowPaths',
+			scope: 'zone',
+			body: `slowPaths: ${H}(limit: 20, orderBy: [sum_edgeTimeToFirstByteMs_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count sum { edgeTimeToFirstByteMs } avg { edgeTimeToFirstByteMs originResponseDurationMs } dimensions { clientRequestHTTPHost clientRequestPath } }`,
+		},
+	],
 	worker: [
+		{
+			key: 'workerWall',
+			scope: 'account',
+			body: `workerWall: workersInvocationsAdaptive(limit: 20, filter: { scriptName: $script, ${RANGE} }) { sum { requests } quantiles { wallTimeP50 wallTimeP99 } dimensions { status } }`,
+		},
 		{
 			key: 'invocations',
 			scope: 'account',
@@ -406,8 +451,31 @@ export class CloudflareStats extends DashboardEndpoint {
 			: { error: err('fwActions') };
 
 		const worker = has('invocations')
-			? { script: WORKER_SCRIPT, ...workerSummary(R.invocations || []), error: null }
+			? {
+					script: WORKER_SCRIPT,
+					...workerSummary(R.invocations || []),
+					...(has('workerWall') ? workerWall(R.workerWall) : { wallP50Ms: null, wallP99Ms: null }),
+					wallError: errors.workerWall || null,
+					error: null,
+				}
 			: { script: WORKER_SCRIPT, error: err('invocations') };
+
+		const sites = has('byHost')
+			? siteBreakdown({
+					byHost: R.byHost,
+					hostStatus: has('hostStatus') ? R.hostStatus : null,
+					hostCache: has('hostCache') ? R.hostCache : null,
+					pages: has('pages') ? R.pages : null,
+					timingAvg: has('timingAvg') ? R.timingAvg : null,
+					ttfbQ: has('ttfbQ') ? R.ttfbQ : null,
+					originQ: has('originQ') ? R.originQ : null,
+				})
+			: null;
+		const performance = {
+			slowPaths: has('slowPaths') ? slowPaths(R.slowPaths) : null,
+			// Timing Insights is all or nothing per plan, so one error stands for it.
+			error: err('timingAvg', 'ttfbQ', 'originQ', 'slowPaths'),
+		};
 
 		const body = {
 			configured: true,
@@ -425,6 +493,10 @@ export class CloudflareStats extends DashboardEndpoint {
 			content,
 			firewall,
 			worker,
+			sites,
+			sitesError: err('byHost', 'hostStatus', 'hostCache'),
+			pagesError: errors.pages || null,
+			performance,
 			errors,
 		};
 		const anyFailed = Object.keys(errors).length > 0;

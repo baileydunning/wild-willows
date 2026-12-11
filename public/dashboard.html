@@ -7441,7 +7441,7 @@
 							kpi(
 								ap ? fmt(ap.reachedOrigin) : '—',
 								'Reached Harper',
-								ap && ap.requests ? `of ${fmt(ap.requests)} to wildwillows.app, including the demo Worker's proxied calls` : 'no apex traffic',
+								ap && ap.requests ? `of ${fmt(ap.requests)} to wildwillows.app · the demo calls Harper directly, see its Worker card` : 'no apex traffic',
 							),
 							kpi(
 								err5 ? `<span class="accent">${ratePct(e.requests ? (err5 / e.requests) * 100 : 0)}</span>` : pct(0),
@@ -7450,6 +7450,93 @@
 							),
 						].join('')}</div>`,
 					);
+				}
+
+				/* ---- by site ----
+				 * One zone, two different things: the website (wildwillows.app, a
+				 * proxied CNAME in front of Harper) and the browser demo
+				 * (play.wildwillows.app, a Worker). The tiles above add them together;
+				 * this is each one on its own: traffic, errors, response times and the
+				 * pages people opened. */
+				const SITE_NAME = { 'wildwillows.app': 'Website', 'play.wildwillows.app': 'Browser demo' };
+				const siteName = (h) => SITE_NAME[h] || h;
+				const msv = (x) =>
+					x == null ? '—' : x >= 1000 ? `${(x / 1000).toFixed(2)}<small>s</small>` : `${fmt(Math.round(x))}<small>ms</small>`;
+				const plainMs = (x) => msv(x).replace(/<\/?small>/g, '');
+				const perf = c.performance || {};
+				const timingNote = perf.error
+					? `<p class="emptynote">No response times: Cloudflare would not return them (its Timing Insights fields need a Pro plan or higher). <b>${esc(perf.error)}</b></p>`
+					: '';
+				const sites = (c.sites || []).filter((x) => SITE_NAME[x.host] || x.requests >= 50);
+				if (c.sitesError && !sites.length) parts.push(`<div style="margin-top:.8rem">${cardTitled('By site', '', failedNote(c.sitesError))}</div>`);
+				else if (sites.length) {
+					const siteCard = (x) => {
+						const sc = (x.status && x.status.classes) || {};
+						const tm = x.timing || {};
+						const views = (x.pages || []).reduce((a, p) => a + p.views, 0);
+						const errs = n(sc['4xx']) + n(sc['5xx']);
+						const tiles = [
+							kpi(fmt(x.visits), 'Visits'),
+							kpi(x.pages ? fmt(views) : '—', 'Page views', 'HTML pages that loaded'),
+							kpi(fmt(x.requests), 'Requests', plainBytes(x.bytes) + ' served'),
+							kpi(share(x.cache && x.cache.edgeRatio), 'From cache', x.cache ? `${fmt(x.cache.reachedOrigin)} reached the origin` : ''),
+							kpi(
+								n(sc['5xx']) ? `<span class="accent">${fmt(sc['5xx'])}</span>` : '0',
+								'5xx errors',
+								`${fmt(sc['4xx'])} 4xx · ${x.requests ? ratePct((errs / x.requests) * 100) : pct(0)} of requests`,
+							),
+						];
+						if (x.timing) {
+							tiles.push(kpi(msv(tm.ttfbP50Ms ?? tm.ttfbAvgMs), 'Time to first byte', `typical · ${plainMs(tm.ttfbP95Ms)} for the slowest 5%`));
+							if (tm.originAvgMs != null || tm.originP50Ms != null)
+								tiles.push(kpi(msv(tm.originP50Ms ?? tm.originAvgMs), 'Origin response', `typical · ${plainMs(tm.originP95Ms)} for the slowest 5%`));
+						}
+						return cardTitled(siteName(x.host), esc(x.host), `<div class="grid kpis">${tiles.join('')}</div>`);
+					};
+					parts.push(
+						`<div style="margin-top:.8rem"><div class="grid two">${sites.map(siteCard).join('')}</div>${timingNote}</div>`,
+					);
+
+					/* Pages people opened, per site. */
+					const pageCard = (x) => {
+						const rows = (x.pages || []).slice(0, 15);
+						const demoNote =
+							x.host === 'play.wildwillows.app'
+								? `<p class="emptynote">The demo is a single page, so Cloudflare sees it opened, not which screens people use inside it. The Game tab has that.</p>`
+								: '';
+						const body = c.pagesError
+							? failedNote(c.pagesError)
+							: rows.length
+								? `<table class="tbl"><thead><tr><th>Page</th><th class="num">Views</th><th class="num">Visits</th></tr></thead><tbody>${rows
+										.map((r) => `<tr><td><code>${esc(r.path)}</code></td><td class="num">${fmt(r.views)}</td><td class="num">${fmt(r.visits)}</td></tr>`)
+										.join('')}</tbody></table>`
+								: `<div class="emptynote">No pages opened in this window.</div>`;
+						return cardTitled(`Pages · ${siteName(x.host)}`, 'views include bots, which Cloudflare cannot separate on this plan', body + demoNote);
+					};
+					parts.push(`<div class="grid two" style="margin-top:.8rem">${sites.map(pageCard).join('')}</div>`);
+
+					/* Where the waiting goes. */
+					if (!perf.error && perf.slowPaths && perf.slowPaths.length) {
+						const rows = perf.slowPaths
+							.slice(0, 15)
+							.map(
+								(r) =>
+									`<tr><td>${esc(siteName(r.host))}</td><td><code>${esc(r.path)}</code></td><td class="num">${fmt(r.requests)}</td>` +
+									`<td class="num">${plainMs(r.ttfbAvgMs)}</td><td class="num">${plainMs(r.originAvgMs)}</td>` +
+									`<td class="num">${r.share == null ? '—' : ratePct(r.share * 100)}</td></tr>`,
+							)
+							.join('');
+						parts.push(
+							`<div style="margin-top:.8rem">` +
+								cardTitled(
+									'Where the waiting goes',
+									'paths ranked by total time to first byte, so busy paths outrank rare slow ones',
+									`<table class="tbl"><thead><tr><th>Site</th><th>Path</th><th class="num">Requests</th><th class="num">Avg first byte</th>` +
+										`<th class="num">Avg origin</th><th class="num">Share of waiting</th></tr></thead><tbody>${rows}</tbody></table>`,
+								) +
+								`</div>`,
+						);
+					}
 				}
 
 				/* ---- over time ---- */
@@ -7591,7 +7678,13 @@
 								),
 								kpi(w.cpuP50Ms == null ? '—' : `${w.cpuP50Ms.toFixed(1)}<small>ms</small>`, 'CPU, typical'),
 								kpi(w.cpuP99Ms == null ? '—' : `${w.cpuP99Ms.toFixed(1)}<small>ms</small>`, 'CPU, p99'),
+								kpi(
+									w.wallP50Ms == null ? '—' : msv(w.wallP50Ms),
+									'Time per request',
+									w.wallP99Ms == null ? (w.wallError ? 'Cloudflare would not return it' : '') : `typical · ${plainMs(w.wallP99Ms)} at p99 · includes the wait on Harper`,
+								),
 							].join('')}</div>` +
+								`<p class="emptynote">Demo files under /assets and /audio are served without running the Worker, so invocations are fewer than the demo's requests.</p>` +
 								(objToEntries(w.byStatus).length > 1 ? barRows(objToEntries(w.byStatus), { cls: 'sky' }) : ''),
 						),
 					);
@@ -7618,8 +7711,8 @@
 				parts.push(`</div>`);
 
 				parts.push(
-					`<p class="emptynote">Sampled by Cloudflare, so read these as trends rather than exact counts. Visits and requests count every ` +
-						`hostname: wildwillows.app and the play.wildwillows.app demo. Fetched ${c.cached ? 'from the five-minute cache' : 'just now'} · ` +
+					`<p class="emptynote">Sampled by Cloudflare, so read these as trends rather than exact counts. The top tiles, hourly chart and lists count every ` +
+						`hostname together; By site and Pages split them. Fetched ${c.cached ? 'from the five-minute cache' : 'just now'} · ` +
 						`<code>/CloudflareStats/?hours=${fmt(c.windowHours)}</code></p>`,
 				);
 				return sec('Cloudflare', `what the edge saw · last ${fmt(c.windowHours)} hours`, parts.join(''), 'cloudflare');
