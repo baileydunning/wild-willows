@@ -12,6 +12,8 @@ set -euo pipefail
 #   HARPER_PW            Harper password (skips the interactive prompt)
 #   HARPER_USER          Harper username        (default: HDB_ADMIN)
 #   TARGET_URL           operations API endpoint (default: the hosted Harper below)
+#   CLOUDFLARE_ANALYTICS_TOKEN  read-only Analytics token for /CloudflareStats/
+#   CLOUDFLARE_ZONE_ID          overrides the zone id in server/endpoints-cloudflare.ts
 
 # --- edit these if needed ---
 PROJECT="wild"                                            # MUST match the component name already deployed
@@ -54,6 +56,27 @@ cat > "$STAGE/package.json" <<'JSON'
   "dependencies": {}
 }
 JSON
+
+# Server-side secrets for the loadEnv plugin (config.yaml). Written into the
+# STAGE only, never the repo, and only for the variables that are actually set,
+# so a deploy without them still works and /CloudflareStats/ just reports that
+# it is not configured. Same variable names on a laptop and in CI.
+ENV_KEYS=(CLOUDFLARE_ANALYTICS_TOKEN CLOUDFLARE_ZONE_ID)
+(
+  umask 077
+  : > "$STAGE/.env"
+  for key in "${ENV_KEYS[@]}"; do
+    if [[ -n "${!key:-}" ]]; then
+      printf '%s=%s\n' "$key" "${!key}" >> "$STAGE/.env"
+    fi
+  done
+)
+if [[ -s "$STAGE/.env" ]]; then
+  echo "Server env: $(cut -d= -f1 "$STAGE/.env" | paste -sd, -)"
+else
+  rm -f "$STAGE/.env"
+  echo "Server env: none set (the Cloudflare panel will say it is not configured)"
+fi
 
 echo
 echo "Staged component contents:"

@@ -178,6 +178,7 @@
 			body[data-view='game'] section[data-view]:not([data-view='game']),
 			body[data-view='website'] section[data-view]:not([data-view='website']),
 			body[data-view='harper'] section[data-view]:not([data-view='harper']),
+			body[data-view='cloudflare'] section[data-view]:not([data-view='cloudflare']),
 			body[data-view='problems'] section[data-view]:not([data-view='problems']) {
 				display: none;
 			}
@@ -498,6 +499,61 @@
 
 			.two {
 				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			}
+
+			/* ---- Cloudflare view ---- */
+			.cfgeo {
+				display: grid;
+				grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+				gap: 1rem;
+				align-items: start;
+			}
+			@media (max-width: 900px) {
+				.cfgeo {
+					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+			.cfmapwrap {
+				min-height: 8rem;
+			}
+			.cfmap,
+			.cfseries {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			.cfmap path:hover {
+				stroke: var(--ink);
+				stroke-width: 0.8;
+			}
+			.cfmaptools {
+				display: flex;
+				gap: 0.35rem;
+				margin: 0 0 0.6rem;
+			}
+			.cfmaptools .chip {
+				cursor: pointer;
+				font-family: inherit;
+			}
+			.cfcountries {
+				max-height: 26rem;
+				overflow-y: auto;
+			}
+			.cflegend {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				margin-top: 0.4rem;
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+			.cflegend i {
+				display: inline-block;
+				width: 0.7rem;
+				height: 0.7rem;
+				border-radius: 2px;
+				margin-right: 0.3rem;
+				vertical-align: -0.05rem;
 			}
 			.three {
 				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1905,6 +1961,9 @@
 					<button type="button" class="chip" role="tab" data-view-tab="harper" aria-selected="false">
 						<span id="tab-harper-label">Harper</span>
 					</button>
+					<button type="button" class="chip" role="tab" data-view-tab="cloudflare" aria-selected="false" hidden>
+						<span id="tab-cloudflare-label">Cloudflare</span>
+					</button>
 					<button type="button" class="chip" role="tab" data-view-tab="problems" aria-selected="false">
 						<span id="tab-problems-label">Problems</span>
 					</button>
@@ -2418,7 +2477,7 @@
 			   3am to find out why it is on fire wants Problems, and should not have to
 			   choose it every time. */
 			const VIEW_KEY = 'wwDashboardView';
-			const VIEWS = ['game', 'website', 'harper', 'problems'];
+			const VIEWS = ['game', 'website', 'harper', 'cloudflare', 'problems'];
 
 			function applyView(view) {
 				if (VIEWS.indexOf(view) === -1) view = 'game';
@@ -2434,6 +2493,7 @@
 					/* private window — the choice just does not persist */
 				}
 				noteEmptyView(view);
+				if (view === 'cloudflare') drawWorld();
 			}
 
 			/* An empty view is ambiguous: it looks the same whether there is nothing
@@ -2448,6 +2508,7 @@
 						game: 'No gameplay metrics yet.',
 						website: 'No website or classroom numbers yet — /LandingStats/ and /LessonStats/ may not be deployed on this instance.',
 						harper: 'No Harper telemetry — /ServerHealth/ could not be read.',
+						cloudflare: 'No Cloudflare numbers — /CloudflareStats/ could not be read.',
 						problems: 'Nothing is going wrong. Refusals, crashes and save failures all report here.',
 					};
 					const p = document.createElement('div');
@@ -3187,6 +3248,12 @@
 			let SAVEHEALTH = null; // latest GET /SaveHealth/ payload — records that would not decode
 			let GAMEPLAYHEALTH = null; // latest GET /GameplayHealth/ payload — refusals + interface crashes
 			let SERVERHEALTH = null; // latest GET /ServerHealth/ payload — Harper's own telemetry
+			let CLOUDFLARE = null; // latest GET /CloudflareStats/ payload — what the edge saw
+			/* How far back the Cloudflare view looks, in hours. A day: long enough to
+			 * hold a whole classroom period and the quiet around it, short enough that
+			 * the sampled datasets stay precise. The endpoint honors ?hours= up to a
+			 * week for anyone reading it directly. */
+			const CLOUDFLARE_WINDOW = 24;
 			/* How far back the server view looks, in minutes.
 			 *
 			 * One hour, fixed. Not 15: Harper emits the gauges (database size,
@@ -4236,6 +4303,18 @@
 							? `Harper: ${trouble}`
 							: "Harper's own telemetry — threads, storage, responses, replication.";
 						htab.classList.toggle('bad', !!trouble);
+					}
+				}
+
+				const ctab = document.querySelector('[data-view-tab="cloudflare"]');
+				const clabel = document.getElementById('tab-cloudflare-label');
+				if (ctab && clabel) {
+					ctab.hidden = !CLOUDFLARE;
+					if (CLOUDFLARE) {
+						const trouble = cloudflareTrouble();
+						clabel.innerHTML = 'Cloudflare' + (trouble ? `<span class="pbadge">!</span>` : '');
+						ctab.title = trouble ? `Cloudflare: ${trouble}` : 'What the edge saw — cache, errors, firewall, the demo Worker.';
+						ctab.classList.toggle('bad', !!trouble);
 					}
 				}
 
@@ -6388,6 +6467,7 @@
 				if (healthSection) out.push(healthSection);
 				if (saveSection) out.push(saveSection);
 				out.push(serverHealthHTML());
+				out.push(cloudflareHTML());
 
 				document.getElementById('root').innerHTML = out.join('');
 
@@ -6850,6 +6930,422 @@
 				);
 			}
 
+			/* What is worth a badge on the Cloudflare chip. Not "configured: false" —
+			 * that is a setup step, and the view explains it — and not a card the plan
+			 * cannot read (referrers are paid-only on Cloudflare). A 5xx rate past 1%,
+			 * a Worker throwing on more than 1% of invocations, or the core traffic
+			 * read failing outright is something to look at. */
+			function cloudflareTrouble() {
+				const c = CLOUDFLARE;
+				if (!c || !c.configured) return null;
+				const bits = [];
+				const e = c.edge || {};
+				const sc = (e.status && e.status.classes) || {};
+				if (e.requests && n(sc['5xx']) / e.requests >= 0.01) bits.push(`5xx at ${ratePct((n(sc['5xx']) / e.requests) * 100)}`);
+				const w = c.worker || {};
+				if (w.errorRate != null && w.errorRate >= 0.01) bits.push(`Worker errors at ${ratePct(w.errorRate * 100)}`);
+				if (e.error) bits.push('could not read traffic');
+				if (w.error) bits.push('could not read the Worker');
+				return bits.length ? bits.join(' · ') : null;
+			}
+
+			/* ---- the world map ----
+			 *
+			 * Natural Earth's 1:110m countries, fetched once, the first time the
+			 * Cloudflare view is opened, and only then — 800KB of outlines is not
+			 * something the Game view should pay for. They carry ISO 3166 alpha-2
+			 * codes (ISO_A2_EH, which unlike ISO_A2 fills in France and Norway), the
+			 * same codes Cloudflare reports, so nothing has to be looked up between
+			 * them. If the fetch fails, the ranked list beside the map still carries
+			 * every number; the map is a picture of the list, never the only copy. */
+			const WORLD_URL =
+				'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson';
+			let WORLD = null; // Promise of the GeoJSON, shared by every redraw
+			let CF_MAP_METRIC = 'visits';
+			const countryName = (() => {
+				let dn = null;
+				try {
+					dn = new Intl.DisplayNames(['en'], { type: 'region' });
+				} catch (e) {
+					/* an old browser: codes it is */
+				}
+				return (code) => {
+					if (code === 'XX' || code === 'T1') return code === 'T1' ? 'Tor' : 'Unknown';
+					try {
+						return (dn && dn.of(code)) || code;
+					} catch (e) {
+						return code;
+					}
+				};
+			})();
+
+			function worldSVG(geo, rows, metric) {
+				/* Equirectangular, cropped to 84°N–56°S: Antarctica is dropped (no one
+				 * plays from there and it would take a quarter of the height). Plain
+				 * projection math rather than a library, because it is four lines and
+				 * the page loads nothing else. */
+				const W = 960,
+					N = 84,
+					S = -56,
+					H = Math.round((W * (N - S)) / 360);
+				const px = (lon) => (((lon + 180) / 360) * W).toFixed(1);
+				const py = (lat) => (((N - lat) / (N - S)) * H).toFixed(1);
+				const ring = (r) => 'M' + r.map(([lo, la]) => `${px(lo)},${py(la)}`).join('L') + 'Z';
+				const byCode = {};
+				for (const r of rows) byCode[r.code] = r;
+				const val = (r) => (r ? n(metric === 'visits' ? r.visits : r.requests) : 0);
+				const max = Math.max(1, ...rows.map(val));
+				/* Log scale: one classroom in one country would otherwise paint the
+				 * whole rest of the world the same pale shade. */
+				const shade = (v) => (v > 0 ? Math.round(18 + (Math.log1p(v) / Math.log1p(max)) * 82) : 0);
+				const paths = [];
+				for (const f of geo.features || []) {
+					const p = f.properties || {};
+					const code = /^[A-Z]{2}$/.test(p.ISO_A2_EH) ? p.ISO_A2_EH : p.ISO_A2;
+					if (code === 'AQ' || !f.geometry) continue;
+					const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+					const d = polys.map((poly) => poly.map(ring).join('')).join('');
+					const r = byCode[code];
+					const v = val(r);
+					const pctFill = shade(v);
+					const fill = pctFill ? `color-mix(in srgb, var(--green) ${pctFill}%, var(--panel))` : 'var(--paper-deep)';
+					const name = countryName(code) || p.NAME || code;
+					const tip = r
+						? `${name}: ${fmt(r.visits)} visits · ${fmt(r.requests)} requests`
+						: `${name}: no traffic in this window`;
+					paths.push(
+						`<path d="${d}" fill="${fill}" stroke="var(--panel-edge)" stroke-width=".4"><title>${esc(tip)}</title></path>`,
+					);
+				}
+				return `<svg class="cfmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="World map shaded by ${metric}">${paths.join('')}</svg>`;
+			}
+
+			function drawWorld() {
+				const host = document.getElementById('cf-map');
+				if (!host || !CLOUDFLARE || !CLOUDFLARE.geo || !CLOUDFLARE.geo.countries) return;
+				if (host.getAttribute('data-drawn') === CF_MAP_METRIC) return;
+				host.setAttribute('data-drawn', CF_MAP_METRIC);
+				if (!WORLD)
+					WORLD = fetch(WORLD_URL).then((r) => {
+						if (!r.ok) throw new Error(`HTTP ${r.status}`);
+						return r.json();
+					});
+				WORLD.then((geo) => {
+					const live = document.getElementById('cf-map');
+					if (live) live.innerHTML = worldSVG(geo, CLOUDFLARE.geo.countries, CF_MAP_METRIC);
+				}).catch((err) => {
+					WORLD = null; // let the next visit try again
+					const live = document.getElementById('cf-map');
+					if (live) {
+						live.removeAttribute('data-drawn');
+						live.innerHTML = `<p class="emptynote">Could not load the world outline (${esc(err.message || err)}). Every country is still in the list.</p>`;
+					}
+				});
+			}
+
+			document.addEventListener('click', (e) => {
+				const b = e.target.closest && e.target.closest('[data-cf-metric]');
+				if (!b) return;
+				CF_MAP_METRIC = b.getAttribute('data-cf-metric');
+				document.querySelectorAll('[data-cf-metric]').forEach((x) => {
+					const on = x === b;
+					x.classList.toggle('on', on);
+					x.setAttribute('aria-pressed', on ? 'true' : 'false');
+				});
+				drawWorld();
+			});
+
+			/* Requests per hour, stacked: answered at the edge underneath, sent on to
+			 * the origin on top. The origin layer is the one Harper feels. */
+			function cfSeriesSVG(hours) {
+				if (!hours || !hours.length) return `<div class="emptynote">No traffic in this window.</div>`;
+				const W = 960,
+					H = 170,
+					pad = 22;
+				const max = Math.max(1, ...hours.map((h) => h.edge + h.origin));
+				const bw = W / hours.length;
+				const y = (v) => ((v / max) * (H - pad)).toFixed(1);
+				const when = (iso) =>
+					new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' });
+				const bars = hours
+					.map((h, i) => {
+						const x = (i * bw + 1).toFixed(1),
+							w = Math.max(1, bw - 2).toFixed(1);
+						const he = y(h.edge),
+							ho = y(h.origin);
+						const tip = `${when(h.hour)}: ${fmt(h.edge + h.origin)} requests · ${fmt(h.edge)} from cache · ${fmt(h.origin)} to origin · ${fmt(h.visits)} visits`;
+						return (
+							`<g><title>${esc(tip)}</title>` +
+							`<rect x="${x}" y="${(H - pad - he).toFixed(1)}" width="${w}" height="${he}" fill="var(--green)"/>` +
+							`<rect x="${x}" y="${(H - pad - he - ho).toFixed(1)}" width="${w}" height="${ho}" fill="var(--gold)"/></g>`
+						);
+					})
+					.join('');
+				const label = (i, anchor) =>
+					`<text x="${anchor === 'end' ? W : 0}" y="${H - 6}" text-anchor="${anchor}" font-size="11" fill="var(--faint)">${esc(when(hours[i].hour))}</text>`;
+				return (
+					`<svg class="cfseries" viewBox="0 0 ${W} ${H}" role="img" aria-label="Requests per hour, cache against origin">${bars}` +
+					label(0, 'start') +
+					label(hours.length - 1, 'end') +
+					`</svg>` +
+					`<div class="cflegend"><span><i style="background:var(--green)"></i>from cache</span><span><i style="background:var(--gold)"></i>reached the origin</span><span>peak ${fmt(max)} an hour</span></div>`
+				);
+			}
+
+			function cloudflareHTML() {
+				const c = CLOUDFLARE;
+				if (!c) return '';
+				if (!c.configured) {
+					return sec(
+						'Cloudflare',
+						'not configured',
+						card(
+							`<p class="emptynote">This instance has no Cloudflare credentials, so there is nothing to read. Missing: ` +
+								`${(c.missing || []).map((m) => `<code>${esc(m)}</code>`).join(', ')}.</p>` +
+								`<p class="emptynote">Add <code>CLOUDFLARE_ANALYTICS_TOKEN</code> as a repo secret (a read-only token with Zone Analytics Read ` +
+								`and Account Analytics Read) and redeploy. <code>deploy.sh</code> writes it into the component's <code>.env</code>.</p>`,
+						),
+						'cloudflare',
+					);
+				}
+				const bytes = (b) => {
+					const v = n(b);
+					if (v >= 1e9) return `${(v / 1e9).toFixed(2)}<small>GB</small>`;
+					if (v >= 1e6) return `${(v / 1e6).toFixed(1)}<small>MB</small>`;
+					if (v >= 1e3) return `${(v / 1e3).toFixed(1)}<small>KB</small>`;
+					return `${fmt(v)}<small>B</small>`;
+				};
+				const plainBytes = (b) => bytes(b).replace(/<\/?small>/g, '');
+				const share = (r) => (r == null ? '—' : ratePct(r * 100));
+				const failedNote = (err) => `<div class="emptynote">Cloudflare would not return this: <b>${esc(err)}</b></div>`;
+				const listCard = (title, tag, entries, err, opts) =>
+					cardTitled(title, tag, err ? failedNote(err) : entries && entries.length ? barRows(entries, opts) : `<div class="emptynote">Nothing in this window.</div>`);
+				const nameRows = (rows, key) => (rows || []).map((r) => [r.name, r[key || 'requests']]);
+				const e = c.edge || {};
+				const w = c.worker || {};
+				const f = c.firewall || {};
+				const g = c.geo || {};
+				const au = c.audience || {};
+				const ae = au.errors || {};
+				const ct = c.content || {};
+				const ce = ct.errors || {};
+				const parts = [];
+
+				/* ---- headline ---- */
+				if (e.error) parts.push(card(`<p class="emptynote">Could not read HTTP traffic from Cloudflare: <b>${esc(e.error)}</b></p>`));
+				else {
+					const sc = (e.status && e.status.classes) || {};
+					const err5 = n(sc['5xx']);
+					const gd = e.gameData;
+					const ap = e.apex;
+					const days = c.daily || [];
+					const avgUniques = days.length ? Math.round(days.reduce((s, d) => s + d.uniques, 0) / days.length) : null;
+					parts.push(
+						`<div class="grid kpis">${[
+							kpi(fmt(e.visits), 'Visits', 'page views that came from another site or a direct link'),
+							kpi(
+								avgUniques == null ? '—' : fmt(avgUniques),
+								'Unique visitors a day',
+								days.length ? `average over ${fmt(days.length)} calendar day${days.length === 1 ? '' : 's'} (UTC)` : c.dailyError ? 'daily rollup unavailable' : '',
+							),
+							kpi(fmt(e.requests), 'Requests', 'every hostname'),
+							kpi(bytes(e.bytes), 'Data served', e.cachedBytes ? `${plainBytes(e.cachedBytes)} of it from cache` : ''),
+							kpi(share(e.cache && e.cache.edgeRatio), 'Answered from cache', 'hit, stale or updating'),
+							/* The one this view was first built for. The origin rate limit on
+							 * /GameData is sized on the edge answering nearly all of it
+							 * (ARCHITECTURE.md §5). If this falls, that assumption is broken. */
+							kpi(
+								gd && gd.requests ? (gd.edgeRatio != null && gd.edgeRatio < 0.8 ? `<span class="accent">${share(gd.edgeRatio)}</span>` : share(gd.edgeRatio)) : '—',
+								'/GameData from cache',
+								gd && gd.requests ? `${fmt(gd.reachedOrigin)} of ${fmt(gd.requests)} reached Harper` : 'no requests in this window',
+							),
+							kpi(
+								ap ? fmt(ap.reachedOrigin) : '—',
+								'Reached Harper',
+								ap && ap.requests ? `of ${fmt(ap.requests)} to wildwillows.app, including the demo Worker's proxied calls` : 'no apex traffic',
+							),
+							kpi(
+								err5 ? `<span class="accent">${ratePct(e.requests ? (err5 / e.requests) * 100 : 0)}</span>` : pct(0),
+								'5xx at the edge',
+								`${fmt(err5)} of ${fmt(e.requests)} · ${fmt(sc['4xx'])} 4xx`,
+							),
+						].join('')}</div>`,
+					);
+				}
+
+				/* ---- over time ---- */
+				const ser = c.series || {};
+				parts.push(
+					`<div style="margin-top:.8rem">${cardTitled('Traffic by hour', 'local time', ser.error ? failedNote(ser.error) : cfSeriesSVG(ser.hours))}</div>`,
+				);
+
+				/* ---- where people are ---- */
+				if (g.countries) {
+					const rows = [...g.countries].sort((a, b) => b.visits - a.visits || b.requests - a.requests);
+					const totalReq = rows.reduce((s, r) => s + r.requests, 0) || 1;
+					const list = rows
+						.slice(0, 30)
+						.map(
+							(r) =>
+								`<tr><td>${esc(countryName(r.code))}</td><td class="num">${fmt(r.visits)}</td>` +
+								`<td class="num">${fmt(r.requests)}</td><td class="num">${ratePct((r.requests / totalReq) * 100)}</td></tr>`,
+						)
+						.join('');
+					const toggle = ['visits', 'requests']
+						.map(
+							(m) =>
+								`<button type="button" class="chip${CF_MAP_METRIC === m ? ' on' : ''}" data-cf-metric="${m}" aria-pressed="${CF_MAP_METRIC === m}">${m === 'visits' ? 'Visits' : 'Requests'}</button>`,
+						)
+						.join(' ');
+					parts.push(
+						`<div class="card" style="margin-top:.8rem"><h3>Where visitors are<span class="tag">${fmt(rows.length)} countries</span></h3>` +
+							`<div class="cfmaptools">${toggle}</div>` +
+							`<div class="cfgeo"><div id="cf-map" class="cfmapwrap"><div class="emptynote">Drawing the map…</div></div>` +
+							`<div class="cfcountries"><table class="tbl"><thead><tr><th>Country</th><th class="num">Visits</th><th class="num">Requests</th><th class="num">Share</th></tr></thead>` +
+							`<tbody>${list || '<tr><td colspan="4">No traffic in this window.</td></tr>'}</tbody></table>` +
+							(rows.length > 30 ? `<p class="emptynote">${fmt(rows.length - 30)} more on the map.</p>` : '') +
+							`</div></div></div>`,
+					);
+				} else parts.push(`<div style="margin-top:.8rem">${cardTitled('Where visitors are', '', failedNote(g.error || 'unknown'))}</div>`);
+
+				parts.push(
+					`<div class="grid two" style="margin-top:.8rem">` +
+						listCard('Cloudflare data centers', 'which city answered', Object.entries(g.colos || {}).sort((a, b) => b[1] - a[1]).slice(0, 12), g.colos ? null : g.error) +
+						listCard(
+							'Networks',
+							'ISP or institution · requests',
+							(g.networks || []).map((r) => [r.name, r.requests]),
+							g.networks ? null : g.error,
+							{ cls: 'gold' },
+						) +
+						`</div>`,
+				);
+
+				/* ---- who they are ---- */
+				parts.push(
+					`<div class="grid three" style="margin-top:.8rem">` +
+						listCard('Devices', 'visits', nameRows(au.devices, 'visits'), ae.devices) +
+						listCard('Browsers', 'visits', nameRows(au.browsers, 'visits'), ae.browsers, { cls: 'sky' }) +
+						listCard('Operating systems', 'visits', nameRows(au.os, 'visits'), ae.os, { cls: 'sky' }) +
+						listCard('Referrers', 'where visits came from', nameRows(au.referers, 'visits'), ae.referers, { cls: 'gold' }) +
+						listCard('HTTP version', 'requests', objToEntries(au.protocols), ae.protocols) +
+						listCard('TLS version', 'requests', objToEntries(au.tls), ae.tls) +
+						`</div>`,
+				);
+
+				/* ---- what they asked for ---- */
+				const pathRows = (ct.paths || [])
+					.map(
+						(r) =>
+							`<tr><td><code>${esc(r.path)}</code></td><td>${esc(r.host.replace(/\.?wildwillows\.app$/, '') || 'apex')}</td>` +
+							`<td class="num">${fmt(r.requests)}</td><td class="num">${plainBytes(r.bytes)}</td></tr>`,
+					)
+					.join('');
+				parts.push(
+					`<div style="margin-top:.8rem">` +
+						cardTitled(
+							'Most requested paths',
+							'every hostname',
+							ce.paths
+								? failedNote(ce.paths)
+								: pathRows
+									? `<table class="tbl"><thead><tr><th>Path</th><th>Host</th><th class="num">Requests</th><th class="num">Data</th></tr></thead><tbody>${pathRows}</tbody></table>`
+									: `<div class="emptynote">Nothing in this window.</div>`,
+						) +
+						`</div>`,
+				);
+				const hostRows = Object.entries(e.hosts || {}).map(([h, v]) => [h, v.requests]);
+				const cacheRows = objToEntries(e.cache && e.cache.byStatus).slice(0, 8);
+				const codeRows = objToEntries(e.status && e.status.errorCodes).slice(0, 10);
+				parts.push(
+					`<div class="grid three" style="margin-top:.8rem">` +
+						listCard('Hostnames', 'requests', hostRows, null) +
+						listCard('Cache status', 'requests', cacheRows, null, { cls: 'sky' }) +
+						cardTitled(
+							'Error responses',
+							'by status code',
+							codeRows.length ? barRows(codeRows, { cls: 'rose' }) : `<div class="emptynote">No 4xx or 5xx in this window.</div>`,
+						) +
+						listCard('Content types', 'requests', (ct.contentTypes || []).map((r) => [r.name, r.requests]), ce.contentTypes) +
+						listCard('Methods', 'requests', objToEntries(ct.methods), ce.methods) +
+						`</div>`,
+				);
+
+				/* ---- by day ---- */
+				if (c.daily && c.daily.length) {
+					const rows = c.daily
+						.map(
+							(d) =>
+								`<tr><td>${esc(d.date)}</td><td class="num">${fmt(d.uniques)}</td><td class="num">${fmt(d.pageViews)}</td>` +
+								`<td class="num">${fmt(d.requests)}</td><td class="num">${d.requests ? ratePct((d.cachedRequests / d.requests) * 100) : '—'}</td>` +
+								`<td class="num">${plainBytes(d.bytes)}</td><td class="num">${d.threats ? `<span class="accent">${fmt(d.threats)}</span>` : 0}</td></tr>`,
+						)
+						.join('');
+					parts.push(
+						`<div style="margin-top:.8rem">` +
+							cardTitled(
+								'By day',
+								'Cloudflare daily rollup · UTC',
+								`<table class="tbl"><thead><tr><th>Date</th><th class="num">Unique visitors</th><th class="num">Page views</th><th class="num">Requests</th>` +
+									`<th class="num">Cached</th><th class="num">Data</th><th class="num">Threats</th></tr></thead><tbody>${rows}</tbody></table>` +
+									`<p class="emptynote">Unique visitors are distinct addresses per day, so a whole classroom behind one school network counts once.</p>`,
+							) +
+							`</div>`,
+					);
+				} else if (c.dailyError)
+					parts.push(`<div style="margin-top:.8rem">${cardTitled('By day', '', failedNote(c.dailyError))}</div>`);
+
+				/* ---- the Worker and the firewall ---- */
+				parts.push(`<div class="grid two" style="margin-top:.8rem">`);
+				if (w.error) parts.push(cardTitled('Demo Worker', esc(w.script || ''), failedNote(w.error)));
+				else
+					parts.push(
+						cardTitled(
+							'Demo Worker',
+							esc(w.script || ''),
+							`<div class="grid kpis">${[
+								kpi(fmt(w.requests), 'Invocations', `${fmt(w.subrequests)} subrequests`),
+								kpi(
+									w.errors ? `<span class="accent">${ratePct(n(w.errorRate) * 100)}</span>` : pct(0),
+									'Errors',
+									`${fmt(w.errors)} invocation${w.errors === 1 ? '' : 's'}`,
+								),
+								kpi(w.cpuP50Ms == null ? '—' : `${w.cpuP50Ms.toFixed(1)}<small>ms</small>`, 'CPU, typical'),
+								kpi(w.cpuP99Ms == null ? '—' : `${w.cpuP99Ms.toFixed(1)}<small>ms</small>`, 'CPU, p99'),
+							].join('')}</div>` +
+								(objToEntries(w.byStatus).length > 1 ? barRows(objToEntries(w.byStatus), { cls: 'sky' }) : ''),
+						),
+					);
+				if (f.error) parts.push(cardTitled('Firewall and rate limiting', '', failedNote(f.error)));
+				else
+					parts.push(
+						cardTitled(
+							'Firewall and rate limiting',
+							`${fmt(f.events)} event${f.events === 1 ? '' : 's'}`,
+							f.events
+								? barRows(objToEntries(f.byAction), { cls: 'rose' }) +
+										`<p class="emptynote" style="margin-top:.6rem">By rule</p>` +
+										barRows(objToEntries(f.bySource).slice(0, 6)) +
+										(f.byCountry && Object.keys(f.byCountry).length
+											? `<p class="emptynote" style="margin-top:.6rem">From</p>` +
+												barRows(objToEntries(f.byCountry).slice(0, 6).map(([k, v]) => [countryName(k), v]), { cls: 'gold' })
+											: '') +
+										(f.byPath && Object.keys(f.byPath).length
+											? `<p class="emptynote" style="margin-top:.6rem">Aimed at</p>` + barRows(objToEntries(f.byPath).slice(0, 6))
+											: '')
+								: `<div class="emptynote">Nothing blocked, challenged or rate limited in this window.</div>`,
+						),
+					);
+				parts.push(`</div>`);
+
+				parts.push(
+					`<p class="emptynote">Sampled by Cloudflare, so read these as trends rather than exact counts. Visits and requests count every ` +
+						`hostname: wildwillows.app and the play.wildwillows.app demo. Fetched ${c.cached ? 'from the five-minute cache' : 'just now'} · ` +
+						`<code>/CloudflareStats/?hours=${fmt(c.windowHours)}</code></p>`,
+				);
+				return sec('Cloudflare', `what the edge saw · last ${fmt(c.windowHours)} hours`, parts.join(''), 'cloudflare');
+			}
+
 			/** Who is signed in, with a way out. */
 			function syncWhoami() {
 				const el = document.getElementById('whoami');
@@ -6914,6 +7410,11 @@
 					const serverReq = fetch(`../ServerHealth/?minutes=${SERVER_WINDOW}`, req())
 						.then((r) => (r.ok ? r.json() : null))
 						.catch(() => null);
+					// What Cloudflare saw. Same best-effort contract: an instance that
+					// predates /CloudflareStats/ hides the tab rather than breaking the page.
+					const cloudflareReq = fetch(`../CloudflareStats/?hours=${CLOUDFLARE_WINDOW}`, req())
+						.then((r) => (r.ok ? r.json() : null))
+						.catch(() => null);
 					// Aggregates first — they render the whole page except the caretaker
 					// wall, so they are the ones worth having in flight on their own.
 					const sumRes = await fetch(`../MetricsSummary/?${qs}`, req());
@@ -6927,6 +7428,7 @@
 					SAVEHEALTH = await saveReq;
 					GAMEPLAYHEALTH = await healthReq;
 					SERVERHEALTH = await serverReq;
+					CLOUDFLARE = await cloudflareReq;
 					populateFilterOptions(data.filters);
 					render(data);
 					// After render: the badge reads the two health payloads, which only

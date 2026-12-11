@@ -568,15 +568,15 @@ describe('the dashboard', () => {
 		expect(html).toContain('family=Quicksand');
 	});
 
-	it('offers the four views', () => {
-		for (const view of ['game', 'website', 'harper', 'problems'])
+	it('offers the five views', () => {
+		for (const view of ['game', 'website', 'harper', 'cloudflare', 'problems'])
 			expect(html, view).toContain(`data-view-tab="${view}"`);
 		// The site's own chips, not a lookalike control.
 		expect(html).toContain('class="chip on" role="tab" data-view-tab="game"');
 	});
 
 	it('hides the sections that do not match the chosen view', () => {
-		for (const view of ['game', 'website', 'harper', 'problems'])
+		for (const view of ['game', 'website', 'harper', 'cloudflare', 'problems'])
 			expect(html, view).toContain(`body[data-view='${view}'] section[data-view]:not([data-view='${view}'])`);
 	});
 
