@@ -4427,13 +4427,114 @@
 				if (LAST_DATA) render(LAST_DATA);
 			}
 
+			/* ---- one Player highlights card ----
+			 *
+			 * Shared by the Game view's wall and the Overview's "Recently played" row,
+			 * so a caretaker looks the same in both and a change to the card is made
+			 * once. `supLabels` are the superlative badges this caretaker earned on
+			 * the wall (the Overview passes none: "Most playtime" among ten recent
+			 * players would not mean what it says). `showSince` prints how long ago
+			 * they last played, for lists ordered by recency. */
+			const hlStat = (v, l) => `<div class="hlstat"><b>${v}</b><span>${l}</span></div>`;
+			// "Active now" uses the same 5-minute window as the Overview KPI, so the two
+			// always agree about who is currently playing.
+			const hlIsActiveNow = (p) => p.minutesSinceActive != null && n(p.minutesSinceActive) <= 5;
+			function hlCardHTML(p, supLabels, showSince) {
+				const bs = p.biomeSummary || {};
+				const live = hlIsActiveNow(p);
+				const tags = (supLabels || [])
+					.slice(0, 2)
+					.map((t) => `<span class="hltag">${t}</span>`)
+					.join('');
+				// The green border is the ask, but color alone isn't a reliable cue, so the
+				// card also carries it in its tooltip and an aria-label for screen readers.
+				const liveTag = live ? `<span class="hltag hllive">Active now</span>` : '';
+				// The best thing a card can say about a player: they played the
+				// demo, bought the game, and carried this meadow across.
+				const cv = p.conversion || {};
+				const convTag = p.convertedFromDemo
+					? `<span class="hltag hlconv" title="Played the demo${cv.demoPlaySeconds ? ` for ${fmtDur(cv.demoPlaySeconds)}` : ''}, then bought the game and imported this save${cv.at ? ` · ${cv.exact ? '' : 'around '}${new Date(cv.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}">demo → full</span>`
+					: '';
+				/* When the wall is ordered by recency, the gap being sorted on should
+				 * be legible on the card — otherwise the order looks arbitrary. The
+				 * "Active now" pill already says it for the top of that list, so it
+				 * isn't printed twice, and the stats grid stays a clean 3 × 2. */
+				/* No menu-dwell pill here. It was the one tag on the card that
+				 * qualified itself rather than saying something — "12% in menus"
+				 * needs the whole tooltip to mean anything, and it rode on every
+				 * card at once. The number itself is not gone: the wall can still
+				 * be sorted by it, "Most time in menus" is still awarded, the
+				 * per-menu breakdown is still in the modal one click away, and the
+				 * site-wide "Time in menus" panel is untouched. */
+				const since = hlSinceMinutes(p);
+				const sinceTag =
+					showSince && !live
+						? `<span class="hltag hlsince" title="Time since this caretaker was last active">${isFinite(since) ? `${fmtSince(since)} ago` : 'last played unknown'}</span>`
+						: '';
+				/* How far into the ten-goal starter chain this save got.
+				 *
+				 * Drawn only for rows that carry `starterTotal` — a snapshot
+				 * uplinked before the chain existed reports starterStep 0, and a
+				 * bar pinned at 0/10 would read as "this player did nothing"
+				 * rather than "this save predates the measurement". Same reason
+				 * the funnel above excludes them from its denominator.
+				 *
+				 * A pre-chain save (`starterLegacy`) finished the old three-goal
+				 * opening and is reported as complete by the server so it doesn't
+				 * aggregate as stalled. Its bar is hatched and reads "pre-chain"
+				 * rather than "10/10", because that ten was inferred. */
+				const stTotal = n(p.starterTotal);
+				const stStep = Math.max(0, Math.min(n(p.starterStep), stTotal));
+				const stPct = stTotal ? (stStep / stTotal) * 100 : 0;
+				const chainRow = stTotal
+					? `<div class="hlchain${p.starterDone ? ' done' : ''}${p.starterLegacy ? ' legacy' : ''}" title="${
+							p.starterLegacy
+								? 'Started before the ten-goal chain shipped — it finished the old three-goal opening, so its step is inferred rather than observed.'
+								: `Claimed ${stStep} of the ${stTotal} starter goals${p.starterDone ? ' — chain finished' : ''}`
+						}"><span class="lab">Starter</span><span class="track"><span class="fill" style="width:${stPct}%"></span></span><span class="num">${
+							p.starterLegacy ? 'pre-chain' : `${stStep}/${stTotal}`
+						}</span></div>`
+					: '';
+				/* How much of the whole preserve this save has seen: the same
+				 * headline the caretaker reads on their own Completion tab, the
+				 * same one the modal opens with, and the figure the "Completion"
+				 * sort ranks this wall by.
+				 *
+				 * On the card rather than only behind a click for the reason the
+				 * recency pill exists — a wall ordered by a number nobody can see
+				 * reads as arbitrary, and this is the one sort whose value appears
+				 * nowhere in the six stats above.
+				 *
+				 * Drawn only for a save that reports the tally. A snapshot synced
+				 * from a build older than the tracker carries no completion block
+				 * at all, and a bar pinned at 0% would say "this caretaker has done
+				 * nothing" where it means "this save predates the measurement" —
+				 * the same distinction the starter row draws, and the same one the
+				 * site-wide section makes by counting those saves out of its
+				 * denominator instead of scoring them zero. */
+				const compData = p.completion || null;
+				const compPct = compData ? Math.max(0, Math.min(100, n(compData.overallPct))) : null;
+				const compRow =
+					compPct == null
+						? ''
+						: `<div class="hlchain comp${compPct >= 100 ? ' done' : ''}" title="${n(compData.tracksDone)} of ${n(compData.tracksTotal)} completion tracks finished — the headline is the mean of all ${n(compData.tracksTotal)}, so every track counts once"><span class="lab">Completion</span><span class="track"><span class="fill" style="width:${compPct}%"></span></span><span class="num">${compPct}%</span></div>`;
+				return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}${ediPill(p)}</div><div class="hlstats">${[
+					hlStat(fmtDur(p.playSeconds), 'played'),
+					hlStat(fmtShort(n(p.sessions)), n(p.sessions) === 1 ? 'session' : 'sessions'),
+					hlStat(`<span title="${fmt(n(p.totalActions))} actions">${fmtShort(n(p.totalActions))}</span>`, 'actions'),
+					hlStat(`${n(p.achievements && p.achievements.earned)}★`, 'achievements'),
+					hlStat(fmtShort(n(bs.totalAnimalsReturned)), 'animals'),
+					hlStat(fmt(n(p.unlockedBiomes || bs.biomesUnlocked)), 'biomes'),
+				].join('')}</div>${chainRow}${compRow}</div></div>`;
+			}
+
 			/* ---- the Overview view ----
 			 *
 			 * What the page opens on: the handful of numbers worth seeing first from
 			 * each of the other views, and a way into each. Nothing here is computed
 			 * that the full views do not also show, so the two can never disagree; it
 			 * is a summary of payloads already loaded, with no request of its own. */
-			function overviewHTML(s) {
+			function overviewHTML(s, players) {
 				const A = s.audience || {},
 					E = s.engagement || {},
 					R = s.retention || {};
@@ -4468,6 +4569,24 @@
 						'overview',
 					),
 				);
+
+				/* Recently played: the ten caretakers seen most recently, as the same
+				 * cards the Game view's Player highlights wall draws, and held to the same
+				 * bar (over five minutes of play, not an idle window left open). */
+				const recentPlayers = (players || [])
+					.filter((p) => p && n(p.playSeconds) > 300 && !p.idle && isFinite(hlSinceMinutes(p)))
+					.sort((a, b) => hlSinceMinutes(a) - hlSinceMinutes(b))
+					.slice(0, 10);
+				if (recentPlayers.length)
+					out.push(
+						sec(
+							'Recently played',
+							`the ${recentPlayers.length === 1 ? 'caretaker' : `${fmt(recentPlayers.length)} caretakers`} seen most recently · click a card for the full breakdown`,
+							`<div class="card"><div class="hlgrid">${recentPlayers.map((p) => hlCardHTML(p, null, true)).join('')}</div>` +
+								`<div class="ovfoot">${go('game', 'All player highlights')}</div></div>`,
+							'overview',
+						),
+					);
 
 				/* Website: the landing page and the two classroom kits. */
 				if (LANDING && LANDING.totals) {
@@ -4581,7 +4700,7 @@
 				const out = [];
 
 				/* ---- The Overview view: what the page opens on ---- */
-				out.push(overviewHTML(s));
+				out.push(overviewHTML(s, players));
 
 				/* ---- Overview KPIs ---- */
 				const versionLabel = flt.version ? `v${flt.version}${flt.versionMode === 'min' ? ' & newer' : ''}` : '';
@@ -5518,10 +5637,6 @@
 					assignSup((p) => p.biomeSummary && p.biomeSummary.biomesFullyRestored, 'Most restored');
 					assignSup((p) => hlMenuSeconds(p), 'Most time in menus');
 
-					const stat = (v, l) => `<div class="hlstat"><b>${v}</b><span>${l}</span></div>`;
-					// "Active now" uses the same 5-minute window as the Overview KPI, so the two
-					// always agree about who is currently playing.
-					const isActiveNow = (p) => p.minutesSinceActive != null && n(p.minutesSinceActive) <= 5;
 
 					/* Page the wall. Superlatives and the sort are computed over the WHOLE
 					 * set above, so a badge still names the true leader and paging never
@@ -5533,96 +5648,7 @@
 					const pageStart = HL_PAGE.index * HL_PAGE_SIZE;
 					const pageRows = top.slice(pageStart, pageStart + HL_PAGE_SIZE);
 
-					const cards = pageRows
-						.map((p) => {
-							const bs = p.biomeSummary || {};
-							const live = isActiveNow(p);
-							const tags = (supTags.get(p) || [])
-								.slice(0, 2)
-								.map((t) => `<span class="hltag">${t}</span>`)
-								.join('');
-							// The green border is the ask, but color alone isn't a reliable cue, so the
-							// card also carries it in its tooltip and an aria-label for screen readers.
-							const liveTag = live ? `<span class="hltag hllive">Active now</span>` : '';
-							// The best thing a card can say about a player: they played the
-							// demo, bought the game, and carried this meadow across.
-							const cv = p.conversion || {};
-							const convTag = p.convertedFromDemo
-								? `<span class="hltag hlconv" title="Played the demo${cv.demoPlaySeconds ? ` for ${fmtDur(cv.demoPlaySeconds)}` : ''}, then bought the game and imported this save${cv.at ? ` · ${cv.exact ? '' : 'around '}${new Date(cv.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}">demo → full</span>`
-								: '';
-							/* When the wall is ordered by recency, the gap being sorted on should
-							 * be legible on the card — otherwise the order looks arbitrary. The
-							 * "Active now" pill already says it for the top of that list, so it
-							 * isn't printed twice, and the stats grid stays a clean 3 × 2. */
-							/* No menu-dwell pill here. It was the one tag on the card that
-							 * qualified itself rather than saying something — "12% in menus"
-							 * needs the whole tooltip to mean anything, and it rode on every
-							 * card at once. The number itself is not gone: the wall can still
-							 * be sorted by it, "Most time in menus" is still awarded, the
-							 * per-menu breakdown is still in the modal one click away, and the
-							 * site-wide "Time in menus" panel is untouched. */
-							const since = hlSinceMinutes(p);
-							const sinceTag =
-								sortCfg.key === 'recent' && !live
-									? `<span class="hltag hlsince" title="Time since this caretaker was last active">${isFinite(since) ? `${fmtSince(since)} ago` : 'last played unknown'}</span>`
-									: '';
-							/* How far into the ten-goal starter chain this save got.
-							 *
-							 * Drawn only for rows that carry `starterTotal` — a snapshot
-							 * uplinked before the chain existed reports starterStep 0, and a
-							 * bar pinned at 0/10 would read as "this player did nothing"
-							 * rather than "this save predates the measurement". Same reason
-							 * the funnel above excludes them from its denominator.
-							 *
-							 * A pre-chain save (`starterLegacy`) finished the old three-goal
-							 * opening and is reported as complete by the server so it doesn't
-							 * aggregate as stalled. Its bar is hatched and reads "pre-chain"
-							 * rather than "10/10", because that ten was inferred. */
-							const stTotal = n(p.starterTotal);
-							const stStep = Math.max(0, Math.min(n(p.starterStep), stTotal));
-							const stPct = stTotal ? (stStep / stTotal) * 100 : 0;
-							const chainRow = stTotal
-								? `<div class="hlchain${p.starterDone ? ' done' : ''}${p.starterLegacy ? ' legacy' : ''}" title="${
-										p.starterLegacy
-											? 'Started before the ten-goal chain shipped — it finished the old three-goal opening, so its step is inferred rather than observed.'
-											: `Claimed ${stStep} of the ${stTotal} starter goals${p.starterDone ? ' — chain finished' : ''}`
-									}"><span class="lab">Starter</span><span class="track"><span class="fill" style="width:${stPct}%"></span></span><span class="num">${
-										p.starterLegacy ? 'pre-chain' : `${stStep}/${stTotal}`
-									}</span></div>`
-								: '';
-							/* How much of the whole preserve this save has seen: the same
-							 * headline the caretaker reads on their own Completion tab, the
-							 * same one the modal opens with, and the figure the "Completion"
-							 * sort ranks this wall by.
-							 *
-							 * On the card rather than only behind a click for the reason the
-							 * recency pill exists — a wall ordered by a number nobody can see
-							 * reads as arbitrary, and this is the one sort whose value appears
-							 * nowhere in the six stats above.
-							 *
-							 * Drawn only for a save that reports the tally. A snapshot synced
-							 * from a build older than the tracker carries no completion block
-							 * at all, and a bar pinned at 0% would say "this caretaker has done
-							 * nothing" where it means "this save predates the measurement" —
-							 * the same distinction the starter row draws, and the same one the
-							 * site-wide section makes by counting those saves out of its
-							 * denominator instead of scoring them zero. */
-							const compData = p.completion || null;
-							const compPct = compData ? Math.max(0, Math.min(100, n(compData.overallPct))) : null;
-							const compRow =
-								compPct == null
-									? ''
-									: `<div class="hlchain comp${compPct >= 100 ? ' done' : ''}" title="${n(compData.tracksDone)} of ${n(compData.tracksTotal)} completion tracks finished — the headline is the mean of all ${n(compData.tracksTotal)}, so every track counts once"><span class="lab">Completion</span><span class="track"><span class="fill" style="width:${compPct}%"></span></span><span class="num">${compPct}%</span></div>`;
-							return `<div class="hlcard${live ? ' active-now' : ''}" data-pid="${esc(p.playerId || '')}" role="button" tabindex="0" title="${live ? 'Active now · c' : 'C'}lick for full breakdown"${live ? ' aria-label="Active now"' : ''}><div class="hlav">${avatarSVG(p.appearance)}</div><div class="hlbody"><div class="hltop">${liveTag}${sinceTag}${convTag}${tags}${ediPill(p)}</div><div class="hlstats">${[
-								stat(fmtDur(p.playSeconds), 'played'),
-								stat(fmtShort(n(p.sessions)), n(p.sessions) === 1 ? 'session' : 'sessions'),
-								stat(`<span title="${fmt(n(p.totalActions))} actions">${fmtShort(n(p.totalActions))}</span>`, 'actions'),
-								stat(`${n(p.achievements && p.achievements.earned)}★`, 'achievements'),
-								stat(fmtShort(n(bs.totalAnimalsReturned)), 'animals'),
-								stat(fmt(n(p.unlockedBiomes || bs.biomesUnlocked)), 'biomes'),
-							].join('')}</div>${chainRow}${compRow}</div></div>`;
-						})
-						.join('');
+					const cards = pageRows.map((p) => hlCardHTML(p, supTags.get(p), sortCfg.key === 'recent')).join('');
 					/* Sort control. Same pill group as the per-day chart's presets, and like
 					 * that one it only reorders what is already on screen — the set of
 					 * cards shown never changes, so nothing can hide behind a sort. It
