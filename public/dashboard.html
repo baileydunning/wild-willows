@@ -4528,6 +4528,19 @@
 				].join('')}</div>${chainRow}${compRow}</div></div>`;
 			}
 
+			/* The six Engagement tiles. Shared by the Game view's Engagement section
+			 * and the Overview's, so the two can never show different numbers. */
+			function engagementKpisHTML(E, R) {
+				return `<div class="grid kpis">${[
+					kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time'),
+					kpi(`${fmt(E.avgPlayMinutesPerPlayer)}<small>min</small>`, 'Avg per caretaker'),
+					kpi(fmt(E.totalSessions), 'Sessions', `${n(E.avgSessionsPerPlayer)} avg per caretaker`),
+					kpi(`${fmt(E.avgSessionMinutes)}<small>min</small>`, 'Avg session length'),
+					kpi(fmt(E.totalActions), 'Total actions', `${fmt(E.avgActionsPerPlayer)} avg per caretaker`),
+					kpi(`<span class="accent">${pct(R.returningRatePct)}</span>`, 'Return rate', `${fmt(R.returningPlayers)} came back`),
+				].join('')}</div>`;
+			}
+
 			/* ---- the Overview view ----
 			 *
 			 * What the page opens on: the handful of numbers worth seeing first from
@@ -4566,6 +4579,17 @@
 								? `<div style="margin-top:.8rem">${cardTitled('Players per day', 'last 28 days', dayColsStacked(recent))}</div>`
 								: '') +
 							`<div class="ovfoot">${go('game', 'Everything about the game')}</div>`,
+						'overview',
+					),
+				);
+
+				/* Engagement: how much people play, the same six tiles the Game view
+				 * opens its Engagement section with. */
+				out.push(
+					sec(
+						'Engagement',
+						'time spent tending the wild',
+						engagementKpisHTML(E, R) + `<div class="ovfoot">${go('game', 'Session shape and achievements')}</div>`,
 						'overview',
 					),
 				);
@@ -5438,18 +5462,7 @@
 					sec(
 						'Engagement',
 						'time spent tending the wild',
-						`<div class="grid kpis">${[
-							kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time'),
-							kpi(`${fmt(E.avgPlayMinutesPerPlayer)}<small>min</small>`, 'Avg per caretaker'),
-							kpi(fmt(E.totalSessions), 'Sessions', `${n(E.avgSessionsPerPlayer)} avg per caretaker`),
-							kpi(`${fmt(E.avgSessionMinutes)}<small>min</small>`, 'Avg session length'),
-							kpi(fmt(E.totalActions), 'Total actions', `${fmt(E.avgActionsPerPlayer)} avg per caretaker`),
-							kpi(
-								`<span class="accent">${pct(R.returningRatePct)}</span>`,
-								'Return rate',
-								`${fmt(R.returningPlayers)} came back`,
-							),
-						].join('')}</div>` + sessionShapeHTML(s) + topAchievementsHTML(s) + clockNoteHTML(s),
+						engagementKpisHTML(E, R) + sessionShapeHTML(s) + topAchievementsHTML(s) + clockNoteHTML(s),
 					),
 				);
 

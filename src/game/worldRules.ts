@@ -92,6 +92,27 @@ export const SWEEP_REACH = 4;
  * earned.
  */
 export const BRUSH_SIZES = [1, 3, 9];
+/** Basket tier at which a full basket spills into a chest instead of refusing
+ *  the gather. Mirrors BASKET_OVERFLOW_TIER on the server, which remains the
+ *  authority. */
+export const OVERFLOW_TIER = 5;
+
+/**
+ * True when the basket certainly has no room for one more of anything.
+ *
+ * Every item weighs at least 1, so a basket whose item COUNT has reached its
+ * capacity is full whatever comes next. A basket that is only full by weight
+ * (stone and clay count double) is left to the server, which knows the weights
+ * and the perks that waive them. This is only here to skip a round trip that
+ * was certain to come back "basket full".
+ */
+export function basketSurelyFull(inventory: Record<string, number> | undefined, capacity: number): boolean {
+	if (!(capacity > 0)) return false;
+	let n = 0;
+	for (const q of Object.values(inventory || {})) n += q || 0;
+	return n >= capacity;
+}
+
 /** Watering-can tier that can fill straight from open water you shaped. */
 export const DIP_TIER = 6;
 export const BRUSH_3X3_TIER = 5;

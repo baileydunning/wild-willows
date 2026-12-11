@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
+import { serverNow } from '../serverClock';
 import { DogWalker, DOG_HOLD_MS } from './dogWalk';
 import { getCompanion, getDogName, setCompanion } from '../dogNames';
 import { DOG_POWERS, dogPower, regrowScaleFor, ridesLight, walkScale } from '../dogs';
@@ -3416,7 +3417,7 @@ export class WorldScene extends Phaser.Scene {
 		const matures = this.nextGrowthMatures;
 		// Anything already due (matured while the tab was hidden) fires on the next
 		// tick rather than in the past.
-		const delay = Math.max(0, this.nextGrowthAt - Date.now());
+		const delay = Math.max(0, this.nextGrowthAt - serverNow());
 		this.growthTimer = this.time.delayedCall(delay, () => {
 			this.growthTimer = null;
 			if (!this.alive) return;
@@ -4524,7 +4525,7 @@ export class WorldScene extends Phaser.Scene {
 			for (const ns of s.nodeStates) m.set(ns.id, ns);
 			this.nodeStateMap = m;
 		}
-		return nodeReady(this.nodeStateMap!.get(n._sk)?.harvestedAt, s.nodeRegenSeconds, Date.now());
+		return nodeReady(this.nodeStateMap!.get(n._sk)?.harvestedAt, s.nodeRegenSeconds, serverNow());
 	}
 
 	/**
@@ -5511,7 +5512,7 @@ export class WorldScene extends Phaser.Scene {
 	private placementKey(p: any): string {
 		const def = this.objectDef(p.objectId);
 		const growMs = (def?.growSeconds || 0) * 1000;
-		const age = p.plantedAt ? Date.now() - p.plantedAt : Infinity;
+		const age = p.plantedAt ? serverNow() - p.plantedAt : Infinity;
 		const growing = growMs > 0 && age < growMs;
 		let ready = 0;
 		if (def?.yield && (p.plantedAt || !def.plantable) && !growing) {
@@ -5526,7 +5527,7 @@ export class WorldScene extends Phaser.Scene {
 			);
 			// The sky is in the key, not in harvestReadyAt: a rain basin's glint has to
 			// come and go with the weather, and this key is what triggers the repaint.
-			ready = at != null && Date.now() >= at && harvestWeatherOk(def, this.currentWeatherType()) ? 1 : 0;
+			ready = at != null && serverNow() >= at && harvestWeatherOk(def, this.currentWeatherType()) ? 1 : 0;
 		}
 		return [
 			p.objectId,
@@ -5608,7 +5609,7 @@ export class WorldScene extends Phaser.Scene {
 		const tall = ['tree', 'deadwood', 'perch', 'platform', 'willow', 'oak', 'pine'].includes(def.shape || '');
 		// freshly planted things start as a sprout and grow in
 		const growMs = (def.growSeconds || 0) * 1000;
-		const age = p.plantedAt ? Date.now() - p.plantedAt : Infinity;
+		const age = p.plantedAt ? serverNow() - p.plantedAt : Infinity;
 		const stillGrowing = growMs > 0 && age < growMs;
 		// A seedling casts nothing. Two leaves of sprout sitting on a grown plant's
 		// shadow read as the plant already being there — and as the sprout scales up
@@ -5703,9 +5704,9 @@ export class WorldScene extends Phaser.Scene {
 		// clock rather than the age captured at build time, so a survivor's growth
 		// stays smooth across repaints instead of freezing at its build moment.
 		applyScale = () => {
-			const liveAge = p.plantedAt ? Date.now() - p.plantedAt : Infinity;
+			const liveAge = p.plantedAt ? serverNow() - p.plantedAt : Infinity;
 			const growScale = stillGrowing && growMs > 0 ? 1 + (Math.min(liveAge, growMs) / growMs) * 0.6 : 1;
-			const placedAge = Date.now() - (p.placedAt || 0);
+			const placedAge = serverNow() - (p.placedAt || 0);
 			const matureScale = matMs > 0 && !stillGrowing && p.placedAt ? 0.72 + 0.28 * Math.min(1, placedAge / matMs) : 1;
 			const size = growScale * matureScale * sizeJitter;
 			const scale = size * INV_TEX_SCALE;
@@ -5747,7 +5748,7 @@ export class WorldScene extends Phaser.Scene {
 			},
 			regrowScaleFor(bridge.shared.state?.player, def),
 		);
-		if (readyAt == null || readyAt <= p.lastHarvestAt || Date.now() >= readyAt) return null;
+		if (readyAt == null || readyAt <= p.lastHarvestAt || serverNow() >= readyAt) return null;
 		return { from: p.lastHarvestAt, readyAt };
 	}
 
@@ -5769,7 +5770,7 @@ export class WorldScene extends Phaser.Scene {
 		regrow: { from: number; readyAt: number },
 	): Phaser.GameObjects.Image {
 		const { x, y, img, own } = build;
-		const now = Date.now();
+		const now = serverNow();
 		const back = own(this.img(x, y, objKey).setDepth(img.depth));
 		back.setFlipX(img.flipX).setRotation(img.rotation);
 		if (tint !== 0xffffff) back.setTint(tint);
@@ -5801,7 +5802,7 @@ export class WorldScene extends Phaser.Scene {
 				},
 				regrowScaleFor(bridge.shared.state?.player, def),
 			);
-			const now = Date.now();
+			const now = serverNow();
 			if (readyAt != null && now >= readyAt && harvestWeatherOk(def, this.currentWeatherType())) {
 				// A single small, dim star that twinkles occasionally above the plant —
 				// staggered per-plant so a field of ready plants doesn't pulse in
@@ -5840,7 +5841,7 @@ export class WorldScene extends Phaser.Scene {
 					}),
 					action: () => bridge.emit('harvest-placement', { placementId: p.id }),
 				});
-			} else if (readyAt != null && readyAt > Date.now()) {
+			} else if (readyAt != null && readyAt > serverNow()) {
 				// Becoming harvestable only adds a glint — no habitat change, so no recalc.
 				// Only ever a FUTURE reading: a rain basin that filled long ago and is
 				// waiting on the sky has a readyAt in the past, and reporting that would
