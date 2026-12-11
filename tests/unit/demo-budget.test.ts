@@ -2,8 +2,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
 	DEMO_BUDGET_MS,
 	clearDemoBudget,
+	getDemoClock,
 	readDemoBudgetMs,
 	saveDemoBudgetMs,
+	subscribeDemoClock,
 	watchDemoBudget,
 } from '../../src/demoBudget';
 
@@ -169,5 +171,47 @@ describe('the hard-stop fires once', () => {
 		const spent = vi.fn();
 		play(1500, { onSpent: spent });
 		expect(spent).toHaveBeenCalledTimes(1);
+	});
+});
+
+// The HUD countdown reads the watcher's own clock, so what the player sees and
+// what ends the demo can never disagree.
+describe('the countdown the HUD shows', () => {
+	it('starts from what is left of the saved budget, paused until the first tick', () => {
+		saveDemoBudgetMs(SAVE, 5 * 60_000);
+		const stop = play(0);
+		expect(getDemoClock()).toEqual({ remainingSec: 10 * 60, running: false });
+		stop();
+	});
+
+	it('counts down while playing and holds still while paused', () => {
+		let live = true;
+		const stop = play(60_000, { running: () => live });
+		const afterMinute = getDemoClock()!;
+		expect(afterMinute.running).toBe(true);
+		expect(afterMinute.remainingSec).toBeLessThanOrEqual(14 * 60 + 1);
+		expect(afterMinute.remainingSec).toBeGreaterThanOrEqual(14 * 60 - 1);
+		live = false;
+		vi.advanceTimersByTime(5 * 60_000);
+		expect(getDemoClock()).toEqual({ remainingSec: afterMinute.remainingSec, running: false });
+		stop();
+	});
+
+	it('notifies subscribers once per visible change, not once per tick', () => {
+		const stop = play(0, { running: () => false });
+		const seen = vi.fn();
+		const unsub = subscribeDemoClock(seen);
+		vi.advanceTimersByTime(30_000); // paused the whole time: nothing changes
+		expect(seen).not.toHaveBeenCalled();
+		unsub();
+		stop();
+	});
+
+	it('clears when the watcher stops or the budget runs out', () => {
+		const stop = play(1000);
+		stop();
+		expect(getDemoClock()).toBeNull();
+		play(DEMO_BUDGET_MS + 5000);
+		expect(getDemoClock()).toBeNull();
 	});
 });

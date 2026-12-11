@@ -324,6 +324,9 @@
 		"placingNearWater": "It has to sit right beside open water.",
 		"stopPlacing": "stop placing",
 		"dayTimerTitle": "The preserve clock — a full day passes in about 24 minutes.",
+		"demoCountdown": "Demo: {time} left",
+		"demoCountdownPaused": "paused",
+		"demoCountdownTitle": "Time left in the demo. The clock only runs while you are playing.",
 		"demoGoal": "Demo · {returned}/{total} animals home",
 		"demoGoalTitle": "Welcome animals back to the meadow to complete the free demo.",
 		"placingHintPad": "· {a} on the marked tile"
