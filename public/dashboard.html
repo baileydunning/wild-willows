@@ -183,48 +183,6 @@
 			body[data-view='problems'] section[data-view]:not([data-view='problems']) {
 				display: none;
 			}
-			/* ---- jump to section (Game view) ----
-			   Sticky, because the Game view is long and the point is to get from
-			   anywhere in it to anywhere else. Sections leave room for it when they
-			   are scrolled to, or their heading lands underneath. */
-			.jumpnav {
-				position: sticky;
-				top: 0;
-				z-index: 20;
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 0.35rem 0.4rem;
-				margin: 0 0 1.2rem;
-				padding: 0.55rem 0.7rem;
-				background: var(--card);
-				border: 1.5px solid var(--rule);
-				border-radius: var(--radius);
-				box-shadow: var(--shadow);
-				font-size: 0.82rem;
-			}
-			.jumpnav .jlabel {
-				font-weight: 700;
-				color: var(--muted);
-				margin-right: 0.2rem;
-			}
-			.jumpnav a {
-				color: var(--accent-dark);
-				text-decoration: none;
-				font-weight: 600;
-				padding: 0.12rem 0.55rem;
-				border-radius: 999px;
-				white-space: nowrap;
-			}
-			.jumpnav a:hover,
-			.jumpnav a:focus-visible {
-				background: var(--bg);
-				text-decoration: underline;
-			}
-			section[id] {
-				scroll-margin-top: 4.5rem;
-			}
-
 			/* ---- Overview view ---- */
 			.ovfoot {
 				display: flex;
@@ -2607,8 +2565,8 @@
 
 			function sec(title, sub, body, view) {
 				view = view || 'game';
-				// An id per section, scoped by view, so the Game view's jump links have
-				// something to point at and two views can both have an "Overview".
+				// An id per section, scoped by view, so two views can both have an
+				// "Overview" and a section can still be linked to directly.
 				const id = `sec-${view}-${String(title).replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 				return `<section data-view="${view}" id="${id}"><div class="sec-head"><h2>${title}</h2>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${body}</section>`;
 			}
@@ -4149,6 +4107,85 @@
 				);
 			}
 
+			/* LINK CLICKS, opened from the Link clicks tile on the Overview and the
+			 * Landing page. The tile is an all-time total; this is what it is made of:
+			 * every link by name, all-time and today, and the last four weeks of it a
+			 * day at a time. Page self-reports ("…-page") are views of another page,
+			 * not links taken, so they get their own list here exactly as they do in
+			 * Visits today. */
+			function linkClicksModalHTML() {
+				const L = LANDING || {};
+				const lab = LANDING_LABELS || { CLICK_LABELS: {}, SOURCE_LABELS: {}, DL_LABELS: {}, mergeCtaClicks: (c) => c || {} };
+				const isView = (k) => /-page$/.test(k);
+				const split = (clicks) => {
+					const merged = lab.mergeCtaClicks(clicks || {});
+					const links = Object.fromEntries(Object.entries(merged).filter(([k]) => !isView(k)));
+					const views = Object.fromEntries(Object.entries(merged).filter(([k]) => isView(k)));
+					const sum = (o) => Object.values(o).reduce((a, v) => a + n(v), 0);
+					return { links, views, total: sum(links), viewTotal: sum(views) };
+				};
+				const days = L.days || [];
+				const allTime = split((L.totals || {}).clicks);
+				const todayRow = days.find((d) => d.day === L.today) || { clicks: {} };
+				const today = split(todayRow.clicks);
+				const perDay = days.slice(-28).map((d) => ({ day: d.day, clicks: split(d.clicks).total }));
+				const week = perDay.slice(-7).reduce((a, d) => a + d.clicks, 0);
+				const top = objToEntries(allTime.links)[0];
+				const visits = n((L.totals || {}).visits);
+				return (
+					`<button class="modal-close" data-close aria-label="Close">×</button>` +
+					`<div class="modal-head"><div><h2>Link clicks</h2>` +
+					`<div class="msub"><span>wildwillows.app</span><span>links taken from the site's pages</span></div></div></div>` +
+					`<div class="grid kpis">${[
+						/* The tile's total comes from the server and can include views of
+						 * other pages, which arrive as click events too. Say so, or the two
+						 * numbers look like they disagree. */
+						kpi(
+							fmt(allTime.total),
+							'All-time',
+							[
+								visits ? `${Math.round((allTime.total / visits) * 100) / 100} per visit` : '',
+								allTime.viewTotal ? `plus ${fmt(allTime.viewTotal)} views of other pages` : '',
+							]
+								.filter(Boolean)
+								.join(' · '),
+						),
+						kpi(`<span class="accent">${fmt(today.total)}</span>`, 'Today', 'UTC day'),
+						kpi(fmt(week), 'Last 7 days'),
+						kpi(top ? esc(lab.CLICK_LABELS[top[0]] || top[0]) : '—', 'Most clicked', top ? `${fmt(top[1])} all-time` : ''),
+					].join('')}</div>` +
+					`<div class="grid two" style="margin-top:.8rem">` +
+					cardTitled(
+						'By link',
+						'all-time',
+						Object.keys(allTime.links).length
+							? barRows(objToEntries(allTime.links), { labelMap: lab.CLICK_LABELS, cls: 'gold' })
+							: `<div class="emptynote">No links clicked yet.</div>`,
+					) +
+					cardTitled(
+						'By link',
+						'today',
+						Object.keys(today.links).length
+							? barRows(objToEntries(today.links), { labelMap: lab.CLICK_LABELS, cls: 'gold' })
+							: `<div class="emptynote">No links clicked yet today.</div>`,
+					) +
+					`</div>` +
+					(perDay.length ? `<div style="margin-top:.8rem">${cardTitled('Clicks per day', 'last 28 days', dayCols(perDay, 'clicks'))}</div>` : '') +
+					(Object.keys(allTime.views).length
+						? `<div style="margin-top:.8rem">${cardTitled(
+								'Other pages they read',
+								'all-time · policy, about, press and teacher pages',
+								barRows(objToEntries(allTime.views), { labelMap: lab.CLICK_LABELS }),
+							)}</div>`
+						: '')
+				);
+			}
+
+			function openLinkClicksModal() {
+				showModal(linkClicksModalHTML());
+				fitDayCharts();
+			}
+
 			function openVisitsTodayModal() {
 				showModal(visitsTodayModalHTML());
 				fitDayCharts();
@@ -4404,23 +4441,28 @@
 				const head = (title, view, label) => `<div class="ovhead"><h3>${title}</h3>${go(view, label)}</div>`;
 				const out = [];
 
-				/* Game: who is playing, and the last two weeks of it. */
+				/* Game: who is playing, and the last four weeks of it. */
 				const days = (s.daily && s.daily.days) || [];
-				const recent = days.filter((d) => d.active != null).slice(-14);
+				const recent = days.filter((d) => d.active != null).slice(-28);
 				out.push(
 					sec(
 						'Game',
 						'who is out there right now',
 						`<div class="grid kpis kpis-6">${[
 							kpi(fmt(s.players), 'Total caretakers'),
-							kpi(`<span class="accent">${fmt(A.activeNow)}</span>`, 'Active now', 'last 5 minutes'),
+							kpi(
+								`<span class="accent">${fmt(A.activeNow)}</span>`,
+								'Active now',
+								n(A.activeNow) > 0 ? 'last 5 minutes · click for who' : 'last 5 minutes',
+								n(A.activeNow) > 0 ? 'active-now' : null,
+							),
 							kpi(fmt(A.activeLast24h), 'Active · 24h', `${fmt(A.activeLast7d)} in 7 days`),
 							kpi(fmt(A.newLast24h), 'New · 24h', `${fmt(A.newLast7d)} in 7 days`),
 							kpi(`${fmt(E.totalPlayHours)}<small>hrs</small>`, 'Total play time', `${fmt(E.avgSessionMinutes)} min a session`),
 							kpi(pct(R.returningRatePct), 'Return rate', `${fmt(R.returningPlayers)} came back`),
 						].join('')}</div>` +
 							(recent.length
-								? `<div style="margin-top:.8rem">${cardTitled('Players per day', 'last 14 days', dayColsStacked(recent))}</div>`
+								? `<div style="margin-top:.8rem">${cardTitled('Players per day', 'last 28 days', dayColsStacked(recent))}</div>`
 								: '') +
 							`<div class="ovfoot">${go('game', 'Everything about the game')}</div>`,
 						'overview',
@@ -4438,8 +4480,8 @@
 							'wildwillows.app and the classroom kits',
 							`<div class="grid kpis">${[
 								kpi(fmt(lt.visits), 'Visits', `${fmt(lt.uniques)} first-time visitors`),
-								kpi(`<span class="accent">${fmt(today.visits)}</span>`, 'Visits today'),
-								kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons'),
+								kpi(`<span class="accent">${fmt(today.visits)}</span>`, 'Visits today', 'click for more', 'visits-today'),
+								kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons · click for more', 'link-clicks'),
 								kpi(fmt(lt.totalDownloads), 'PDF downloads', 'classroom guide & worksheets'),
 								...(CLASSROOM ? [kpi(fmt(CLASSROOM.sessions), 'Code builder sessions')] : []),
 								...(C
@@ -4525,17 +4567,6 @@
 				if (!b) return;
 				applyView(b.getAttribute('data-goto-view'));
 				window.scrollTo({ top: 0, behavior: 'smooth' });
-			});
-
-			/* Jump links scroll smoothly and leave the address bar alone, so the back
-			 * button still leaves the dashboard rather than stepping through sections. */
-			document.addEventListener('click', (e) => {
-				const a = e.target.closest && e.target.closest('a[data-jump]');
-				if (!a) return;
-				const el = document.getElementById(a.getAttribute('data-jump'));
-				if (!el) return;
-				e.preventDefault();
-				el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			});
 
 			function render(data) {
@@ -5156,7 +5187,7 @@
 								`${fmt(todayRow.totalClicks)} link ${n(todayRow.totalClicks) === 1 ? 'click' : 'clicks'} today · click for more`,
 								'visits-today',
 							),
-							kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons'),
+							kpi(fmt(lt.totalClicks), 'Link clicks', 'store, demo & theme buttons · click for more', 'link-clicks'),
 							kpi(
 								fmt(lt.totalDownloads),
 								'PDF downloads',
@@ -6691,27 +6722,6 @@
 				const current = document.body.getAttribute('data-view');
 				applyView(VIEWS.indexOf(current) !== -1 ? current : 'overview');
 
-				/* Jump to section, for the Game view: one link per Game section, built
-				 * from what was actually rendered so it never lists a section that a
-				 * filter or an older instance left out. */
-				const gameSecs = [...root.querySelectorAll('section[data-view="game"][id]')];
-				if (gameSecs.length > 1) {
-					const nav = document.createElement('nav');
-					nav.className = 'jumpnav';
-					nav.setAttribute('aria-label', 'Jump to section');
-					nav.innerHTML =
-						`<span class="jlabel">Jump to</span>` +
-						gameSecs
-							.map((el) => `<a href="#${el.id}" data-jump="${el.id}">${esc(el.querySelector('h2').textContent)}</a>`)
-							.join('');
-					/* Wrapped in a game-view section so the same rule that hides every
-					 * other view's sections hides this one too. */
-					const holder = document.createElement('section');
-					holder.setAttribute('data-view', 'game');
-					holder.className = 'jumpsec';
-					holder.appendChild(nav);
-					gameSecs[0].before(holder);
-				}
 
 				// Charts can only be fitted once they are in the document and measurable.
 				fitDayCharts();
@@ -7909,7 +7919,9 @@
 				const tile = e.target.closest && e.target.closest('.kpi-click[data-kpi="active-now"]');
 				if (tile) return openActiveNowModal();
 				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
-				if (vtile) openVisitsTodayModal();
+				if (vtile) return openVisitsTodayModal();
+				const ltile = e.target.closest && e.target.closest('.kpi-click[data-kpi="link-clicks"]');
+				if (ltile) openLinkClicksModal();
 			});
 			rootEl.addEventListener('keydown', (e) => {
 				if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -7931,7 +7943,12 @@
 				const vtile = e.target.closest && e.target.closest('.kpi-click[data-kpi="visits-today"]');
 				if (vtile) {
 					e.preventDefault();
-					openVisitsTodayModal();
+					return openVisitsTodayModal();
+				}
+				const ltile = e.target.closest && e.target.closest('.kpi-click[data-kpi="link-clicks"]');
+				if (ltile) {
+					e.preventDefault();
+					openLinkClicksModal();
 				}
 			});
 			document.addEventListener('keydown', (e) => {
