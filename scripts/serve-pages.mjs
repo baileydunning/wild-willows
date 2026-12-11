@@ -152,11 +152,11 @@ const DASHBOARD_FEEDS = new Set([
 ]);
 
 async function proxyDashboard(req, res, url) {
-	const chunks = [];
-	for await (const c of req) chunks.push(c);
 	const headers = {};
 	for (const h of ['authorization', 'content-type', 'accept']) if (req.headers[h]) headers[h] = req.headers[h];
 	try {
+		const chunks = [];
+		for await (const c of req) chunks.push(c);
 		const upstream = await fetch(DASHBOARD_API + url.pathname + url.search, {
 			method: req.method,
 			headers,
@@ -219,7 +219,8 @@ const server = createServer((req, res) => {
 
 	const firstSegment = pathname.split('/')[1] || '';
 	if (DASHBOARD_FEEDS.has(firstSegment)) {
-		proxyDashboard(req, res, url);
+		// Fire and forget: proxyDashboard answers every outcome itself, errors included.
+		void proxyDashboard(req, res, url);
 		return;
 	}
 

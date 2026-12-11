@@ -54,11 +54,19 @@ const TIMEOUT_MS = 8_000;
 
 type Block<T> = { ok: true; data: T } | { ok: false; error: string };
 
+/* Read through globalThis rather than the bare `process` global: the server is
+ * type-checked without Node's type definitions (there is no @types/node in
+ * this repo), the same way it reaches Harper's own globals in endpoints-admin. */
+function env(name: string): string {
+	const v = (globalThis as any).process?.env?.[name];
+	return typeof v === 'string' ? v.trim() : '';
+}
+
 function config() {
 	return {
-		token: (process.env.CLOUDFLARE_ANALYTICS_TOKEN || '').trim(),
-		accountId: (process.env.CLOUDFLARE_ACCOUNT_ID || DEFAULT_ACCOUNT_ID).trim(),
-		zoneId: (process.env.CLOUDFLARE_ZONE_ID || DEFAULT_ZONE_ID).trim(),
+		token: env('CLOUDFLARE_ANALYTICS_TOKEN'),
+		accountId: env('CLOUDFLARE_ACCOUNT_ID') || DEFAULT_ACCOUNT_ID,
+		zoneId: env('CLOUDFLARE_ZONE_ID') || DEFAULT_ZONE_ID,
 	};
 }
 
