@@ -122,6 +122,32 @@ const top = (key: string, limit: number, dims: string, extra = '', sum = '') => 
 	body: `${key}: ${H}(limit: ${limit}, orderBy: [count_DESC], filter: { ${RANGE}${extra} }) { count ${sum} dimensions { ${dims} } }`,
 });
 
+/** The traffic-over-time node. The daily form aliases `date` to `datetimeHour`
+ *  so hourlySeries reads both shapes the same way. */
+function seriesNode(bucket: 'hour' | 'day'): Node {
+	const dim = bucket === 'day' ? 'datetimeHour: date' : 'datetimeHour';
+	const order = bucket === 'day' ? 'date_ASC' : 'datetimeHour_ASC';
+	return {
+		key: 'series',
+		scope: 'zone',
+		body: `series: ${H}(limit: 5000, orderBy: [${order}], filter: { ${RANGE} }) { count sum { visits edgeResponseBytes } dimensions { ${dim} cacheStatus } }`,
+	};
+}
+
+/* HOW FAR BACK.
+ *
+ * The dashboard offers today, 7, 30 and 90 days. Since October 2026 Cloudflare
+ * keeps 31 days of the adaptive datasets (HTTP requests, firewall events) on
+ * Free zones and answers up to 30 days in one query, so every breakdown here
+ * can reach a month. The daily rollup (httpRequests1dGroups) is an aggregated
+ * dataset with its own, longer limit, so at 90 days it alone covers the whole
+ * range and everything else covers the most recent 30 days. The response says
+ * which (`detailHours`), and the panel labels it, rather than passing a month
+ * off as a quarter. */
+const MAX_HOURS = 90 * 24;
+const DETAIL_MAX_HOURS = 30 * 24;
+const DAILY_BUCKETS_FROM_HOURS = 7 * 24;
+
 const GROUPS: Record<string, Node[]> = {
 	core: [
 		{
@@ -136,13 +162,9 @@ const GROUPS: Record<string, Node[]> = {
 		top('byHost', 10, 'clientRequestHTTPHost', '', 'sum { edgeResponseBytes visits }'),
 	],
 	// Over time, split by cache status so the chart can stack edge against origin.
-	series: [
-		{
-			key: 'series',
-			scope: 'zone',
-			body: `series: ${H}(limit: 5000, orderBy: [datetimeHour_ASC], filter: { ${RANGE} }) { count sum { visits edgeResponseBytes } dimensions { datetimeHour cacheStatus } }`,
-		},
-	],
+	// Hourly up to a week; by day beyond that (see seriesNode), where a month of
+	// hours times every cache status would run into the 5,000-row page.
+	series: [seriesNode('hour')],
 	geo: [
 		top('countries', 250, 'clientCountryName', '', 'sum { visits edgeResponseBytes }'),
 		top('colos', 25, 'coloCode'),
@@ -167,7 +189,7 @@ const GROUPS: Record<string, Node[]> = {
 		{
 			key: 'daily',
 			scope: 'zone',
-			body: `daily: httpRequests1dGroups(limit: 10, orderBy: [date_ASC], filter: { date_geq: $sinceDate, date_leq: $untilDate }) { dimensions { date } uniq { uniques } sum { requests pageViews threats cachedRequests bytes } }`,
+			body: `daily: httpRequests1dGroups(limit: 100, orderBy: [date_ASC], filter: { date_geq: $sinceDate, date_leq: $untilDate }) { dimensions { date } uniq { uniques } sum { requests pageViews threats cachedRequests bytes } }`,
 		},
 	],
 	firewall: [
@@ -266,7 +288,12 @@ const memo = new Map<number, { at: number; ttl: number; body: any }>();
 
 export class CloudflareStats extends DashboardEndpoint {
 	async get(target?: any) {
-		const hours = Math.min(Math.max(parseInt(queryOne(target, 'hours'), 10) || 24, 1), 168);
+		// Quarter-hour steps: "today" asks for the hours since the viewer's
+		// midnight, and rounding keeps the cache useful for anyone else asking.
+		const asked = parseFloat(queryOne(target, 'hours'));
+		const hours = Math.min(Math.max(Math.round((isFinite(asked) && asked > 0 ? asked : 24) * 4) / 4, 0.25), MAX_HOURS);
+		const detailHours = Math.min(hours, DETAIL_MAX_HOURS);
+		const bucket = detailHours > DAILY_BUCKETS_FROM_HOURS ? 'day' : 'hour';
 		const fresh = queryOne(target, 'fresh') === '1';
 		const hit = memo.get(hours);
 		if (hit && !fresh && Date.now() - hit.at < hit.ttl) return { ...hit.body, cached: true };
@@ -280,7 +307,8 @@ export class CloudflareStats extends DashboardEndpoint {
 		if (missing.length) return { configured: false, missing };
 
 		const until = new Date();
-		const since = new Date(until.getTime() - hours * 3_600_000);
+		const since = new Date(until.getTime() - detailHours * 3_600_000);
+		const dailySince = new Date(until.getTime() - hours * 3_600_000);
 		const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 		const vars = {
 			zone: zoneId,
@@ -289,12 +317,13 @@ export class CloudflareStats extends DashboardEndpoint {
 			script: WORKER_SCRIPT,
 			since: iso(since),
 			until: iso(until),
-			sinceDate: iso(since).slice(0, 10),
+			sinceDate: iso(dailySince).slice(0, 10),
 			untilDate: iso(until).slice(0, 10),
 		};
 
-		const names = Object.keys(GROUPS);
-		const results = await Promise.all(names.map((g) => runGroup(token, GROUPS[g], vars)));
+		const groups: Record<string, Node[]> = { ...GROUPS, series: [seriesNode(bucket)] };
+		const names = Object.keys(groups);
+		const results = await Promise.all(names.map((g) => runGroup(token, groups[g], vars)));
 		const R: Record<string, any[]> = {};
 		const errors: Record<string, string> = {};
 		for (const r of results) {
@@ -440,6 +469,8 @@ export class CloudflareStats extends DashboardEndpoint {
 		const body = {
 			configured: true,
 			windowHours: hours,
+			detailHours,
+			seriesBucket: bucket,
 			since: vars.since,
 			until: vars.until,
 			generatedAt: until.toISOString(),

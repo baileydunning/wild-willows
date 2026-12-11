@@ -584,9 +584,20 @@
 				gap: 0.35rem;
 				margin: 0 0 0.6rem;
 			}
-			.cfmaptools .chip {
+			.cfmaptools .chip,
+			.cfrange .chip {
 				cursor: pointer;
 				font-family: inherit;
+			}
+			.cfrange {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+				margin: 0 0 0.8rem;
+			}
+			.cfrange .chip[disabled] {
+				opacity: 0.6;
+				cursor: progress;
 			}
 			.cfcountries {
 				max-height: 26rem;
@@ -2539,7 +2550,7 @@
 					b.setAttribute('aria-selected', on ? 'true' : 'false');
 				});
 				noteEmptyView(view);
-				if (view === 'cloudflare') drawWorld();
+				if (view === 'cloudflare' || view === 'overview') drawWorld();
 				// Day charts in a hidden view measure zero wide and are skipped, so the
 				// one that just became visible gets fitted now.
 				fitDayCharts();
@@ -3292,7 +3303,45 @@
 			 * hold a whole classroom period and the quiet around it, short enough that
 			 * the sampled datasets stay precise. The endpoint honors ?hours= up to a
 			 * week for anyone reading it directly. */
-			const CLOUDFLARE_WINDOW = 24;
+			const CF_RANGES = [
+				{ id: 'today', label: 'Today' },
+				{ id: '7d', label: '7 days', hours: 7 * 24 },
+				{ id: '30d', label: '30 days', hours: 30 * 24 },
+				{ id: '90d', label: '90 days', hours: 90 * 24 },
+			];
+			// Remembered per browser, so the range you read last is the one you get.
+			let CF_RANGE = (() => {
+				try {
+					const v = localStorage.getItem('wwCfRange');
+					return CF_RANGES.some((r) => r.id === v) ? v : 'today';
+				} catch (e) {
+					return 'today';
+				}
+			})();
+			/** Hours to ask for. "Today" is since local midnight, to the quarter hour
+			 *  so the endpoint's five-minute cache still gets hits. */
+			function cfHours(id) {
+				const r = CF_RANGES.find((x) => x.id === id) || CF_RANGES[0];
+				if (r.hours) return r.hours;
+				const mid = new Date();
+				mid.setHours(0, 0, 0, 0);
+				const quarters = Math.floor((Date.now() - mid.getTime()) / 900000);
+				return Math.max(1, quarters) / 4;
+			}
+			function cfRangeLabel() {
+				const r = CF_RANGES.find((x) => x.id === CF_RANGE) || CF_RANGES[0];
+				return r.hours ? `last ${r.label}` : 'today';
+			}
+			function cfRangeChips() {
+				return (
+					`<div class="cfrange" role="group" aria-label="Cloudflare time range">` +
+					CF_RANGES.map(
+						(r) =>
+							`<button type="button" class="chip${r.id === CF_RANGE ? ' on' : ''}" data-cf-range="${r.id}" aria-pressed="${r.id === CF_RANGE}">${r.label}</button>`,
+					).join('') +
+					`</div>`
+				);
+			}
 			/* How far back the server view looks, in minutes.
 			 *
 			 * One hour, fixed. Not 15: Harper emits the gauges (database size,
@@ -4668,7 +4717,7 @@
 							.map((r) => [countryName(r.code), r.visits || r.requests]);
 						body =
 							`<div class="grid kpis">${[
-								kpi(fmt(e.visits), 'Visits', `last ${fmt(c.windowHours)} hours`),
+								kpi(fmt(e.visits), 'Visits', cfRangeLabel()),
 								kpi(avgU == null ? '—' : fmt(avgU), 'Unique visitors a day'),
 								kpi(fmt(e.requests), 'Requests'),
 								kpi(e.cache && e.cache.edgeRatio != null ? ratePct(e.cache.edgeRatio * 100) : '—', 'Answered from cache'),
@@ -4679,14 +4728,17 @@
 								),
 							].join('')}</div>` +
 							(countries.length
-								? `<div style="margin-top:.8rem">${cardTitled('Top countries', 'visits', barRows(countries, { cls: 'gold' }))}</div>`
+								? `<div class="grid two" style="margin-top:.8rem">` +
+									cardTitled('Where visitors are', 'shaded by visits', `<div class="cf-map cfmapwrap" data-metric="visits"><div class="emptynote">Drawing the map…</div></div>`) +
+									cardTitled('Top countries', 'visits', barRows(countries, { cls: 'gold' })) +
+									`</div>`
 								: '');
 					}
 					out.push(
 						sec(
 							'Cloudflare',
-							c.configured ? `what the edge saw · last ${fmt(c.windowHours)} hours` : 'not configured',
-							body + `<div class="ovfoot">${go('cloudflare', 'Map, traffic and everything else')}</div>`,
+							c.configured ? `what the edge saw · ${cfRangeLabel()}` : 'not configured',
+							(c.configured ? cfRangeChips() : '') + body + `<div class="ovfoot">${go('cloudflare', 'Map, traffic and everything else')}</div>`,
 							'overview',
 						),
 					);
@@ -7278,16 +7330,24 @@
 			})();
 
 			function worldSVG(geo, rows, metric) {
-				/* Equirectangular, cropped to 84°N–56°S: Antarctica is dropped (no one
-				 * plays from there and it would take a quarter of the height). Plain
-				 * projection math rather than a library, because it is four lines and
-				 * the page loads nothing else. */
+				/* Miller cylindrical, cropped to 84°N–56°S: Antarctica is dropped (no one
+				 * plays from there and it would take a quarter of the height). It was
+				 * equirectangular, which is 2.6 times wider than tall and squashes every
+				 * landmass flat; Miller stretches latitude toward the poles the way a
+				 * wall map does and comes out near 2:1. Plain projection math rather
+				 * than a library, because it is a few lines and the page loads nothing
+				 * else. */
 				const W = 960,
 					N = 84,
-					S = -56,
-					H = Math.round((W * (N - S)) / 360);
+					S = -56;
+				const rad = Math.PI / 180;
+				const my = (lat) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * rad));
+				const yTop = my(N),
+					yBot = my(S);
+				const scale = W / (2 * Math.PI);
+				const H = Math.round((yTop - yBot) * scale);
 				const px = (lon) => (((lon + 180) / 360) * W).toFixed(1);
-				const py = (lat) => (((N - lat) / (N - S)) * H).toFixed(1);
+				const py = (lat) => ((yTop - my(Math.max(S, Math.min(N, lat)))) * scale).toFixed(1);
 				const ring = (r) => 'M' + r.map(([lo, la]) => `${px(lo)},${py(la)}`).join('L') + 'Z';
 				const byCode = {};
 				for (const r of rows) byCode[r.code] = r;
@@ -7318,25 +7378,31 @@
 				return `<svg class="cfmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="World map shaded by ${metric}">${paths.join('')}</svg>`;
 			}
 
+			/* Every .cf-map on the page: the Cloudflare view's, which follows the
+			 * Visits/Requests toggle, and the Overview's, pinned to visits by its
+			 * data-metric. Only maps in the view you can see are drawn, so the Game
+			 * view never pays for the outlines. */
 			function drawWorld() {
-				const host = document.getElementById('cf-map');
-				if (!host || !CLOUDFLARE || !CLOUDFLARE.geo || !CLOUDFLARE.geo.countries) return;
-				if (host.getAttribute('data-drawn') === CF_MAP_METRIC) return;
-				host.setAttribute('data-drawn', CF_MAP_METRIC);
+				if (!CLOUDFLARE || !CLOUDFLARE.geo || !CLOUDFLARE.geo.countries) return;
+				const view = document.body.getAttribute('data-view');
+				const hosts = [...document.querySelectorAll(`section[data-view="${view}"] .cf-map`)].filter(
+					(h) => h.getAttribute('data-drawn') !== (h.getAttribute('data-metric') || CF_MAP_METRIC),
+				);
+				if (!hosts.length) return;
+				hosts.forEach((h) => h.setAttribute('data-drawn', h.getAttribute('data-metric') || CF_MAP_METRIC));
 				if (!WORLD)
 					WORLD = fetch(WORLD_URL).then((r) => {
 						if (!r.ok) throw new Error(`HTTP ${r.status}`);
 						return r.json();
 					});
+				const rows = CLOUDFLARE.geo.countries;
 				WORLD.then((geo) => {
-					const live = document.getElementById('cf-map');
-					if (live) live.innerHTML = worldSVG(geo, CLOUDFLARE.geo.countries, CF_MAP_METRIC);
+					for (const h of hosts) if (h.isConnected) h.innerHTML = worldSVG(geo, rows, h.getAttribute('data-metric') || CF_MAP_METRIC);
 				}).catch((err) => {
 					WORLD = null; // let the next visit try again
-					const live = document.getElementById('cf-map');
-					if (live) {
-						live.removeAttribute('data-drawn');
-						live.innerHTML = `<p class="emptynote">Could not load the world outline (${esc(err.message || err)}). Every country is still in the list.</p>`;
+					for (const h of hosts) {
+						h.removeAttribute('data-drawn');
+						h.innerHTML = `<p class="emptynote">Could not load the world outline (${esc(err.message || err)}). Every country is still in the list.</p>`;
 					}
 				});
 			}
@@ -7353,9 +7419,44 @@
 				drawWorld();
 			});
 
+			/* Switching the Cloudflare range refetches /CloudflareStats/ only; the
+			 * game numbers do not depend on it. A failed fetch keeps the range you
+			 * had, so the chips never claim a window the numbers do not cover. */
+			document.addEventListener('click', async (e) => {
+				const b = e.target.closest && e.target.closest('[data-cf-range]');
+				if (!b || b.disabled) return;
+				const id = b.getAttribute('data-cf-range');
+				if (id === CF_RANGE) return;
+				document.querySelectorAll('[data-cf-range]').forEach((x) => (x.disabled = true));
+				let next = null;
+				try {
+					const r = await fetch(`../CloudflareStats/?hours=${cfHours(id)}`, req());
+					if (r.ok) next = await r.json();
+				} catch (err) {
+					/* fall through: keep what is on screen */
+				}
+				if (next) {
+					CF_RANGE = id;
+					CLOUDFLARE = next;
+					try {
+						localStorage.setItem('wwCfRange', id);
+					} catch (err) {
+						/* private mode: the choice lasts this page only */
+					}
+				}
+				if (LAST_DATA) render(LAST_DATA);
+				syncViewBadges();
+				if (!next) {
+					document.querySelectorAll('[data-cf-range]').forEach((x) => {
+						if (x.getAttribute('data-cf-range') === id) x.title = 'Could not load this range. Try again.';
+					});
+				}
+			});
+
 			/* Requests per hour, stacked: answered at the edge underneath, sent on to
 			 * the origin on top. The origin layer is the one Harper feels. */
-			function cfSeriesSVG(hours) {
+			function cfSeriesSVG(hours, bucket) {
+				const daily = bucket === 'day';
 				if (!hours || !hours.length) return `<div class="emptynote">No traffic in this window.</div>`;
 				const W = 960,
 					H = 170,
@@ -7363,8 +7464,12 @@
 				const max = Math.max(1, ...hours.map((h) => h.edge + h.origin));
 				const bw = W / hours.length;
 				const y = (v) => ((v / max) * (H - pad)).toFixed(1);
+				// A day comes back as a bare date (2026-12-01). Read at noon so it does
+				// not land on the previous evening west of UTC.
 				const when = (iso) =>
-					new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' });
+					daily
+						? new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+						: new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' });
 				const bars = hours
 					.map((h, i) => {
 						const x = (i * bw + 1).toFixed(1),
@@ -7382,11 +7487,11 @@
 				const label = (i, anchor) =>
 					`<text x="${anchor === 'end' ? W : 0}" y="${H - 6}" text-anchor="${anchor}" font-size="11" fill="var(--faint)">${esc(when(hours[i].hour))}</text>`;
 				return (
-					`<svg class="cfseries" viewBox="0 0 ${W} ${H}" role="img" aria-label="Requests per hour, cache against origin">${bars}` +
+					`<svg class="cfseries" viewBox="0 0 ${W} ${H}" role="img" aria-label="Requests per ${daily ? 'day' : 'hour'}, cache against origin">${bars}` +
 					label(0, 'start') +
 					label(hours.length - 1, 'end') +
 					`</svg>` +
-					`<div class="cflegend"><span><i style="background:var(--green)"></i>from cache</span><span><i style="background:var(--gold)"></i>reached the origin</span><span>peak ${fmt(max)} an hour</span></div>`
+					`<div class="cflegend"><span><i style="background:var(--green)"></i>from cache</span><span><i style="background:var(--gold)"></i>reached the origin</span><span>peak ${fmt(max)} ${daily ? 'a day' : 'an hour'}</span></div>`
 				);
 			}
 
@@ -7427,7 +7532,12 @@
 				const ae = au.errors || {};
 				const ct = c.content || {};
 				const ce = ct.errors || {};
-				const parts = [];
+				const parts = [cfRangeChips()];
+				if (c.detailHours != null && c.detailHours < c.windowHours)
+					parts.push(
+						`<p class="emptynote">The by-day totals cover the full ${esc(cfRangeLabel().replace(/^last /, ''))}. Everything else covers the last ` +
+							`${fmt(Math.round(c.detailHours / 24))} days, which is as far back as Cloudflare breaks traffic down on this plan.</p>`,
+					);
 
 				/* ---- headline ---- */
 				if (e.error) parts.push(card(`<p class="emptynote">Could not read HTTP traffic from Cloudflare: <b>${esc(e.error)}</b></p>`));
@@ -7530,7 +7640,7 @@
 				/* ---- over time ---- */
 				const ser = c.series || {};
 				parts.push(
-					`<div style="margin-top:.8rem">${cardTitled('Traffic by hour', 'local time', ser.error ? failedNote(ser.error) : cfSeriesSVG(ser.hours))}</div>`,
+					`<div style="margin-top:.8rem">${cardTitled(c.seriesBucket === 'day' ? 'Traffic by day' : 'Traffic by hour', c.seriesBucket === 'day' ? 'UTC days' : 'local time', ser.error ? failedNote(ser.error) : cfSeriesSVG(ser.hours, c.seriesBucket))}</div>`,
 				);
 
 				/* ---- where people are ---- */
@@ -7554,7 +7664,7 @@
 					parts.push(
 						`<div class="card" style="margin-top:.8rem"><h3>Where visitors are<span class="tag">${fmt(rows.length)} countries</span></h3>` +
 							`<div class="cfmaptools">${toggle}</div>` +
-							`<div class="cfgeo"><div id="cf-map" class="cfmapwrap"><div class="emptynote">Drawing the map…</div></div>` +
+							`<div class="cfgeo"><div class="cf-map cfmapwrap"><div class="emptynote">Drawing the map…</div></div>` +
 							`<div class="cfcountries"><table class="tbl"><thead><tr><th>Country</th><th class="num">Visits</th><th class="num">Requests</th><th class="num">Share</th></tr></thead>` +
 							`<tbody>${list || '<tr><td colspan="4">No traffic in this window.</td></tr>'}</tbody></table>` +
 							(rows.length > 30 ? `<p class="emptynote">${fmt(rows.length - 30)} more on the map.</p>` : '') +
@@ -7694,9 +7804,9 @@
 				parts.push(
 					`<p class="emptynote">Sampled by Cloudflare, so read these as trends rather than exact counts. The top tiles, hourly chart and lists count every ` +
 						`hostname together; By site and Pages split them. Fetched ${c.cached ? 'from the five-minute cache' : 'just now'} · ` +
-						`<code>/CloudflareStats/?hours=${fmt(c.windowHours)}</code></p>`,
+						`<code>/CloudflareStats/?hours=${c.windowHours}</code></p>`,
 				);
-				return sec('Cloudflare', `what the edge saw · last ${fmt(c.windowHours)} hours`, parts.join(''), 'cloudflare');
+				return sec('Cloudflare', `what the edge saw · ${cfRangeLabel()}`, parts.join(''), 'cloudflare');
 			}
 
 			/** Who is signed in, with a way out. */
@@ -7765,7 +7875,7 @@
 						.catch(() => null);
 					// What Cloudflare saw. Same best-effort contract: an instance that
 					// predates /CloudflareStats/ hides the tab rather than breaking the page.
-					const cloudflareReq = fetch(`../CloudflareStats/?hours=${CLOUDFLARE_WINDOW}`, req())
+					const cloudflareReq = fetch(`../CloudflareStats/?hours=${cfHours(CF_RANGE)}`, req())
 						.then((r) => (r.ok ? r.json() : null))
 						.catch(() => null);
 					// Aggregates first — they render the whole page except the caretaker
