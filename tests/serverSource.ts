@@ -49,6 +49,10 @@ export const LAYERS = [
 	'endpoints-game',
 	'endpoints-metrics',
 	'endpoints-admin',
+	// The pure half of /CloudflareStats/ first, then the endpoint that reads
+	// Cloudflare and shapes the result with it.
+	'cloudflare-stats',
+	'endpoints-cloudflare',
 	'endpoints-telemetry',
 	'endpoints-pages',
 	'resources',

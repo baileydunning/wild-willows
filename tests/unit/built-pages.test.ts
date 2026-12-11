@@ -568,15 +568,15 @@ describe('the dashboard', () => {
 		expect(html).toContain('family=Quicksand');
 	});
 
-	it('offers the five views', () => {
-		for (const view of ['game', 'website', 'harper', 'cloudflare', 'problems'])
+	it('offers the six views, opening on the Overview', () => {
+		for (const view of ['overview', 'game', 'website', 'harper', 'cloudflare', 'problems'])
 			expect(html, view).toContain(`data-view-tab="${view}"`);
 		// The site's own chips, not a lookalike control.
-		expect(html).toContain('class="chip on" role="tab" data-view-tab="game"');
+		expect(html).toContain('class="chip on" role="tab" data-view-tab="overview"');
 	});
 
 	it('hides the sections that do not match the chosen view', () => {
-		for (const view of ['game', 'website', 'harper', 'cloudflare', 'problems'])
+		for (const view of ['overview', 'game', 'website', 'harper', 'cloudflare', 'problems'])
 			expect(html, view).toContain(`body[data-view='${view}'] section[data-view]:not([data-view='${view}'])`);
 	});
 
@@ -618,11 +618,16 @@ describe('the dashboard', () => {
 		expect(html).not.toMatch(/<\/html>\s*,/);
 	});
 
-	it('remembers the view, and says when one is empty', () => {
-		// Whoever opens this at 3am to find out why it is on fire wants Problems,
-		// and should not have to choose it every time. And an empty view looks
-		// identical whether there is nothing to report or the feed failed.
-		expect(html).toContain("const VIEW_KEY = 'wwDashboardView'");
+	it('opens on the Overview, which carries the health check, and says when a view is empty', () => {
+		// It used to reopen on the last view used, so that whoever opened it at 3am
+		// to find out why it was on fire landed on Problems. The Overview now opens
+		// first and ends with a Health card for problems, Harper and Cloudflare, so
+		// that question is answered on the first screen without remembering anything.
+		// And an empty view looks identical whether there is nothing to report or
+		// the feed failed.
+		expect(html).not.toContain("const VIEW_KEY = 'wwDashboardView'");
+		expect(html).toContain("applyView(VIEWS.indexOf(current) !== -1 ? current : 'overview')");
+		expect(html).toContain("sec('Health', 'anything that needs a look'");
 		expect(html).toContain('function noteEmptyView');
 	});
 });
