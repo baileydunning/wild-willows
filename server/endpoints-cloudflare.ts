@@ -20,7 +20,7 @@
 // wrangler.jsonc already commits the account id), so they live here with an env
 // override.
 //
-// COST. Twelve GraphQL requests (see GROUPS), sent in parallel and cached
+// COST. Eleven GraphQL requests (see GROUPS), sent in parallel and cached
 // in-process for five minutes per window. Cloudflare allows 300 GraphQL queries
 // per five minutes per user, so even every Harper thread on every node missing
 // the cache at once stays well inside it. A group that fails is retried node by
@@ -37,7 +37,6 @@ import {
 	hourlySeries,
 	num,
 	siteBreakdown,
-	slowPaths,
 	splitByCache,
 	statusClasses,
 	tally,
@@ -147,7 +146,7 @@ const GROUPS: Record<string, Node[]> = {
 	geo: [
 		top('countries', 250, 'clientCountryName', '', 'sum { visits edgeResponseBytes }'),
 		top('colos', 25, 'coloCode'),
-		top('asns', 15, 'clientASNDescription clientAsn'),
+		// No network-provider list: clientASNDescription is refused on this zone's plan.
 	],
 	audience: [
 		top('devices', 10, 'clientDeviceType', '', 'sum { visits }'),
@@ -198,32 +197,8 @@ const GROUPS: Record<string, Node[]> = {
 	// a Cloudflare-internal request. Bots are NOT filtered out: telling them apart
 	// needs Bot Management, which this zone does not have.
 	pages: [top('pages', 80, 'clientRequestHTTPHost clientRequestPath', PAGE_FILTER, 'sum { visits edgeResponseBytes }')],
-	// Timing Insights. Cloudflare offers these fields on Pro plans and up; on a
-	// Free zone every node here comes back refused and the panel says so. Each
-	// node also runs alone on failure (runGroup), so one unknown field cannot
-	// take the others with it.
-	timing: [
-		{
-			key: 'timingAvg',
-			scope: 'zone',
-			body: `timingAvg: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count avg { edgeTimeToFirstByteMs originResponseDurationMs } dimensions { clientRequestHTTPHost } }`,
-		},
-		{
-			key: 'ttfbQ',
-			scope: 'zone',
-			body: `ttfbQ: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count quantiles { edgeTimeToFirstByteMsP50 edgeTimeToFirstByteMsP95 } dimensions { clientRequestHTTPHost } }`,
-		},
-		{
-			key: 'originQ',
-			scope: 'zone',
-			body: `originQ: ${H}(limit: 10, orderBy: [count_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count quantiles { originResponseDurationMsP50 originResponseDurationMsP95 } dimensions { clientRequestHTTPHost } }`,
-		},
-		{
-			key: 'slowPaths',
-			scope: 'zone',
-			body: `slowPaths: ${H}(limit: 20, orderBy: [sum_edgeTimeToFirstByteMs_DESC], filter: { ${RANGE}, requestSource: "eyeball" }) { count sum { edgeTimeToFirstByteMs } avg { edgeTimeToFirstByteMs originResponseDurationMs } dimensions { clientRequestHTTPHost clientRequestPath } }`,
-		},
-	],
+	// No response times: Cloudflare's Timing Insights fields need a Pro plan,
+	// and this zone is on Free. The Harper tab has Harper's own endpoint timings.
 	worker: [
 		{
 			key: 'workerWall',
@@ -367,14 +342,7 @@ export class CloudflareStats extends DashboardEndpoint {
 					}))
 				: null,
 			colos: has('colos') ? tally(R.colos, 'coloCode') : null,
-			networks: has('asns')
-				? (R.asns || []).map((g: any) => ({
-						name: String(g?.dimensions?.clientASNDescription || 'unknown'),
-						asn: num(Number(g?.dimensions?.clientAsn)),
-						requests: num(g?.count),
-					}))
-				: null,
-			error: err('countries', 'colos', 'asns'),
+			error: err('countries', 'colos'),
 		};
 
 		const withVisits = (rows: any[], dim: string) =>
@@ -466,16 +434,8 @@ export class CloudflareStats extends DashboardEndpoint {
 					hostStatus: has('hostStatus') ? R.hostStatus : null,
 					hostCache: has('hostCache') ? R.hostCache : null,
 					pages: has('pages') ? R.pages : null,
-					timingAvg: has('timingAvg') ? R.timingAvg : null,
-					ttfbQ: has('ttfbQ') ? R.ttfbQ : null,
-					originQ: has('originQ') ? R.originQ : null,
 				})
 			: null;
-		const performance = {
-			slowPaths: has('slowPaths') ? slowPaths(R.slowPaths) : null,
-			// Timing Insights is all or nothing per plan, so one error stands for it.
-			error: err('timingAvg', 'ttfbQ', 'originQ', 'slowPaths'),
-		};
 
 		const body = {
 			configured: true,
@@ -496,7 +456,6 @@ export class CloudflareStats extends DashboardEndpoint {
 			sites,
 			sitesError: err('byHost', 'hostStatus', 'hostCache'),
 			pagesError: errors.pages || null,
-			performance,
 			errors,
 		};
 		const anyFailed = Object.keys(errors).length > 0;

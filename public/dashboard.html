@@ -292,6 +292,19 @@
 			/* Right-aligned and allowed to wrap onto its own lines: on a narrow window
 			   the filters take the width they need and the identity stays put, rather
 			   than the two fighting over one line. */
+			/* The filters only shape the Game view's numbers, so they only show there.
+			   Elsewhere, a filter left on is named in #filter-note instead, so an
+			   Overview read under a filter never passes for the whole picture. */
+			body:not([data-view='game']) .metafilters .vfilter {
+				display: none;
+			}
+			#filter-note {
+				font-size: 0.85rem;
+				color: var(--ink-soft, #75765f);
+			}
+			body[data-view='game'] #filter-note {
+				display: none;
+			}
 			.metafilters {
 				display: flex;
 				flex-wrap: wrap;
@@ -2050,6 +2063,7 @@
 					     same panels. The chips won — they name all four views in one place
 					     — and the badges moved onto them, so a bad day still announces
 					     itself without a second row of controls to read past. -->
+					<span id="filter-note" hidden></span>
 					<button class="refresh" id="refresh" type="button">↻ Refresh</button>
 					</div>
 				</div>
@@ -4729,6 +4743,11 @@
 				/* ---- Overview KPIs ---- */
 				const versionLabel = flt.version ? `v${flt.version}${flt.versionMode === 'min' ? ' & newer' : ''}` : '';
 				const activeFilters = [versionLabel, flt.edition, flt.platform].filter(Boolean).map(esc);
+				const filterNote = document.getElementById('filter-note');
+				if (filterNote) {
+					filterNote.hidden = !activeFilters.length;
+					filterNote.innerHTML = activeFilters.length ? `Filtered to ${activeFilters.join(' · ')} · set on the Game tab` : '';
+				}
 				const overviewSub = activeFilters.length
 					? `filtered to ${activeFilters.join(' · ')}`
 					: 'who is out there right now';
@@ -7456,23 +7475,18 @@
 				 * One zone, two different things: the website (wildwillows.app, a
 				 * proxied CNAME in front of Harper) and the browser demo
 				 * (play.wildwillows.app, a Worker). The tiles above add them together;
-				 * this is each one on its own: traffic, errors, response times and the
-				 * pages people opened. */
+				 * this is each one on its own: traffic, errors and the pages people
+				 * opened. */
 				const SITE_NAME = { 'wildwillows.app': 'Website', 'play.wildwillows.app': 'Browser demo' };
 				const siteName = (h) => SITE_NAME[h] || h;
 				const msv = (x) =>
 					x == null ? '—' : x >= 1000 ? `${(x / 1000).toFixed(2)}<small>s</small>` : `${fmt(Math.round(x))}<small>ms</small>`;
 				const plainMs = (x) => msv(x).replace(/<\/?small>/g, '');
-				const perf = c.performance || {};
-				const timingNote = perf.error
-					? `<p class="emptynote">No response times: Cloudflare would not return them (its Timing Insights fields need a Pro plan or higher). <b>${esc(perf.error)}</b></p>`
-					: '';
 				const sites = (c.sites || []).filter((x) => SITE_NAME[x.host] || x.requests >= 50);
 				if (c.sitesError && !sites.length) parts.push(`<div style="margin-top:.8rem">${cardTitled('By site', '', failedNote(c.sitesError))}</div>`);
 				else if (sites.length) {
 					const siteCard = (x) => {
 						const sc = (x.status && x.status.classes) || {};
-						const tm = x.timing || {};
 						const views = (x.pages || []).reduce((a, p) => a + p.views, 0);
 						const errs = n(sc['4xx']) + n(sc['5xx']);
 						const tiles = [
@@ -7486,15 +7500,11 @@
 								`${fmt(sc['4xx'])} 4xx · ${x.requests ? ratePct((errs / x.requests) * 100) : pct(0)} of requests`,
 							),
 						];
-						if (x.timing) {
-							tiles.push(kpi(msv(tm.ttfbP50Ms ?? tm.ttfbAvgMs), 'Time to first byte', `typical · ${plainMs(tm.ttfbP95Ms)} for the slowest 5%`));
-							if (tm.originAvgMs != null || tm.originP50Ms != null)
-								tiles.push(kpi(msv(tm.originP50Ms ?? tm.originAvgMs), 'Origin response', `typical · ${plainMs(tm.originP95Ms)} for the slowest 5%`));
-						}
 						return cardTitled(siteName(x.host), esc(x.host), `<div class="grid kpis">${tiles.join('')}</div>`);
 					};
 					parts.push(
-						`<div style="margin-top:.8rem"><div class="grid two">${sites.map(siteCard).join('')}</div>${timingNote}</div>`,
+						`<div style="margin-top:.8rem"><div class="grid two">${sites.map(siteCard).join('')}</div>` +
+							`<p class="emptynote">Response times are not here: Cloudflare only gives them on Pro plans. The Harper tab has Harper's own, slowest endpoints first; the demo's are on its Worker card below.</p></div>`,
 					);
 
 					/* Pages people opened, per site. */
@@ -7515,28 +7525,6 @@
 					};
 					parts.push(`<div class="grid two" style="margin-top:.8rem">${sites.map(pageCard).join('')}</div>`);
 
-					/* Where the waiting goes. */
-					if (!perf.error && perf.slowPaths && perf.slowPaths.length) {
-						const rows = perf.slowPaths
-							.slice(0, 15)
-							.map(
-								(r) =>
-									`<tr><td>${esc(siteName(r.host))}</td><td><code>${esc(r.path)}</code></td><td class="num">${fmt(r.requests)}</td>` +
-									`<td class="num">${plainMs(r.ttfbAvgMs)}</td><td class="num">${plainMs(r.originAvgMs)}</td>` +
-									`<td class="num">${r.share == null ? '—' : ratePct(r.share * 100)}</td></tr>`,
-							)
-							.join('');
-						parts.push(
-							`<div style="margin-top:.8rem">` +
-								cardTitled(
-									'Where the waiting goes',
-									'paths ranked by total time to first byte, so busy paths outrank rare slow ones',
-									`<table class="tbl"><thead><tr><th>Site</th><th>Path</th><th class="num">Requests</th><th class="num">Avg first byte</th>` +
-										`<th class="num">Avg origin</th><th class="num">Share of waiting</th></tr></thead><tbody>${rows}</tbody></table>`,
-								) +
-								`</div>`,
-						);
-					}
 				}
 
 				/* ---- over time ---- */
@@ -7575,15 +7563,8 @@
 				} else parts.push(`<div style="margin-top:.8rem">${cardTitled('Where visitors are', '', failedNote(g.error || 'unknown'))}</div>`);
 
 				parts.push(
-					`<div class="grid two" style="margin-top:.8rem">` +
+					`<div style="margin-top:.8rem">` +
 						listCard('Cloudflare data centers', 'which city answered', Object.entries(g.colos || {}).sort((a, b) => b[1] - a[1]).slice(0, 12), g.colos ? null : g.error) +
-						listCard(
-							'Networks',
-							'ISP or institution · requests',
-							(g.networks || []).map((r) => [r.name, r.requests]),
-							g.networks ? null : g.error,
-							{ cls: 'gold' },
-						) +
 						`</div>`,
 				);
 

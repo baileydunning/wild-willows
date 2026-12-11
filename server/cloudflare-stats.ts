@@ -126,22 +126,16 @@ function groupByHost(rows: any[] | null | undefined): Map<string, any[]> {
 	return out;
 }
 
-/** A finite number, or null — for timings, where 0 would read as "instant". */
-const ms = (x: any): number | null => (typeof x === 'number' && isFinite(x) ? x : null);
-
 export type SiteInput = {
 	byHost?: any[] | null;
 	hostStatus?: any[] | null;
 	hostCache?: any[] | null;
 	pages?: any[] | null;
-	timingAvg?: any[] | null;
-	ttfbQ?: any[] | null;
-	originQ?: any[] | null;
 };
 
 /**
- * Everything the dashboard shows per hostname: traffic, cache, errors, timing
- * and the pages people opened. A group that Cloudflare refused is passed as
+ * Everything the dashboard shows per hostname: traffic, cache, errors and the
+ * pages people opened. A group that Cloudflare refused is passed as
  * null and leaves its part of every site null, so the panel can say why rather
  * than show a zero.
  */
@@ -149,16 +143,10 @@ export function siteBreakdown(R: SiteInput) {
 	const status = groupByHost(R.hostStatus);
 	const cache = groupByHost(R.hostCache);
 	const pages = groupByHost(R.pages);
-	const avg = new Map((R.timingAvg || []).map((g: any) => [hostOf(g), g]));
-	const ttfb = new Map((R.ttfbQ || []).map((g: any) => [hostOf(g), g]));
-	const origin = new Map((R.originQ || []).map((g: any) => [hostOf(g), g]));
 
 	return (R.byHost || [])
 		.map((g: any) => {
 			const host = hostOf(g);
-			const a = avg.get(host);
-			const t = ttfb.get(host)?.quantiles || {};
-			const o = origin.get(host)?.quantiles || {};
 			return {
 				host,
 				requests: num(g?.count),
@@ -166,16 +154,6 @@ export function siteBreakdown(R: SiteInput) {
 				bytes: num(g?.sum?.edgeResponseBytes),
 				cache: R.hostCache ? splitByCache(cache.get(host) || []) : null,
 				status: R.hostStatus ? statusClasses(status.get(host) || []) : null,
-				timing: R.timingAvg
-					? {
-							ttfbAvgMs: ms(a?.avg?.edgeTimeToFirstByteMs),
-							originAvgMs: ms(a?.avg?.originResponseDurationMs),
-							ttfbP50Ms: ms(t.edgeTimeToFirstByteMsP50),
-							ttfbP95Ms: ms(t.edgeTimeToFirstByteMsP95),
-							originP50Ms: ms(o.originResponseDurationMsP50),
-							originP95Ms: ms(o.originResponseDurationMsP95),
-						}
-					: null,
 				pages: R.pages
 					? (pages.get(host) || [])
 							.map((p: any) => ({
@@ -189,21 +167,6 @@ export function siteBreakdown(R: SiteInput) {
 			};
 		})
 		.sort((x, y) => y.requests - x.requests);
-}
-
-/** Where the waiting goes: paths ranked by total time to first byte, so a
- *  slow page that few people open ranks below a quick one everyone hits. */
-export function slowPaths(rows: any[] | null | undefined) {
-	const all = (rows || []).map((g: any) => ({
-		host: hostOf(g),
-		path: String(g?.dimensions?.clientRequestPath || '/'),
-		requests: num(g?.count),
-		totalMs: num(g?.sum?.edgeTimeToFirstByteMs),
-		ttfbAvgMs: ms(g?.avg?.edgeTimeToFirstByteMs),
-		originAvgMs: ms(g?.avg?.originResponseDurationMs),
-	}));
-	const grand = all.reduce((s, r) => s + r.totalMs, 0);
-	return all.map((r) => ({ ...r, share: grand ? r.totalMs / grand : null }));
 }
 
 /** Wall time for the Worker: how long each invocation stayed open, including

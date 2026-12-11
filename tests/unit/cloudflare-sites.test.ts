@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { siteBreakdown, slowPaths, workerWall } from '../../server/cloudflare-stats';
+import { siteBreakdown, workerWall } from '../../server/cloudflare-stats';
 
 const host = (h: string, extra: Record<string, any> = {}) => ({ clientRequestHTTPHost: h, ...extra });
 
@@ -25,21 +25,6 @@ describe('CloudflareStats per site', () => {
 			{ count: 80, sum: { visits: 70 }, dimensions: host('wildwillows.app', { clientRequestPath: '/' }) },
 			{ count: 35, sum: { visits: 30 }, dimensions: host('play.wildwillows.app', { clientRequestPath: '/' }) },
 		],
-		timingAvg: [
-			{
-				count: 900,
-				avg: { edgeTimeToFirstByteMs: 120, originResponseDurationMs: 90 },
-				dimensions: host('wildwillows.app'),
-			},
-		],
-		ttfbQ: [
-			{
-				count: 900,
-				quantiles: { edgeTimeToFirstByteMsP50: 80, edgeTimeToFirstByteMsP95: 600 },
-				dimensions: host('wildwillows.app'),
-			},
-		],
-		originQ: [],
 	};
 
 	it('splits traffic, errors, cache and pages by hostname, busiest site first', () => {
@@ -53,38 +38,11 @@ describe('CloudflareStats per site', () => {
 		expect(demo.pages).toEqual([{ path: '/', views: 35, visits: 30, bytes: 0 }]);
 	});
 
-	it('reports missing timings as null, never as an instant 0', () => {
-		const [site, demo] = siteBreakdown(R);
-		expect(site.timing).toMatchObject({ ttfbAvgMs: 120, ttfbP50Ms: 80, ttfbP95Ms: 600, originP50Ms: null });
-		expect(demo.timing!.ttfbAvgMs).toBeNull();
-	});
-
 	it('leaves a refused group null for every site, so the panel can say why', () => {
-		const [site] = siteBreakdown({ ...R, timingAvg: null, pages: null, hostCache: null });
-		expect(site.timing).toBeNull();
+		const [site] = siteBreakdown({ ...R, pages: null, hostCache: null });
 		expect(site.pages).toBeNull();
 		expect(site.cache).toBeNull();
 		expect(site.status).not.toBeNull();
-	});
-
-	it('ranks where the waiting goes by share of total time to first byte', () => {
-		const rows = slowPaths([
-			{
-				count: 100,
-				sum: { edgeTimeToFirstByteMs: 30_000 },
-				avg: { edgeTimeToFirstByteMs: 300 },
-				dimensions: host('wildwillows.app', { clientRequestPath: '/GameState/x' }),
-			},
-			{
-				count: 2,
-				sum: { edgeTimeToFirstByteMs: 10_000 },
-				avg: { edgeTimeToFirstByteMs: 5_000 },
-				dimensions: host('wildwillows.app', { clientRequestPath: '/slow' }),
-			},
-		]);
-		expect(rows[0].share).toBeCloseTo(0.75);
-		expect(rows[1].originAvgMs).toBeNull();
-		expect(slowPaths([])).toEqual([]);
 	});
 
 	it("takes the Worker's wall time from the busiest status, worst p99, in ms", () => {
