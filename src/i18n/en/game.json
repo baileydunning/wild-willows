@@ -87,7 +87,8 @@
 		"noPlacingInStation": "The station is furnished already. Place things outside or at home."
 	},
 	"confirm": {
-		"clearWateredBed": "Clear this watered soil bed? The water used on it is lost."
+		"clearWateredBed": "Clear this watered soil bed? The water used on it is lost.",
+		"floodBeforePlanting": "Flood this bed into open water? To plant here instead, switch to your basket ({tool1}) and press {interact}, or click the bed."
 	},
 	"block": {
 		"standingHere": "You're standing here — step off before flooding this bed into open water.",
@@ -143,5 +144,8 @@
 		"padPaint": "{verb} — Paint",
 		"padPlace": "{verb} — Place it here",
 		"padMove": "{verb} — Move it here"
+	},
+	"verb": {
+		"plant": "Plant"
 	}
 }

@@ -87,7 +87,8 @@
 		"noPlacingInStation": "La estación ya está amueblada. Coloca cosas fuera o en casa."
 	},
 	"confirm": {
-		"clearWateredBed": "¿Despejar este bancal regado? El agua que usaste en él se perderá."
+		"clearWateredBed": "¿Despejar este bancal regado? El agua que usaste en él se perderá.",
+		"floodBeforePlanting": "¿Inundar este bancal y convertirlo en agua abierta? Para plantar aquí, cambia a la cesta ({tool1}) y pulsa {interact}, o haz clic en el bancal."
 	},
 	"block": {
 		"standingHere": "Estás justo encima — apártate antes de inundar este bancal y convertirlo en agua abierta.",
@@ -143,5 +144,8 @@
 		"padPaint": "{verb} — Pintar",
 		"padPlace": "{verb} — Colocarlo aquí",
 		"padMove": "{verb} — Moverlo aquí"
+	},
+	"verb": {
+		"plant": "Plantar"
 	}
 }

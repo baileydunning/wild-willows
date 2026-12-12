@@ -21,7 +21,11 @@
 		"placeItem": "Place {name}",
 		"place": "Place",
 		"kitsNote": "Kits (like restoration kits) are not placed and can't be discarded — crafting them is what counts.",
-		"materialsGuide": "What can I gather here?"
+		"materialsGuide": "What can I gather here?",
+		"usedIn": "Used for: {list}",
+		"usedMore": "{count} more",
+		"usedPlanting": "planting",
+		"usedNothingYet": "Nothing you can make uses this yet."
 	},
 	"materials": {
 		"title": "Materials Guide",
@@ -491,9 +495,9 @@
 		"finish": "Finish",
 		"welcome": {
 			"title": "Welcome, caretaker",
-			"text": "This meadow was stripped bare and its animals moved away. You're here to help it heal. Walk around with {move} or the arrow keys.",
-			"touch": "This meadow was stripped bare and its animals moved away. You're here to help it heal. Walk around with the joystick in the corner.",
-			"pad": "This meadow was stripped bare and its animals moved away. You're here to help it heal. Walk around with the {stick}. Press {down} on the d-pad for the next tip any time.",
+			"text": "The animals left this meadow when it was stripped bare. You're here to bring them back. Walk with {move} or the arrow keys.",
+			"touch": "The animals left this meadow when it was stripped bare. You're here to bring them back. Walk with the joystick in the corner.",
+			"pad": "The animals left this meadow when it was stripped bare. You're here to bring them back. Walk with the {stick}. Press {down} on the d-pad for the next tip.",
 			"done": "You can walk anywhere in the meadow."
 		},
 		"coreLoop": {
@@ -509,9 +513,9 @@
 		},
 		"gather": {
 			"title": "Gather materials",
-			"text": "Everything you build starts as materials. Walk up to a glowing spot and press {interact}, or click it when you're close. Get some seeds and some plant fiber.",
-			"touch": "Everything you build starts as materials. Walk up to a glowing spot and tap it. Get some seeds and some plant fiber.",
-			"pad": "Everything you build starts as materials. Walk up to a glowing spot and press {a}. Get some seeds and some plant fiber.",
+			"text": "Walk up to a glowing spot and press {interact} (or click it). Get some seeds and some plant fiber.",
+			"touch": "Walk up to a glowing spot and tap it. Get some seeds and some plant fiber.",
+			"pad": "Walk up to a glowing spot and press {a}. Get some seeds and some plant fiber.",
 			"done": "That's enough for your first patch of grass."
 		},
 		"chest": {
@@ -522,30 +526,30 @@
 		},
 		"land": {
 			"title": "Make a garden bed",
-			"text": "Plants need loose, wet soil. Press {tool2} for the shovel and click a bare tile next to you to dig it. Then press {tool3} for the watering can and click the same tile.",
-			"touch": "Plants need loose, wet soil. Tap the shovel, then tap a bare tile next to you to dig it. Then tap the watering can and tap the same tile.",
-			"pad": "Plants need loose, wet soil. Press {rb} for the shovel and {a} to dig the marked tile in front of you. Then {rb} again for the watering can and {a} to water it. The {rstick} moves the mark.",
+			"text": "Seeds need a garden bed: dug, then watered. Press {tool2} for the shovel and click a bare tile next to you. Then press {tool3} for the watering can and click that same tile once.",
+			"touch": "Seeds need a garden bed: dug, then watered. Tap the shovel, then a bare tile next to you. Then tap the watering can and tap that same tile once.",
+			"pad": "Seeds need a garden bed: dug, then watered. Press {rb} for the shovel and {a} to dig the marked tile. Then {rb} for the watering can and {a} once to water it. The {rstick} moves the mark.",
 			"done": "A watered bed, ready for planting."
 		},
 		"plant": {
 			"title": "Plant something",
-			"text": "Living plants grow into habitat over time, and planting takes seeds. Press {tool1} for the basket and gather a few more seeds if you need them. Then walk up to your watered bed and press {interact} to plant.",
-			"touch": "Living plants grow into habitat over time, and planting takes seeds. Tap the basket and gather a few more seeds if you need them. Then tap your watered bed to plant.",
-			"pad": "Living plants grow into habitat over time, and planting takes seeds. Press {lb} until you're holding the basket and gather a few more seeds if you need them. Then walk up to the bed and press {a} to plant.",
+			"text": "Now put seeds in it. Press {tool1} for the basket (watering again would flood the bed). Walk up to the bed and press {interact} (or click it), then pick a plant. Short on seeds? Gather a few more first.",
+			"touch": "Now put seeds in it. Tap the basket (watering again would flood the bed). Tap the bed and pick a plant. Short on seeds? Gather a few more first.",
+			"pad": "Now put seeds in it. Press {lb} until you hold the basket (watering again would flood the bed). Walk up to the bed, press {a}, and pick a plant. Short on seeds? Gather a few more first.",
 			"done": "Planted. Give it time to grow."
 		},
 		"water": {
 			"title": "Make a pond",
-			"text": "Lots of animals need water to drink and raise their young. With the watering can ({tool3}), click a watered bed again to flood it. Flood three tiles side by side to make a small pond. Out of water? Gather more at a puddle.",
-			"touch": "Lots of animals need water to drink and raise their young. With the watering can, tap a watered bed again to flood it. Flood three tiles side by side to make a small pond. Out of water? Gather more at a puddle.",
-			"pad": "Lots of animals need water to drink and raise their young. With the watering can, press {a} on a watered bed to flood it. Flood three tiles side by side to make a small pond. Out of water? Switch to the basket and gather more at a puddle.",
+			"text": "Animals need water too. With the watering can ({tool3}), click a watered bed again to flood it. Flood three tiles side by side for a small pond. Out of water? Fill up at a puddle.",
+			"touch": "Animals need water too. With the watering can, tap a watered bed again to flood it. Flood three tiles side by side for a small pond. Out of water? Fill up at a puddle.",
+			"pad": "Animals need water too. With the watering can, press {a} on a watered bed to flood it. Flood three tiles side by side for a small pond. Out of water? Switch to the basket and fill up at a puddle.",
 			"done": "A pond! The meadow just got more welcoming."
 		},
 		"journal": {
 			"title": "What animals need",
-			"text": "Your journal lists every animal that could live here and what each one needs to come back. Press {journal}, or click the book in the menu.",
-			"touch": "Your journal lists every animal that could live here and what each one needs to come back. Tap the book in the menu.",
-			"pad": "Your journal lists every animal that could live here and what each one needs to come back. Press {y} to open it.",
+			"text": "Your journal shows what each animal needs to come back. Press {journal}, or click the book in the menu.",
+			"touch": "Your journal shows what each animal needs to come back. Tap the book in the menu.",
+			"pad": "Your journal shows what each animal needs to come back. Press {y} to open it.",
 			"inPanel": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelTouch": "Each animal's entry says what it needs to come back. Close the journal when you're done.",
 			"inPanelPad": "Each animal's entry says what it needs to come back. {b} closes the journal.",
@@ -577,16 +581,16 @@
 		},
 		"crafting": {
 			"title": "Open crafting",
-			"text": "Crafting turns materials into habitat for animals. Press {crafting}, or click the hammer in the menu at the top right.",
-			"touch": "Crafting turns materials into habitat for animals. Tap the hammer in the menu at the top right.",
-			"pad": "Crafting turns materials into habitat for animals. Press {x} to open it. Every menu, Settings and Save and quit are in the bar at the top right: press {view} to go up there.",
+			"text": "Crafting turns materials into habitat. Press {crafting}, or click the hammer at the top right.",
+			"touch": "Crafting turns materials into habitat. Tap the hammer at the top right.",
+			"pad": "Crafting turns materials into habitat. Press {x} to open it. {view} takes you to the menu bar up top, where Settings and Save and quit are too.",
 			"done": "This is where habitat gets made."
 		},
 		"craftGrass": {
 			"title": "Craft a Grass Patch",
-			"text": "Grass is food and cover for insects, so it's the first thing the meadow needs. Open crafting ({crafting}), find Grass Patch, and click Craft.",
-			"touch": "Grass is food and cover for insects, so it's the first thing the meadow needs. Open crafting, find Grass Patch, and tap Craft.",
-			"pad": "Grass is food and cover for insects, so it's the first thing the meadow needs. Open crafting ({x}), find Grass Patch, and press {a} on Craft.",
+			"text": "Grass feeds and hides insects, so the meadow needs it first. In crafting ({crafting}), find Grass Patch and click Craft.",
+			"touch": "Grass feeds and hides insects, so the meadow needs it first. In crafting, find Grass Patch and tap Craft.",
+			"pad": "Grass feeds and hides insects, so the meadow needs it first. In crafting ({x}), find Grass Patch and press {a} on Craft.",
 			"inPanel": "Grass is food and cover for insects. Find Grass Patch and click Craft.",
 			"inPanelTouch": "Grass is food and cover for insects. Find Grass Patch and tap Craft.",
 			"inPanelPad": "Grass is food and cover for insects. Find Grass Patch with the {stick} and press {a} on Craft.",
@@ -594,9 +598,9 @@
 		},
 		"placeGrass": {
 			"title": "Place it on the land",
-			"text": "Open crafting ({crafting}) and click Grass Patch under Ready to place. Then click open ground near you to set it down.",
-			"touch": "Open crafting and tap Grass Patch under Ready to place. Then tap open ground near you to set it down.",
-			"pad": "Open crafting ({x}) and choose Grass Patch under Ready to place. Walk to open ground and press {a} to set it down.",
+			"text": "Crafted things are placed, not planted. In crafting ({crafting}), click Grass Patch under Ready to place, then click open ground near you.",
+			"touch": "Crafted things are placed, not planted. In crafting, tap Grass Patch under Ready to place, then tap open ground near you.",
+			"pad": "Crafted things are placed, not planted. In crafting ({x}), choose Grass Patch under Ready to place, then walk to open ground and press {a}.",
 			"inPanel": "Click Grass Patch under Ready to place, then click open ground near you.",
 			"inPanelTouch": "Tap Grass Patch under Ready to place, then tap open ground near you.",
 			"inPanelPad": "Choose Grass Patch under Ready to place, then walk to open ground and press {a}.",
@@ -604,21 +608,21 @@
 		},
 		"proximity": {
 			"title": "Build little neighborhoods",
-			"text": "Animals settle where food, water, and shelter are close together. Grass by your pond with a shrub nearby will bring more visitors than pieces spread far apart.",
-			"touch": "Animals settle where food, water, and shelter are close together. Grass by your pond with a shrub nearby will bring more visitors than pieces spread far apart."
+			"text": "Animals settle where food, water and shelter are close together. Grass by your pond with a shrub nearby brings more visitors than pieces spread far apart.",
+			"touch": "Animals settle where food, water and shelter are close together. Grass by your pond with a shrub nearby brings more visitors than pieces spread far apart."
 		},
 		"secondAnimal": {
 			"title": "Bring back another animal",
-			"text": "The grasshopper came back on its own. Other animals need more. Open your journal ({journal}), pick an animal, and build what it asks for, close together.",
-			"touch": "The grasshopper came back on its own. Other animals need more. Tap the book in the menu, pick an animal, and build what it asks for, close together.",
-			"pad": "The grasshopper came back on its own. Other animals need more. Press {y} for your journal, pick an animal, and build what it asks for, close together.",
+			"text": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal ({journal}) has every animal.",
+			"touch": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal has every animal.",
+			"pad": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal ({y}) has every animal.",
 			"done": "Another animal is back. That is how the whole preserve heals."
 		},
 		"grasshopper": {
 			"title": "Your first visitor",
-			"text": "With grass to eat and hide in, a grasshopper has come back. Animals return on their own once a place has what they need. Walk over and click it to record it in your journal.",
-			"touch": "With grass to eat and hide in, a grasshopper has come back. Animals return on their own once a place has what they need. Walk over and tap it to record it in your journal.",
-			"pad": "With grass to eat and hide in, a grasshopper has come back. Animals return on their own once a place has what they need. Walk up to it and press {a} to record it in your journal.",
+			"text": "A grasshopper came back for the grass. Animals return on their own once a place has what they need. Click it to record it in your journal.",
+			"touch": "A grasshopper came back for the grass. Animals return on their own once a place has what they need. Tap it to record it in your journal.",
+			"pad": "A grasshopper came back for the grass. Animals return on their own once a place has what they need. Walk up to it and press {a} to record it in your journal.",
 			"done": "Recorded! That's your first animal back."
 		},
 		"star": {
@@ -629,9 +633,9 @@
 		},
 		"goals": {
 			"title": "Your goals",
-			"text": "Your goals are on the left, under the meadow card. When one is done, press {claim} or click Claim to collect its reward, and a new goal takes its place.",
-			"touch": "Your goals are on the left, under the meadow card. When one is done, tap Claim to collect its reward, and a new goal takes its place.",
-			"pad": "Your goals are on the left, under the meadow card. When one is done, press the left stick in ({ls}) to collect its reward, and a new goal takes its place."
+			"text": "Your goals are on the left, under the meadow card. When one is done, press {claim} or click Claim to collect its reward.",
+			"touch": "Your goals are on the left, under the meadow card. When one is done, tap Claim to collect its reward.",
+			"pad": "Your goals are on the left, under the meadow card. When one is done, press the left stick in ({ls}) to collect its reward."
 		},
 		"home": {
 			"title": "Make yourself at home",
@@ -654,17 +658,19 @@
 		},
 		"navigate": {
 			"title": "Read the meadow",
-			"text": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Hover over the ? beside a bar to learn more.",
-			"touch": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Tap the ? beside a bar to learn more.",
-			"pad": "The card at the top left shows how the meadow is doing. Health is how well it can support life, and it's low because the ground is bare. Habitat you add raises it. Press {down} when you're ready."
+			"text": "The card at the top left shows how the meadow is doing. Health is low because the ground is bare, and habitat you add raises it. Hover the ? beside a bar to read more.",
+			"touch": "The card at the top left shows how the meadow is doing. Health is low because the ground is bare, and habitat you add raises it. Tap the ? beside a bar to read more.",
+			"pad": "The card at the top left shows how the meadow is doing. Health is low because the ground is bare, and habitat you add raises it. Press {down} when you're ready."
 		},
 		"moreAnimals": {
 			"title": "Explore at your own pace",
-			"text": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({journal}) shows what animals still need. As the meadow heals, the trail to the next area opens. The map ({map}) shows what it takes.",
-			"touch": "You know the loop now: gather, build habitat, and see who comes back. Your journal shows what animals still need. As the meadow heals, the trail to the next area opens. The map shows what it takes.",
-			"pad": "You know the loop now: gather, build habitat, and see who comes back. Your journal ({y}) shows what animals still need. As the meadow heals, the trail to the next area opens. After this, {up} on the d-pad opens the map. {view} takes you up to every menu, Settings and Save and quit, and once a menu is open {lb} and {rb} switch between them."
+			"text": "That's the loop: gather, build habitat, see who comes back. As the meadow heals, the trail to the next area opens. The map ({map}) shows what it takes.",
+			"touch": "That's the loop: gather, build habitat, see who comes back. As the meadow heals, the trail to the next area opens. The map shows what it takes.",
+			"pad": "That's the loop: gather, build habitat, see who comes back. As the meadow heals, the trail to the next area opens. {up} on the d-pad opens the map. {view} reaches every menu, and inside one {lb} and {rb} switch between them."
 		},
-		"keyOr": "{a} or {b}"
+		"keyOr": "{a} or {b}",
+		"goalPicAlt": "The same corner of the meadow before and after: bare dry ground on the left, and on the right grass, flowers, a pond, a cottage and a bluebird.",
+		"goalPicCaption": "Before and after: what this meadow can become."
 	},
 	"help": {
 		"title": "How to Play",

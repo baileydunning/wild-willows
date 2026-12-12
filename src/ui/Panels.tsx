@@ -159,6 +159,33 @@ export function InventoryPanel() {
 		data.recipes.filter((r) => r.category === 'kit' || r.category === 'gear').map((r) => r.output.itemId),
 	);
 
+	// What each material is for, from the recipes the player can make right now
+	// (playtest: "add brief tooltips over inventory items so players immediately
+	// know what each resource does"). Written on the row rather than in a hover
+	// tooltip so it works the same on touch and a controller. Only unlocked
+	// recipes are named: this must not spoil what is still to come.
+	const usesOf = (id: string) => {
+		const makes: string[] = [];
+		let plants = false;
+		for (const r of data.recipes) {
+			if (!r.materials?.[id]) continue;
+			const obj = data.habitatObjects.find((o) => o.id === r.output.itemId);
+			if (obj?.plantable) {
+				if (!r.unlockBiome || state.player.unlockedBiomes.includes(r.unlockBiome)) plants = true;
+				continue;
+			}
+			if (!recipeUnlocked(r, data, state)) continue;
+			const name = obj ? content('habitatObject', obj.id, 'name', obj.name) : content('recipe', r.id, 'name', r.name);
+			if (!makes.includes(name)) makes.push(name);
+		}
+		const parts = makes.slice(0, 3);
+		if (makes.length > 3) parts.push(t('panels.inventory.usedMore', { count: makes.length - 3 }));
+		if (plants) parts.push(t('panels.inventory.usedPlanting'));
+		return parts.length
+			? t('panels.inventory.usedIn', { list: parts.join(', ') })
+			: t('panels.inventory.usedNothingYet');
+	};
+
 	const toss = (kind: 'material' | 'crafted', id: string, qty: number, name: string) => {
 		void confirmAsync(t('panels.inventory.confirmDiscard', { qty, name })).then((ok) => {
 			if (ok) discard(kind, id, qty, name);
@@ -181,7 +208,10 @@ export function InventoryPanel() {
 					return (
 						<div className="cell row" key={id}>
 							<ResourceIcon id={id} color={resColor(data, id)} />
-							<span className="grow">{name}</span>
+							<span className="grow inv-name">
+								{name}
+								<span className="inv-uses muted small">{usesOf(id)}</span>
+							</span>
 							<b>×{qty}</b>
 							<button
 								className="subtle"

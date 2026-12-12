@@ -234,6 +234,10 @@ interface Interactable {
 	/** A stable identity for something that moves (a dog), so the focus ring can
 	 *  follow it without treating every step as a new target. */
 	key?: string;
+	/** A one-word verb shown beside the key badge over the focused thing
+	 *  ("E  Plant"), for interactions a new caretaker can't guess from the sprite
+	 *  alone. The bottom bar has the full sentence, but it sits far from the tile. */
+	verb?: string;
 }
 
 /** One placement mid-construction: the sprite so far, the tracker that ties
@@ -308,6 +312,7 @@ export class WorldScene extends Phaser.Scene {
 		interact: Phaser.Input.Keyboard.Key[];
 	} = { up: [], down: [], left: [], right: [], interact: [] };
 	private interactBadge?: Phaser.GameObjects.Text;
+	private interactVerb?: Phaser.GameObjects.Text;
 	private groundTiles: Phaser.GameObjects.Image[] = [];
 	// Living vegetation out in the unwalkable surround/edge — tinted from dead
 	// (brown) to alive as the biome's health rises, so the whole world beyond the
@@ -1416,8 +1421,22 @@ export class WorldScene extends Phaser.Scene {
 			// render the key at the texture supersample density so it stays crisp when zoomed in
 			.setResolution(TEX_SCALE)
 			.setOrigin(0.5);
-		this.highlight = this.add.container(0, 0, [ring, badgeBg, badgeText]).setDepth(6000).setVisible(false);
+		// The optional verb pill to the right of the key ("E  Plant").
+		const verbText = this.add
+			.text(12, -30, '', {
+				fontFamily: 'Quicksand, sans-serif',
+				fontSize: '11px',
+				color: '#f0e8d4',
+				fontStyle: 'bold',
+				backgroundColor: '#2b3321',
+				padding: { x: 5, y: 2 },
+			})
+			.setResolution(TEX_SCALE)
+			.setOrigin(0, 0.5)
+			.setVisible(false);
+		this.highlight = this.add.container(0, 0, [ring, badgeBg, badgeText, verbText]).setDepth(6000).setVisible(false);
 		this.interactBadge = badgeText;
+		this.interactVerb = verbText;
 		this.ringPulse = this.tweens.add({
 			targets: ring,
 			scale: { from: 0.92 * INV_TEX_SCALE, to: 1.08 * INV_TEX_SCALE },
@@ -1865,6 +1884,7 @@ export class WorldScene extends Phaser.Scene {
 			playerTy: Math.floor((this.player.y + 8) / TILE),
 			// only a watered bed can be flooded, so only then is the gate worth testing
 			onGateTrail: existing?.type === 'watered' ? blocksGateTrail(tx, ty, this.gateGeom()) : false,
+			neverPlanted: existing?.type === 'watered' ? this.neverPlanted() : false,
 		});
 		return {
 			area: this.area,
@@ -1872,9 +1892,23 @@ export class WorldScene extends Phaser.Scene {
 			y: ty,
 			action: d.action,
 			expect: d.expect,
-			confirm: d.confirmKey ? t(d.confirmKey) : undefined,
+			confirm: d.confirmKey
+				? t(d.confirmKey, {
+						interact: this.interactHintKey(),
+						tool1: keyLabel((getBindings().tool1 || [])[0] || '1'),
+					})
+				: undefined,
 			block: d.blockKey ? t(d.blockKey) : undefined,
 		};
+	}
+
+	/** Has this caretaker never planted anything? Reads the server's running tally
+	 *  when there is one (it covers the whole preserve), else this snapshot. */
+	private neverPlanted(): boolean {
+		const s: any = bridge.shared.state;
+		if (!s?.player) return false;
+		if (s.player.standing) return Object.keys(s.player.standing.planted || {}).length === 0;
+		return !s.placements?.some((p: any) => typeof p.plantedAt === 'number');
 	}
 
 	private tileReachable(tx: number, ty: number): boolean {
@@ -3575,6 +3609,7 @@ export class WorldScene extends Phaser.Scene {
 			x,
 			y,
 			label: t('game.label.plantBed'),
+			verb: t('game.verb.plant'),
 			action: () => bridge.emit('bed-clicked', { area: this.area, x: tile.x, y: tile.y }),
 		};
 		// The zone lives in the terrain group, not the dynamic one, so it survives a
@@ -7713,6 +7748,10 @@ export class WorldScene extends Phaser.Scene {
 				this.syncRingPulse(); // the pulse only ticks while the ring is on screen
 			}
 			this.highlight.setPosition(focus.x, focus.y + 2);
+			const verb = focus.verb || '';
+			if (this.interactVerb && this.interactVerb.text !== verb) {
+				this.interactVerb.setText(verb).setVisible(!!verb);
+			}
 		} else if (this.highlight.visible) {
 			// The common case is "nothing in range", which used to re-assert
 			// visible=false on every single frame for the whole session.

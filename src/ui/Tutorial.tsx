@@ -11,6 +11,8 @@ import { hasKey } from '../i18n';
 import { padVars, usePadState } from '../gamepad/glyphs';
 import { PadCap } from './PadCap';
 import { TutorialArrow, type ArrowTarget } from './TutorialArrow';
+import { TutorialSpotlight } from './TutorialSpotlight';
+import meadowBeforeAfter from './img/meadow-before-after.webp';
 import { getBindings, keyLabel } from '../keybindings';
 import { usePrefs } from '../prefs';
 
@@ -34,6 +36,10 @@ interface StepDef {
 	done: (args: { state: any; flags: Flags }) => boolean;
 	/** What the guide arrow points at, best first (see TutorialArrow.tsx). */
 	arrow?: (args: { state: any; panel: string | null }) => ArrowTarget[];
+	/** For a card that explains a piece of the interface: dim everything but
+	 *  this (TutorialSpotlight.tsx). Never on a card that sends the player off
+	 *  to do something in the world. */
+	spotlight?: string;
 }
 
 // Four named chapters. Labels live in panels.tutorial.chapters.* (the keys are
@@ -142,6 +148,7 @@ const BASE_STEPS: StepDef[] = [
 		// trying the card and decided the tutorial had stopped responding.
 		done: ({ flags }) => flags.readMeter,
 		arrow: () => [{ dom: '[data-tut="meadow-card"] .meter-hint' }, { dom: '[data-tut="meadow-card"]' }],
+		spotlight: '[data-tut="meadow-card"]',
 	},
 	{
 		icon: 'hammer',
@@ -245,8 +252,14 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.secondAnimal',
 		hasTouch: true,
 		chapter: 4,
-		// No arrow: it would sit on the journal button the whole time they build.
+		// Points at the Next visitor card (NextVisitor.tsx), which appears at this
+		// step and lists what the closest animal still needs. Not at the journal
+		// button: an arrow there sat on it the whole time they built.
 		done: ({ state }) => (state?.discoveries?.length || 0) >= 2,
+		arrow: () => [
+			{ dom: '.next-visitor', side: 'right' },
+			{ dom: '.next-visitor-pill', side: 'right' },
+		],
 	},
 	// The hand-off: reveal the goal board (see TUTORIAL_GOALS_STEP below) and say
 	// what's on it. Second-to-last on purpose — the tutorial's closing word should
@@ -259,6 +272,7 @@ const BASE_STEPS: StepDef[] = [
 		done: NEXT_ONLY,
 		// Beside it rather than above, where the meadow card sits.
 		arrow: () => [{ dom: '.tasks-board', side: 'right' }],
+		spotlight: '.tasks-board',
 	},
 	{
 		icon: 'paw',
@@ -287,6 +301,9 @@ const DONE_STEP = 99;
 export const TUTORIAL_MENUS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.crafting');
 export const TUTORIAL_TOOLBELT_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.land');
 export const TUTORIAL_GOALS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.goals');
+/** Where the Next visitor card (NextVisitor.tsx) first appears: the step that
+ *  asks for a second animal, which is the job that card exists to help with. */
+export const TUTORIAL_SECOND_ANIMAL_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.secondAnimal');
 
 /**
  * Has this save's tutorial reached (or passed) a step?
@@ -679,8 +696,13 @@ export function Tutorial() {
 		);
 	}
 
+	// Only while the card is up and still reading: not once the step is done, and
+	// not minimized, which is the player saying they want the screen back.
+	const spotlight = def.spotlight && !celebrating && !minimized ? def.spotlight : null;
+
 	return (
 		<>
+			<TutorialSpotlight selector={spotlight} />
 			<TutorialArrow targets={arrowTargets} />
 			<div
 				ref={dragRef}
@@ -726,6 +748,14 @@ export function Tutorial() {
 									{celebrating ? t('panels.tutorial.niceWork') : t(`${def.key}.title`)}
 								</div>
 								<div className="tutorial-text">{celebrating && done ? done : stepText(def)}</div>
+								{/* What the meadow can become, on the very first card: a playtester
+								    asked for "a glimpse of what I'm working toward". */}
+								{def.key === 'panels.tutorial.welcome' && !celebrating && (
+									<figure className="tutorial-goal-pic">
+										<img src={meadowBeforeAfter} alt={t('panels.tutorial.goalPicAlt')} width={280} height={175} />
+										<figcaption>{t('panels.tutorial.goalPicCaption')}</figcaption>
+									</figure>
+								)}
 								{DEMO && def.key === 'panels.tutorial.welcome' && !celebrating && (
 									<div className="tutorial-demo-note">
 										<Icon name="sparkle" size={13} /> {t('panels.tutorial.demoNote')}

@@ -10055,3 +10055,94 @@ button.journal-tile-btn {
 [data-theme='dark'] .journal-tile-hidden .journal-tile-art > *:not(.journal-tile-badge) {
 	filter: brightness(0) invert(1) opacity(0.2);
 }
+
+/* Next visitor (NextVisitor.tsx): one animal and what it still needs, under the goals. */
+.next-visitor {
+	margin-top: 6px;
+	padding: 8px 10px 9px;
+}
+/* Its folded state: the goals pill's look, under its own class so nothing that
+   looks for the goals board or pill finds this one instead. */
+.next-visitor-pill {
+	margin-top: 6px;
+	align-self: flex-start;
+	width: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 11px;
+	font-size: calc(12.5px * var(--ui-scale));
+	font-weight: 700;
+	color: var(--ink-soft);
+	cursor: pointer;
+}
+.next-visitor-row {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+.next-visitor .tasks-steps {
+	margin-top: 6px;
+}
+.next-visitor .tasks-step {
+	align-items: flex-start;
+}
+.next-visitor-hint {
+	margin: 6px 0 0;
+	font-size: calc(11.5px * var(--ui-scale));
+	color: var(--ink-soft);
+	line-height: 1.35;
+}
+.next-visitor-link {
+	margin-top: 5px;
+	font-size: calc(11.5px * var(--ui-scale));
+}
+/* Counts inside goal text, so "25" and "10" read before the words around them. */
+.num-strong {
+	font-weight: 800;
+	color: var(--green-2, #6aa253);
+}
+
+/* Tutorial spotlight (TutorialSpotlight.tsx): a clear hole over the thing a card
+   explains, with everything else dimmed by its shadow. Below the card (40) and
+   the arrow (85), above the HUD (10). */
+.tutorial-spotlight {
+	position: fixed;
+	z-index: 35;
+	border-radius: 16px;
+	pointer-events: none;
+	box-shadow: 0 0 0 200vmax rgba(20, 26, 16, 0.5);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+[data-reduce-motion='1'] .tutorial-spotlight {
+	transition: none;
+}
+/* The before-and-after picture on the tutorial's first card. */
+.tutorial-goal-pic {
+	margin: 8px 0 0;
+}
+.tutorial-goal-pic img {
+	display: block;
+	width: 100%;
+	max-width: calc(280px * var(--ui-scale));
+	height: auto;
+	border-radius: 10px;
+	border: 1.5px solid var(--line);
+}
+.tutorial-goal-pic figcaption {
+	margin-top: 3px;
+	font-size: calc(11px * var(--ui-scale));
+	color: var(--ink-soft);
+}
+
+/* Basket rows: a material's name with what it is used for underneath. */
+.inv-name {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+.inv-uses {
+	font-size: calc(11px * var(--ui-scale));
+}

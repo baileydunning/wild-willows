@@ -519,6 +519,12 @@ export function terraformDecision(opts: {
 	playerTy: number;
 	/** Whether this tile is the mouth of a trail gate (see blocksGateTrail). */
 	onGateTrail: boolean;
+	/** True while the caretaker has never planted anything. A new caretaker who
+	 *  digs and waters a bed and then clicks it again with the can, expecting that
+	 *  to plant, floods it instead (playtest: "I kept building a soil plot and
+	 *  watering it"). Until the first planting, flooding asks first and says how
+	 *  planting actually works. */
+	neverPlanted?: boolean;
 }): TerraformDecision {
 	const action = terraformActionFor(opts.activeTool, opts.existingType);
 	let confirmKey: string | undefined;
@@ -532,6 +538,8 @@ export function terraformDecision(opts: {
 			// Same for the mouth of a trail gate: water there walls off the way into
 			// the next biome (mirrors the check in the Terraform endpoint).
 			else if (opts.onGateTrail) blockKey = 'game.block.gateTrail';
+			// Before the first planting, a flood is far more often a mistaken plant.
+			else if (opts.neverPlanted) confirmKey = 'game.confirm.floodBeforePlanting';
 			// otherwise flooding happens immediately — no confirmation prompt
 		}
 	}
