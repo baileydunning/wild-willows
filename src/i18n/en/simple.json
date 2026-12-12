@@ -1341,7 +1341,7 @@
 				"description": "Smooth sea glass pressed into the sand. A shiny path that keeps boots off the dunes."
 			},
 			"small-chest": {
-				"description": "A woven and wood chest. Holds 120 materials. Anything in here can be used for crafting from anywhere."
+				"description": "A woven and wood chest. Holds 360 materials. Anything in here can be used for crafting from anywhere."
 			},
 			"field-journal-stand": {
 				"description": "A little stand for your journal. Read it wherever you put one."
@@ -1425,7 +1425,7 @@
 				"description": "A polished column of volcanic glass that catches the high light like dark, still water."
 			},
 			"large-chest": {
-				"description": "A big iron-banded chest. Holds 500 materials. Your main store."
+				"description": "A big iron-banded chest. Holds 1,500 materials. Your main store."
 			},
 			"home-bed": {
 				"description": "A comfy bed for resting between days of work."
@@ -1605,7 +1605,7 @@
 				"description": "Shells and sea glass strung on driftwood. They ring softly in the sea breeze."
 			},
 			"medium-chest": {
-				"description": "A stronger chest. Holds 250 materials."
+				"description": "A stronger chest. Holds 750 materials."
 			},
 			"flower-vase": {
 				"description": "A clay pot of meadow flowers to brighten your camp."

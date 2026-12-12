@@ -12486,8 +12486,8 @@ var habitat_objects_default = {
       shape: "chest",
       color: "#8a6a44",
       isChest: true,
-      chestCapacity: 120,
-      description: "A woven-and-wood chest. Holds 120 materials. Anything stored here feeds crafting from anywhere.",
+      chestCapacity: 360,
+      description: "A woven-and-wood chest. Holds 360 materials. Anything stored here feeds crafting from anywhere.",
       cozyKind: "storage"
     },
     {
@@ -12507,8 +12507,8 @@ var habitat_objects_default = {
       shape: "mediumchest",
       color: "#6e553c",
       isChest: true,
-      chestCapacity: 250,
-      description: "A sturdier chest. Holds 250 materials.",
+      chestCapacity: 750,
+      description: "A sturdier chest. Holds 750 materials.",
       cozyKind: "storage"
     },
     {
@@ -14182,8 +14182,8 @@ var habitat_objects_default = {
       shape: "largechest",
       color: "#5a4632",
       isChest: true,
-      chestCapacity: 500,
-      description: "A big iron-banded storage chest. Holds 500 materials \u2014 your main stockpile.",
+      chestCapacity: 1500,
+      description: "A big iron-banded storage chest. Holds 1,500 materials \u2014 your main stockpile.",
       cozyKind: "storage"
     },
     {
@@ -18989,9 +18989,9 @@ var habitat_objects_default = {
       shape: "gearlockers",
       color: "#6f6a62",
       isChest: true,
-      chestCapacity: 250,
+      chestCapacity: 750,
       stationMade: true,
-      description: "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 250 materials and counts as one of your chests."
+      description: "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 750 materials and counts as one of your chests."
     },
     {
       id: "meltwater-cistern",
@@ -29062,7 +29062,19 @@ async function reflowInterior(worldId, playerId, d) {
   if (moved) console.error(`save repair: re-placed ${moved} interior item(s) for world ${worldId}`);
   return moved;
 }
-var REPAIR_REV = 12;
+var REPAIR_REV = 13;
+async function raiseChestCapacities(worldId, d) {
+  const t2 = db();
+  let raised = 0;
+  for (const c of await byWorld(t2.Chest, worldId)) {
+    const want = d.object.get(c.size)?.chestCapacity;
+    if (typeof want === "number" && want > (c.capacity || 0)) {
+      await t2.Chest.patch(c.id, { capacity: want });
+      raised++;
+    }
+  }
+  return raised;
+}
 async function backfillFlora(worldId, playerId, d) {
   const earliest = {};
   for (const p of await byWorld(db().Placement, worldId)) {
@@ -29111,6 +29123,7 @@ async function repairSave(worldId, playerId, d, opts = {}) {
     await reflowInterior(worldId, playerId, d);
     await backfillCoziness(worldId, playerId, d);
     await backfillFlora(worldId, playerId, d);
+    await raiseChestCapacities(worldId, d);
     const states = await byWorld(db().BiomeState, worldId);
     for (const b of states) if (b.unlocked) await seedSceneryTerrain(worldId, playerId, b.biomeId);
     const missingWater = states.some((b) => b.unlocked && d.biome.get(b.biomeId) && !b.playerWater);
@@ -30408,7 +30421,7 @@ var DEV_PLAYER_SLUG = "bailey-test";
 function isDevSave(player) {
   return slugId(String(player?.name || "")) === DEV_PLAYER_SLUG;
 }
-var STARTER_CHEST = { x: 23, y: 5, size: "small-chest", capacity: 120 };
+var STARTER_CHEST = { x: 23, y: 5, size: "small-chest", capacity: 360 };
 var playerLocks = /* @__PURE__ */ new Map();
 var pendingPlayerPatch = /* @__PURE__ */ new Map();
 var bufferingPlayers = /* @__PURE__ */ new Set();
@@ -73038,6 +73051,54 @@ function tally(groups, dim) {
   }
   return out;
 }
+var hostOf = (g) => String(g?.dimensions?.clientRequestHTTPHost || "unknown");
+function groupByHost(rows2) {
+  const out = /* @__PURE__ */ new Map();
+  for (const g of rows2 || []) {
+    const h = hostOf(g);
+    const list = out.get(h);
+    if (list) list.push(g);
+    else out.set(h, [g]);
+  }
+  return out;
+}
+function siteBreakdown(R) {
+  const status = groupByHost(R.hostStatus);
+  const cache = groupByHost(R.hostCache);
+  const pages = groupByHost(R.pages);
+  return (R.byHost || []).map((g) => {
+    const host = hostOf(g);
+    return {
+      host,
+      requests: num(g?.count),
+      visits: num(g?.sum?.visits),
+      bytes: num(g?.sum?.edgeResponseBytes),
+      cache: R.hostCache ? splitByCache(cache.get(host) || []) : null,
+      status: R.hostStatus ? statusClasses(status.get(host) || []) : null,
+      pages: R.pages ? (pages.get(host) || []).map((p) => ({
+        path: String(p?.dimensions?.clientRequestPath || "/"),
+        views: num(p?.count),
+        visits: num(p?.sum?.visits),
+        bytes: num(p?.sum?.edgeResponseBytes)
+      })).sort((x, y) => y.views - x.views) : null
+    };
+  }).sort((x, y) => y.requests - x.requests);
+}
+function workerWall(groups) {
+  let p50 = null;
+  let p99 = null;
+  let biggest = -1;
+  for (const g of groups || []) {
+    const r = num(g?.sum?.requests);
+    const q = g?.quantiles || {};
+    if (typeof q.wallTimeP99 === "number") p99 = Math.max(p99 ?? 0, q.wallTimeP99);
+    if (r > biggest && typeof q.wallTimeP50 === "number") {
+      biggest = r;
+      p50 = q.wallTimeP50;
+    }
+  }
+  return { wallP50Ms: p50 == null ? null : p50 / 1e3, wallP99Ms: p99 == null ? null : p99 / 1e3 };
+}
 
 // server/endpoints-cloudflare.ts
 var GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
@@ -73082,12 +73143,25 @@ async function gql(token, query, variables) {
   }
 }
 var RANGE = "datetime_geq: $since, datetime_lt: $until";
+var PAGE_FILTER = ', edgeResponseContentTypeName: "html", edgeResponseStatus_lt: 400, requestSource: "eyeball"';
 var H = "httpRequestsAdaptiveGroups";
 var top = (key, limit, dims, extra = "", sum = "") => ({
   key,
   scope: "zone",
   body: `${key}: ${H}(limit: ${limit}, orderBy: [count_DESC], filter: { ${RANGE}${extra} }) { count ${sum} dimensions { ${dims} } }`
 });
+function seriesNode(bucket) {
+  const dim = bucket === "day" ? "datetimeHour: date" : "datetimeHour";
+  const order = bucket === "day" ? "date_ASC" : "datetimeHour_ASC";
+  return {
+    key: "series",
+    scope: "zone",
+    body: `series: ${H}(limit: 5000, orderBy: [${order}], filter: { ${RANGE} }) { count sum { visits edgeResponseBytes } dimensions { ${dim} cacheStatus } }`
+  };
+}
+var MAX_HOURS = 90 * 24;
+var DETAIL_MAX_HOURS = 30 * 24;
+var DAILY_BUCKETS_FROM_HOURS = 7 * 24;
 var GROUPS = {
   core: [
     {
@@ -73102,17 +73176,13 @@ var GROUPS = {
     top("byHost", 10, "clientRequestHTTPHost", "", "sum { edgeResponseBytes visits }")
   ],
   // Over time, split by cache status so the chart can stack edge against origin.
-  series: [
-    {
-      key: "series",
-      scope: "zone",
-      body: `series: ${H}(limit: 5000, orderBy: [datetimeHour_ASC], filter: { ${RANGE} }) { count sum { visits edgeResponseBytes } dimensions { datetimeHour cacheStatus } }`
-    }
-  ],
+  // Hourly up to a week; by day beyond that (see seriesNode), where a month of
+  // hours times every cache status would run into the 5,000-row page.
+  series: [seriesNode("hour")],
   geo: [
     top("countries", 250, "clientCountryName", "", "sum { visits edgeResponseBytes }"),
-    top("colos", 25, "coloCode"),
-    top("asns", 15, "clientASNDescription clientAsn")
+    top("colos", 25, "coloCode")
+    // No network-provider list: clientASNDescription is refused on this zone's plan.
   ],
   audience: [
     top("devices", 10, "clientDeviceType", "", "sum { visits }"),
@@ -73133,7 +73203,7 @@ var GROUPS = {
     {
       key: "daily",
       scope: "zone",
-      body: `daily: httpRequests1dGroups(limit: 10, orderBy: [date_ASC], filter: { date_geq: $sinceDate, date_leq: $untilDate }) { dimensions { date } uniq { uniques } sum { requests pageViews threats cachedRequests bytes } }`
+      body: `daily: httpRequests1dGroups(limit: 100, orderBy: [date_ASC], filter: { date_geq: $sinceDate, date_leq: $untilDate }) { dimensions { date } uniq { uniques } sum { requests pageViews threats cachedRequests bytes } }`
     }
   ],
   firewall: [
@@ -73153,7 +73223,24 @@ var GROUPS = {
       body: `fwPaths: firewallEventsAdaptiveGroups(limit: 10, orderBy: [count_DESC], filter: { ${RANGE} }) { count dimensions { clientRequestPath } }`
     }
   ],
+  // Per hostname: wildwillows.app and play.wildwillows.app are different
+  // things on one zone, so status and cache are split by host as well.
+  sites: [
+    top("hostStatus", 80, "clientRequestHTTPHost edgeResponseStatus"),
+    top("hostCache", 60, "clientRequestHTTPHost cacheStatus")
+  ],
+  // Pages people opened: HTML that came back fine, to a real visitor rather than
+  // a Cloudflare-internal request. Bots are NOT filtered out: telling them apart
+  // needs Bot Management, which this zone does not have.
+  pages: [top("pages", 80, "clientRequestHTTPHost clientRequestPath", PAGE_FILTER, "sum { visits edgeResponseBytes }")],
+  // No response times: Cloudflare's Timing Insights fields need a Pro plan,
+  // and this zone is on Free. The Harper tab has Harper's own endpoint timings.
   worker: [
+    {
+      key: "workerWall",
+      scope: "account",
+      body: `workerWall: workersInvocationsAdaptive(limit: 20, filter: { scriptName: $script, ${RANGE} }) { sum { requests } quantiles { wallTimeP50 wallTimeP99 } dimensions { status } }`
+    },
     {
       key: "invocations",
       scope: "account",
@@ -73207,7 +73294,10 @@ async function runGroup(token, nodes, vars) {
 var memo = /* @__PURE__ */ new Map();
 var CloudflareStats = class extends DashboardEndpoint {
   async get(target) {
-    const hours = Math.min(Math.max(parseInt(queryOne(target, "hours"), 10) || 24, 1), 168);
+    const asked = parseFloat(queryOne(target, "hours"));
+    const hours = Math.min(Math.max(Math.round((isFinite(asked) && asked > 0 ? asked : 24) * 4) / 4, 0.25), MAX_HOURS);
+    const detailHours = Math.min(hours, DETAIL_MAX_HOURS);
+    const bucket = detailHours > DAILY_BUCKETS_FROM_HOURS ? "day" : "hour";
     const fresh = queryOne(target, "fresh") === "1";
     const hit = memo.get(hours);
     if (hit && !fresh && Date.now() - hit.at < hit.ttl) return { ...hit.body, cached: true };
@@ -73219,7 +73309,8 @@ var CloudflareStats = class extends DashboardEndpoint {
     ].filter(Boolean);
     if (missing.length) return { configured: false, missing };
     const until = /* @__PURE__ */ new Date();
-    const since = new Date(until.getTime() - hours * 36e5);
+    const since = new Date(until.getTime() - detailHours * 36e5);
+    const dailySince = new Date(until.getTime() - hours * 36e5);
     const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
     const vars = {
       zone: zoneId,
@@ -73228,11 +73319,12 @@ var CloudflareStats = class extends DashboardEndpoint {
       script: WORKER_SCRIPT,
       since: iso(since),
       until: iso(until),
-      sinceDate: iso(since).slice(0, 10),
+      sinceDate: iso(dailySince).slice(0, 10),
       untilDate: iso(until).slice(0, 10)
     };
-    const names = Object.keys(GROUPS);
-    const results = await Promise.all(names.map((g) => runGroup(token, GROUPS[g], vars)));
+    const groups = { ...GROUPS, series: [seriesNode(bucket)] };
+    const names = Object.keys(groups);
+    const results = await Promise.all(names.map((g) => runGroup(token, groups[g], vars)));
     const R = {};
     const errors = {};
     for (const r of results) {
@@ -73272,12 +73364,7 @@ var CloudflareStats = class extends DashboardEndpoint {
         bytes: num(g?.sum?.edgeResponseBytes)
       })) : null,
       colos: has("colos") ? tally(R.colos, "coloCode") : null,
-      networks: has("asns") ? (R.asns || []).map((g) => ({
-        name: String(g?.dimensions?.clientASNDescription || "unknown"),
-        asn: num(Number(g?.dimensions?.clientAsn)),
-        requests: num(g?.count)
-      })) : null,
-      error: err("countries", "colos", "asns")
+      error: err("countries", "colos")
     };
     const withVisits = (rows2, dim) => (rows2 || []).map((g) => ({
       name: String(g?.dimensions?.[dim] || "unknown"),
@@ -73338,10 +73425,24 @@ var CloudflareStats = class extends DashboardEndpoint {
       byPath: has("fwPaths") ? tally(R.fwPaths, "clientRequestPath") : null,
       error: null
     } : { error: err("fwActions") };
-    const worker = has("invocations") ? { script: WORKER_SCRIPT, ...workerSummary(R.invocations || []), error: null } : { script: WORKER_SCRIPT, error: err("invocations") };
+    const worker = has("invocations") ? {
+      script: WORKER_SCRIPT,
+      ...workerSummary(R.invocations || []),
+      ...has("workerWall") ? workerWall(R.workerWall) : { wallP50Ms: null, wallP99Ms: null },
+      wallError: errors.workerWall || null,
+      error: null
+    } : { script: WORKER_SCRIPT, error: err("invocations") };
+    const sites = has("byHost") ? siteBreakdown({
+      byHost: R.byHost,
+      hostStatus: has("hostStatus") ? R.hostStatus : null,
+      hostCache: has("hostCache") ? R.hostCache : null,
+      pages: has("pages") ? R.pages : null
+    }) : null;
     const body = {
       configured: true,
       windowHours: hours,
+      detailHours,
+      seriesBucket: bucket,
       since: vars.since,
       until: vars.until,
       generatedAt: until.toISOString(),
@@ -73355,6 +73456,9 @@ var CloudflareStats = class extends DashboardEndpoint {
       content,
       firewall,
       worker,
+      sites,
+      sitesError: err("byHost", "hostStatus", "hostCache"),
+      pagesError: errors.pages || null,
       errors
     };
     const anyFailed = Object.keys(errors).length > 0;

@@ -308,7 +308,7 @@ export function isDevSave(player: any): boolean {
 
 // Starter base camp: tent + campfire scenery with a storage chest. Crafting
 // needs no station — it works anywhere, from the basket plus any chests.
-export const STARTER_CHEST = { x: 23, y: 5, size: 'small-chest', capacity: 120 };
+export const STARTER_CHEST = { x: 23, y: 5, size: 'small-chest', capacity: 360 };
 
 // ------------------------------------------------------------ player setup
 

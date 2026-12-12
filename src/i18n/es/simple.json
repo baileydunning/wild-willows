@@ -1377,7 +1377,7 @@
 				"description": "Vidrio de mar liso hundido en la arena. Un camino brillante que aleja las botas de las dunas."
 			},
 			"small-chest": {
-				"description": "Un cofre de mimbre y madera. Guarda 120 materiales. Lo de dentro sirve para crear desde cualquier sitio."
+				"description": "Un cofre de mimbre y madera. Guarda 360 materiales. Lo de dentro sirve para crear desde cualquier sitio."
 			},
 			"field-journal-stand": {
 				"description": "Un atril pequeño para tu diario. Léelo donde pongas uno."
@@ -1509,7 +1509,7 @@
 				"description": "Una columna pulida de vidrio volcánico que atrapa la luz como agua oscura y quieta."
 			},
 			"large-chest": {
-				"description": "Un cofre grande con bandas de hierro. Guarda 500 materiales. Tu despensa principal."
+				"description": "Un cofre grande con bandas de hierro. Guarda 1.500 materiales. Tu despensa principal."
 			},
 			"home-bed": {
 				"description": "Una cama cómoda para descansar entre días de trabajo."
@@ -2040,7 +2040,7 @@
 				"description": "Un arco curvo de sombreros pálidos que asoman por la paja húmeda del pasto después de la lluvia. El anillo es el borde de un hongo que crece hacia afuera bajo tierra, y puede ser más viejo que todas las plantas de alrededor."
 			},
 			"medium-chest": {
-				"description": "Un cofre más resistente. Guarda 250 materiales."
+				"description": "Un cofre más resistente. Guarda 750 materiales."
 			},
 			"mesquite-tree": {
 				"description": "Un árbol del desierto bajo y ancho. Sombra ligera y vainas de semillas para el matorral."

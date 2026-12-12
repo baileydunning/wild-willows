@@ -155,7 +155,9 @@ describe('clearMeadowStationGrounds', () => {
 			area: 'meadow',
 			...at,
 			size: 'medium-chest',
-			capacity: 40,
+			// Above the medium chest's definition, so raiseChestCapacities leaves it
+			// alone and this number proves the record itself came along.
+			capacity: 900,
 			contents: { branches: 7, seeds: 3 },
 		});
 		await holder.db.Player.patch(pid, { repairRev: 11 });
@@ -165,7 +167,7 @@ describe('clearMeadowStationGrounds', () => {
 		const chest = await holder.db.Chest.get(id);
 		expect(placed.x >= g.x0 && placed.x <= g.x1 && placed.y >= g.y0 && placed.y <= g.y1).toBe(false);
 		expect([chest.x, chest.y]).toEqual([placed.x, placed.y]);
-		expect(chest).toMatchObject({ size: 'medium-chest', capacity: 40, contents: { branches: 7, seeds: 3 } });
+		expect(chest).toMatchObject({ size: 'medium-chest', capacity: 900, contents: { branches: 7, seeds: 3 } });
 	});
 
 	it('never moves anything onto open water', async () => {

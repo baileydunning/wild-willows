@@ -3063,7 +3063,7 @@
 				"name": "Gazebo"
 			},
 			"gear-lockers": {
-				"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 250 materials and counts as one of your chests.",
+				"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 750 materials and counts as one of your chests.",
 				"name": "Gear Lockers"
 			},
 			"gentian-patch": {
@@ -3519,7 +3519,7 @@
 				"name": "Larder Burrow"
 			},
 			"large-chest": {
-				"description": "A big iron-banded storage chest. Holds 500 materials — your main stockpile.",
+				"description": "A big iron-banded storage chest. Holds 1,500 materials — your main stockpile.",
 				"name": "Large Chest"
 			},
 			"leaf-drey": {
@@ -3591,7 +3591,7 @@
 				"name": "Meadow Overlook Bench"
 			},
 			"medium-chest": {
-				"description": "A sturdier chest. Holds 250 materials.",
+				"description": "A sturdier chest. Holds 750 materials.",
 				"name": "Medium Chest"
 			},
 			"meltwater-cistern": {
@@ -3995,7 +3995,7 @@
 				"name": "Stepping-Stone Path"
 			},
 			"small-chest": {
-				"description": "A woven-and-wood chest. Holds 120 materials. Anything stored here feeds crafting from anywhere.",
+				"description": "A woven-and-wood chest. Holds 360 materials. Anything stored here feeds crafting from anywhere.",
 				"name": "Small Chest"
 			},
 			"small-pond": {

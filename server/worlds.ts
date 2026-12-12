@@ -772,7 +772,11 @@ export const rehangWallDecor = reflowInterior;
 // plant species was grown (player.found.flora, written by Plant). A save that
 // grew plants before it existed has them standing and an empty section; the
 // plantings still in the ground say which species, and when. backfillFlora.
-export const REPAIR_REV = 12;
+// REV 13: every chest's capacity was tripled (small 360, medium and the gear
+// lockers 750, large 1,500). A chest stores the capacity it was built with, so
+// one built before the change keeps the old number until raiseChestCapacities
+// brings it up to its definition. It only ever raises: nothing is taken away.
+export const REPAIR_REV = 13;
 
 /**
  * Fill player.found.flora from the plantings standing in this world: each
@@ -781,6 +785,26 @@ export const REPAIR_REV = 12;
  * dug up left no row and cannot be recovered; it is recorded the next time it is
  * planted.
  */
+/**
+ * Bring every chest in this world up to its definition's capacity. A Chest row
+ * keeps the capacity it was built with, so retuning `chestCapacity` in
+ * habitat-objects.json would otherwise only reach chests built afterwards.
+ * Raises only: a chest whose stored number is already at or above its
+ * definition is left alone, so lowering a capacity never strands contents.
+ */
+export async function raiseChestCapacities(worldId: string, d: any): Promise<number> {
+	const t = db();
+	let raised = 0;
+	for (const c of await byWorld(t.Chest, worldId)) {
+		const want = d.object.get(c.size)?.chestCapacity;
+		if (typeof want === 'number' && want > (c.capacity || 0)) {
+			await t.Chest.patch(c.id, { capacity: want });
+			raised++;
+		}
+	}
+	return raised;
+}
+
 export async function backfillFlora(worldId: string, playerId: string, d: any): Promise<void> {
 	const earliest: Record<string, number> = {};
 	for (const p of await byWorld(db().Placement, worldId)) {
@@ -874,6 +898,8 @@ export async function repairSave(
 		await backfillCoziness(worldId, playerId, d);
 		// The Flora section's record of what has been grown. Not a biome change.
 		await backfillFlora(worldId, playerId, d);
+		// Chests built before a capacity change. Not a biome change either.
+		await raiseChestCapacities(worldId, d);
 		// Any of those three changes which animals count as home, and
 		// BiomeState.returnedCount is a stored number that only recalcBiome
 		// recomputes. Left alone the HUD reads "24 of 25 animals returned" for a

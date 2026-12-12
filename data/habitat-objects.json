@@ -1148,8 +1148,8 @@
 			"shape": "chest",
 			"color": "#8a6a44",
 			"isChest": true,
-			"chestCapacity": 120,
-			"description": "A woven-and-wood chest. Holds 120 materials. Anything stored here feeds crafting from anywhere.",
+			"chestCapacity": 360,
+			"description": "A woven-and-wood chest. Holds 360 materials. Anything stored here feeds crafting from anywhere.",
 			"cozyKind": "storage"
 		},
 		{
@@ -1169,8 +1169,8 @@
 			"shape": "mediumchest",
 			"color": "#6e553c",
 			"isChest": true,
-			"chestCapacity": 250,
-			"description": "A sturdier chest. Holds 250 materials.",
+			"chestCapacity": 750,
+			"description": "A sturdier chest. Holds 750 materials.",
 			"cozyKind": "storage"
 		},
 		{
@@ -2844,8 +2844,8 @@
 			"shape": "largechest",
 			"color": "#5a4632",
 			"isChest": true,
-			"chestCapacity": 500,
-			"description": "A big iron-banded storage chest. Holds 500 materials — your main stockpile.",
+			"chestCapacity": 1500,
+			"description": "A big iron-banded storage chest. Holds 1,500 materials — your main stockpile.",
 			"cozyKind": "storage"
 		},
 		{
@@ -7651,9 +7651,9 @@
 			"shape": "gearlockers",
 			"color": "#6f6a62",
 			"isChest": true,
-			"chestCapacity": 250,
+			"chestCapacity": 750,
 			"stationMade": true,
-			"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 250 materials and counts as one of your chests."
+			"description": "The Mountain Refuge's gear room: lockers for spare kit and supplies. Holds 750 materials and counts as one of your chests."
 		},
 		{
 			"id": "meltwater-cistern",

@@ -204,7 +204,7 @@ describe('what a station builds for itself', () => {
 		expect(more).toHaveLength(0);
 		expect(lockers.area).toBe('station-alpine');
 		const chest = await holder.db.Chest.get(lockers.id);
-		expect(chest).toMatchObject({ area: 'station-alpine', capacity: 250 });
+		expect(chest).toMatchObject({ area: 'station-alpine', capacity: 750 });
 	});
 
 	it('coastal Tier 3 puts the Wrack Rack in the yard, once', async () => {
