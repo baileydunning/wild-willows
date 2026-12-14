@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Purge the edge copy of /GameData/ after a deploy.
+ * Purge the edge copy of /GameData/ and the marketing pages after a deploy.
  *
  * WHY THIS EXISTS. The catalog is served with `s-maxage=86400`, so Cloudflare
  * answers repeats from its own copy for a day and Harper never sees them. That
@@ -24,7 +24,21 @@
  *   npm run deploy:purge -- --soft    # skip quietly when unconfigured
  */
 
-const URLS = ['https://wildwillows.app/GameData/', 'https://wildwillows.app/GameData'];
+// The marketing pages are cached at the edge too, by the "Marketing pages" cache
+// rule, for the hour their own `max-age=3600` allows. Purging them here means a
+// copy or layout change is live on deploy instead of up to an hour later.
+// Pages under /teachers/, /learn/, /developers/ and /es/ that are not listed
+// still expire on their own within the hour.
+const PAGES = [
+	'/', '/home', '/about', '/press', '/teachers', '/teachers/science', '/teachers/coding',
+	'/learn', '/learn/web-development', '/developers/api', '/es/',
+	'/support.html', '/privacy.html', '/age-rating.html', '/robots.txt', '/sitemap.xml',
+];
+const URLS = [
+	'https://wildwillows.app/GameData/',
+	'https://wildwillows.app/GameData',
+	...PAGES.map((p) => `https://wildwillows.app${p}`),
+];
 
 const soft = process.argv.includes('--soft');
 const zone = process.env.CLOUDFLARE_ZONE_ID;
@@ -61,4 +75,4 @@ if (!res.ok || !out || out.success !== true) {
 	console.error('purge-cache: FAILED', res.status, JSON.stringify(out?.errors ?? out));
 	process.exit(1);
 }
-console.log(`purge-cache: purged ${URLS.length} URLs — the edge will fetch the new catalog on the next request.`);
+console.log(`purge-cache: purged ${URLS.length} URLs — the edge will fetch the new catalog and pages on the next request.`);
