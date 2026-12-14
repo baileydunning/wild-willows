@@ -674,12 +674,5 @@
 		"on": "Modo ratón",
 		"click": "clic",
 		"back": "volver a caminar"
-	},
-	"nextVisitor": {
-		"title": "Próxima visita",
-		"collapse": "Ocultar la próxima visita",
-		"expand": "Mostrar la próxima visita",
-		"pillAria": "Próxima visita: {kind} desconocido, {met} de {total} necesidades cubiertas",
-		"openJournal": "Verla en tu diario"
 	}
 }

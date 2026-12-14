@@ -23,7 +23,6 @@ import { usePrefs } from '../prefs';
 import { padVars, usePadState } from '../gamepad/glyphs';
 import { padHint } from '../gamepad/padHints';
 import { TasksWidget } from './TasksWidget';
-import { NextVisitor } from './NextVisitor';
 import { PadCap } from './PadCap';
 import { TUTORIAL_MENUS_STEP, tutorialReached } from './Tutorial';
 import { liveDayProgress, liveTime } from '../weather';
@@ -454,8 +453,6 @@ export function HUD() {
 				</div>
 				{/* Today's tasks sit right under the biome card, out of the toasts' way. */}
 				<TasksWidget />
-				{/* The one animal closest to returning, and what it still needs. */}
-				<NextVisitor />
 			</div>
 
 			<div className={`hud-top-right ${navOpen ? '' : 'nav-collapsed'}`}>

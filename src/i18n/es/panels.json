@@ -607,10 +607,13 @@
 		},
 		"secondAnimal": {
 			"title": "Trae de vuelta a otro animal",
-			"text": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario ({journal}) tiene todos los animales.",
-			"touch": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario tiene todos los animales.",
-			"pad": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario ({y}) tiene todos los animales.",
-			"done": "Ha vuelto otro animal. Así es como sana toda la reserva."
+			"text": "Algunos animales solo necesitan una cosa para volver. Abre tu diario ({journal}) y lee las pistas para descubrir a quién puedes traer ahora. Luego constrúyelo.",
+			"touch": "Algunos animales solo necesitan una cosa para volver. Toca el libro del menú y lee las pistas para descubrir a quién puedes traer ahora. Luego constrúyelo.",
+			"pad": "Algunos animales solo necesitan una cosa para volver. Pulsa {y} para abrir tu diario y lee las pistas para descubrir a quién puedes traer ahora. Luego constrúyelo.",
+			"done": "Ha vuelto otro animal. Así es como sana toda la reserva.",
+			"inPanel": "Cada pista dice lo que busca ese animal. Encuentra uno que solo necesite una cosa, cierra el diario y constrúyela.",
+			"inPanelTouch": "Cada pista dice lo que busca ese animal. Encuentra uno que solo necesite una cosa, cierra el diario y constrúyela.",
+			"inPanelPad": "Cada pista dice lo que busca ese animal. Encuentra uno que solo necesite una cosa, pulsa {b} para cerrar el diario y constrúyela."
 		},
 		"grasshopper": {
 			"title": "Tu primera visita",

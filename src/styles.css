@@ -10056,47 +10056,6 @@ button.journal-tile-btn {
 	filter: brightness(0) invert(1) opacity(0.2);
 }
 
-/* Next visitor (NextVisitor.tsx): one animal and what it still needs, under the goals. */
-.next-visitor {
-	margin-top: 6px;
-	padding: 8px 10px 9px;
-}
-/* Its folded state: the goals pill's look, under its own class so nothing that
-   looks for the goals board or pill finds this one instead. */
-.next-visitor-pill {
-	margin-top: 6px;
-	align-self: flex-start;
-	width: auto;
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	padding: 5px 11px;
-	font-size: calc(12.5px * var(--ui-scale));
-	font-weight: 700;
-	color: var(--ink-soft);
-	cursor: pointer;
-}
-.next-visitor-row {
-	display: flex;
-	align-items: center;
-	gap: 9px;
-}
-.next-visitor .tasks-steps {
-	margin-top: 6px;
-}
-.next-visitor .tasks-step {
-	align-items: flex-start;
-}
-.next-visitor-hint {
-	margin: 6px 0 0;
-	font-size: calc(11.5px * var(--ui-scale));
-	color: var(--ink-soft);
-	line-height: 1.35;
-}
-.next-visitor-link {
-	margin-top: 5px;
-	font-size: calc(11.5px * var(--ui-scale));
-}
 /* Counts inside goal text, so "25" and "10" read before the words around them. */
 .num-strong {
 	font-weight: 800;

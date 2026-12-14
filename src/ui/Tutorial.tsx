@@ -34,7 +34,7 @@ interface StepDef {
 	inPanel?: string;
 	done: (args: { state: any; flags: Flags }) => boolean;
 	/** What the guide arrow points at, best first (see TutorialArrow.tsx). */
-	arrow?: (args: { state: any; panel: string | null }) => ArrowTarget[];
+	arrow?: (args: { state: any; panel: string | null; flags: Flags }) => ArrowTarget[];
 	/** For a card that explains a piece of the interface: dim everything but
 	 *  this (TutorialSpotlight.tsx). Never on a card that sends the player off
 	 *  to do something in the world. */
@@ -63,6 +63,8 @@ interface Flags {
 	openedPreserve: boolean;
 	openedTools: boolean;
 	openedWeather: boolean;
+	/** Opened the journal on the step that asks them to read its clues. */
+	readClues: boolean;
 }
 
 // A card that only explains, and moves on when the player clicks Next. The Next
@@ -252,14 +254,15 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.secondAnimal',
 		hasTouch: true,
 		chapter: 4,
-		// Points at the Next visitor card (NextVisitor.tsx), which appears at this
-		// step and lists what the closest animal still needs. Not at the journal
-		// button: an arrow there sat on it the whole time they built.
+		// Several meadow animals need only one piece of habitat (prairie vole,
+		// ladybug, pillbug, snail), and each one's journal clue says what. This
+		// step sends the player to read the clues and work it out, which is the
+		// skill the rest of the game runs on.
+		inPanel: 'journal',
 		done: ({ state }) => (state?.discoveries?.length || 0) >= 2,
-		arrow: () => [
-			{ dom: '.next-visitor', side: 'right' },
-			{ dom: '.next-visitor-pill', side: 'right' },
-		],
+		// At the journal button until they have opened it during this step, then
+		// gone: an arrow left on it the whole time they built was in the way.
+		arrow: ({ flags }) => (flags.readClues ? [] : [NAV('journal')]),
 	},
 	// The hand-off: reveal the goal board (see TUTORIAL_GOALS_STEP below) and say
 	// what's on it. Second-to-last on purpose — the tutorial's closing word should
@@ -301,9 +304,6 @@ const DONE_STEP = 99;
 export const TUTORIAL_MENUS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.crafting');
 export const TUTORIAL_TOOLBELT_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.land');
 export const TUTORIAL_GOALS_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.goals');
-/** Where the Next visitor card (NextVisitor.tsx) first appears: the step that
- *  asks for a second animal, which is the job that card exists to help with. */
-export const TUTORIAL_SECOND_ANIMAL_STEP = BASE_STEPS.findIndex((s) => s.key === 'panels.tutorial.secondAnimal');
 
 /**
  * Has this save's tutorial reached (or passed) a step?
@@ -446,6 +446,7 @@ export function Tutorial() {
 		openedPreserve: false,
 		openedTools: false,
 		openedWeather: false,
+		readClues: false,
 	});
 	const advanceTimer = useRef<number | null>(null);
 	const stepShownAt = useRef<number>(Date.now());
@@ -592,7 +593,9 @@ export function Tutorial() {
 		if (panel === 'biomes') setFlags((f) => (f.openedPreserve ? f : { ...f, openedPreserve: true }));
 		if (panel === 'tools') setFlags((f) => (f.openedTools ? f : { ...f, openedTools: true }));
 		if (panel === 'weather') setFlags((f) => (f.openedWeather ? f : { ...f, openedWeather: true }));
-	}, [panel]);
+		if (panel === 'journal' && STEPS[step]?.key === 'panels.tutorial.secondAnimal')
+			setFlags((f) => (f.readClues ? f : { ...f, readClues: true }));
+	}, [panel, step]);
 
 	useEffect(() => {
 		if (state && Object.keys(state.player.craftedItems || {}).length > 0) {
@@ -674,7 +677,7 @@ export function Tutorial() {
 	// a finished tutorial, not once the step is done, and not behind a menu.
 	const arrowTargets =
 		!covered && !celebrating && (!replaying || !metOnArrival()) && step === frontier && def.arrow
-			? def.arrow({ state, panel })
+			? def.arrow({ state, panel, flags })
 			: null;
 	const done = celebrating ? doneText(def) : null;
 

@@ -674,12 +674,5 @@
 		"on": "Mouse mode",
 		"click": "click",
 		"back": "back to walking"
-	},
-	"nextVisitor": {
-		"title": "Next visitor",
-		"collapse": "Hide the next visitor",
-		"expand": "Show the next visitor",
-		"pillAria": "Next visitor: unknown {kind}, {met} of {total} needs met",
-		"openJournal": "See it in your journal"
 	}
 }

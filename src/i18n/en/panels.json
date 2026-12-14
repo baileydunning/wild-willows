@@ -608,10 +608,13 @@
 		},
 		"secondAnimal": {
 			"title": "Bring back another animal",
-			"text": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal ({journal}) has every animal.",
-			"touch": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal has every animal.",
-			"pad": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal ({y}) has every animal.",
-			"done": "Another animal is back. That is how the whole preserve heals."
+			"text": "A few animals need just one thing to come home. Open your journal ({journal}) and read the clues to work out who you can bring back next, then build it.",
+			"touch": "A few animals need just one thing to come home. Tap the book in the menu and read the clues to work out who you can bring back next, then build it.",
+			"pad": "A few animals need just one thing to come home. Press {y} for your journal and read the clues to work out who you can bring back next, then build it.",
+			"done": "Another animal is back. That is how the whole preserve heals.",
+			"inPanel": "Each clue says what that animal is looking for. Find one that needs just one thing, then close the journal and build it.",
+			"inPanelTouch": "Each clue says what that animal is looking for. Find one that needs just one thing, then close the journal and build it.",
+			"inPanelPad": "Each clue says what that animal is looking for. Find one that needs just one thing, then press {b} to close the journal and build it."
 		},
 		"grasshopper": {
 			"title": "Your first visitor",
