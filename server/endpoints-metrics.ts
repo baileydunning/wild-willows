@@ -98,6 +98,8 @@ const MENU_PANELS = new Set([
 	// A station's menu, and the things inside it to use.
 	'station',
 	'stationFixture',
+	// The Meadow Ecology Center's first-visit introduction.
+	'stationIntro',
 	'dogAdopt',
 	'dogMenu',
 	'help',
