@@ -33,6 +33,7 @@ import {
 	DAY_MS,
 	gatherResourceIdFor,
 	isWeatherGatheredResource,
+	isWetWeather,
 	nextDawnAt,
 	nextNoonAt,
 	weatherTypeAt,
@@ -3419,9 +3420,14 @@ export class Terraform extends PublicEndpoint {
 				if (shovelTier < 1) throw new GameError(tr('server.err.needShovel'), 400, 'server.err.needShovel');
 				if (existing) throw new GameError(tr('server.err.alreadyPrepared'), 400, 'server.err.alreadyPrepared');
 				const stamp = Date.now();
-				tile = { id: tileId, worldId: wid, playerId, area, x: tx, y: ty, type: 'tilled', updatedAt: stamp };
+				// Dug in the rain, a bed comes out already soaked. Same sky the client
+				// draws: the dev override if one is set, else this area's weather on the
+				// player's play-time clock.
+				const soaked = isWetWeather(player.devWeather?.type || weatherTypeAt(wid, area, weatherTimeFromPlay(player)));
+				const dugType = soaked ? 'watered' : 'tilled';
+				tile = { id: tileId, worldId: wid, playerId, area, x: tx, y: ty, type: dugType, updatedAt: stamp };
 				await t.TerrainTile.put(tile);
-				changes.push({ from: null, to: 'tilled' });
+				changes.push({ from: null, to: dugType });
 
 				// The rest of the chosen brush. Anything already shaped, already built
 				// on, or off the workable grid is skipped, so a wide brush can only ever
@@ -3440,12 +3446,12 @@ export class Terraform extends PublicEndpoint {
 							area,
 							x: c.x,
 							y: c.y,
-							type: 'tilled',
+							type: dugType,
 							updatedAt: stamp,
 						};
 						await t.TerrainTile.put(extra);
 						alsoTiles.push(extra);
-						changes.push({ from: null, to: 'tilled' });
+						changes.push({ from: null, to: dugType });
 					}
 				}
 

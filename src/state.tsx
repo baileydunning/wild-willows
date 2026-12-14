@@ -1159,6 +1159,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 								);
 						}
 					}
+					// Rain watered the beds already dug in an area (see the rain pass in
+					// Heartbeat). The refresh below brings the wet soil into view.
+					for (const soaked of r.rainSoaked || []) {
+						const biome = bridge.shared.data?.biomes.find((b: any) => b.id === soaked.area);
+						const name = biome ? content('biome', biome.id, 'name', biome.name) : soaked.area;
+						pushLog('drop', t('app.feed.rainSoaked', { count: soaked.count, biome: name }), true);
+					}
 					// pull the recalculated world (health, discoveries) into view
 					if (r.newAnimals?.length || r.biomeStates?.length) refresh().catch(() => undefined);
 				})
@@ -1459,6 +1466,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 							toast(t('app.log.dugNoRoom', { name }), 'info');
 						} else {
 							pushLog('shovel', t('app.log.preparedBed'));
+						}
+						// Dug in the rain: the server hands the bed back already watered.
+						if (r?.tile?.type === 'watered') {
+							pushLog('drop', t('app.log.rainSoakedBed'));
+							toast(getInputMode() === 'pad' ? t('app.toast.bedReadyPad', padVars(t)) : t('app.toast.bedReady'));
 						}
 						bridge.emit('audio-sfx', { id: 'dig' });
 					} else if (action === 'water') {

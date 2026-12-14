@@ -24,6 +24,7 @@ import {
 	sessionBucket,
 } from './metrics';
 import { biomeMetrics, maturedBetween, nextMaturityFrom, recalcBiome } from './biome';
+import { dayIndexAt, isWetWeather, weatherTypeAt } from './weather';
 import { starterTaskIds } from './tasks';
 import { bodyOf, rateLimit } from './rate-limit';
 import { achievementMetrics, awardAchievements, awardWorldAchievements } from './achievements';
@@ -368,6 +369,70 @@ export class Heartbeat extends PublicEndpoint {
 			console.error('heartbeat growth pass skipped:', e); // growth must never break the heartbeat
 		}
 
+		// ---- rain soaks the ground ----
+		// While rain or a storm is falling on an area, every bed dug there and not
+		// yet watered gets watered, so the player doesn't have to do it by hand in a
+		// downpour. Weather is fixed for a whole in-game day (weatherTypeAt), and the
+		// day only moves forward here, on the play-time clock, so this looks once per
+		// day (or per dev override) and records that it did: the world's terrain is
+		// read on that one beat, not on every beat. A bed dug later the same rainy
+		// day is watered as it is dug (see Terraform), so nothing slips through.
+		const rainSoaked: { area: string; count: number }[] = [];
+		try {
+			const wxT = Math.max(0, Math.round(metrics.playSeconds * 1000) + (player.clockOffsetMs || 0));
+			const forced: string | null = player.devWeather?.type || null;
+			const rainKey = `${dayIndexAt(wxT)}:${forced || ''}`;
+			if (player.rainCheckedFor !== rainKey) {
+				await patchPlayer(playerId, { rainCheckedFor: rainKey });
+				const wetAreas = new Set(
+					((player.unlockedBiomes as string[]) || ['meadow']).filter(
+						(b) => d.biome.get(b) && isWetWeather(forced || weatherTypeAt(wid, b, wxT)),
+					),
+				);
+				if (wetAreas.size) {
+					const stamp = Date.now();
+					const dry = (await byWorld(t.TerrainTile, wid)).filter(
+						(tt: any) => tt.type === 'tilled' && !tt.scenery && wetAreas.has(tt.area),
+					);
+					const soakedByArea = new Map<string, any[]>();
+					for (const tt of dry) {
+						await t.TerrainTile.patch(tt.id, { type: 'watered', updatedAt: stamp });
+						const list = soakedByArea.get(tt.area) || [];
+						list.push({ ...tt, type: 'watered', updatedAt: stamp });
+						soakedByArea.set(tt.area, list);
+					}
+					const discoveries = soakedByArea.size ? await byWorld(t.Discovery, wid) : undefined;
+					const rainAnimals: any[] = [];
+					const rainStates: any[] = [];
+					for (const [area, soaked] of soakedByArea) {
+						const r = await recalcBiome(wid, playerId, area, {
+							addTerrain: soaked,
+							terrainChanges: soaked.map(() => ({ from: 'tilled', to: 'watered' })),
+							player,
+							discoveries,
+						});
+						rainAnimals.push(...(r.newAnimals || []));
+						rainStates.push(r.biomeState);
+						rainSoaked.push({ area, count: soaked.length });
+					}
+					if (rainStates.length) {
+						// Watered beds lift health a little, which can bring an animal home.
+						await awardWorldAchievements(wid, playerId, {
+							addDiscoveries: rainAnimals,
+							freshBiomeStates: rainStates,
+							player,
+							discoveries,
+						});
+						awarded = true;
+						newAnimals.push(...rainAnimals);
+						freshBiomeStates.push(...rainStates);
+					}
+				}
+			}
+		} catch (e) {
+			console.error('heartbeat rain pass skipped:', e); // rain must never break the heartbeat
+		}
+
 		// Session-count achievements (e.g. A Familiar Face). This ran on EVERY beat,
 		// and each run costs three world scans plus an achievement read — for a
 		// player who is standing still, which is most beats. Two guards, and neither
@@ -386,6 +451,7 @@ export class Heartbeat extends PublicEndpoint {
 			...(newAnimals.length ? { newAnimals } : {}),
 			...(freshBiomeStates.length ? { biomeStates: freshBiomeStates } : {}),
 			...(welcomeBack ? { welcomeBack } : {}),
+			...(rainSoaked.length ? { rainSoaked } : {}),
 		};
 	}
 }
