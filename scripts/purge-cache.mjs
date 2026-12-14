@@ -30,9 +30,22 @@
 // Pages under /teachers/, /learn/, /developers/ and /es/ that are not listed
 // still expire on their own within the hour.
 const PAGES = [
-	'/', '/home', '/about', '/press', '/teachers', '/teachers/science', '/teachers/coding',
-	'/learn', '/learn/web-development', '/developers/api', '/es/',
-	'/support.html', '/privacy.html', '/age-rating.html', '/robots.txt', '/sitemap.xml',
+	'/',
+	'/home',
+	'/about',
+	'/press',
+	'/teachers',
+	'/teachers/science',
+	'/teachers/coding',
+	'/learn',
+	'/learn/web-development',
+	'/developers/api',
+	'/es/',
+	'/support.html',
+	'/privacy.html',
+	'/age-rating.html',
+	'/robots.txt',
+	'/sitemap.xml',
 ];
 const URLS = [
 	'https://wildwillows.app/GameData/',
@@ -75,4 +88,6 @@ if (!res.ok || !out || out.success !== true) {
 	console.error('purge-cache: FAILED', res.status, JSON.stringify(out?.errors ?? out));
 	process.exit(1);
 }
-console.log(`purge-cache: purged ${URLS.length} URLs — the edge will fetch the new catalog and pages on the next request.`);
+console.log(
+	`purge-cache: purged ${URLS.length} URLs — the edge will fetch the new catalog and pages on the next request.`,
+);
