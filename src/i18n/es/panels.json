@@ -1640,5 +1640,28 @@
 		"temperament": "Carácter",
 		"care": "Cuidados",
 		"learnMore": "Para saber más"
+	},
+	"stationIntro": {
+		"p1": {
+			"title": "Te damos la bienvenida al {name}",
+			"what": "Cada zona de la reserva tiene una estación como esta. Es donde aprendes cómo funciona {biome}.",
+			"activities": "Las mesas y los paneles de aquí son actividades prácticas sobre la ecología de la zona. Acércate a una e interactúa con ella para probarla."
+		},
+		"p2": {
+			"title": "Cómo crece una estación",
+			"tiers": "Una estación crece en tres niveles. Cada nivel añade salas nuevas y actividades nuevas.",
+			"sign": "Para construir el siguiente nivel, lee el letrero junto a la puerta principal. Construir cuesta materiales, y la zona tiene que estar lo bastante sana: el nivel {tier} necesita {biome} al {health}% de salud.",
+			"costs": "El nivel {tier} cuesta"
+		},
+		"p3": {
+			"title": "Por qué la estación trae perros a casa",
+			"room": "Cuando esta estación llegue al nivel {tier}, tendrá sitio para un perro de trabajo, y habrá dos perros listos para un hogar. Eliges uno de ellos, y la elección es para siempre.",
+			"why": "Las personas y los perros llevan miles de años cuidando juntos la tierra: guardando rebaños, pastoreando y rastreando por el olfato. Un perro aquí te ayuda a cuidar la reserva.",
+			"power": "Cada perro trae un poder que te ayuda en tu trabajo, como encontrar más al recolectar. Los poderes son para siempre y se suman con cada perro que adoptes. Las demás estaciones traen sus propios perros a medida que crecen.",
+			"wildlife": "Los perros se quedan cerca de ti y nunca persiguen a la fauna."
+		},
+		"back": "Atrás",
+		"next": "Siguiente",
+		"done": "Entendido"
 	}
 }

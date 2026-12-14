@@ -10088,3 +10088,49 @@ button.journal-tile-btn {
 .inv-uses {
 	font-size: calc(11px * var(--ui-scale));
 }
+
+/* The first walk into the Meadow Ecology Center (StationIntro.tsx). */
+.station-intro .panel-body p {
+	line-height: 1.45;
+}
+.station-intro-art {
+	display: block;
+	margin: 0 auto 10px;
+	max-width: calc(220px * var(--ui-scale));
+	height: auto;
+	image-rendering: pixelated;
+}
+.station-intro-mats {
+	margin-bottom: 14px;
+}
+.station-intro-mats ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	list-style: none;
+	margin: 4px 0 0;
+	padding: 0;
+}
+.station-intro-mats li {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-weight: 600;
+}
+.station-intro-dots {
+	display: inline-flex;
+	justify-content: center;
+	gap: 6px;
+}
+.station-intro-dots .dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--line);
+}
+.station-intro-dots .dot.done {
+	background: var(--green-2, #6aa253);
+}
+.station-intro-dots .dot.now {
+	background: #c9963b;
+}

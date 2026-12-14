@@ -1642,5 +1642,28 @@
 		"temperament": "Temperament",
 		"care": "Care",
 		"learnMore": "Learn more"
+	},
+	"stationIntro": {
+		"p1": {
+			"title": "Welcome to the {name}",
+			"what": "Every area of the preserve has a station like this one. It is where you learn how {biome} works.",
+			"activities": "The tables and boards in here are hands-on activities about the area's ecology. Walk up to one and interact with it to try it."
+		},
+		"p2": {
+			"title": "How a station grows",
+			"tiers": "A station grows in three tiers. Each tier adds new rooms and new activities.",
+			"sign": "To build the next tier, read the sign beside the front door. Building costs materials, and the area has to be healthy enough: Tier {tier} needs {biome} at {health}% health.",
+			"costs": "Tier {tier} costs"
+		},
+		"p3": {
+			"title": "Why the station brings dogs home",
+			"room": "When this station reaches Tier {tier}, it has room for a working dog, and two dogs will be ready for a home. You choose one of them, and the choice is for good.",
+			"why": "People and dogs have looked after land together for thousands of years, guarding flocks, herding and tracking by scent. A dog here helps you look after the preserve.",
+			"power": "Each dog brings a power that helps with your work, like finding more as you gather. Powers last for good and add up with every dog you adopt. The other stations bring their own dogs as they grow.",
+			"wildlife": "Dogs stay close to you and never chase wildlife."
+		},
+		"back": "Back",
+		"next": "Next",
+		"done": "Got it"
 	}
 }

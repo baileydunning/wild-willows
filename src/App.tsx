@@ -41,6 +41,7 @@ import { ActivityLog, FeedPanel, Toolbelt } from './ui/Toolbelt';
 import { Tutorial, tutorialActive } from './ui/Tutorial';
 import { dogsToAnnounce, regrowScaleFor } from './dogs';
 import { CoachTips, dismissCoachTip } from './ui/CoachTips';
+import { StationIntroWatcher } from './ui/StationIntro';
 import { ConfirmHost, confirmAsync } from './ui/ConfirmDialog';
 import { GamepadLayer } from './gamepad/GamepadLayer';
 import { OnScreenKeyboard } from './ui/OnScreenKeyboard';
@@ -150,6 +151,7 @@ const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.Fin
 const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
 const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
 const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
+const StationIntroPanel = lazyPanel(() => import('./ui/StationIntro').then((m) => m.StationIntroPanel));
 const DogMenuPanel = lazyPanel(() => import('./ui/DogMenu').then((m) => m.DogMenuPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
@@ -700,6 +702,7 @@ function GameScreen() {
 				<ActivityLog />
 				<Tutorial />
 				<CoachTips />
+				<StationIntroWatcher />
 				<MobileControls />
 				<Toasts />
 				<GraphicsNotice />
@@ -724,6 +727,7 @@ function GameScreen() {
 				{panel === 'station' && <StationPanel />}
 				{panel === 'stationFixture' && <StationFixturePanel />}
 				{panel === 'dogAdopt' && <DogAdoptionPanel />}
+				{panel === 'stationIntro' && <StationIntroPanel />}
 				{panel === 'dogMenu' && <DogMenuPanel key={game.dogMenuBiome || ''} />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}

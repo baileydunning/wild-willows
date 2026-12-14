@@ -879,6 +879,8 @@ export type PanelId =
 	| 'dogMenu'
 	| 'station'
 	| 'stationFixture'
+	/** The first walk into the Meadow Ecology Center — see StationIntroPanel. */
+	| 'stationIntro'
 	| 'inventory'
 	| 'crafting'
 	| 'chest'
