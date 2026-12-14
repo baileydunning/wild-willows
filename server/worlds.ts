@@ -36,7 +36,8 @@ import {
 	wallTilesOf,
 } from './home';
 import { roomsOf } from '../src/homePlan';
-import { STATION_SITES } from '../src/structures';
+import { STATION_SITES, placementReservedAt } from '../src/structures';
+import { stationTier } from '../src/stations';
 import { dimsOf, keepClear, nearGate } from '../src/game/worldRules';
 import { readCoziness, storedCozy } from './cozy';
 import { awardWorldAchievements } from './achievements';
@@ -535,7 +536,11 @@ async function repairGateTrails(worldId: string, d: any): Promise<number> {
  * carried, and nothing may be shaped on station grounds. Returns how many rows
  * changed, so the caller can recount the meadow when any did.
  */
-export async function clearMeadowStationGrounds(worldId: string): Promise<{ changed: number; stranded: string[] }> {
+export async function clearMeadowStationGrounds(
+	worldId: string,
+	/** The station's tier, so a path laid up to it may stay (structures.ts). */
+	tier = 1,
+): Promise<{ changed: number; stranded: string[] }> {
 	const t = db();
 	const g = STATION_SITES.meadow.grounds;
 	const inside = (x: number, y: number) => x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1;
@@ -547,10 +552,13 @@ export async function clearMeadowStationGrounds(worldId: string): Promise<{ chan
 		changed++;
 	}
 	const rows = (await byWorld(t.Placement, worldId)).filter((p: any) => p?.area === 'meadow');
-	const toMove = rows.filter((p: any) => inside(p.x, p.y));
+	const shapeOf = (id: string) => (objectsData as any).records.find((o: any) => o.id === id)?.shape;
+	const toMove = rows.filter(
+		(p: any) => inside(p.x, p.y) && placementReservedAt('meadow', p.x, p.y, shapeOf(p.objectId), tier),
+	);
 	if (!toMove.length) return { changed, stranded: [] };
 	const dims = dimsOf('meadow', biomesData.records);
-	const taken = new Set(rows.filter((p: any) => !inside(p.x, p.y)).map((p: any) => `${p.x},${p.y}`));
+	const taken = new Set(rows.filter((p: any) => !toMove.includes(p)).map((p: any) => `${p.x},${p.y}`));
 	// Open water only takes a bridge, so nothing is moved onto it, the player's
 	// or the meadow's own.
 	const water = new Set(
@@ -884,7 +892,10 @@ export async function repairSave(
 		const dropped = await pruneUnknownDiscoveries(worldId, d);
 		const refiled = await reconcileDiscoveryBiomes(worldId, d);
 		const unblocked = await repairGateTrails(worldId, d);
-		const grounds = await clearMeadowStationGrounds(worldId);
+		const grounds = await clearMeadowStationGrounds(
+			worldId,
+			stationTier(opts.player ?? (await getPlayer(playerId)), 'meadow'),
+		);
 		const cleared = grounds.changed > 0;
 		await migrateFieldJournal(playerId, d, opts.player);
 		// Purely cosmetic — it moves furniture inside one room and touches no

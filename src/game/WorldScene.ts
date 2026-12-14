@@ -137,6 +137,19 @@ import {
 	APPROACH_WATER_REACH,
 } from './worldRules';
 import type { NodeDef, PlaceContext } from './worldRules';
+import {
+	besideObject,
+	classifyObject,
+	errandChance,
+	errandCooldownMs,
+	errandHoldMs,
+	fireflyCount,
+	pickErrand,
+	shoreSpots,
+	type Errand,
+	type ErrandPartner,
+	type LifeSpot,
+} from './animalLife';
 
 // TILE was exported from here before the rules moved out; keep that name working.
 export { TILE };
@@ -170,6 +183,17 @@ let weatherShownThisSession = false;
 const WEATHER_FADE_MS = 3200;
 /** How often to sweep up tweens left pointing at destroyed sprites. */
 const TWEEN_SWEEP_MS = 5000;
+/** Smallest click target an animal gets, in world px (see decorateAnimal). */
+/** Shapes drawn standing on a trunk or post well below their middle. */
+const TALL_SHAPES = new Set(['tree', 'deadwood', 'perch', 'platform', 'willow', 'oak', 'pine']);
+const ANIMAL_MIN_HIT = 36;
+/** How much faster the caretaker walks on a crafted path. */
+const PATH_SPEED = 1.3;
+/** Where an animal's feet are, as a fraction of its drawn height below its
+ *  middle (the sprite art leaves a little room under the feet). */
+const ANIMAL_FOOT = 0.4;
+/** Where fireflies come out after dark (see startFireflies). */
+const FIREFLY_BIOMES = new Set(['meadow', 'forest', 'wetland']);
 
 // Player-chosen zoom (+/- keys). Module-scoped so it survives area changes;
 // every session starts back at normal (1). See nextUserZoom in worldRules.
@@ -466,6 +490,9 @@ export class WorldScene extends Phaser.Scene {
 	private idleWatch = false;
 	/** Animals currently making their way over, capped at approachMaxFor(). */
 	private approaching = new Set<Phaser.GameObjects.Image>();
+	/** Places animals go on errands in this area: pond banks, habitat they
+	 *  need, plants and shelter (animalLife.ts). Rebuilt with the terrain. */
+	private lifeSpots: LifeSpot[] = [];
 
 	private ghost: Phaser.GameObjects.Container | null = null;
 	private placeRotation = 0; // degrees (0/90/180/270) applied to the object being placed/moved
@@ -973,6 +1000,7 @@ export class WorldScene extends Phaser.Scene {
 		if (data?.spawn) bridge.emit('player-moved', { x: spawn.x, y: spawn.y });
 		this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
 		this.startLeaves();
+		this.startFireflies();
 	}
 
 	/** Would feet at (px, feetY) stand inside a chest or the camp signpost? Only
@@ -3359,6 +3387,7 @@ export class WorldScene extends Phaser.Scene {
 			// and anything belonging to the area you just left is absent from its
 			// `want` set, so the diff destroys it there.
 			this.clearNodeLayer();
+			this.lifeSpots = []; // no errands indoors
 			this.refreshHome();
 			// A tent interior can hold plants too, so its growth events still need a
 			// timer — the outdoor path arms one at the end of refreshDynamic.
@@ -3380,6 +3409,7 @@ export class WorldScene extends Phaser.Scene {
 				.filter((pl) => pl.area === this.area && this.objectDef(pl.objectId)?.bridge)
 				.map((pl) => `${pl.x},${pl.y}`),
 		);
+		this.buildLifeSpots();
 		this.tintGround();
 		this.drawTerrain();
 		this.drawDoodads();
@@ -3746,7 +3776,9 @@ export class WorldScene extends Phaser.Scene {
 		scatter('crack', Math.round(((100 - health) / 100) * 26 * dScale), 0.8);
 		scatter('pebble', Math.round(12 * dScale), 0.8);
 		scatter('tuft', Math.round(((health / 100) * 44 + 4) * dScale));
-		scatter('tinyflower', Math.max(0, Math.round(((health - 25) / 100) * 26 * dScale)));
+		// The first flowers show from about a tenth of the way back, not a quarter:
+		// a playtester at 23% health saw no change in the ground yet.
+		scatter('tinyflower', Math.max(0, Math.round(((health - 10) / 100) * 26 * dScale)));
 	}
 
 	private addDyn<T extends Phaser.GameObjects.GameObject>(obj: T): T {
@@ -5320,6 +5352,8 @@ export class WorldScene extends Phaser.Scene {
 		this.player.setDepth(by + 30);
 		this.player.setAngle(-78);
 		bridge.emit('toast', { text: t('game.toast.goodnight'), kind: 'info' });
+		// The dog with you curls up beside the bed and sleeps as long as you do.
+		this.dogWalker?.bedtime(bx, by, 3600); // a moment longer than you, so it gets up after you do
 		// a soft dim over the whole view (oversized + screen-fixed so zoom never matters)
 		const dim = this.add
 			.rectangle(-2000, -2000, 6000, 6000, 0x0a1026, 0)
@@ -5641,7 +5675,7 @@ export class WorldScene extends Phaser.Scene {
 		const lift = carriedBy ? (WorldScene.SURFACE_LIFT[this.objectDef(carriedBy.objectId)?.shape || ''] ?? 12) : 0;
 		const x = p.x * TILE + 16 + wallDX;
 		const y = p.y * TILE + 16 + wallDY - lift;
-		const tall = ['tree', 'deadwood', 'perch', 'platform', 'willow', 'oak', 'pine'].includes(def.shape || '');
+		const tall = TALL_SHAPES.has(def.shape || '');
 		// freshly planted things start as a sprout and grow in
 		const growMs = (def.growSeconds || 0) * 1000;
 		const age = p.plantedAt ? serverNow() - p.plantedAt : Infinity;
@@ -6588,7 +6622,26 @@ export class WorldScene extends Phaser.Scene {
 		// touch of per-animal jitter so individuals still vary
 		const scale = animalScale(animal.id, animal.kind) * INV_TEX_SCALE;
 		img.setScale(scale);
-		img.setInteractive({ useHandCursor: true });
+		// Sorted by its feet, not its middle. Placements and the caretaker sort by
+		// the line they stand on; an animal sorting by its centre drew a deer whose
+		// feet were in front of a bush behind it, and anything walking past a tree
+		// slid behind it a body-length too early (playtest).
+		const foot = Math.round(img.frame.height * scale * ANIMAL_FOOT);
+		img.setData('foot', foot);
+		img.setDepth(img.y + foot);
+		// A small animal on the move was hard to click (a playtester chasing the
+		// grasshopper). The hit box is never smaller than ANIMAL_MIN_HIT world px,
+		// centred on the sprite, whatever its drawn size.
+		const fw = img.frame.width;
+		const fh = img.frame.height;
+		const minLocal = ANIMAL_MIN_HIT / scale;
+		const hw = Math.max(fw, minLocal);
+		const hh = Math.max(fh, minLocal);
+		img.setInteractive({
+			hitArea: new Phaser.Geom.Rectangle((fw - hw) / 2, (fh - hh) / 2, hw, hh),
+			hitAreaCallback: (area: Phaser.Geom.Rectangle, x: number, y: number) => area.contains(x, y),
+			useHandCursor: true,
+		});
 		// Field binoculars: animals you haven't recorded in the journal yet get the
 		// same twinkling golden mote as harvest-ready plants — one cue, everywhere,
 		// staggered per animal so a crowd of newcomers doesn't pulse in unison.
@@ -6779,6 +6832,75 @@ export class WorldScene extends Phaser.Scene {
 		return pickOceanTarget(rng, this.dimsOf(this.area), homeX, homeY, roam);
 	}
 
+	/**
+	 * Fireflies after dark, over the plants you put down — more of them as the
+	 * biome recovers. Part of the world looking more alive as it heals rather
+	 * than only greener (playtest). Ambient only: they cannot be clicked, are
+	 * not a species and are never recorded. None where the night is off
+	 * (reduce-motion, colorblind mode), in the dry or cold biomes, or indoors.
+	 */
+	private fireflies: Phaser.GameObjects.Image[] = [];
+	private startFireflies() {
+		if (this.isIndoors || !FIREFLY_BIOMES.has(this.area)) return;
+		this.fireflies = [];
+		this.time.addEvent({ delay: 700, loop: true, callback: () => this.tickFireflies() });
+	}
+
+	private tickFireflies() {
+		if (!this.alive) return;
+		this.fireflies = this.fireflies.filter((f) => f.active);
+		const dark = !!this.lightOverlay?.visible && this.lightState.a > 0.3;
+		const health = bridge.shared.state?.biomeStates.find((b) => b.biomeId === this.area)?.health ?? 0;
+		const want = dark && !getPrefs().reduceMotion ? fireflyCount(health) : 0;
+		const live = this.fireflies.filter((f) => !f.getData('leaving'));
+		if (live.length > want) {
+			// one at a time, so dawn thins them out rather than switching them off
+			const f = live[0];
+			f.setData('leaving', true);
+			this.tweens.killTweensOf(f);
+			this.tweens.add({ targets: f, alpha: 0, duration: 1600, onComplete: () => f.destroy() });
+			return;
+		}
+		if (live.length >= want) return;
+		// Over a plant or a flower where there is one in view, else anywhere in view.
+		const view = this.cameras.main.worldView;
+		const inView = this.lifeSpots.filter(
+			(sp) => (sp.kind === 'plant' || sp.kind === 'flower') && view.contains(sp.faceX, sp.y),
+		);
+		const sp = inView.length ? inView[Math.floor(Math.random() * inView.length)] : null;
+		const x = sp ? sp.faceX + (Math.random() - 0.5) * 40 : view.x + Math.random() * view.width;
+		const y = sp ? sp.y - 14 - Math.random() * 20 : view.y + Math.random() * view.height;
+		const f = this.img(x, y, 'glow')
+			.setTint(0xd9ff7a)
+			.setBlendMode(Phaser.BlendModes.ADD)
+			.setScale((0.1 + Math.random() * 0.05) * INV_TEX_SCALE)
+			.setDepth(4500)
+			.setAlpha(0);
+		this.fireflies.push(f);
+		// a slow, wandering drift…
+		this.tweens.add({
+			targets: f,
+			x: x + (Math.random() - 0.5) * 70,
+			y: y + (Math.random() - 0.5) * 40,
+			duration: 3800 + Math.random() * 2600,
+			yoyo: true,
+			repeat: -1,
+			ease: 'Sine.easeInOut',
+		});
+		// …and the slow blink that makes it a firefly and not a spark
+		this.tweens.add({
+			targets: f,
+			alpha: { from: 0, to: 0.9 },
+			duration: 700 + Math.random() * 500,
+			hold: 200 + Math.random() * 400,
+			yoyo: true,
+			repeat: -1,
+			repeatDelay: 900 + Math.random() * 2200,
+			delay: Math.random() * 1500,
+			ease: 'Sine.easeInOut',
+		});
+	}
+
 	/** Drifting leaves for a little ambient life outdoors. */
 	private startLeaves() {
 		// No drifting leaves on the open coast — they read as odd flecks over the
@@ -6814,6 +6936,230 @@ export class WorldScene extends Phaser.Scene {
 		return pickFishTarget(this.waterTileCenters, homeX, homeY, roam, rng);
 	}
 
+	/**
+	 * Gather the places animals go on errands here (animalLife.ts): the bank
+	 * of every dug pond, and a spot either side of each placed pool, plant,
+	 * flower patch and shelter. Anything an animal needs counts, even when its
+	 * id says nothing about what it is, so a species always has its own habitat
+	 * to go back to.
+	 */
+	private buildLifeSpots() {
+		const st = bridge.shared.state;
+		const data = bridge.shared.data;
+		if (this.isIndoors || !st || !data) {
+			this.lifeSpots = [];
+			return;
+		}
+		const needed = new Set<string>();
+		for (const a of data.animals) for (const id of Object.keys(a.requirements?.objects || {})) needed.add(id);
+		const spots = shoreSpots(
+			this.waterTiles,
+			TILE,
+			(tx, ty) => this.bridgeTiles.has(`${tx},${ty}`) || tx < 1 || tx >= this.landRight || ty <= this.playTop,
+		);
+		for (const pl of st.placements) {
+			if (pl.area !== this.area) continue;
+			const kind =
+				classifyObject(pl.objectId, this.objectDef(pl.objectId)) ?? (needed.has(pl.objectId) ? 'shelter' : null);
+			if (!kind) continue;
+			const ox = pl.x * TILE + TILE / 2;
+			const oy = pl.y * TILE + TILE / 2;
+			const tall = TALL_SHAPES.has(this.objectDef(pl.objectId)?.shape || '');
+			spots.push(besideObject(ox, oy, kind, pl.objectId, 1, tall), besideObject(ox, oy, kind, pl.objectId, -1, tall));
+		}
+		this.lifeSpots = spots;
+	}
+
+	/**
+	 * Roll for an errand at the start of a leg. Null (wander as usual) most of
+	 * the time, while you are sitting with them, and for a while after the last
+	 * one. A greeting comes back with the sprite of the animal being greeted.
+	 */
+	private maybeErrand(
+		img: Phaser.GameObjects.Image,
+		rng: () => number,
+	): { errand: Errand; partner?: Phaser.GameObjects.Image } | null {
+		const now = this.time.now;
+		if (this.isIndoors || this.stillAnchor() || !this.lifeSpots) return null;
+		if (((img.getData('errandCd') as number | undefined) ?? 0) > now) return null;
+		const animal = img.getData('animal');
+		if (!animal) return null;
+		const health = bridge.shared.state?.biomeStates.find((b) => b.biomeId === this.area)?.health ?? 0;
+		if (rng() >= errandChance(health)) return null;
+		const partnerImgs: Phaser.GameObjects.Image[] = [];
+		const partners: ErrandPartner[] = [];
+		for (const child of this.animals.getChildren()) {
+			const other = child as Phaser.GameObjects.Image;
+			const def = other.getData('animal');
+			if (other === img || !def || !other.active) continue;
+			partnerImgs.push(other);
+			partners.push({
+				id: def.id,
+				kind: def.aquatic === true ? 'fish' : def.kind,
+				x: other.x,
+				y: other.y,
+				needs: new Set(),
+				eats: def.eats,
+				idle:
+					other.visible &&
+					!other.getData('moving') &&
+					!other.getData('doze') &&
+					!this.approaching.has(other) &&
+					((other.getData('lifeHold') as number | undefined) ?? 0) <= now,
+			});
+		}
+		const errand = pickErrand(
+			{
+				id: animal.id,
+				kind: animal.kind,
+				x: img.x,
+				y: img.y,
+				needs: new Set(Object.keys(animal.requirements?.objects || {})),
+				eats: animal.eats,
+			},
+			this.lifeSpots,
+			partners,
+			rng,
+		);
+		if (!errand) return null;
+		// Walkers never stand in the water to get somewhere.
+		const flying = animal.kind === 'bird' || animal.kind === 'insect';
+		if (!flying && this.isWaterPx(errand.x, errand.y)) return null;
+		return { errand, partner: errand.partner != null ? partnerImgs[errand.partner] : undefined };
+	}
+
+	/**
+	 * The small thing an animal does on arriving at an errand. Returns how long
+	 * it stays before its next leg. Under reduce-motion it only turns to face
+	 * what it came for and waits there: the errand still happens, unanimated.
+	 */
+	private playErrand(
+		img: Phaser.GameObjects.Image,
+		errand: Errand,
+		gait: string,
+		rng: () => number,
+		partner?: Phaser.GameObjects.Image,
+	): number {
+		const holdMs = errandHoldMs(errand.action, rng);
+		if (Math.abs(errand.faceX - img.x) > 2) img.setFlipX(errand.faceX < img.x);
+		if (errand.action === 'greet' && partner?.active) {
+			partner.setFlipX(img.x < partner.x);
+			partner.setData('lifeHold', this.time.now + holdMs);
+		}
+		if (getPrefs().reduceMotion) return holdMs;
+		const base = (img as any).baseOriginY ?? img.displayOriginY;
+		// Head-down is clockwise facing right, anticlockwise facing left.
+		const fwd = img.flipX ? -1 : 1;
+		// Flutter and swim gaits own the angle already (startAmbientGait).
+		const ownsAngle = gait !== 'flutter' && gait !== 'swim';
+		switch (errand.action) {
+			case 'drink': {
+				const dips = 3;
+				const dipMs = 420;
+				const gapMs = 380;
+				if (ownsAngle)
+					this.tweens.add({
+						targets: img,
+						angle: { from: 0, to: fwd * 14 },
+						displayOriginY: { from: base, to: base - 1.5 },
+						duration: dipMs,
+						hold: 260,
+						yoyo: true,
+						repeat: dips - 1,
+						repeatDelay: gapMs,
+						ease: 'Sine.easeInOut',
+					});
+				// A ring spreads on the water each time it drinks.
+				for (let i = 0; i < dips; i++)
+					this.time.delayedCall(dipMs + i * (dipMs * 2 + 260 + gapMs), () => {
+						if (img.active) this.waterRing(errand.faceX, img.y + 2);
+					});
+				break;
+			}
+			case 'graze':
+				if (ownsAngle)
+					this.tweens.add({
+						targets: img,
+						angle: { from: 0, to: fwd * 9 },
+						duration: 170,
+						yoyo: true,
+						repeat: 4,
+						repeatDelay: 220 + rng() * 160,
+						ease: 'Sine.easeInOut',
+					});
+				break;
+			case 'rest':
+				// Settles low against the plant or shelter for a while, then gets up.
+				this.tweens.add({
+					targets: img,
+					displayOriginY: { from: base, to: base - 1.5 },
+					...(ownsAngle ? { angle: { from: 0, to: fwd * 4 } } : {}),
+					duration: 700,
+					hold: Math.max(0, holdMs - 1500),
+					yoyo: true,
+					ease: 'Sine.easeInOut',
+				});
+				break;
+			case 'hover':
+				// A slow look around the flower head before moving on.
+				this.tweens.add({
+					targets: img,
+					x: { from: img.x - 6, to: img.x + 6 },
+					duration: 600 + rng() * 200,
+					yoyo: true,
+					repeat: 1,
+					ease: 'Sine.easeInOut',
+				});
+				break;
+			case 'greet': {
+				const amp = this.hopAmp(img) * 0.8;
+				this.tweens.add({
+					targets: img,
+					displayOriginY: { from: base, to: base + amp },
+					duration: 150,
+					yoyo: true,
+					repeat: 1,
+					repeatDelay: 120,
+					ease: 'Quad.easeOut',
+				});
+				// …and the other answers with one of its own.
+				if (partner?.active) {
+					const pBase = (partner as any).baseOriginY ?? partner.displayOriginY;
+					const pAmp = this.hopAmp(partner) * 0.8;
+					this.time.delayedCall(420, () => {
+						if (!partner.active || partner.getData('moving')) return;
+						this.tweens.add({
+							targets: partner,
+							displayOriginY: { from: pBase, to: pBase + pAmp },
+							duration: 150,
+							yoyo: true,
+							ease: 'Quad.easeOut',
+						});
+					});
+				}
+				break;
+			}
+		}
+		return holdMs;
+	}
+
+	/** A small ring spreading out on the water where an animal drinks. */
+	private waterRing(x: number, y: number) {
+		const ring = this.add
+			.ellipse(x, y, 8, 4)
+			.setStrokeStyle(1.2, 0xe4f4ff, 0.85)
+			.setDepth(y - 1);
+		ring.isFilled = false;
+		this.tweens.add({
+			targets: ring,
+			scale: 3.2,
+			alpha: 0,
+			duration: 950,
+			ease: 'Sine.easeOut',
+			onComplete: () => ring.destroy(),
+		});
+	}
+
 	private wander(
 		img: Phaser.GameObjects.Image,
 		homeX: number,
@@ -6834,12 +7180,20 @@ export class WorldScene extends Phaser.Scene {
 		// where it left off.
 		const home = { x: homeX, y: homeY };
 		img.setData('home', home);
+		const foot = (img.getData('foot') as number | undefined) ?? 0;
 		const hop = () => {
 			if (!img.active) return;
 			// Asleep beside the hammock: no leg at all. Check back in a while rather
 			// than every frame — a sleeping animal is the cheapest thing on screen.
 			if (this.dozingNow(img)) {
 				this.time.delayedCall(1600 + rng() * 2200, hop);
+				return;
+			}
+			// Held in place: another animal is on its way over to greet this one.
+			// Sitting down overrides it, the same as it overrides an errand.
+			const holdUntil = (img.getData('lifeHold') as number | undefined) ?? 0;
+			if (holdUntil > this.time.now && !this.stillAnchor()) {
+				this.time.delayedCall(holdUntil - this.time.now + 80, hop);
 				return;
 			}
 			const eastEdge = this.area === 'coastal' ? (this.landRight + 1.2) * TILE : this.worldW - TILE;
@@ -6852,6 +7206,10 @@ export class WorldScene extends Phaser.Scene {
 			// somewhere at random. Everything else about the leg — the gait, the
 			// speed, the depth sort — is the ordinary wander.
 			const goal = this.stillGoalFor(img, rng, { aquatic, ocean: goSea });
+			// Now and then, instead of a random leg, go somewhere on purpose: water
+			// to drink, its own habitat, a plant to rest by, another animal.
+			const job = goal || aquatic || goSea ? null : this.maybeErrand(img, rng);
+			const errand = job?.errand ?? null;
 			if (goal) {
 				if (aquatic || goSea) {
 					// a swimmer's goal is already a water tile; part of the way there
@@ -6870,6 +7228,9 @@ export class WorldScene extends Phaser.Scene {
 				}
 				tx = Phaser.Math.Clamp(tx, TILE, eastEdge);
 				ty = Phaser.Math.Clamp(ty, (this.playTop + 1) * TILE, this.worldH - TILE);
+			} else if (errand) {
+				tx = Phaser.Math.Clamp(errand.x, TILE, eastEdge);
+				ty = Phaser.Math.Clamp(errand.y, (this.playTop + 1) * TILE, this.worldH - TILE);
 			} else if (goSea) {
 				// marine swimmers drift around the open ocean band, near their spot
 				const w = this.oceanTarget(rng, home.x, home.y, roam);
@@ -6901,25 +7262,38 @@ export class WorldScene extends Phaser.Scene {
 			// gait flourish (bounce/wiggle/rock) runs only for the duration of
 			// this leg, then the pose is restored so idle animals sit still
 			const flourish = this.startMoveGait(img, gait, rng);
+			const legMs = Math.max(600, (dist / speed) * 1000);
+			img.setData('moving', true);
+			// The one being greeted waits where it is until the greeter arrives.
+			if (job?.partner) job.partner.setData('lifeHold', this.time.now + legMs + 2600);
 			this.tweens.add({
 				targets: img,
 				x: tx,
 				y: ty,
-				duration: Math.max(600, (dist / speed) * 1000),
+				duration: legMs,
 				ease: 'Sine.easeInOut',
 				// Depth only needs to change when the sprite crosses a pixel row, but
 				// the raw write queued a re-sort of the whole display list on every
 				// frame of every wander leg — which is why the scene was re-sorting
 				// even while the player stood still.
 				onUpdate: () => {
-					const d = img.y | 0;
+					const d = (img.y + foot) | 0;
 					if (img.depth !== d) img.setDepth(d);
 				},
 				onComplete: () => {
 					for (const t of flourish) t.remove();
 					if (img.active) {
+						img.setData('moving', false);
 						if (gait !== 'flutter' && gait !== 'swim') img.setAngle(0);
 						img.displayOriginY = (img as any).baseOriginY ?? img.displayOriginY;
+						// Got where it was going on purpose: do the thing, then carry on.
+						// Skipped if you sat down on the way (the gathering takes over).
+						if (errand && !this.approaching.has(img)) {
+							const holdMs = this.playErrand(img, errand, gait, rng, job?.partner);
+							img.setData('errandCd', this.time.now + holdMs + errandCooldownMs(rng));
+							this.time.delayedCall(holdMs, hop);
+							return;
+						}
 						// hoppers and birds sometimes give one happy bounce while resting
 						if ((gait === 'hop' || gait === 'flit') && rng() < 0.35 && !getPrefs().reduceMotion) {
 							const base = (img as any).baseOriginY ?? img.displayOriginY;
@@ -7048,6 +7422,15 @@ export class WorldScene extends Phaser.Scene {
 	 * object means a rebuild, anything else is a hit. One entry per tile is the
 	 * whole answer — the server never stacks two placements on the same tile.
 	 */
+	/** Walking on a crafted path is quicker than on open ground: the payoff for
+	 *  laying one, beyond how it looks. Read at the caretaker's feet. */
+	private pathStep(): number {
+		const tx = Math.floor(this.player.x / TILE);
+		const ty = Math.floor((this.player.y + 8) / TILE);
+		const on = this.placementAt(tx, ty);
+		return on && PATH_SHAPES.has(this.objectDef(on.objectId)?.shape || '') ? PATH_SPEED : 1;
+	}
+
 	private placementAt(tx: number, ty: number): Placement | undefined {
 		return this.placementsAt(tx, ty)[0];
 	}
@@ -7154,6 +7537,7 @@ export class WorldScene extends Phaser.Scene {
 			occupantDefsAt: (tx: number, ty: number) =>
 				this.placementsAt(tx, ty).map((pl) => this.objectDef(pl.objectId) as any),
 			isWater: (tx: number, ty: number) => this.waterTiles.has(`${tx},${ty}`),
+			stationTier: 0,
 		});
 		const activeId = this.activeObjectId();
 		c.area = this.area;
@@ -7164,6 +7548,7 @@ export class WorldScene extends Phaser.Scene {
 		c.homeSpace = this.tentBiome ? 1 : bridge.shared.state?.player?.home?.space || 1;
 		c.activeObjectId = activeId;
 		c.activeDef = activeId ? (this.objectDef(activeId) as any) : undefined;
+		c.stationTier = this.stationTierHere();
 		return c;
 	}
 
@@ -7404,6 +7789,7 @@ export class WorldScene extends Phaser.Scene {
 			(this.hasBoots() ? 1.2 : 1) *
 			this.restedBoost() *
 			this.briskStep() *
+			this.pathStep() * // on a path you laid
 			walkScale(bridge.shared.state?.player); // Coach Dog (src/dogs.ts)
 		let nx = this.player.x + (vx / len) * speed * dt;
 		let ny = this.player.y + (vy / len) * speed * dt;
@@ -7531,7 +7917,7 @@ export class WorldScene extends Phaser.Scene {
 			this.showTutorialTile(null);
 			return;
 		}
-		this.showTutorialTile(want.startsWith('terrain:') ? pick.wx : null, pick.wy);
+		this.showTutorialTile(want.startsWith('terrain:') || want.startsWith('place:') ? pick.wx : null, pick.wy);
 		const cam = this.cameras.main;
 		const wv = cam.worldView;
 		const x = (pick.wx - wv.x) * cam.zoom;
@@ -7578,6 +7964,27 @@ export class WorldScene extends Phaser.Scene {
 				const img = obj as Phaser.GameObjects.Image;
 				if (!img.active || !img.visible || img.getData('animal')?.id !== arg) continue;
 				consider(img.x, img.y, img.displayHeight / 2);
+			}
+		} else if (kind === 'place') {
+			// Something is in hand: point at an open tile right beside the caretaker
+			// where it would go down. Pointing back at the crafting button while
+			// placement mode was already on made a tester think they had to reopen
+			// the menu (playtest).
+			if (!this.placementObjectId && !this.movingPlacementId) return null;
+			const ptx = Math.floor(px / TILE);
+			const pty = Math.floor((py + 8) / TILE);
+			let hit = false; // the nearest ring with an open tile wins
+			for (let r = 1; r <= 3 && !hit; r++) {
+				for (let dy = -r; dy <= r; dy++) {
+					for (let dx = -r; dx <= r; dx++) {
+						if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; // this ring only
+						const tx = ptx + dx;
+						const ty = pty + dy;
+						if (!this.tileReachable(tx, ty) || !this.canPlaceAt(tx, ty)) continue;
+						consider(tx * TILE + TILE / 2, ty * TILE + TILE / 2, BADGE_CLEAR);
+						hit = true;
+					}
+				}
 			}
 		} else if (kind === 'terrain') {
 			for (const tt of bridge.shared.state?.terrain || []) {
@@ -7683,6 +8090,10 @@ export class WorldScene extends Phaser.Scene {
 		// A works the marked tile, and things nearby don't light up for it.
 		const padTool = getInputMode() === 'pad' && (!!terraforming || this.activeTool === 'paint');
 		const near = busy || padTool ? null : this.nearestInteractable();
+		// Nothing else in reach: the interact key meets the animal beside you, on
+		// a keyboard as well as a controller. It used to be controller-only, so on
+		// a keyboard the only way to observe was to click a small moving sprite.
+		const meetAnimal = !near && !busy && !padTool && !this.sitting && !this.sleeping ? this.padNearbyAnimal() : null;
 		// Prefer the thing you're standing beside; otherwise light up whatever the
 		// pointer is hovering, so it's clear what a click would act on.
 		const hovered = this.hoveredIt && this.hoveredIt.available && !this.hoveredIt.available() ? null : this.hoveredIt;
@@ -7744,13 +8155,15 @@ export class WorldScene extends Phaser.Scene {
 		// (that is how you get up again) and the bottom bar still says so; it is
 		// only the ring and badge that go. Sleeping is the same picture for the
 		// same reason.
-		if (focus && !this.sitting && !this.sleeping && getPrefs().interactHint !== false) {
+		if ((focus || meetAnimal) && !this.sitting && !this.sleeping && getPrefs().interactHint !== false) {
 			if (!this.highlight.visible) {
 				this.highlight.setVisible(true);
 				this.syncRingPulse(); // the pulse only ticks while the ring is on screen
 			}
-			this.highlight.setPosition(focus.x, focus.y + 2);
-			const verb = focus.verb || '';
+			// The ring follows the animal as it wanders.
+			if (focus) this.highlight.setPosition(focus.x, focus.y + 2);
+			else this.highlight.setPosition(meetAnimal!.x, meetAnimal!.y + 2);
+			const verb = focus ? focus.verb || '' : t('game.verb.observe');
 			if (this.interactVerb && this.interactVerb.text !== verb) {
 				this.interactVerb.setText(verb).setVisible(!!verb);
 			}
@@ -7808,7 +8221,7 @@ export class WorldScene extends Phaser.Scene {
 		// A locked gate's detailed "what's still needed" text goes to the corner feed
 		// (see gate-info below), not this narrow bar — here it just shows its short
 		// "read the trail sign" label like any other interactable.
-		const padAnimal = onPad && !near && !busy && !padTool && !this.sitting ? this.padNearbyAnimal() : null;
+		const padAnimal = meetAnimal;
 		const padAnimalDef = padAnimal?.getData('animal');
 		// Nothing to walk up to: A opens whatever stands on the marked tile.
 		const aimTile = onPad ? this.padAimTile() : null;

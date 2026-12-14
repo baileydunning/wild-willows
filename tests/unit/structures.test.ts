@@ -7,6 +7,10 @@ import {
 	isSceneryWater,
 	onReservedTile,
 	onStationGrounds,
+	placementReservedAt,
+	stationDoor,
+	stationSign,
+	stationYard,
 	stationBlocksAt,
 	stationSiteOf,
 	type TileRect,
@@ -145,6 +149,35 @@ describe('the rules that read the grounds', () => {
 		// meadow's, which sits against the west edge)
 		const g = STATION_SITES[area].grounds;
 		expect(canPlaceAt(g.x0 >= 3 ? g.x0 - 2 : g.x1 + 2, g.y1, ctx)).toBe(true);
+	});
+
+	it.each(STATION_BIOMES)('%s: a path can lead up to the door, but not under the building', (area) => {
+		const ctx: PlaceContext = {
+			area,
+			indoors: false,
+			dims: dimsOf(area, biomes),
+			room: null,
+			homeSpace: 1,
+			activeObjectId: 'gravel-path',
+			activeDef: { shape: 'gravel' },
+			occupantIdAt: () => undefined,
+			isWater: () => false,
+			stationTier: 1,
+		};
+		const site = STATION_SITES[area];
+		// the door at Tier 1 sits where the Tier 3 building will be
+		const door = stationDoor(area, 1);
+		expect(canPlaceAt(door.x, door.y, ctx)).toBe(true);
+		expect(canPlaceAt(door.x, door.y, ctx, true)).toBe(false); // still no digging
+		for (const t of tiles(site.footprint[1])) expect(canPlaceAt(t.x, t.y, ctx)).toBe(false);
+		const sign = stationSign(area, 1);
+		expect(placementReservedAt(area, sign.x, sign.y, 'gravel', 1)).toBe(true);
+		const yard = stationYard(area);
+		expect(placementReservedAt(area, yard.x, yard.y, 'gravel', 1)).toBe(true);
+		// once the building has grown, the bigger footprint is closed to paths too
+		for (const t of tiles(site.footprint[3])) expect(placementReservedAt(area, t.x, t.y, 'gravel', 3)).toBe(true);
+		// and anything that is not a path is still refused all over the grounds
+		expect(placementReservedAt(area, door.x, door.y, 'bush', 1)).toBe(true);
 	});
 
 	it.each(STATION_BIOMES)('%s: no gather node ever spawns on the grounds', (area) => {

@@ -24,7 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
-import { onReservedTile, stationSiteOf, stationDoor, type StationBiome } from '../structures';
+import { onReservedTile, placementReservedAt, stationSiteOf, stationDoor, type StationBiome } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -306,6 +306,8 @@ export interface PlaceableDef {
 	bridge?: boolean;
 	/** Has to stand beside open water (the silt trap). */
 	nearWater?: boolean;
+	/** The sprite shape; a path shape may go on station grounds. */
+	shape?: string;
 }
 
 /**
@@ -346,6 +348,8 @@ export interface PlaceContext {
 	 *  Optional so a caller that never places small things need not supply it. */
 	occupantDefsAt?: (tx: number, ty: number) => (PlaceableDef | undefined)[];
 	isWater: (tx: number, ty: number) => boolean;
+	/** This area's station tier (0 or absent where there is none). */
+	stationTier?: number;
 }
 
 /**
@@ -429,9 +433,15 @@ export function canPlaceAt(
 		ty <= Math.floor(CAMP.fire.y)
 	)
 		return false; // tent + campfire tiles (rows derived from the camp so they track it)
-	// Station grounds: held clear at their Tier 3 size, for placing and shaping
-	// alike. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
-	if (onReservedTile(ctx.area, tx, ty)) return false;
+	// Station grounds: held clear at their Tier 3 size, except that a path may
+	// lead up to the building (placementReservedAt). Shaping the ground is refused
+	// on all of it. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
+	if (
+		forTerraform
+			? onReservedTile(ctx.area, tx, ty)
+			: placementReservedAt(ctx.area, tx, ty, ctx.activeDef?.shape, ctx.stationTier ?? 1)
+	)
+		return false;
 	const occupant = ctx.occupantIdAt(tx, ty);
 	if (occupant !== undefined && occupant !== ignoreId && !canStackOn(ctx.activeDef, ctx.occupantDefsAt?.(tx, ty) || []))
 		return false;

@@ -115,7 +115,10 @@ export function TutorialArrow({ targets, overUi = false }: { targets: ArrowTarge
 				worldWanted = tgt.world;
 				const p = bridge.shared.tutorialPoint;
 				const canvas = document.querySelector('.game-screen canvas') as HTMLCanvasElement | null;
-				if (!p || !canvas) break;
+				// Not found in the world (yet, or at all right now): try the next
+				// target. A world target can therefore lead a list that falls back to
+				// a button, as the place-it step does.
+				if (!p || !canvas) continue;
 				const cr = canvas.getBoundingClientRect();
 				const sx = cr.width / (canvas.width || cr.width);
 				const sy = cr.height / (canvas.height || cr.height);

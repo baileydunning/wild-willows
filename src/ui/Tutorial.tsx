@@ -183,8 +183,13 @@ const BASE_STEPS: StepDef[] = [
 		chapter: 2,
 		inPanel: 'crafting',
 		done: ({ state }) => grassPlaced(state),
-		// Once it is in hand the card says where to put it; any open ground will do.
-		arrow: () => (bridge.shared.placing ? [] : [{ dom: '[data-tut="place-grass-patch"]' }, NAV('crafting')]),
+		// Once it is in hand, the arrow and a tile outline show an open spot beside
+		// the caretaker. The world target resolves only while something is held, so
+		// before that the arrow falls through to the Place button or the menu. This
+		// used to read bridge.shared.placing at render time, which was still false
+		// on the render that closed the menu, so the arrow stayed on the crafting
+		// button through placement mode (playtest).
+		arrow: () => [{ world: 'place:grass-patch' }, { dom: '[data-tut="place-grass-patch"]' }, NAV('crafting')],
 	},
 	{
 		icon: 'paw',

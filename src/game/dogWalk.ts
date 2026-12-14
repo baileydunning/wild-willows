@@ -16,13 +16,18 @@
 // Dogs never go toward wildlife. Nothing here looks at animals at all: a
 // roaming dog picks open ground at random, and a dog with you only follows you.
 //
+// Dogs sleep too. A roaming dog now and then lies down for a nap at the end
+// of a trot. One following you lies down beside you once you have stood still
+// a while, and gets up when you set off. When you go to bed it curls up
+// beside the bed and sleeps until you wake. A pat wakes any of them.
+//
 // Kept apart from the scene's rebuilt layers on purpose: a dog keeps walking
 // while the area around it redraws, and the one with you crosses from area to
 // area with the caretaker.
 
 import Phaser from 'phaser';
 import { tex } from './sprites/canvas';
-import { DOG_SPRITES, DOG_WALK_FRAMES } from './sprites/dogs';
+import { DOG_SLEEP_FRAMES, DOG_SPRITES, DOG_WALK_FRAMES } from './sprites/dogs';
 
 const TILE = 32;
 /** How far back a following dog stops. */
@@ -45,6 +50,14 @@ const AMBLE = 55;
 const MAX_FOLLOW = 165;
 /** Displayed at this fraction of the sprite's size. */
 const DISPLAY = 0.62;
+/** How likely a roaming dog is to lie down for a nap when it stops. */
+const NAP_CHANCE = 0.12;
+/** A roaming nap lasts between these many seconds. */
+const NAP_S = [25, 55] as const;
+/** A following dog lies down after you have stood still this long (s). */
+const SETTLE_S = 20;
+/** How far from the bed's middle a dog lies down at bedtime (px). */
+const BED_GAP = 56;
 
 export interface DogInWorld {
 	biome: string;
@@ -93,6 +106,11 @@ interface Live {
 	/** Distance walked, for the walk frames. */
 	stride: number;
 	frame: string;
+	/** Asleep until `until` (on the walker's clock); `withYou` while you are in
+	 *  bed, so following you does not wake it; `zAt` the next floating z. */
+	sleep?: { until: number; withYou: boolean; zAt: number };
+	/** Seconds the caretaker has stood still beside a following dog. */
+	stillFor: number;
 }
 
 interface Bounds {
@@ -215,13 +233,13 @@ export class DogWalker {
 	}
 
 	private textureFor(key: string) {
-		const s = DOG_SPRITES[key] || DOG_WALK_FRAMES[key];
+		const s = DOG_SPRITES[key] || DOG_WALK_FRAMES[key] || DOG_SLEEP_FRAMES[key];
 		if (s && !this.scene.textures.exists(key)) tex(this.scene, key, s.w, s.h, s.draw);
 	}
 
 	private create(dog: DogInWorld, x: number, y: number): Live {
 		const key = `dog-${dog.breed}`;
-		for (const k of [key, `${key}-walk1`, `${key}-walk2`]) this.textureFor(k);
+		for (const k of [key, `${key}-walk1`, `${key}-walk2`, `${key}-sleep`]) this.textureFor(k);
 		const s = DOG_SPRITES[key];
 		const shadow = this.scene.add.ellipse(x, y, 26, 7, 0x1a2012, 0.18).setDepth(2);
 		const img = this.scene.add.image(x, y, key).setOrigin(0.5, 1);
@@ -241,6 +259,7 @@ export class DogWalker {
 			hop: 0,
 			stride: 0,
 			frame: key,
+			stillFor: 0,
 		};
 		this.draw(l);
 		return l;
@@ -360,6 +379,7 @@ export class DogWalker {
 		}
 		for (const [biome, l] of this.live) {
 			if (l.leaving) {
+				l.sleep = undefined;
 				this.step(l, l.leaving, 70 * dt, 70);
 				const there = Math.hypot(l.leaving.x - l.x, l.leaving.y - l.y) < 6;
 				if (there || this.clock > l.leaving.until) {
@@ -375,6 +395,22 @@ export class DogWalker {
 
 	private follow(l: Live, dt: number, player: { x: number; y: number }) {
 		const toPlayer = Math.hypot(player.x - l.x, player.y - l.y);
+		if (l.sleep) {
+			// In bed with you: it sleeps until you wake. Lying down beside you:
+			// it gets up the moment you walk off.
+			if (l.sleep.withYou ? this.clock < l.sleep.until : this.playerSpeed < 25 && toPlayer <= HEEL * 2) {
+				l.moving = false;
+				return;
+			}
+			this.wake(l);
+		}
+		if (toPlayer <= HEEL && this.playerSpeed < 5) {
+			l.stillFor += dt;
+			if (l.stillFor >= SETTLE_S) {
+				this.lieDown(l, Infinity, false);
+				return;
+			}
+		} else l.stillFor = 0;
 		if (toPlayer > LOST) {
 			this.place(l, player.x - 26, player.y + 8);
 			this.crumbs = [{ x: player.x, y: player.y }];
@@ -399,6 +435,13 @@ export class DogWalker {
 	}
 
 	private roam(l: Live, dt: number) {
+		if (l.sleep) {
+			if (this.clock < l.sleep.until) {
+				l.moving = false;
+				return;
+			}
+			this.wake(l);
+		}
 		if (!l.wander && this.clock >= l.nextWanderAt) {
 			l.wander = this.pickSpot(l) || undefined;
 			if (!l.wander) l.nextWanderAt = this.clock + 1;
@@ -410,6 +453,12 @@ export class DogWalker {
 		if (Math.hypot(l.wander.x - l.x, l.wander.y - l.y) < 2) {
 			l.wander = undefined;
 			l.moving = false;
+			// Now and then it lies down for a nap where it stopped.
+			if (Math.random() < NAP_CHANCE) {
+				this.lieDown(l, this.clock + NAP_S[0] + Math.random() * (NAP_S[1] - NAP_S[0]), false);
+				l.nextWanderAt = l.sleep!.until + 1 + Math.random() * 2;
+				return;
+			}
 			// a pause, now and then a longer one with its nose down
 			l.nextWanderAt = this.clock + (Math.random() < 0.2 ? 5 + Math.random() * 4 : 1 + Math.random() * 3);
 			return;
@@ -450,7 +499,19 @@ export class DogWalker {
 		// trotting dog's feet keep time with how fast it is going.
 		const base = `dog-${l.dog.breed}`;
 		const phase = Math.floor(l.stride / STRIDE_PX) % 4;
-		const key = !l.moving ? base : phase === 0 ? `${base}-walk1` : phase === 2 ? `${base}-walk2` : base;
+		const key = l.sleep
+			? `${base}-sleep`
+			: !l.moving
+				? base
+				: phase === 0
+					? `${base}-walk1`
+					: phase === 2
+						? `${base}-walk2`
+						: base;
+		if (l.sleep && this.clock >= l.sleep.zAt) {
+			l.sleep.zAt = this.clock + 2.2 + Math.random() * 1.8;
+			this.floatZ(l);
+		}
 		if (key !== l.frame && this.scene.textures.exists(key)) {
 			l.img.setTexture(key);
 			l.frame = key;
@@ -460,6 +521,63 @@ export class DogWalker {
 		l.img.setPosition(l.x, l.y - bob - hop);
 		l.img.setDepth(l.y + 15);
 		l.shadow.setPosition(l.x, l.y - 1);
+	}
+
+	/** Lie down and sleep until `until` (walker clock; Infinity = until roused). */
+	private lieDown(l: Live, until: number, withYou: boolean) {
+		l.sleep = { until, withYou, zAt: this.clock + 1.5 };
+		l.wander = undefined;
+		l.moving = false;
+		l.stillFor = 0;
+	}
+
+	private wake(l: Live) {
+		l.sleep = undefined;
+		l.stillFor = 0;
+		l.hop = 0.35; // up on its feet with a little shake
+	}
+
+	/** A small z drifting up off a sleeping dog. */
+	private floatZ(l: Live) {
+		const right = !l.img.flipX;
+		const z = this.scene.add
+			.text(l.x + (right ? 14 : -14), l.y - 16, 'z', {
+				fontFamily: 'Quicksand, sans-serif',
+				fontSize: '11px',
+				color: '#dfe9ff',
+				fontStyle: 'bold',
+				resolution: 4,
+			})
+			.setOrigin(0.5)
+			.setDepth(l.y + 40);
+		this.scene.tweens.add({
+			targets: z,
+			y: z.y - 16,
+			x: z.x + (right ? 8 : -8),
+			alpha: 0,
+			duration: 1500,
+			ease: 'Sine.easeOut',
+			onComplete: () => z.destroy(),
+		});
+	}
+
+	/**
+	 * You have gone to bed: the dog with you curls up beside it, facing it, and
+	 * sleeps as long as you do (`ms`). Any dog already roaming the same room
+	 * would be a stranger in your bedroom, so only the one following you comes.
+	 */
+	bedtime(bedX: number, bedY: number, ms: number) {
+		for (const l of this.live.values()) {
+			if (!l.dog.companion || l.leaving) continue;
+			const side = l.x <= bedX ? -1 : 1;
+			const x = bedX + side * BED_GAP;
+			const y = bedY + 16;
+			this.place(l, this.handlers.blocked(x, y) ? bedX - side * BED_GAP : x, y);
+			l.img.setFlipX(l.x > bedX);
+			this.crumbs = [];
+			this.lieDown(l, this.clock + ms / 1000, true);
+			this.draw(l);
+		}
 	}
 
 	/** The dogs drawn here (not the ones walking off), and the areas they roam. */
@@ -495,6 +613,8 @@ export class DogWalker {
 	pet(biome: string) {
 		const l = this.live.get(biome);
 		if (!l) return;
+		// A pat wakes a sleeping dog, except one asleep beside you in bed.
+		if (l.sleep && !l.sleep.withYou) this.wake(l);
 		l.hop = 0.35;
 		l.wander = undefined;
 		l.nextWanderAt = this.clock + 2;

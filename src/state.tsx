@@ -397,6 +397,18 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		lastToast.current = { text, kind, id, timer: window.setTimeout(expire(id), ttl) };
 	}, []);
 
+	// Take back a message that is no longer true. Watering a bed a second time
+	// floods it into a pond, but the "bed ready, press E to plant" card from the
+	// first watering stayed up for its full six seconds over a tile that was now
+	// water, while the prompt beside it said Gather Water (playtest).
+	const retractToast = useCallback((text: string) => {
+		setToasts((ts) => ts.filter((t) => t.text !== text));
+		if (lastToast.current?.text === text) {
+			window.clearTimeout(lastToast.current.timer);
+			lastToast.current = null;
+		}
+	}, []);
+
 	// Every line shows in the live corner feed (`log`). "Notable" beats also go to
 	// `feedLog` (the Feed menu) and persist to Harper. The narrative/fact/milestone
 	// beats live in the feed only — the prominent toast area is reserved for the big
@@ -1476,6 +1488,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					} else if (action === 'water') {
 						if (r?.tile?.type === 'water') {
 							pushLog('drop', t('app.log.flooded'));
+							retractToast(t('app.toast.bedReady'));
+							retractToast(t('app.toast.bedReadyPad', padVars(t)));
 							bridge.emit('audio-sfx', { id: 'water' });
 						} else {
 							pushLog('drop', t('app.log.watered'));
@@ -1495,7 +1509,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 				},
 			);
 		},
-		[act, pushLog, toast, data, brushSize],
+		[act, pushLog, toast, retractToast, data, brushSize],
 	);
 
 	const plant = useCallback(

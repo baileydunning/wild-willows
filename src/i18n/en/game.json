@@ -146,6 +146,7 @@
 		"padMove": "{verb} — Move it here"
 	},
 	"verb": {
-		"plant": "Plant"
+		"plant": "Plant",
+		"observe": "Observe"
 	}
 }
