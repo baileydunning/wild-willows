@@ -12,7 +12,6 @@ import { padVars, usePadState } from '../gamepad/glyphs';
 import { PadCap } from './PadCap';
 import { TutorialArrow, type ArrowTarget } from './TutorialArrow';
 import { TutorialSpotlight } from './TutorialSpotlight';
-import meadowBeforeAfter from './img/meadow-before-after.webp';
 import { getBindings, keyLabel } from '../keybindings';
 import { usePrefs } from '../prefs';
 
@@ -90,6 +89,13 @@ const hasPlanted = (state: any) =>
 	state?.player?.standing
 		? Object.keys(state.player.standing.planted || {}).length > 0
 		: state?.placements?.some((p: any) => typeof p.plantedAt === 'number');
+// Beds of a kind with nothing growing in them: a planted bed can't be watered
+// into a pond, so the pond step must not send anyone back to it.
+const openBeds = (state: any, type: string) =>
+	(state?.terrain || []).some(
+		(t: any) =>
+			t.type === type && !(state?.placements || []).some((p: any) => p.area === t.area && p.x === t.x && p.y === t.y),
+	);
 const openWaterTiles = (state: any) => state?.terrain?.filter((t: any) => t.type === 'water').length || 0;
 // What a Grass Patch is made of, and which of it the caretaker still has to find.
 const GRASS_MATS = ['seeds', 'fiber'];
@@ -224,23 +230,17 @@ const BASE_STEPS: StepDef[] = [
 		hasTouch: true,
 		chapter: 3,
 		done: ({ state }) => openWaterTiles(state) >= 3,
-		// Each watering spends water from the basket, and three flooded tiles take
-		// more than a new caretaker starts with: when it runs out, the nearest puddle.
-		// With the can in hand, the arrow and a ring go to a watered bed: pointing
-		// only at the can left a Deck tester holding it, watering the stream, and
-		// finding nothing (playtest). A bed already flooded counts as open water, so
-		// a watered one is always the next tile to pour on.
-		arrow: ({ state }) =>
-			(state?.player?.inventory?.water || 0) > 0
-				? [TOOL('watering-can'), { world: hasTerrain(state, 'watered') ? 'terrain:watered' : 'terrain:tilled' }]
-				: [{ world: 'gather:water' }],
-	},
-	{
-		icon: 'home',
-		key: 'panels.tutorial.proximity',
-		hasTouch: true,
-		chapter: 4,
-		done: NEXT_ONLY,
+		// Each tile is dug, then watered twice (bed, then open water), and every
+		// pour spends water from the basket. The arrow goes to whichever of those
+		// is next: a puddle when the basket is dry, a bed that still needs pouring
+		// on (never the one just planted, which can't be flooded), else the shovel.
+		// Pointing only at the can once left a Deck tester watering the stream.
+		arrow: ({ state }) => {
+			if (!((state?.player?.inventory?.water || 0) > 0)) return [{ world: 'gather:water' }];
+			if (openBeds(state, 'watered') || openBeds(state, 'tilled'))
+				return [TOOL('watering-can'), { world: openBeds(state, 'watered') ? 'terrain:watered' : 'terrain:tilled' }];
+			return [TOOL('shovel')];
+		},
 	},
 	// The grasshopper comes back on its own; the next animal is where playtesters
 	// stalled ("I put up homes for them but they didn't come"). This step has
@@ -748,14 +748,6 @@ export function Tutorial() {
 									{celebrating ? t('panels.tutorial.niceWork') : t(`${def.key}.title`)}
 								</div>
 								<div className="tutorial-text">{celebrating && done ? done : stepText(def)}</div>
-								{/* What the meadow can become, on the very first card: a playtester
-								    asked for "a glimpse of what I'm working toward". */}
-								{def.key === 'panels.tutorial.welcome' && !celebrating && (
-									<figure className="tutorial-goal-pic">
-										<img src={meadowBeforeAfter} alt={t('panels.tutorial.goalPicAlt')} width={280} height={175} />
-										<figcaption>{t('panels.tutorial.goalPicCaption')}</figcaption>
-									</figure>
-								)}
 								{DEMO && def.key === 'panels.tutorial.welcome' && !celebrating && (
 									<div className="tutorial-demo-note">
 										<Icon name="sparkle" size={13} /> {t('panels.tutorial.demoNote')}

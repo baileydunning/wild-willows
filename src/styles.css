@@ -10118,23 +10118,6 @@ button.journal-tile-btn {
 [data-reduce-motion='1'] .tutorial-spotlight {
 	transition: none;
 }
-/* The before-and-after picture on the tutorial's first card. */
-.tutorial-goal-pic {
-	margin: 8px 0 0;
-}
-.tutorial-goal-pic img {
-	display: block;
-	width: 100%;
-	max-width: calc(280px * var(--ui-scale));
-	height: auto;
-	border-radius: 10px;
-	border: 1.5px solid var(--line);
-}
-.tutorial-goal-pic figcaption {
-	margin-top: 3px;
-	font-size: calc(11px * var(--ui-scale));
-	color: var(--ink-soft);
-}
 
 /* Basket rows: a material's name with what it is used for underneath. */
 .inv-name {

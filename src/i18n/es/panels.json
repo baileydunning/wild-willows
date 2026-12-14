@@ -539,9 +539,9 @@
 		},
 		"water": {
 			"title": "Haz un estanque",
-			"text": "Los animales también necesitan agua. Con la regadera ({tool3}), haz clic otra vez en un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
-			"touch": "Los animales también necesitan agua. Con la regadera, toca otra vez un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Recoge más en un charco.",
-			"pad": "Los animales también necesitan agua. Con la regadera, pulsa {a} sobre un lecho regado para inundarlo. Inunda tres casillas juntas para hacer un pequeño estanque. ¿Sin agua? Cambia a la cesta y recoge más en un charco.",
+			"text": "Los animales también necesitan agua. Cava tres casillas seguidas con la pala ({tool2}) para que formen un solo estanque. Luego riega cada una dos veces con la regadera ({tool3}): una para mojar la tierra y otra para inundarla. ¿Sin agua? Toma la cesta ({tool1}) y recoge más en un charco.",
+			"touch": "Los animales también necesitan agua. Cava tres casillas seguidas con la pala para que formen un solo estanque. Luego riega cada una dos veces con la regadera: una para mojar la tierra y otra para inundarla. ¿Sin agua? Toma la cesta y recoge más en un charco.",
+			"pad": "Los animales también necesitan agua. Cava tres casillas seguidas con la pala para que formen un solo estanque. Luego riega cada una dos veces con la regadera: una para mojar la tierra y otra para inundarla. {lb} y {rb} cambian de herramienta. ¿Sin agua? Toma la cesta y recoge más en un charco.",
 			"done": "¡Un estanque! La pradera es ahora más acogedora."
 		},
 		"journal": {
@@ -605,16 +605,11 @@
 			"inPanelPad": "Elige la Mata de Hierba en «Listo para colocar», camina hasta suelo despejado y pulsa {a}.",
 			"done": "La salud de la pradera acaba de subir."
 		},
-		"proximity": {
-			"title": "Crea pequeños vecindarios",
-			"text": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atrae más visitas que piezas separadas.",
-			"touch": "Los animales se instalan donde la comida, el agua y el refugio están cerca. Hierba junto a tu estanque con un arbusto al lado atrae más visitas que piezas separadas."
-		},
 		"secondAnimal": {
 			"title": "Trae de vuelta a otro animal",
-			"text": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta. Constrúyelo, todo cerca. Tu diario ({journal}) tiene todos los animales.",
-			"touch": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta. Constrúyelo, todo cerca. Tu diario tiene todos los animales.",
-			"pad": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta. Constrúyelo, todo cerca. Tu diario ({y}) tiene todos los animales.",
+			"text": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario ({journal}) tiene todos los animales.",
+			"touch": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario tiene todos los animales.",
+			"pad": "Otros animales necesitan más que hierba. La tarjeta Próxima visita, a la izquierda, muestra el más cercano y lo que aún le falta: constrúyelo. Tu diario ({y}) tiene todos los animales.",
 			"done": "Ha vuelto otro animal. Así es como sana toda la reserva."
 		},
 		"grasshopper": {
@@ -667,9 +662,7 @@
 			"touch": "Ese es el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Al sanar la pradera se abre el sendero a la siguiente zona. El mapa muestra lo que hace falta.",
 			"pad": "Ese es el ciclo: reúne materiales, crea hábitat y mira quién vuelve. Al sanar la pradera se abre el sendero a la siguiente zona. {up} en la cruceta abre el mapa. {view} te lleva a todos los menús, y dentro de uno {lb} y {rb} cambian entre ellos."
 		},
-		"keyOr": "{a} o {b}",
-		"goalPicAlt": "El mismo rincón de la pradera antes y después: tierra seca y desnuda a la izquierda, y a la derecha hierba, flores, un estanque, una casita y un azulejo.",
-		"goalPicCaption": "Antes y después: lo que puede llegar a ser esta pradera."
+		"keyOr": "{a} o {b}"
 	},
 	"help": {
 		"title": "Cómo jugar",

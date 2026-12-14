@@ -540,9 +540,9 @@
 		},
 		"water": {
 			"title": "Make a pond",
-			"text": "Animals need water too. With the watering can ({tool3}), click a watered bed again to flood it. Flood three tiles side by side for a small pond. Out of water? Fill up at a puddle.",
-			"touch": "Animals need water too. With the watering can, tap a watered bed again to flood it. Flood three tiles side by side for a small pond. Out of water? Fill up at a puddle.",
-			"pad": "Animals need water too. With the watering can, press {a} on a watered bed to flood it. Flood three tiles side by side for a small pond. Out of water? Switch to the basket and fill up at a puddle.",
+			"text": "Animals need water too. Dig three tiles in a row with the shovel ({tool2}) so they join into one pond. Then water each tile twice with the watering can ({tool3}): once to wet the soil, again to flood it. Out of water? Take the basket ({tool1}) and fill up at a puddle.",
+			"touch": "Animals need water too. Dig three tiles in a row with the shovel so they join into one pond. Then water each tile twice with the watering can: once to wet the soil, again to flood it. Out of water? Take the basket and fill up at a puddle.",
+			"pad": "Animals need water too. Dig three tiles in a row with the shovel so they join into one pond. Then water each tile twice with the watering can: once to wet the soil, again to flood it. {lb} and {rb} switch tools. Out of water? Take the basket and fill up at a puddle.",
 			"done": "A pond! The meadow just got more welcoming."
 		},
 		"journal": {
@@ -606,16 +606,11 @@
 			"inPanelPad": "Choose Grass Patch under Ready to place, then walk to open ground and press {a}.",
 			"done": "The meadow's health just went up."
 		},
-		"proximity": {
-			"title": "Build little neighborhoods",
-			"text": "Animals settle where food, water and shelter are close together. Grass by your pond with a shrub nearby brings more visitors than pieces spread far apart.",
-			"touch": "Animals settle where food, water and shelter are close together. Grass by your pond with a shrub nearby brings more visitors than pieces spread far apart."
-		},
 		"secondAnimal": {
 			"title": "Bring back another animal",
-			"text": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal ({journal}) has every animal.",
-			"touch": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal has every animal.",
-			"pad": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it still needs. Build that, close together. Your journal ({y}) has every animal.",
+			"text": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal ({journal}) has every animal.",
+			"touch": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal has every animal.",
+			"pad": "Other animals need more than grass. The Next visitor card on the left shows the closest one and what it is still missing, so build that. Your journal ({y}) has every animal.",
 			"done": "Another animal is back. That is how the whole preserve heals."
 		},
 		"grasshopper": {
@@ -668,9 +663,7 @@
 			"touch": "That's the loop: gather, build habitat, see who comes back. As the meadow heals, the trail to the next area opens. The map shows what it takes.",
 			"pad": "That's the loop: gather, build habitat, see who comes back. As the meadow heals, the trail to the next area opens. {up} on the d-pad opens the map. {view} reaches every menu, and inside one {lb} and {rb} switch between them."
 		},
-		"keyOr": "{a} or {b}",
-		"goalPicAlt": "The same corner of the meadow before and after: bare dry ground on the left, and on the right grass, flowers, a pond, a cottage and a bluebird.",
-		"goalPicCaption": "Before and after: what this meadow can become."
+		"keyOr": "{a} or {b}"
 	},
 	"help": {
 		"title": "How to Play",

@@ -7582,6 +7582,8 @@ export class WorldScene extends Phaser.Scene {
 		} else if (kind === 'terrain') {
 			for (const tt of bridge.shared.state?.terrain || []) {
 				if (tt.area !== this.area || tt.type !== arg) continue;
+				// A bed with something growing in it can't be planted again or flooded.
+				if (this.placementsAt(tt.x, tt.y).length) continue;
 				consider(tt.x * TILE + TILE / 2, tt.y * TILE + TILE / 2, BADGE_CLEAR);
 			}
 		}
