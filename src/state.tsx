@@ -30,6 +30,9 @@ import { reportCharacterCreated, reportDemoComplete, reportDemoNudge, reportSave
 import { bridge } from './game/bridge';
 import { unlockedRecipeIds } from './recipes';
 import { applyTerraformResult } from './terraformPatch';
+import { noteServerTime } from './serverClock';
+import { hasHomeAbility } from './homeAbilities';
+import { basketSurelyFull, OVERFLOW_TIER } from './game/worldRules';
 import {
 	applyCollectResult,
 	applyCraftResult,
@@ -392,6 +395,18 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 		setToasts((ts) => [...ts.slice(-3), { id, text, kind }]);
 		bridge.emit('audio-toast', { kind });
 		lastToast.current = { text, kind, id, timer: window.setTimeout(expire(id), ttl) };
+	}, []);
+
+	// Take back a message that is no longer true. Watering a bed a second time
+	// floods it into a pond, but the "bed ready, press E to plant" card from the
+	// first watering stayed up for its full six seconds over a tile that was now
+	// water, while the prompt beside it said Gather Water (playtest).
+	const retractToast = useCallback((text: string) => {
+		setToasts((ts) => ts.filter((t) => t.text !== text));
+		if (lastToast.current?.text === text) {
+			window.clearTimeout(lastToast.current.timer);
+			lastToast.current = null;
+		}
 	}, []);
 
 	// Every line shows in the live corner feed (`log`). "Notable" beats also go to
@@ -823,6 +838,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	// action moved it (gathering, harvesting, a chest transfer, spending on a
 	// craft). On a server snapshot it's a no-op: the numbers already agree.
 	const adoptState = useCallback((s: GameState) => {
+		noteServerTime(s.serverTime); // readiness checks run on the server's clock (src/serverClock.ts)
 		const next = withHeldTaskProgress(s);
 		setState(next);
 		bridge.shared.state = next;
@@ -1155,6 +1171,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 								);
 						}
 					}
+					// Rain watered the beds already dug in an area (see the rain pass in
+					// Heartbeat). The refresh below brings the wet soil into view.
+					for (const soaked of r.rainSoaked || []) {
+						const biome = bridge.shared.data?.biomes.find((b: any) => b.id === soaked.area);
+						const name = biome ? content('biome', biome.id, 'name', biome.name) : soaked.area;
+						pushLog('drop', t('app.feed.rainSoaked', { count: soaked.count, biome: name }), true);
+					}
 					// pull the recalculated world (health, discoveries) into view
 					if (r.newAnimals?.length || r.biomeStates?.length) refresh().catch(() => undefined);
 				})
@@ -1373,8 +1396,21 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 	);
 
 	const collect = useCallback(
-		(biomeId: string, nodeId: string, resourceId: string, alsoNodeIds?: string[]) =>
-			act(
+		(biomeId: string, nodeId: string, resourceId: string, alsoNodeIds?: string[]) => {
+			// A full basket is refused by the server unless it can spill into a chest.
+			// Say so here instead of sending a gather that can only come back
+			// basketFullStore (the second most refused action on /dashboard).
+			const snap = bridge.shared.state;
+			if (snap && basketSurelyFull(snap.player.inventory, snap.inventoryCapacity)) {
+				const canOverflow =
+					(snap.player.tools?.basket || 1) >= OVERFLOW_TIER ||
+					hasHomeAbility(snap.player.home, data?.homeTracks, 'homeOverflow');
+				if (!canOverflow) {
+					toast(t('server.err.basketFullStore'), 'error');
+					return Promise.resolve();
+				}
+			}
+			return act(
 				() => api.collect(biomeId, nodeId, resourceId, alsoNodeIds),
 				(r) => {
 					const res = data?.resources.find((x) => x.id === resourceId);
@@ -1401,7 +1437,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					});
 				},
 				{ apply: (r, prev) => applyCollectResult(r, prev, biomeId) },
-			),
+			);
+		},
 		[act, data, pushLog, toast],
 	);
 
@@ -1442,10 +1479,17 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 						} else {
 							pushLog('shovel', t('app.log.preparedBed'));
 						}
+						// Dug in the rain: the server hands the bed back already watered.
+						if (r?.tile?.type === 'watered') {
+							pushLog('drop', t('app.log.rainSoakedBed'));
+							toast(getInputMode() === 'pad' ? t('app.toast.bedReadyPad', padVars(t)) : t('app.toast.bedReady'));
+						}
 						bridge.emit('audio-sfx', { id: 'dig' });
 					} else if (action === 'water') {
 						if (r?.tile?.type === 'water') {
 							pushLog('drop', t('app.log.flooded'));
+							retractToast(t('app.toast.bedReady'));
+							retractToast(t('app.toast.bedReadyPad', padVars(t)));
 							bridge.emit('audio-sfx', { id: 'water' });
 						} else {
 							pushLog('drop', t('app.log.watered'));
@@ -1465,7 +1509,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 				},
 			);
 		},
-		[act, pushLog, toast, data, brushSize],
+		[act, pushLog, toast, retractToast, data, brushSize],
 	);
 
 	const plant = useCallback(
@@ -1516,6 +1560,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 					);
 					return Promise.resolve();
 				}
+			}
+			// Harvesting never spills into a chest, so a full basket is always refused.
+			if (snap && basketSurelyFull(snap.player.inventory, snap.inventoryCapacity)) {
+				toast(t('server.err.basketFullHarvest'), 'error');
+				return Promise.resolve();
 			}
 			return act(
 				() => api.harvest(placementId),

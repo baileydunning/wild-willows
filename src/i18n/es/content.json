@@ -2419,7 +2419,7 @@
 				"name": "Pino Krummholz"
 			},
 			"large-chest": {
-				"description": "Un gran cofre de almacenamiento con bandas de hierro. Guarda 500 materiales: tu reserva principal.",
+				"description": "Un gran cofre de almacenamiento con bandas de hierro. Guarda 1.500 materiales: tu reserva principal.",
 				"name": "Cofre Grande"
 			},
 			"leaf-litter-pile": {
@@ -2451,7 +2451,7 @@
 				"name": "Calta Palustre"
 			},
 			"medium-chest": {
-				"description": "Un cofre más resistente. Guarda 250 materiales.",
+				"description": "Un cofre más resistente. Guarda 750 materiales.",
 				"name": "Cofre Mediano"
 			},
 			"mesquite-tree": {
@@ -2659,7 +2659,7 @@
 				"name": "Sendero de Pasaderas"
 			},
 			"small-chest": {
-				"description": "Un cofre de mimbre y madera. Guarda 120 materiales. Todo lo guardado aquí abastece la fabricación desde cualquier lugar.",
+				"description": "Un cofre de mimbre y madera. Guarda 360 materiales. Todo lo guardado aquí abastece la fabricación desde cualquier lugar.",
 				"name": "Cofre Pequeño"
 			},
 			"small-pond": {
@@ -3744,7 +3744,7 @@
 			},
 			"gear-lockers": {
 				"name": "Taquillas de Material",
-				"description": "La sala de material del Refugio de Montaña: taquillas para equipo y provisiones. Guarda 250 materiales y cuenta como uno de tus cofres."
+				"description": "La sala de material del Refugio de Montaña: taquillas para equipo y provisiones. Guarda 750 materiales y cuenta como uno de tus cofres."
 			},
 			"meltwater-cistern": {
 				"name": "Cisterna de Deshielo",

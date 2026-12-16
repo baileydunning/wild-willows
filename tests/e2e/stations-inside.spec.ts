@@ -51,6 +51,20 @@ async function dismissDogCards(page: Page) {
 	}
 }
 
+const stationIntro = (page: Page) => page.getByRole('heading', { name: 'Welcome to the Meadow Ecology Center' });
+
+/** The meadow station explains itself on the first walk in (StationIntro.tsx).
+ *  Close it when it comes up, so a test about something else can carry on. */
+async function closeStationIntro(page: Page) {
+	try {
+		await stationIntro(page).waitFor({ timeout: 2000 });
+	} catch {
+		return; // not this station, or already seen
+	}
+	await page.keyboard.press('Escape');
+	await expect(stationIntro(page)).toHaveCount(0);
+}
+
 /** Step inside a station from the dev panel. A dog card can announce itself on
  *  the way and keep the door from opening; put it off and go again. */
 async function goInside(page: Page, biome: string) {
@@ -58,6 +72,11 @@ async function goInside(page: Page, biome: string) {
 		await dismissDogCards(page);
 		await dev(page, `Inside the ${biome} station`);
 		await dismissDogCards(page);
+		// The intro covers the door prompt this loop looks for, so it goes first.
+		if (biome === 'meadow') {
+			await closeStationIntro(page);
+			await dismissDogCards(page); // one can announce itself while that waits
+		}
 		if (await page.getByText('Step back outside').count()) return;
 		await page.waitForTimeout(1500);
 		if (await page.getByText('Step back outside').count()) return;
@@ -85,6 +104,31 @@ test('every station, inside, at every tier', async ({ page }) => {
 			await shot(page, `inside-${b}-${tier}`);
 		}
 	}
+});
+
+test('the first walk into the Meadow Ecology Center explains stations and dogs', async ({ page }) => {
+	test.setTimeout(120_000);
+	await newSolo(page);
+	await dev(page, 'Inside the meadow station');
+	await expect(stationIntro(page)).toBeVisible({ timeout: 10_000 });
+	await expect(page.locator('.station-intro')).toContainText('hands-on activities');
+	await shot(page, 'station-intro-1');
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(page.getByRole('heading', { name: 'How a station grows' })).toBeVisible();
+	await expect(page.locator('.station-intro')).toContainText('Tier 2 needs Willow Meadow at 45% health');
+	await shot(page, 'station-intro-2');
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(page.getByRole('heading', { name: 'Why the station brings dogs home' })).toBeVisible();
+	await expect(page.locator('.station-intro')).toContainText('never chase wildlife');
+	await shot(page, 'station-intro-3');
+	await page.getByRole('button', { name: 'Got it' }).click();
+	await expect(page.locator('.station-intro')).toHaveCount(0);
+
+	// Once per save: out and back in, and it stays closed.
+	await dev(page, 'Go to Willow Meadow');
+	await dev(page, 'Inside the meadow station');
+	await page.waitForTimeout(2000);
+	await expect(page.locator('.station-intro')).toHaveCount(0);
 });
 
 test('an activity: picture cards, a dealt sort, and the card to keep', async ({ page }) => {

@@ -416,6 +416,39 @@ describe('terraform', () => {
 		expect(d.confirmKey).toBeUndefined();
 	});
 
+	it('asks before flooding a bed until the caretaker has planted something', () => {
+		// Playtest: a new caretaker dug and watered a bed, then clicked it again with
+		// the can expecting that to plant, and flooded it instead. Before the first
+		// planting a flood asks first; after it, flooding is immediate again.
+		const flood = (neverPlanted: boolean) =>
+			terraformDecision({
+				activeTool: 'watering-can',
+				existingType: 'watered',
+				tx: 5,
+				ty: 5,
+				playerTx: 9,
+				playerTy: 9,
+				onGateTrail: false,
+				neverPlanted,
+			});
+		expect(flood(true).confirmKey).toBe('game.confirm.floodBeforePlanting');
+		expect(flood(true).action).toBe('water');
+		expect(flood(false).confirmKey).toBeUndefined();
+		// Standing on the tile is still refused outright, planted or not.
+		const onIt = terraformDecision({
+			activeTool: 'watering-can',
+			existingType: 'watered',
+			tx: 5,
+			ty: 5,
+			playerTx: 5,
+			playerTy: 5,
+			onGateTrail: false,
+			neverPlanted: true,
+		});
+		expect(onIt.blockKey).toBe('game.block.standingHere');
+		expect(onIt.confirmKey).toBeUndefined();
+	});
+
 	it('will not let you wall off the way into the next biome', () => {
 		const d = terraformDecision({
 			activeTool: 'watering-can',

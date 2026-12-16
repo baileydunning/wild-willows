@@ -3,6 +3,7 @@ import { useGame } from '../state';
 import { isTypingTarget } from '../typing';
 import { useI18n } from '../i18n/react';
 import { Icon } from './icons';
+import { withStrongNumbers } from './strongNumbers';
 import { padHint } from '../gamepad/padHints';
 import { usePadState } from '../gamepad/glyphs';
 import { TUTORIAL_GOALS_STEP, tutorialReached } from './Tutorial';
@@ -147,7 +148,7 @@ export function TasksWidget() {
 						</span>
 						<div className="tasks-row-main">
 							<span className="tasks-row-text">
-								{task.text}
+								{withStrongNumbers(task.text)}
 								{/* One info tooltip per task: how-to hint on top, then any checklist. */}
 								{showInfo && (
 									<span
@@ -161,7 +162,8 @@ export function TasksWidget() {
 											{task.hint && <span className="tasks-hint-line">{padHint(task.hint, t)}</span>}
 											{hoverSteps.map((s, i) => (
 												<span key={i} className={`tasks-step ${s.done ? 'done' : ''}`}>
-													<span className="tasks-step-box">{s.done && <Icon name="check" size={10} />}</span> {s.text}
+													<span className="tasks-step-box">{s.done && <Icon name="check" size={10} />}</span>{' '}
+													{withStrongNumbers(s.text)}
 												</span>
 											))}
 										</span>
@@ -172,7 +174,8 @@ export function TasksWidget() {
 								<div className="tasks-steps">
 									{steps.map((s, i) => (
 										<span key={i} className={`tasks-step ${s.done ? 'done' : ''}`}>
-											<span className="tasks-step-box">{s.done && <Icon name="check" size={10} />}</span> {s.text}
+											<span className="tasks-step-box">{s.done && <Icon name="check" size={10} />}</span>{' '}
+											{withStrongNumbers(s.text)}
 										</span>
 									))}
 								</div>

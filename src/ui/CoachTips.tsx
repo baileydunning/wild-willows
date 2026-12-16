@@ -268,17 +268,28 @@ export function CoachTips() {
 	// away and the menu underneath closed with it — so there was no way to dismiss
 	// a menu's own hint and keep reading that menu. Registering with the chain
 	// makes one press do one thing, hint first, menu second.
+	// A tip that is not about the menu on screen waits behind it: a moment tip or
+	// a home tip used to stay up over any menu opened after it, on top of the
+	// menu's own text and buttons (playtest: the gathering tip sat across the
+	// Meadow Ecology Center's introduction). Hidden, not cleared, so it comes back
+	// when the menu closes, and its clock stops while it waits (below).
+	const covered = !!active && !!panel && active.panelTie !== panel;
+	const coveredRef = useRef(covered);
+	coveredRef.current = covered;
+
 	useEffect(() => {
-		dismissCurrent = active
-			? () => {
-					setActive(null);
-					return true;
-				}
-			: null;
+		// Escape goes to the menu while the tip is waiting behind it.
+		dismissCurrent =
+			active && !covered
+				? () => {
+						setActive(null);
+						return true;
+					}
+				: null;
 		return () => {
 			dismissCurrent = null;
 		};
-	}, [active]);
+	}, [active, covered]);
 
 	// Tips go away on their own after enough time to read them: about 5 seconds
 	// plus a beat per word, capped. They're also in the activity feed, so nothing
@@ -293,7 +304,7 @@ export function CoachTips() {
 		let id = 0;
 		const arm = () => {
 			id = window.setTimeout(() => {
-				if (hovering.current) arm();
+				if (hovering.current || coveredRef.current) arm();
 				else setActive((a) => (a === active ? null : a));
 			}, ms);
 		};
@@ -302,7 +313,7 @@ export function CoachTips() {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [active]);
 
-	if (!active) return null;
+	if (!active || covered) return null;
 
 	return (
 		// A moment tip is about the world, so it sits low, just above the toolbelt

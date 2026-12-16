@@ -46,7 +46,10 @@ concurrency:
 jobs:
   website:
     name: ${{ matrix.project }}
-    runs-on: ubuntu-latest
+    # 24.04, not ubuntu-latest: on 26.04 the runner's packages.microsoft.com apt
+    # source answers 403, apt-get update fails, and `playwright install --with-deps`
+    # stops before Chromium is installed. Move back once that repo serves 26.04.
+    runs-on: ubuntu-24.04
     strategy:
       # Every browser reports, rather than the first failure hiding the rest.
       fail-fast: false

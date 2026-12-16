@@ -315,6 +315,7 @@ export class ServerHealth extends DashboardEndpoint {
 				'GameplayHealth',
 				'SaveHealth',
 				'ServerHealth',
+				'CloudflareStats',
 				'LandingStats',
 				'ClearProblem',
 				'DashboardAuth',

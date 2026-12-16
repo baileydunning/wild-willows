@@ -127,7 +127,11 @@
 		"taskReward": "Tarea del día terminada: obtuviste {items}.",
 		"harvested": "Cosechaste {items} — la planta volverá a crecer.",
 		"goalComplete": "Objetivo cumplido: {goal}",
-		"startersDone": "¡Terminaste tus primeros objetivos, ahora puedes añadir los tuyos! Abre el tablero (G) para diseñarlos."
+		"startersDone": "¡Terminaste tus primeros objetivos, ahora puedes añadir los tuyos! Abre el tablero (G) para diseñarlos.",
+		"rainSoaked": {
+			"one": "La lluvia regó 1 lecho en {biome}.",
+			"other": "La lluvia regó {count} lechos en {biome}."
+		}
 	},
 	"log": {
 		"gathered": "Recolectaste {qty}× {name} en tu cesta.",
@@ -148,7 +152,8 @@
 		"rotated": "Lo giraste un cuarto de vuelta.",
 		"rested": "Dormiste hasta el amanecer — comienza un nuevo día y todos los puntos de recolección se han renovado.",
 		"plantedHeadStart": "Plantaste {name} — la mano verde de tu casita le dio un {pct}% de ventaja.",
-		"dugNoRoom": "Desenterraste {name}, pero tu cesta está llena. Guarda algo en un cofre para hacer sitio."
+		"dugNoRoom": "Desenterraste {name}, pero tu cesta está llena. Guarda algo en un cofre para hacer sitio.",
+		"rainSoakedBed": "La lluvia empapó el lecho mientras lo cavabas. Ya está listo para plantar."
 	},
 	"welcomeBack": {
 		"matured": {
@@ -324,6 +329,9 @@
 		"placingNearWater": "Tiene que ir justo al lado del agua abierta.",
 		"stopPlacing": "dejar de colocar",
 		"dayTimerTitle": "El reloj de la reserva — un día completo pasa en unos 24 minutos.",
+		"demoCountdown": "Demo: quedan {time}",
+		"demoCountdownPaused": "en pausa",
+		"demoCountdownTitle": "Tiempo que queda de la demo. El reloj solo corre mientras juegas.",
 		"demoGoal": "Demo · {returned}/{total} animales en casa",
 		"demoGoalTitle": "Da la bienvenida a los animales a la pradera para completar la demo gratuita.",
 		"placingHintPad": "· {a} sobre la casilla marcada"

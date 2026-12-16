@@ -215,7 +215,8 @@ function withEdge(g: G, breed: DogBreedDef, e: number, draw: (g: G) => void) {
 // ─────────────────────────────────────────────────────────────── side view
 
 /** The walk cycle: 0 standing, then the two strides of a trot. */
-export type DogFrame = 0 | 1 | 2;
+/** 0 standing, 1 and 2 the walk's strides, 3 lying down asleep. */
+export type DogFrame = 0 | 1 | 2 | 3;
 
 function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, frame: DogFrame = 0) {
 	const { look, base, mark, far, ear } = palette(breed);
@@ -223,10 +224,16 @@ function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, fram
 	// A point in the dog's own frame (about 80 wide from tail tip to nose,
 	// standing on y=0) mapped onto this canvas: centred, feet on the bottom edge.
 	const X = (x: number) => w / 2 + (x - 42) * k;
-	const Y = (y: number) => h - 3 + y * k;
+	// Asleep, the whole dog is lowered until its belly is on the ground and the
+	// legs are folded out of sight under it. Same canvas as standing, so
+	// lying down never moves the dog on screen.
+	const asleep = frame === 3;
+	const drop = asleep ? 14 : 0;
+	const Y0 = (y: number) => h - 3 + y * k;
+	const Y = (y: number) => Y0(y + drop);
 	const S = (v: number) => v * k;
 
-	g.fillStyle(C('#1a2012'), 0.16).fillEllipse(X(40), Y(-1), S(62), S(7));
+	g.fillStyle(C('#1a2012'), 0.16).fillEllipse(X(40), Y0(-1), S(asleep ? 66 : 62), S(7));
 
 	// ── tail, behind the body ── It lifts and drops a little with each stride.
 	const wag = frame === 1 ? -1.4 : frame === 2 ? 1.4 : 0;
@@ -292,10 +299,12 @@ function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, fram
 	const A = frame === 1 ? 1 : frame === 2 ? -1 : 0;
 	const fwd = (s: number) => (s > 0 ? 4 : s < 0 ? -3 : 0);
 	const up = (s: number) => (s > 0 ? 2 : 0);
-	leg(15, false, fwd(A), up(A));
-	leg(48, false, fwd(-A), up(-A));
-	leg(23, true, fwd(-A), up(-A));
-	leg(56, true, fwd(A), up(A));
+	if (!asleep) {
+		leg(15, false, fwd(A), up(A));
+		leg(48, false, fwd(-A), up(-A));
+		leg(23, true, fwd(-A), up(-A));
+		leg(56, true, fwd(A), up(A));
+	}
 
 	// ── body and chest ──
 	g.fillStyle(C(base), 1).fillEllipse(X(38), Y(-26), S(46), S(22));
@@ -365,8 +374,9 @@ function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, fram
 
 	// ── head ── A bigger head sits a touch further back, so the nose keeps the
 	// same clearance from the edge whatever the breed.
-	const hx = 64 - (hs - 1) * 12;
-	const hy = -40 - (hs - 1) * 4;
+	// Asleep, the head is down on the front paws.
+	const hx = 64 - (hs - 1) * 12 + (asleep ? 2 : 0);
+	const hy = -40 - (hs - 1) * 4 + (asleep ? 10 : 0);
 	const HX = (dx: number) => X(hx + dx * hs);
 	const HY = (dy: number) => Y(hy + dy * hs);
 	const HS = (v: number) => S(v * hs);
@@ -396,8 +406,20 @@ function drawDog(g: G, breed: DogBreedDef, w: number, h: number, k: number, fram
 
 	// ── face ──
 	g.fillStyle(C(NOSE), 1).fillCircle(HX(15), HY(1), HS(2.2)); // nose
-	g.fillCircle(HX(3), HY(-2), HS(1.5)); // eye
-	g.fillStyle(0xffffff, 0.8).fillCircle(HX(3.5), HY(-2.5), HS(0.5));
+	if (asleep) {
+		// eye shut: a short curve, no shine
+		g.lineStyle(S(1.1), C(NOSE), 0.9);
+		g.lineBetween(HX(1.5), HY(-2), HX(3), HY(-1.2));
+		g.lineBetween(HX(3), HY(-1.2), HX(4.5), HY(-2));
+		// the front paws stretched out in front, under the chin
+		const paw =
+			look.pattern === 'tux' || look.pattern === 'blaze' || look.pattern === 'patches' ? mark : look.points || base;
+		g.fillStyle(C(paw), 1).fillRoundedRect(X(62), Y0(-5), S(13), S(4.5), S(2));
+		g.fillStyle(C(far), 1).fillRoundedRect(X(60), Y0(-7.5), S(12), S(4), S(2));
+	} else {
+		g.fillCircle(HX(3), HY(-2), HS(1.5)); // eye
+		g.fillStyle(0xffffff, 0.8).fillCircle(HX(3.5), HY(-2.5), HS(0.5));
+	}
 }
 
 // ─────────────────────────────────────────────────────────────── portrait
@@ -578,6 +600,14 @@ export const DOG_PORTRAITS: SpriteSet = Object.fromEntries(
 		`dogface-${b.id}`,
 		def(PORTRAIT, PORTRAIT, (g) => withEdge(g, b, 0.7, (gg) => drawPortrait(gg, b))),
 	]),
+);
+
+/** Each dog curled up asleep, `dog-<breed>-sleep`. Same canvas again. */
+export const DOG_SLEEP_FRAMES: SpriteSet = Object.fromEntries(
+	DOG_BREEDS.map((b) => {
+		const { k, w, h } = SIZE[b.size];
+		return [`dog-${b.id}-sleep`, def(w, h, (g) => withEdge(g, b, 0.9, (gg) => drawDog(gg, b, w, h, k, 3)))];
+	}),
 );
 
 /** One dog as an SVG data URI, for the adoption card and the journal. */

@@ -35,6 +35,7 @@ import { freshWorld, loadServer, type World } from './harness';
 /** The endpoints that must NEVER answer an anonymous request. */
 const ADMIN = [
 	'ClearProblem',
+	'CloudflareStats', // reads Cloudflare with a server-side token; traffic is a business metric
 	'DashboardAuth',
 	'DeleteSoloMetrics',
 	'GameplayHealth',

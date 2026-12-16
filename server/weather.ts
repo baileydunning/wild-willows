@@ -184,6 +184,18 @@ export function weatherTypeAt(worldId: string, biomeId: string, t: number): stri
 	return pickWeighted(weights, rng);
 }
 
+/**
+ * Does this weather soak the ground? Rain and storms carry the `wet` tag in
+ * data/weather.json. While one is falling on an area, freshly dug beds come out
+ * watered and beds already dug there are watered for the player (see Terraform
+ * and the rain pass in Heartbeat). It never floods a bed into open water: that
+ * stays the player's choice.
+ */
+export function isWetWeather(type: string | null | undefined): boolean {
+	const tags: string[] = ((weatherData as any).types?.[type || '']?.tags as string[]) || [];
+	return tags.includes('wet');
+}
+
 /** Every weather type id defined in the data (clear, cloudy, rain, …). */
 export const WEATHER_TYPES: string[] = Object.keys((weatherData as any).types || {});
 

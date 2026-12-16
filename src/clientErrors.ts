@@ -154,6 +154,21 @@ export function reportClientError(err: unknown, where: string): void {
 }
 
 /**
+ * Errors thrown by a browser extension rather than by the game. Wallet
+ * extensions inject a script into every page and reject a promise when they
+ * cannot connect ("Failed to connect to MetaMask"), and that rejection lands in
+ * our unhandledrejection handler. No change to the game can fix it.
+ */
+const EXTENSION_SOURCE = /(chrome|moz|safari(-web)?)-extension:\/\//;
+const EXTENSION_MESSAGE = /metamask|ethereum|wallet/i;
+function fromExtension(err: unknown, filename?: string): boolean {
+	const e = err as any;
+	if (filename && EXTENSION_SOURCE.test(filename)) return true;
+	if (EXTENSION_SOURCE.test(String(e?.stack || ''))) return true;
+	return EXTENSION_MESSAGE.test(String(e?.message || e || ''));
+}
+
+/**
  * Catch the two kinds of failure that never reach a React boundary: errors
  * thrown outside the render tree (timers, event handlers, the Phaser scene) and
  * promise rejections nobody awaited.
@@ -164,9 +179,11 @@ export function installGlobalErrorReporting(): void {
 		// Resource load failures (a missing image) also surface here, with no
 		// Error object — those are noise, not crashes.
 		if (!ev.error) return;
+		if (fromExtension(ev.error, ev.filename)) return;
 		reportClientError(ev.error, `window:${fingerprintScript(ev.filename)}:${ev.lineno || 0}`);
 	});
 	window.addEventListener('unhandledrejection', (ev) => {
+		if (fromExtension(ev.reason)) return;
 		reportClientError(ev.reason, 'unhandledrejection');
 	});
 	/* From here on, a failed request is the page closing rather than a fault.

@@ -103,6 +103,52 @@ export function clearDemoBudget(): void {
 	}
 }
 
+// ---- Live countdown ------------------------------------------------------------
+//
+// The HUD shows the player how much of the budget is left. That reading changes
+// every second, so it is published here rather than through the game context:
+// a per-second value in GameCtx would re-render everything that reads the game
+// state, once a second, for the whole demo. Only the countdown subscribes here.
+//
+// Published at whole-second resolution and only when something visible changes,
+// so a subscriber re-renders at most once a tick.
+
+export interface DemoClock {
+	/** Whole seconds of budget left, rounded up (so 0 means spent). */
+	remainingSec: number;
+	/** False while the clock is paused: forest still locked, tab hidden, or idle. */
+	running: boolean;
+}
+
+let demoClock: DemoClock | null = null;
+const clockListeners = new Set<() => void>();
+
+function publishDemoClock(next: DemoClock | null): void {
+	if (
+		next === demoClock ||
+		(next && demoClock && next.remainingSec === demoClock.remainingSec && next.running === demoClock.running)
+	)
+		return;
+	demoClock = next;
+	for (const l of clockListeners) l();
+}
+
+/** Current countdown, or null when no budget is being watched. */
+export function getDemoClock(): DemoClock | null {
+	return demoClock;
+}
+
+/** Subscribe to countdown changes (useSyncExternalStore-shaped). */
+export function subscribeDemoClock(listener: () => void): () => void {
+	clockListeners.add(listener);
+	return () => clockListeners.delete(listener);
+}
+
+const clockFor = (budgetMs: number, spentMs: number, running: boolean): DemoClock => ({
+	remainingSec: Math.max(0, Math.ceil((budgetMs - spentMs) / 1000)),
+	running,
+});
+
 export interface DemoBudgetOptions {
 	/** The save this budget belongs to. */
 	playerId: string;
@@ -153,7 +199,11 @@ export function watchDemoBudget({
 		const at = now();
 		const dt = at - last;
 		last = at;
-		if (done || !running()) return;
+		if (done) return;
+		if (!running()) {
+			publishDemoClock(clockFor(budgetMs, spentMs, false));
+			return;
+		}
 		// A machine that slept, or a tab the browser throttled to one wake a minute,
 		// reports a single enormous delta for time nobody was playing. Credit at most
 		// one tick's worth per tick: the clock measures play, and a laptop lid is not
@@ -162,6 +212,7 @@ export function watchDemoBudget({
 		spentMs += Math.min(Math.max(dt, 0), tickMs * 2);
 		unsaved += Math.min(Math.max(dt, 0), tickMs * 2);
 		if (unsaved >= persistEveryMs) persist();
+		publishDemoClock(clockFor(budgetMs, spentMs, true));
 		if (spentMs >= budgetMs) {
 			done = true;
 			persist();
@@ -170,6 +221,7 @@ export function watchDemoBudget({
 		}
 	};
 
+	publishDemoClock(clockFor(budgetMs, spentMs, false));
 	const timer = setInterval(tick, tickMs);
 
 	// Closing the tab, switching apps, or a phone locking are all the same event as
@@ -183,6 +235,7 @@ export function watchDemoBudget({
 
 	function stop() {
 		clearInterval(timer);
+		publishDemoClock(null);
 		if (typeof window !== 'undefined') window.removeEventListener('pagehide', flush);
 		if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onHide);
 	}

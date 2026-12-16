@@ -24,7 +24,7 @@
 import { blocksDoorway } from './interactions';
 import { type HomeLayout, isFloorTile, isOpening, isWallTile, nearestHangSpot } from '../homePlan';
 import type { BiomeDef } from '../types';
-import { onReservedTile, stationSiteOf, stationDoor, type StationBiome } from '../structures';
+import { onReservedTile, placementReservedAt, stationSiteOf, stationDoor, type StationBiome } from '../structures';
 
 // ----------------------------------------------------------------- constants
 
@@ -92,6 +92,27 @@ export const SWEEP_REACH = 4;
  * earned.
  */
 export const BRUSH_SIZES = [1, 3, 9];
+/** Basket tier at which a full basket spills into a chest instead of refusing
+ *  the gather. Mirrors BASKET_OVERFLOW_TIER on the server, which remains the
+ *  authority. */
+export const OVERFLOW_TIER = 5;
+
+/**
+ * True when the basket certainly has no room for one more of anything.
+ *
+ * Every item weighs at least 1, so a basket whose item COUNT has reached its
+ * capacity is full whatever comes next. A basket that is only full by weight
+ * (stone and clay count double) is left to the server, which knows the weights
+ * and the perks that waive them. This is only here to skip a round trip that
+ * was certain to come back "basket full".
+ */
+export function basketSurelyFull(inventory: Record<string, number> | undefined, capacity: number): boolean {
+	if (!(capacity > 0)) return false;
+	let n = 0;
+	for (const q of Object.values(inventory || {})) n += q || 0;
+	return n >= capacity;
+}
+
 /** Watering-can tier that can fill straight from open water you shaped. */
 export const DIP_TIER = 6;
 export const BRUSH_3X3_TIER = 5;
@@ -285,6 +306,8 @@ export interface PlaceableDef {
 	bridge?: boolean;
 	/** Has to stand beside open water (the silt trap). */
 	nearWater?: boolean;
+	/** The sprite shape; a path shape may go on station grounds. */
+	shape?: string;
 }
 
 /**
@@ -325,6 +348,8 @@ export interface PlaceContext {
 	 *  Optional so a caller that never places small things need not supply it. */
 	occupantDefsAt?: (tx: number, ty: number) => (PlaceableDef | undefined)[];
 	isWater: (tx: number, ty: number) => boolean;
+	/** This area's station tier (0 or absent where there is none). */
+	stationTier?: number;
 }
 
 /**
@@ -408,9 +433,15 @@ export function canPlaceAt(
 		ty <= Math.floor(CAMP.fire.y)
 	)
 		return false; // tent + campfire tiles (rows derived from the camp so they track it)
-	// Station grounds: held clear at their Tier 3 size, for placing and shaping
-	// alike. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
-	if (onReservedTile(ctx.area, tx, ty)) return false;
+	// Station grounds: held clear at their Tier 3 size, except that a path may
+	// lead up to the building (placementReservedAt). Shaping the ground is refused
+	// on all of it. Mirrors the refusals in PlaceObject, MoveObject and Terraform.
+	if (
+		forTerraform
+			? onReservedTile(ctx.area, tx, ty)
+			: placementReservedAt(ctx.area, tx, ty, ctx.activeDef?.shape, ctx.stationTier ?? 1)
+	)
+		return false;
 	const occupant = ctx.occupantIdAt(tx, ty);
 	if (occupant !== undefined && occupant !== ignoreId && !canStackOn(ctx.activeDef, ctx.occupantDefsAt?.(tx, ty) || []))
 		return false;
@@ -498,6 +529,12 @@ export function terraformDecision(opts: {
 	playerTy: number;
 	/** Whether this tile is the mouth of a trail gate (see blocksGateTrail). */
 	onGateTrail: boolean;
+	/** True while the caretaker has never planted anything. A new caretaker who
+	 *  digs and waters a bed and then clicks it again with the can, expecting that
+	 *  to plant, floods it instead (playtest: "I kept building a soil plot and
+	 *  watering it"). Until the first planting, flooding asks first and says how
+	 *  planting actually works. */
+	neverPlanted?: boolean;
 }): TerraformDecision {
 	const action = terraformActionFor(opts.activeTool, opts.existingType);
 	let confirmKey: string | undefined;
@@ -511,6 +548,8 @@ export function terraformDecision(opts: {
 			// Same for the mouth of a trail gate: water there walls off the way into
 			// the next biome (mirrors the check in the Terraform endpoint).
 			else if (opts.onGateTrail) blockKey = 'game.block.gateTrail';
+			// Before the first planting, a flood is far more often a mistaken plant.
+			else if (opts.neverPlanted) confirmKey = 'game.confirm.floodBeforePlanting';
 			// otherwise flooding happens immediately — no confirmation prompt
 		}
 	}

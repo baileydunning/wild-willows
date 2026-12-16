@@ -19,6 +19,8 @@ let pid: string;
 beforeEach(async () => {
 	w = await freshWorld();
 	pid = (await w.post('CreatePlayer', { name: 'Wren', passcode: 'pw1234', appearance })).playerId;
+	// Clear skies: a rainy day would water each bed as it is dug (rain-beds.test.ts).
+	await w.db.Player.patch(pid, { devWeather: { type: 'clear' } });
 });
 
 const standing = async () => (await w.db.Player.get(pid)).standing;

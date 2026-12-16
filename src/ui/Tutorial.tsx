@@ -11,6 +11,7 @@ import { hasKey } from '../i18n';
 import { padVars, usePadState } from '../gamepad/glyphs';
 import { PadCap } from './PadCap';
 import { TutorialArrow, type ArrowTarget } from './TutorialArrow';
+import { TutorialSpotlight } from './TutorialSpotlight';
 import { getBindings, keyLabel } from '../keybindings';
 import { usePrefs } from '../prefs';
 
@@ -33,7 +34,11 @@ interface StepDef {
 	inPanel?: string;
 	done: (args: { state: any; flags: Flags }) => boolean;
 	/** What the guide arrow points at, best first (see TutorialArrow.tsx). */
-	arrow?: (args: { state: any; panel: string | null }) => ArrowTarget[];
+	arrow?: (args: { state: any; panel: string | null; flags: Flags }) => ArrowTarget[];
+	/** For a card that explains a piece of the interface: dim everything but
+	 *  this (TutorialSpotlight.tsx). Never on a card that sends the player off
+	 *  to do something in the world. */
+	spotlight?: string;
 }
 
 // Four named chapters. Labels live in panels.tutorial.chapters.* (the keys are
@@ -58,6 +63,8 @@ interface Flags {
 	openedPreserve: boolean;
 	openedTools: boolean;
 	openedWeather: boolean;
+	/** Opened the journal on the step that asks them to read its clues. */
+	readClues: boolean;
 }
 
 // A card that only explains, and moves on when the player clicks Next. The Next
@@ -84,6 +91,13 @@ const hasPlanted = (state: any) =>
 	state?.player?.standing
 		? Object.keys(state.player.standing.planted || {}).length > 0
 		: state?.placements?.some((p: any) => typeof p.plantedAt === 'number');
+// Beds of a kind with nothing growing in them: a planted bed can't be watered
+// into a pond, so the pond step must not send anyone back to it.
+const openBeds = (state: any, type: string) =>
+	(state?.terrain || []).some(
+		(t: any) =>
+			t.type === type && !(state?.placements || []).some((p: any) => p.area === t.area && p.x === t.x && p.y === t.y),
+	);
 const openWaterTiles = (state: any) => state?.terrain?.filter((t: any) => t.type === 'water').length || 0;
 // What a Grass Patch is made of, and which of it the caretaker still has to find.
 const GRASS_MATS = ['seeds', 'fiber'];
@@ -142,6 +156,7 @@ const BASE_STEPS: StepDef[] = [
 		// trying the card and decided the tutorial had stopped responding.
 		done: ({ flags }) => flags.readMeter,
 		arrow: () => [{ dom: '[data-tut="meadow-card"] .meter-hint' }, { dom: '[data-tut="meadow-card"]' }],
+		spotlight: '[data-tut="meadow-card"]',
 	},
 	{
 		icon: 'hammer',
@@ -168,8 +183,13 @@ const BASE_STEPS: StepDef[] = [
 		chapter: 2,
 		inPanel: 'crafting',
 		done: ({ state }) => grassPlaced(state),
-		// Once it is in hand the card says where to put it; any open ground will do.
-		arrow: () => (bridge.shared.placing ? [] : [{ dom: '[data-tut="place-grass-patch"]' }, NAV('crafting')]),
+		// Once it is in hand, the arrow and a tile outline show an open spot beside
+		// the caretaker. The world target resolves only while something is held, so
+		// before that the arrow falls through to the Place button or the menu. This
+		// used to read bridge.shared.placing at render time, which was still false
+		// on the render that closed the menu, so the arrow stayed on the crafting
+		// button through placement mode (playtest).
+		arrow: () => [{ world: 'place:grass-patch' }, { dom: '[data-tut="place-grass-patch"]' }, NAV('crafting')],
 	},
 	{
 		icon: 'paw',
@@ -217,23 +237,17 @@ const BASE_STEPS: StepDef[] = [
 		hasTouch: true,
 		chapter: 3,
 		done: ({ state }) => openWaterTiles(state) >= 3,
-		// Each watering spends water from the basket, and three flooded tiles take
-		// more than a new caretaker starts with: when it runs out, the nearest puddle.
-		// With the can in hand, the arrow and a ring go to a watered bed: pointing
-		// only at the can left a Deck tester holding it, watering the stream, and
-		// finding nothing (playtest). A bed already flooded counts as open water, so
-		// a watered one is always the next tile to pour on.
-		arrow: ({ state }) =>
-			(state?.player?.inventory?.water || 0) > 0
-				? [TOOL('watering-can'), { world: hasTerrain(state, 'watered') ? 'terrain:watered' : 'terrain:tilled' }]
-				: [{ world: 'gather:water' }],
-	},
-	{
-		icon: 'home',
-		key: 'panels.tutorial.proximity',
-		hasTouch: true,
-		chapter: 4,
-		done: NEXT_ONLY,
+		// Each tile is dug, then watered twice (bed, then open water), and every
+		// pour spends water from the basket. The arrow goes to whichever of those
+		// is next: a puddle when the basket is dry, a bed that still needs pouring
+		// on (never the one just planted, which can't be flooded), else the shovel.
+		// Pointing only at the can once left a Deck tester watering the stream.
+		arrow: ({ state }) => {
+			if (!((state?.player?.inventory?.water || 0) > 0)) return [{ world: 'gather:water' }];
+			if (openBeds(state, 'watered') || openBeds(state, 'tilled'))
+				return [TOOL('watering-can'), { world: openBeds(state, 'watered') ? 'terrain:watered' : 'terrain:tilled' }];
+			return [TOOL('shovel')];
+		},
 	},
 	// The grasshopper comes back on its own; the next animal is where playtesters
 	// stalled ("I put up homes for them but they didn't come"). This step has
@@ -245,8 +259,15 @@ const BASE_STEPS: StepDef[] = [
 		key: 'panels.tutorial.secondAnimal',
 		hasTouch: true,
 		chapter: 4,
-		// No arrow: it would sit on the journal button the whole time they build.
+		// Several meadow animals need only one piece of habitat (prairie vole,
+		// ladybug, pillbug, snail), and each one's journal clue says what. This
+		// step sends the player to read the clues and work it out, which is the
+		// skill the rest of the game runs on.
+		inPanel: 'journal',
 		done: ({ state }) => (state?.discoveries?.length || 0) >= 2,
+		// At the journal button until they have opened it during this step, then
+		// gone: an arrow left on it the whole time they built was in the way.
+		arrow: ({ flags }) => (flags.readClues ? [] : [NAV('journal')]),
 	},
 	// The hand-off: reveal the goal board (see TUTORIAL_GOALS_STEP below) and say
 	// what's on it. Second-to-last on purpose — the tutorial's closing word should
@@ -259,6 +280,7 @@ const BASE_STEPS: StepDef[] = [
 		done: NEXT_ONLY,
 		// Beside it rather than above, where the meadow card sits.
 		arrow: () => [{ dom: '.tasks-board', side: 'right' }],
+		spotlight: '.tasks-board',
 	},
 	{
 		icon: 'paw',
@@ -429,6 +451,7 @@ export function Tutorial() {
 		openedPreserve: false,
 		openedTools: false,
 		openedWeather: false,
+		readClues: false,
 	});
 	const advanceTimer = useRef<number | null>(null);
 	const stepShownAt = useRef<number>(Date.now());
@@ -575,7 +598,9 @@ export function Tutorial() {
 		if (panel === 'biomes') setFlags((f) => (f.openedPreserve ? f : { ...f, openedPreserve: true }));
 		if (panel === 'tools') setFlags((f) => (f.openedTools ? f : { ...f, openedTools: true }));
 		if (panel === 'weather') setFlags((f) => (f.openedWeather ? f : { ...f, openedWeather: true }));
-	}, [panel]);
+		if (panel === 'journal' && STEPS[step]?.key === 'panels.tutorial.secondAnimal')
+			setFlags((f) => (f.readClues ? f : { ...f, readClues: true }));
+	}, [panel, step]);
 
 	useEffect(() => {
 		if (state && Object.keys(state.player.craftedItems || {}).length > 0) {
@@ -657,7 +682,7 @@ export function Tutorial() {
 	// a finished tutorial, not once the step is done, and not behind a menu.
 	const arrowTargets =
 		!covered && !celebrating && (!replaying || !metOnArrival()) && step === frontier && def.arrow
-			? def.arrow({ state, panel })
+			? def.arrow({ state, panel, flags })
 			: null;
 	const done = celebrating ? doneText(def) : null;
 
@@ -679,8 +704,13 @@ export function Tutorial() {
 		);
 	}
 
+	// Only while the card is up and still reading: not once the step is done, and
+	// not minimized, which is the player saying they want the screen back.
+	const spotlight = def.spotlight && !celebrating && !minimized ? def.spotlight : null;
+
 	return (
 		<>
+			<TutorialSpotlight selector={spotlight} />
 			<TutorialArrow targets={arrowTargets} />
 			<div
 				ref={dragRef}

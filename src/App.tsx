@@ -26,6 +26,7 @@ import { GameProvider, useGame, useGameFeed } from './state';
 import { useI18n } from './i18n/react';
 import { liveDayPhase, liveWeatherType } from './weather';
 import { harvestReadyAt, harvestWeatherOk } from './types';
+import { serverNow } from './serverClock';
 import { placedCount } from './recipes';
 import { isTypingTarget } from './typing';
 import { HelpModal } from './ui/Help';
@@ -40,6 +41,7 @@ import { ActivityLog, FeedPanel, Toolbelt } from './ui/Toolbelt';
 import { Tutorial, tutorialActive } from './ui/Tutorial';
 import { dogsToAnnounce, regrowScaleFor } from './dogs';
 import { CoachTips, dismissCoachTip } from './ui/CoachTips';
+import { StationIntroWatcher } from './ui/StationIntro';
 import { ConfirmHost, confirmAsync } from './ui/ConfirmDialog';
 import { GamepadLayer } from './gamepad/GamepadLayer';
 import { OnScreenKeyboard } from './ui/OnScreenKeyboard';
@@ -149,6 +151,7 @@ const FindsBoardPanel = lazyPanel(() => import('./ui/Journal').then((m) => m.Fin
 const StationPanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationPanel));
 const StationFixturePanel = lazyPanel(() => import('./ui/Station').then((m) => m.StationFixturePanel));
 const DogAdoptionPanel = lazyPanel(() => import('./ui/DogAdoption').then((m) => m.DogAdoptionPanel));
+const StationIntroPanel = lazyPanel(() => import('./ui/StationIntro').then((m) => m.StationIntroPanel));
 const DogMenuPanel = lazyPanel(() => import('./ui/DogMenu').then((m) => m.DogMenuPanel));
 const TelescopePanel = lazyPanel(() => import('./ui/Telescope').then((m) => m.TelescopePanel));
 const TarotPanel = lazyPanel(() => import('./ui/Tarot').then((m) => m.TarotPanel));
@@ -347,7 +350,7 @@ function PlacementMenu({ item, onClose }: { item: ClickedPlacement; onClose: () 
 	// falling. Offer the action only when the server would honor it, so the menu
 	// never dangles a harvest that comes back as an error.
 	const weatherHere = liveWeatherType(state?.worldId, item.area || state?.player?.area || '', state?.weather);
-	const canHarvest = readyAt != null && Date.now() >= readyAt && harvestWeatherOk(def, weatherHere);
+	const canHarvest = readyAt != null && serverNow() >= readyAt && harvestWeatherOk(def, weatherHere);
 	// Lights: the menu is where you FIND OUT you can light things. Walking up and
 	// reading the prompt works, but a lantern gives no sign that it is waiting to
 	// be lit, and a player who never presses the key next to one would never learn
@@ -699,6 +702,7 @@ function GameScreen() {
 				<ActivityLog />
 				<Tutorial />
 				<CoachTips />
+				<StationIntroWatcher />
 				<MobileControls />
 				<Toasts />
 				<GraphicsNotice />
@@ -723,6 +727,7 @@ function GameScreen() {
 				{panel === 'station' && <StationPanel />}
 				{panel === 'stationFixture' && <StationFixturePanel />}
 				{panel === 'dogAdopt' && <DogAdoptionPanel />}
+				{panel === 'stationIntro' && <StationIntroPanel />}
 				{panel === 'dogMenu' && <DogMenuPanel key={game.dogMenuBiome || ''} />}
 				{panel === 'telescope' && <TelescopePanel />}
 				{panel === 'tarot' && <TarotPanel />}

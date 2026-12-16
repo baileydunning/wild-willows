@@ -193,8 +193,6 @@ test('keyboard and mouse: the whole tutorial', async ({ page }) => {
 	await expect(page.locator('.tutorial-text')).toContainText('flood it');
 	await closeAll(page); // a last press can open the planting menu of a bed nearby
 	await page.getByRole('button', { name: 'Next step' }).click();
-	await expect(title(page)).toHaveText('Build little neighborhoods', { timeout: 20_000 });
-	await page.getByRole('button', { name: 'Next step' }).click();
 	// Finished on its own if the pond already brought a second animal back.
 	await expect(title(page)).toHaveText(/Bring back another animal|Your goals/, { timeout: 20_000 });
 	if ((await title(page).textContent()) === 'Bring back another animal')
@@ -387,8 +385,6 @@ test('controller only: the whole tutorial', async ({ page }) => {
 	await expect(page.locator('.tutorial-text')).toContainText('flood it');
 	await closeAllPad(page);
 	await press(page, DOWN);
-	await expect(title(page)).toHaveText('Build little neighborhoods', { timeout: 20_000 });
-	await press(page, DOWN);
 	await expect(title(page)).toHaveText(/Bring back another animal|Your goals/, { timeout: 20_000 });
 	if ((await title(page).textContent()) === 'Bring back another animal') await press(page, DOWN);
 	await expect(title(page)).toHaveText('Your goals', { timeout: 20_000 });
@@ -411,12 +407,12 @@ test('the card follows the input in hand without losing its place', async ({ pag
 		window.dispatchEvent(e);
 	});
 	await expect(page.locator('.tutorial-text')).toContainText('left stick');
-	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 15');
+	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 14');
 	// Back to the keyboard: keyboard wording again, still step 1.
 	await page.mouse.move(200, 400);
 	await page.mouse.move(260, 420);
 	await expect(page.locator('.tutorial-text')).toContainText('WASD');
-	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 15');
+	await expect(page.locator('.tutorial-count')).toHaveText('Step 1 of 14');
 });
 
 test('"Read the meadow" moves on when a health ? is hovered', async ({ page }) => {

@@ -127,7 +127,11 @@
 		"taskReward": "Daily task finished: earned {items}.",
 		"harvested": "Harvested {items} — the plant will grow back.",
 		"goalComplete": "Goal complete: {goal}",
-		"startersDone": "You finished your first goals — now you can add your own! Open the board (G) to design them."
+		"startersDone": "You finished your first goals — now you can add your own! Open the board (G) to design them.",
+		"rainSoaked": {
+			"one": "The rain watered 1 bed in {biome}.",
+			"other": "The rain watered {count} beds in {biome}."
+		}
 	},
 	"log": {
 		"gathered": "Gathered {qty}× {name} into your basket.",
@@ -148,7 +152,8 @@
 		"rotated": "Turned it a quarter-turn.",
 		"rested": "You slept through to dawn — a new day begins, and every gathering spot has refreshed.",
 		"plantedHeadStart": "Planted {name} — your cottage's green thumb gave it a {pct}% head start.",
-		"dugNoRoom": "You turned up some {name}, but your basket is full. Store some things in a chest to make room."
+		"dugNoRoom": "You turned up some {name}, but your basket is full. Store some things in a chest to make room.",
+		"rainSoakedBed": "The rain soaked the bed as you dug it. It is ready to plant."
 	},
 	"welcomeBack": {
 		"matured": {
@@ -324,6 +329,9 @@
 		"placingNearWater": "It has to sit right beside open water.",
 		"stopPlacing": "stop placing",
 		"dayTimerTitle": "The preserve clock — a full day passes in about 24 minutes.",
+		"demoCountdown": "Demo: {time} left",
+		"demoCountdownPaused": "paused",
+		"demoCountdownTitle": "Time left in the demo. The clock only runs while you are playing.",
 		"demoGoal": "Demo · {returned}/{total} animals home",
 		"demoGoalTitle": "Welcome animals back to the meadow to complete the free demo.",
 		"placingHintPad": "· {a} on the marked tile"

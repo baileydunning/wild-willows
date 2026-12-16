@@ -15,6 +15,11 @@ name: Deploy to Harper
 #   HARPER_PASSWORD      password for that user
 #   TARGET_URL           operations API endpoint, e.g.
 #                        https://wild.willows.harperfabric.com:9925
+#
+# Optional:
+#   CLOUDFLARE_ANALYTICS_TOKEN  read-only token (Zone Analytics Read + Account
+#                        Analytics Read) for the dashboard's Cloudflare view.
+#                        Without it the view says it is not configured.
 
 on:
   workflow_dispatch:
@@ -65,6 +70,7 @@ jobs:
           HARPER_PW: ${{ secrets.HARPER_PASSWORD }}
           HARPER_USER: ${{ secrets.HARPER_USERNAME }}
           TARGET_URL: ${{ secrets.TARGET_URL }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
         run: |
           export PATH="$PWD/node_modules/.bin:$PATH"
           # `bash` rather than ./ so the deploy never breaks on the exec bit

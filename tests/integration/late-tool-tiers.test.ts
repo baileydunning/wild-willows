@@ -30,6 +30,8 @@ const setTools = async (tools: Record<string, number>, inventory?: Record<string
 beforeEach(async () => {
 	w = await freshWorld();
 	pid = (await w.post('CreatePlayer', { name: 'Wren', passcode: '1234', appearance })).playerId;
+	// Clear skies: a rainy day would water each bed as it is dug (rain-beds.test.ts).
+	await w.db.Player.patch(pid, { devWeather: { type: 'clear' } });
 });
 
 describe('carrying weight', () => {

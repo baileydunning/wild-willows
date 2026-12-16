@@ -87,7 +87,10 @@ jobs:
   # 3) Solo E2E (Playwright) — offline solo mode against the static web build.
   e2e-solo:
     name: E2E (solo, offline)
-    runs-on: ubuntu-latest
+    # 24.04, not ubuntu-latest: on 26.04 the runner's packages.microsoft.com apt
+    # source answers 403, apt-get update fails, and `playwright install --with-deps`
+    # stops before Chromium is installed. Move back once that repo serves 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

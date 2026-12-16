@@ -85,6 +85,7 @@ export {
 } from './endpoints-game';
 export { Heartbeat, Metrics, MetricsPlayers, MetricsSummary } from './endpoints-metrics';
 export { DevTools, ServerHealth, SystemProbe } from './endpoints-admin';
+export { CloudflareStats } from './endpoints-cloudflare';
 export {
 	AppOpen,
 	ClearProblem,

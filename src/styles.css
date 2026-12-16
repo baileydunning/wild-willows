@@ -3151,6 +3151,36 @@ input {
 	font-variant-numeric: tabular-nums;
 }
 
+/* DEMO only: time left after the forest unlocks (DemoCountdown in HUD.tsx). */
+.hud-demo-countdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 6px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: rgba(106, 162, 83, 0.14);
+	color: #4d7a3c;
+	font-size: calc(11.5px * var(--ui-scale));
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	transition:
+		background 0.3s,
+		color 0.3s,
+		opacity 0.3s;
+}
+.hud-demo-countdown.warn {
+	background: rgba(201, 106, 58, 0.16);
+	color: #b2552a;
+}
+.hud-demo-countdown.paused {
+	opacity: 0.6;
+}
+.hud-demo-countdown-paused {
+	font-weight: 600;
+	font-style: italic;
+}
+
 /* Full-screen confetti overlay — draws only while pieces are falling. */
 .confetti-canvas {
 	position: fixed;
@@ -10024,4 +10054,83 @@ button.journal-tile-btn {
 }
 [data-theme='dark'] .journal-tile-hidden .journal-tile-art > *:not(.journal-tile-badge) {
 	filter: brightness(0) invert(1) opacity(0.2);
+}
+
+/* Counts inside goal text, so "25" and "10" read before the words around them. */
+.num-strong {
+	font-weight: 800;
+	color: var(--green-2, #6aa253);
+}
+
+/* Tutorial spotlight (TutorialSpotlight.tsx): a clear hole over the thing a card
+   explains, with everything else dimmed by its shadow. Below the card (40) and
+   the arrow (85), above the HUD (10). */
+.tutorial-spotlight {
+	position: fixed;
+	z-index: 35;
+	border-radius: 16px;
+	pointer-events: none;
+	box-shadow: 0 0 0 200vmax rgba(20, 26, 16, 0.5);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+[data-reduce-motion='1'] .tutorial-spotlight {
+	transition: none;
+}
+
+/* Basket rows: a material's name with what it is used for underneath. */
+.inv-name {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+.inv-uses {
+	font-size: calc(11px * var(--ui-scale));
+}
+
+/* The first walk into the Meadow Ecology Center (StationIntro.tsx). */
+.station-intro .panel-body p {
+	line-height: 1.45;
+}
+.station-intro-art {
+	display: block;
+	margin: 0 auto 10px;
+	max-width: calc(220px * var(--ui-scale));
+	height: auto;
+	image-rendering: pixelated;
+}
+.station-intro-mats {
+	margin-bottom: 14px;
+}
+.station-intro-mats ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	list-style: none;
+	margin: 4px 0 0;
+	padding: 0;
+}
+.station-intro-mats li {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-weight: 600;
+}
+.station-intro-dots {
+	display: inline-flex;
+	justify-content: center;
+	gap: 6px;
+}
+.station-intro-dots .dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--line);
+}
+.station-intro-dots .dot.done {
+	background: var(--green-2, #6aa253);
+}
+.station-intro-dots .dot.now {
+	background: #c9963b;
 }

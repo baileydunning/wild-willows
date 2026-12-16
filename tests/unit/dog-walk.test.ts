@@ -162,6 +162,42 @@ describe('DogWalker', () => {
 		expect(d).toBeLessThan(40);
 	});
 
+	it('curls up beside the bed with you and gets up when you wake', () => {
+		const p = { x: 300, y: 300 };
+		walker.sync('home', [scout(true)], p, AREAS);
+		walker.update(1 / 60, p);
+		const [img] = live(scene);
+		walker.bedtime(300, 300, 3600);
+		expect(img.texture).toBe('dog-australian-shepherd-sleep');
+		const at = walker.nearest(300, 300, 100)!;
+		expect(Math.abs(at.x - 300)).toBeGreaterThan(20); // beside the bed, not in it
+		for (let i = 0; i < 180; i++) walker.update(1 / 60, p); // 3s: still asleep
+		expect(img.texture).toBe('dog-australian-shepherd-sleep');
+		for (let i = 0; i < 60; i++) walker.update(1 / 60, p);
+		expect(img.texture).not.toBe('dog-australian-shepherd-sleep');
+	});
+
+	it('lies down beside you when you stand still a while, and gets up when you walk off', () => {
+		const p = { x: 300, y: 500 };
+		walker.sync('meadow', [scout(true)], p, AREAS);
+		for (let i = 0; i < 60 * 5; i++) walker.update(1 / 60, p); // it comes to heel
+		const [img] = live(scene);
+		expect(img.texture).not.toBe('dog-australian-shepherd-sleep');
+		for (let i = 0; i < 60 * 25; i++) walker.update(1 / 60, p);
+		expect(img.texture).toBe('dog-australian-shepherd-sleep');
+		// a pat wakes it
+		walker.pet('forest');
+		walker.update(1 / 60, p);
+		expect(img.texture).not.toBe('dog-australian-shepherd-sleep');
+		for (let i = 0; i < 60 * 25; i++) walker.update(1 / 60, p);
+		expect(img.texture).toBe('dog-australian-shepherd-sleep');
+		for (let i = 0; i < 60; i++) {
+			p.x += 3;
+			walker.update(1 / 60, p);
+		}
+		expect(img.texture).not.toBe('dog-australian-shepherd-sleep');
+	});
+
 	it('catches up at once when left far behind', () => {
 		const p = { x: 100, y: 100 };
 		walker.sync('meadow', [scout(true)], p, AREAS);

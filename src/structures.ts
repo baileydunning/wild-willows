@@ -17,6 +17,15 @@
 // planted, dug or flooded on station grounds at any tier, and gather nodes
 // keep clear of them.
 //
+// PATHS ARE THE ONE EXCEPTION. A path is ground rather than a thing standing on
+// it, and the reason to build one here is to walk up to the station's door,
+// which at Tier 1 sits inside where the Tier 3 building will be. So a path may
+// go anywhere on the grounds except under the building as it stands now, its
+// sign and the yard tile the station builds on. When an upgrade grows the
+// building over a path, the path is lifted and handed back to the caretaker
+// (UpgradeStation, server/endpoints-game.ts), which is the honest answer for a
+// thing that costs a handful of gravel. See placementReservedAt below.
+//
 // The five smaller biomes grew eastward to Willow Meadow's 44 columns (see
 // data/biomes.json and the decision log in ARCHITECTURE.md), and their stations
 // sit east of column 30, on land no save could have built on before. The
@@ -208,6 +217,49 @@ export function isSceneryWater(area: string, tx: number, ty: number): boolean {
  */
 export function onReservedTile(area: string, tx: number, ty: number): boolean {
 	return onStationGrounds(area, tx, ty);
+}
+
+/** The shapes that are paths: walked on, never stood on. Shared with the path
+ *  art (src/game/sprites/objects/paths.ts) and the server's placement rules. */
+export const PATH_SHAPES: ReadonlySet<string> = new Set([
+	'path',
+	'gravel',
+	'planks',
+	'flagstone',
+	'mossy',
+	'seaglasspath',
+]);
+
+/** The sign that stands beside the door at `tier` (WorldScene.drawStation). */
+export function stationSign(biome: StationBiome, tier: number): { x: number; y: number } {
+	const door = stationDoor(biome, tier);
+	return { x: door.x + 2, y: door.y };
+}
+
+/**
+ * True if a placement of this shape may NOT go at (tx, ty) in `area` with the
+ * station at `tier`. Everything is refused on station grounds except a path,
+ * which is refused only under the building as it stands, on its sign and on
+ * the yard tile the station builds on. PlaceObject and MoveObject ask this; the
+ * placement ghost asks it too. Shaping the ground (Terraform) still asks
+ * onReservedTile: no beds or ponds anywhere on the grounds.
+ */
+export function placementReservedAt(
+	area: string,
+	tx: number,
+	ty: number,
+	shape: string | undefined,
+	tier: number,
+): boolean {
+	if (!onStationGrounds(area, tx, ty)) return false;
+	if (!shape || !PATH_SHAPES.has(shape)) return true;
+	const biome = area as StationBiome;
+	const t = Math.min(3, Math.max(1, Math.floor(tier || 1))) as StationTier;
+	if (inRect(STATION_SITES[biome].footprint[t], tx, ty)) return true;
+	const sign = stationSign(biome, t);
+	if (sign.x === tx && sign.y === ty) return true;
+	const yard = stationYard(biome);
+	return yard.x === tx && yard.y === ty;
 }
 
 /**

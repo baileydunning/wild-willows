@@ -18,11 +18,13 @@ import { C, tex } from '../canvas';
 import type { G } from '../canvas';
 import { CONN_E, CONN_N, CONN_S, CONN_W, fillLayer, insetBox } from '../tiles';
 import type { Conn } from '../tiles';
+import { PATH_SHAPES } from '../../../structures';
 
 /** The shapes drawn by this module. WorldScene asks this to decide whether a
  *  placement is a piece of ground (edge-aware, no jitter, drawn flat under
  *  everything) or an object standing on it. */
-export const PATH_SHAPES = new Set(['path', 'gravel', 'planks', 'flagstone', 'mossy', 'seaglasspath']);
+// One list for the art and the placement rules (src/structures.ts).
+export { PATH_SHAPES };
 
 /** Texture key for one path tile shape. */
 export const pathTileKey = (shape: string, m: Conn) => `pathtile-${shape}-${m}`;

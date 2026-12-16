@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { bridge } from '../game/bridge';
 import { useGame, useGameFeed } from '../state';
@@ -26,6 +26,8 @@ import { TasksWidget } from './TasksWidget';
 import { PadCap } from './PadCap';
 import { TUTORIAL_MENUS_STEP, tutorialReached } from './Tutorial';
 import { liveDayProgress, liveTime } from '../weather';
+import { DEMO, DEMO_FOREST_BIOME } from '../demo';
+import { getDemoClock, subscribeDemoClock } from '../demoBudget';
 
 export function Meter({
 	label,
@@ -123,6 +125,39 @@ function DayTimer() {
 				</span>
 			</div>
 			<span className="daytimer-label">{clock}</span>
+		</div>
+	);
+}
+
+/** Last stretch of the demo, when the countdown turns warm. */
+const DEMO_COUNTDOWN_WARN_SEC = 2 * 60;
+
+/**
+ * DEMO only: how much of the post-forest budget is left (src/demoBudget.ts).
+ *
+ * Hidden until the forest unlocks, since that is when the clock starts. It reads
+ * the budget watcher's own clock, so it pauses exactly when the budget does (tab
+ * hidden, or nobody has touched the game for a while) and says so.
+ */
+function DemoCountdown() {
+	const { state } = useGame();
+	const { t } = useI18n();
+	const clock = useSyncExternalStore(subscribeDemoClock, getDemoClock, getDemoClock);
+	if (!state?.player?.unlockedBiomes?.includes(DEMO_FOREST_BIOME) || !clock) return null;
+	const m = Math.floor(clock.remainingSec / 60);
+	const sec = clock.remainingSec % 60;
+	const time = `${m}:${String(sec).padStart(2, '0')}`;
+	const cls = [
+		'hud-demo-countdown',
+		clock.running ? '' : 'paused',
+		clock.remainingSec <= DEMO_COUNTDOWN_WARN_SEC ? 'warn' : '',
+	]
+		.filter(Boolean)
+		.join(' ');
+	return (
+		<div className={cls} title={t('app.hud.demoCountdownTitle')} role="timer" aria-live="off">
+			<span>{t('app.hud.demoCountdown', { time })}</span>
+			{!clock.running && <span className="hud-demo-countdown-paused">{t('app.hud.demoCountdownPaused')}</span>}
 		</div>
 	);
 }
@@ -250,6 +285,7 @@ export function HUD() {
 				{/* Indoors the card carries no goal line, so it stops at its own width
 				    rather than filling the column — see .hud-card-home. */}
 				<div className={`hud-top-left ${isHome || tentBiome ? 'hud-card-home' : ''}`} data-tut="meadow-card">
+					{DEMO && <DemoCountdown />}
 					{isHome ? (
 						<>
 							<div className="hud-area-name">

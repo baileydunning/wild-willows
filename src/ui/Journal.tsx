@@ -20,7 +20,7 @@ import { DOG_BIOMES } from '../dogs';
 /** Sections whose title shows no done/total count, so what is to come stays a surprise. */
 const SURPRISE_SECTIONS = new Set<JournalSectionId>(['stations', 'dogs', 'lessons']);
 import { effort } from './journalSort';
-import { placedCount, waterShape } from '../recipes';
+import { requirementSteps } from './requirementSteps';
 import { guessFor, guessOptions, guessTally, recordGuess, signatureObject, useFieldGuesses } from '../fieldGuess';
 
 /** A habitat object's display name, localized, falling back to its id. */
@@ -303,83 +303,7 @@ function RequirementHints({ animal, full }: { animal: AnimalDef; full: boolean }
 	 *
 	 * Same boxes as the task steps, so a ticked box means the same thing wherever
 	 * the player meets one. */
-	const bs = state?.biomeStates.find((b) => b.biomeId === animal.biome);
-	const health = bs?.health ?? 0;
-	const balance = bs?.balance ?? 0;
-	const water = state ? waterShape(state, animal.biome) : { tiles: 0, lake: 0, river: 0 };
-	const pct = (value: number) => t('panels.journal.reqNowPct', { value: Math.round(value) });
-	const outOf = (have: number, need: number) => t('panels.journal.reqHave', { have, need });
-	const steps: { key: string; text: string; done: boolean; tail?: string }[] = [];
-	if (req.minHealth) {
-		const done = health >= req.minHealth;
-		steps.push({
-			key: 'health',
-			text: t('panels.journal.minHealth', { value: req.minHealth }),
-			done,
-			tail: done ? undefined : pct(health),
-		});
-	}
-	if (req.minBalance) {
-		const done = balance >= req.minBalance;
-		steps.push({
-			key: 'balance',
-			text: t('panels.journal.minBalance', { value: req.minBalance }),
-			done,
-			tail: done ? undefined : pct(balance),
-		});
-	}
-	/* Open water you have to dig. Only the shapes the player can actually
-	   terraform are listed: coastal `ocean`/`deep` are part of the map from
-	   the start, so printing them would read as a chore that isn't one. */
-	if (req.water?.lake) {
-		steps.push({
-			key: 'lake',
-			text: t('panels.journal.waterLake', { tiles: req.water.lake }),
-			done: water.lake >= req.water.lake,
-			tail: water.lake >= req.water.lake ? undefined : outOf(water.lake, req.water.lake),
-		});
-	}
-	if (req.water?.river) {
-		steps.push({
-			key: 'river',
-			text: t('panels.journal.waterRiver', { tiles: req.water.river }),
-			done: water.river >= req.water.river,
-			tail: water.river >= req.water.river ? undefined : outOf(water.river, req.water.river),
-		});
-	}
-	if (req.water?.tiles && !req.water?.lake && !req.water?.river) {
-		steps.push({
-			key: 'water',
-			text: t('panels.journal.waterTiles', { tiles: req.water.tiles }),
-			done: water.tiles >= req.water.tiles,
-			tail: water.tiles >= req.water.tiles ? undefined : outOf(water.tiles, req.water.tiles),
-		});
-	}
-	for (const [id, qty] of Object.entries(req.objects || {})) {
-		const o = data?.habitatObjects.find((oo) => oo.id === id);
-		const have = state ? placedCount(state, animal.biome, id) : 0;
-		const done = have >= qty;
-		steps.push({
-			key: `object-${id}`,
-			text: t('panels.journal.objectReq', { qty, name: o ? content('habitatObject', o.id, 'name', o.name) : id }),
-			done,
-			// One of a thing is a yes-or-no: the box already says it.
-			tail: done || qty <= 1 ? undefined : outOf(have, qty),
-		});
-	}
-	for (const id of req.animals || []) {
-		const a = data?.animals.find((aa) => aa.id === id);
-		steps.push({
-			key: `animal-${id}`,
-			// Don't leak the name of an animal the player hasn't discovered yet —
-			// show its kind instead (e.g. "another bird needs to return first").
-			text:
-				a && !seen.has(id)
-					? t('panels.journal.animalReqUnknown', { kind: content('animal', a.id, 'kind', a.kind) })
-					: t('panels.journal.animalReq', { name: a ? content('animal', a.id, 'name', a.name) : id }),
-			done: seen.has(id),
-		});
-	}
+	const steps = requirementSteps(animal, data, state);
 	return (
 		<div className="small req-details">
 			<div className="muted">{t('panels.journal.hint', { hint })}</div>

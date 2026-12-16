@@ -196,3 +196,20 @@ resource "cloudflare_ruleset" "gamedata_ratelimit" {
 `cf.colo.id` is in the characteristics because Cloudflare requires per-data-center
 counting on non-Enterprise plans; leaving it out is the usual reason one of these
 fails to apply.
+
+## Other edge settings (added 2026-12-14)
+
+- **Tiered Cache → Smart Tiered Cache: on.** A miss at one data center asks an
+  upper-tier data center before Harper, so low-traffic objects like `/GameData`
+  stop missing once per city.
+- **Cache Rule "Marketing pages".** GET/HEAD on `wildwillows.app` for `/`, `/home`,
+  `/about`, `/press`, `/teachers`, `/learn`, `/support.html`, `/privacy.html`,
+  `/age-rating.html`, `/robots.txt`, `/sitemap.xml` and anything under
+  `/teachers/`, `/learn/`, `/developers/`, `/es/` (PDFs excluded, so the PDF
+  bypass rule still holds). Eligible for cache, edge TTL from the origin, which
+  sends `public, max-age=3600`. `/dashboard` sends `private, no-store` and is not
+  matched anyway. `npm run deploy:purge` clears these pages.
+- **Response header transform "Cache CORS preflights".** OPTIONS on
+  `wildwillows.app` and `play.wildwillows.app` gets `Access-Control-Max-Age: 7200`.
+  Harper answers preflights without it, so browsers were sending one before every
+  cross-origin API call. Browsers cap this (Chrome at 2 hours).

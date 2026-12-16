@@ -1,5 +1,6 @@
 import type { GameData, GameState, HabitatObjectDef } from '../types';
-import { hasExpandedGuide } from '../types';
+import { guideBiomeFor, hasExpandedGuide } from '../types';
+import { stationAreaBiome } from '../stations';
 import { animalSpriteDataUri } from '../game/sprites';
 import { useI18n } from '../i18n/react';
 import { animalProgress } from '../habitatProgress';
@@ -17,6 +18,11 @@ const MAX_THUMBS = 6;
  * upgrade sells (and what the guide's guessing prompt asks you to work out), so
  * before it the row lists only animals already back: it says what keeps them
  * comfortable and gives nothing away. Checked per animal, against its own area.
+ *
+ * Silhouettes are only for the biome you are crafting in. An unmet animal from
+ * another area is no use as a hint here (you cannot bring it back from where
+ * you stand) and filled the row with shapes that had nothing to do with the
+ * land around you. Animals already back still show wherever they live.
  */
 export function WantedBy({ data, state, def }: { data: GameData; state: GameState; def?: HabitatObjectDef }) {
 	const { t, content } = useI18n();
@@ -24,11 +30,13 @@ export function WantedBy({ data, state, def }: { data: GameData; state: GameStat
 	const open = new Set(state.player.unlockedBiomes || []);
 	const back = new Set(state.discoveries.map((d) => d.animalId));
 	const tools = state.player.tools;
+	const area = state.player.area;
+	const here = stationAreaBiome(area) ?? guideBiomeFor(area);
 	const wanting = data.animals.filter(
 		(a) =>
 			open.has(a.biome) &&
 			(a.requirements?.objects || {})[def.id] != null &&
-			(back.has(a.id) || hasExpandedGuide(tools, a.biome)),
+			(back.has(a.id) || (a.biome === here && hasExpandedGuide(tools, a.biome))),
 	);
 	if (!wanting.length) return null;
 	// not back yet first (that's the useful part), closest to returning first

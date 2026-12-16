@@ -7,7 +7,14 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
-import { onReservedTile, stationYard } from '../src/structures';
+import {
+	PATH_SHAPES,
+	STATION_SITES,
+	onReservedTile,
+	placementReservedAt,
+	stationYard,
+	type StationBiome,
+} from '../src/structures';
 import { lessonById, lessonOpen } from '../src/lessons';
 import {
 	breedById,
@@ -33,6 +40,7 @@ import {
 	DAY_MS,
 	gatherResourceIdFor,
 	isWeatherGatheredResource,
+	isWetWeather,
 	nextDawnAt,
 	nextNoonAt,
 	weatherTypeAt,
@@ -1811,8 +1819,9 @@ export class PlaceObject extends PublicEndpoint {
 					throw new GameError(tr('server.err.openOcean'), 409, 'server.err.openOcean');
 				// ...nor on ground the world already holds: a station's grounds (held at
 				// their Tier 3 size from the start, so an upgrade never lands on something
-				// the player built) or a solid landmark (src/structures.ts).
-				if (onReservedTile(area, tx, ty))
+				// the player built) or a solid landmark (src/structures.ts). A path may
+				// lead up to the building; an upgrade lifts any it grows over.
+				if (placementReservedAt(area, tx, ty, def.shape, stationTier(player, area)))
 					throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 			}
 			if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
@@ -2266,7 +2275,15 @@ export class MoveObject extends PublicEndpoint {
 			}
 		}
 		// Reserved ground is as closed to a move as to a fresh placement.
-		if (onReservedTile(placement.area, tx, ty))
+		if (
+			placementReservedAt(
+				placement.area,
+				tx,
+				ty,
+				(await defs()).object.get(placement.objectId)?.shape,
+				stationTier(player, placement.area),
+			)
+		)
 			throw new GameError(tr('server.err.reservedGround'), 409, 'server.err.reservedGround');
 		// Same tabletop exception as PlaceObject: a small thing may be moved ONTO a
 		// surface, and anything else wants an empty tile. Asked of (tx, ty) as the
@@ -2973,8 +2990,25 @@ export class UpgradeStation extends PublicEndpoint {
 				...(player.stationHistory || {}),
 				[biome]: { ...(player.stationHistory?.[biome] || {}), [tier + 1]: Date.now() },
 			};
-			await patchPlayer(playerId, { stations, stationHistory });
+			// A path the caretaker laid where the bigger building now stands is
+			// lifted and handed back, ready to lay again (src/structures.ts).
+			const grown = STATION_SITES[biome as StationBiome].footprint[(tier + 1) as 1 | 2 | 3];
+			const craftedItems = { ...(player.craftedItems || {}) };
+			let lifted = 0;
+			const liftedIds: string[] = [];
+			for (const p of await byArea(t.Placement, wid, biome)) {
+				if (p.x < grown.x0 || p.x > grown.x1 || p.y < grown.y0 || p.y > grown.y1) continue;
+				if (!PATH_SHAPES.has(d.object.get(p.objectId)?.shape || '')) continue;
+				await t.Placement.delete(p.id);
+				craftedItems[p.objectId] = (craftedItems[p.objectId] || 0) + 1;
+				liftedIds.push(p.objectId);
+				lifted++;
+			}
+			await patchPlayer(playerId, lifted ? { stations, stationHistory, craftedItems } : { stations, stationHistory });
 			await buildStationExtras(wid, playerId, biome, tier + 1, d);
+			// paths carry no health, so nothing to recount; the placed tallies are
+			// a live count, though, and go down with them (as in RemoveObject)
+			for (const objectId of liftedIds) await bumpStanding(player, { objectId, placed: -1, planted: 0, harvested: 0 });
 			const chests = await byWorld(t.Chest, wid);
 			await awardAchievements(playerId, { player: { ...player, stations, stationHistory } });
 			await bumpMetrics(player, { stationUpgrades: 1 });
@@ -3419,9 +3453,14 @@ export class Terraform extends PublicEndpoint {
 				if (shovelTier < 1) throw new GameError(tr('server.err.needShovel'), 400, 'server.err.needShovel');
 				if (existing) throw new GameError(tr('server.err.alreadyPrepared'), 400, 'server.err.alreadyPrepared');
 				const stamp = Date.now();
-				tile = { id: tileId, worldId: wid, playerId, area, x: tx, y: ty, type: 'tilled', updatedAt: stamp };
+				// Dug in the rain, a bed comes out already soaked. Same sky the client
+				// draws: the dev override if one is set, else this area's weather on the
+				// player's play-time clock.
+				const soaked = isWetWeather(player.devWeather?.type || weatherTypeAt(wid, area, weatherTimeFromPlay(player)));
+				const dugType = soaked ? 'watered' : 'tilled';
+				tile = { id: tileId, worldId: wid, playerId, area, x: tx, y: ty, type: dugType, updatedAt: stamp };
 				await t.TerrainTile.put(tile);
-				changes.push({ from: null, to: 'tilled' });
+				changes.push({ from: null, to: dugType });
 
 				// The rest of the chosen brush. Anything already shaped, already built
 				// on, or off the workable grid is skipped, so a wide brush can only ever
@@ -3440,12 +3479,12 @@ export class Terraform extends PublicEndpoint {
 							area,
 							x: c.x,
 							y: c.y,
-							type: 'tilled',
+							type: dugType,
 							updatedAt: stamp,
 						};
 						await t.TerrainTile.put(extra);
 						alsoTiles.push(extra);
-						changes.push({ from: null, to: 'tilled' });
+						changes.push({ from: null, to: dugType });
 					}
 				}
 
