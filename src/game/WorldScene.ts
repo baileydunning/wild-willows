@@ -866,9 +866,12 @@ export class WorldScene extends Phaser.Scene {
 	 * the camera can follow it.
 	 */
 	create(data: any) {
+		// Boot marks for the renderer benchmark (src/bench.ts).
+		performance.mark('ww:scene-create');
 		this.alive = true;
 		this.resetTransientState();
 		this.installTextures();
+		performance.mark('ww:textures-baked');
 		this.isTouch = this.sys.game.device.input.touch && !this.sys.game.device.os.desktop;
 		this.installCamera();
 		this.installLayers();
@@ -885,6 +888,7 @@ export class WorldScene extends Phaser.Scene {
 		this.installPointer();
 		this.installDogs();
 		this.events.once('shutdown', () => this.shutdown());
+		performance.mark('ww:scene-created');
 	}
 
 	/** Clear what a restarted scene must not inherit from the instance it just was.

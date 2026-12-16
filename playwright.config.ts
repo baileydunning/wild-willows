@@ -40,6 +40,49 @@ export default defineConfig({
 			testMatch: /i18n-render\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], baseURL: PREVIEW_URL },
 		},
+		{
+			// Screenshots of the fixed renderer-bench scenes (src/benchScenes.ts)
+			// against stored baselines, for the Phaser upgrade. Not part of CI: the
+			// baselines belong to the machine that took them. `npm run test:visual`.
+			name: 'visual',
+			testMatch: /visual\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], baseURL: PREVIEW_URL },
+		},
+		{
+			// Rebuilds the save the visual and bench specs import
+			// (tests/fixtures/bench-world.wildwillows.json). `npm run bench:fixture`.
+			name: 'bench-fixture',
+			testMatch: /bench-fixture\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], baseURL: PREVIEW_URL },
+		},
+		// The renderer benchmark (src/bench.ts), saved to bench-results/.
+		// `npm run bench` runs the real machine; the -sim profiles approximate
+		// weaker ones on the same machine (`npm run bench:sim`). They are for
+		// comparing Phaser versions under the same handicap, not for predicting a
+		// device's real fps: Chrome can slow the CPU but not the GPU, so only
+		// `bench-no-gpu` (software rendering, what a Chromebook with a blocklisted
+		// GPU runs) stresses the GPU side.
+		...(
+			[
+				['bench', {}, 1, []],
+				['bench-chromebook-sim', { width: 1366, height: 768 }, 6, []],
+				['bench-deck-sim', { width: 1280, height: 800 }, 2, []],
+				['bench-no-gpu', {}, 1, ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']],
+			] as const
+		).map(([name, viewport, cpuThrottle, extraArgs]) => ({
+			name,
+			testMatch: /\/bench\.spec\.ts/,
+			metadata: { cpuThrottle },
+			use: {
+				...devices['Desktop Chrome'],
+				...(viewport.width ? { viewport } : {}),
+				baseURL: PREVIEW_URL,
+				// Uncapped: with vsync on, any machine fast enough just reports the
+				// display's refresh rate (120 fps on a ProMotion Mac) and the
+				// before/after would read identical however much faster v4 is.
+				launchOptions: { args: ['--disable-gpu-vsync', '--disable-frame-rate-limit', ...extraArgs] },
+			},
+		})),
 	],
 
 	// Both suites are served by `vite preview`. SKIP_PREVIEW=1 opts out if you're

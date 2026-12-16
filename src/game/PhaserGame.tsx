@@ -23,6 +23,8 @@ export function PhaserGame() {
 		// renderScale() is shared with WorldScene's camera so the two can't disagree.
 		const dpr = renderScale;
 		const d0 = dpr();
+		// Boot marks for the renderer benchmark (src/bench.ts).
+		performance.mark('ww:phaser-boot');
 		game.current = new Phaser.Game({
 			type: Phaser.AUTO,
 			parent: el,

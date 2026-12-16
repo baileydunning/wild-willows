@@ -36,7 +36,9 @@ function seen(playerId: string): boolean {
 		return true; // no storage: never risk opening it on every visit
 	}
 }
-function markSeen(playerId: string) {
+/** Exported for the renderer benchmark (src/bench.ts), which must not have the
+ *  intro open over the canvas while it measures. */
+export function markSeen(playerId: string) {
 	try {
 		localStorage.setItem(seenKey(playerId), '1');
 	} catch {

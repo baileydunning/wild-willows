@@ -7,6 +7,9 @@ import { bridge } from '../game/bridge';
 import { Icon } from './icons';
 import { clearBrowserSaves } from '../solo/saves';
 import { WEATHER_TYPES, SEASONS, weatherType, seasonStyle } from '../weather';
+import { markSeen as markStationIntroSeen } from './StationIntro';
+import { dogsToAnnounce } from '../dogs';
+import { BENCH_SCENES, downloadBenchResult, lastBenchResult, runBenchmark, setupBenchScene } from '../bench';
 
 /**
  * Hidden developer panel for testing — opened with Cmd/Ctrl + Shift + Delete on a
@@ -15,13 +18,32 @@ import { WEATHER_TYPES, SEASONS, weatherType, seasonStyle } from '../weather';
  * endpoint, then refreshes state. Never surfaced in normal play.
  */
 export function DevPanel({ onClose }: { onClose: () => void }) {
-	const { data, state, refresh, notify, changeArea } = useGame();
+	const { data, state, refresh, notify, changeArea, setPanel, deferDog } = useGame();
 	const [busy, setBusy] = useState<string | null>(null);
 	const [amounts, setAmounts] = useState<Record<string, number>>({});
 	const [fill, setFill] = useState(100);
 	const [health, setHealth] = useState(100);
 	const [spawnQuery, setSpawnQuery] = useState('');
+	const [lastBench] = useState(lastBenchResult);
+	const [benchLabel, setBenchLabel] = useState(() => lastBenchResult()?.label || '');
 	if (!data || !state) return null;
+	// The bench outlives this panel (it closes itself to keep the screen clear),
+	// so the area is read from the bridge, not from this render's state.
+	// It also puts off any dog announcement (on a test save, populating a biome can
+	// reach a dog milestone) and marks the station intro seen, so no card opens
+	// over the canvas mid-measurement.
+	const benchCtx = () => ({
+		changeArea,
+		refresh,
+		currentArea: () => bridge.shared.state?.player.area,
+		quiet: async () => {
+			const p = bridge.shared.state?.player;
+			if (!p) return;
+			markStationIntroSeen(p.id);
+			for (const b of dogsToAnnounce(p)) await deferDog(b);
+			setPanel(null);
+		},
+	});
 	const area = state.player.area;
 	const recipesUnlocked = !!state.player.devUnlockAll;
 
@@ -200,6 +222,83 @@ export function DevPanel({ onClose }: { onClose: () => void }) {
 					<button disabled={!!busy} onClick={() => run('Reset clock', 'reset-clock')}>
 						{busy === 'reset-clock' ? '…' : 'Reset clock to first morning'}
 					</button>
+
+					<h3>
+						<Icon name="gear" size={15} /> Renderer benchmark
+					</h3>
+					<p className="muted small">
+						Builds {BENCH_SCENES.length} fixed scenes (same populate seed every time) and measures frame times in each,
+						about {Math.round((BENCH_SCENES.length * 14) / 6) / 10} minutes in all. This panel closes while it runs;
+						don't touch anything. The result downloads as JSON and stays here to copy.
+					</p>
+					<div className="dev-fill">
+						<label className="field" style={{ flex: '1 1 auto' }}>
+							<span>Device label</span>
+							<input
+								value={benchLabel}
+								placeholder="steam-deck, chromebook, macbook…"
+								onChange={(e) => setBenchLabel(e.target.value)}
+							/>
+						</label>
+						<button
+							className="big-btn primary"
+							disabled={!!busy}
+							onClick={() => {
+								const ctx = benchCtx();
+								onClose();
+								void (async () => {
+									try {
+										const r = await runBenchmark(ctx, {
+											label: benchLabel,
+											onScene: (id, i, n) => console.info(`[bench] ${i + 1}/${n} ${id}`),
+										});
+										downloadBenchResult(r);
+										notify('Benchmark done. Reopen dev tools to copy the result.');
+									} catch (e: any) {
+										notify(`Benchmark failed: ${e?.message || e}`, 'error');
+									}
+								})();
+							}}
+						>
+							Run benchmark
+						</button>
+					</div>
+					<div className="dev-grid" style={{ marginTop: 6 }}>
+						{BENCH_SCENES.map((s) => (
+							<button
+								key={s.id}
+								disabled={!!busy}
+								onClick={() => {
+									const ctx = benchCtx();
+									onClose();
+									void setupBenchScene(ctx, s).catch((e: any) => notify(`Scene failed: ${e?.message || e}`, 'error'));
+								}}
+							>
+								{`Set up: ${s.id}`}
+							</button>
+						))}
+					</div>
+					{lastBench && (
+						<>
+							<p className="dev-note">
+								Last run: Phaser {lastBench.phaser}
+								{lastBench.label ? `, ${lastBench.label}` : ''}, {lastBench.when.replace('T', ' ').slice(0, 16)}.{' '}
+								{lastBench.scenes.map((s) => `${s.id} ${s.fps} fps / p95 ${s.p95} ms`).join(' · ')}
+							</p>
+							<div className="dev-grid">
+								<button
+									onClick={() =>
+										void navigator.clipboard
+											.writeText(JSON.stringify(lastBench, null, 2))
+											.then(() => notify('Copied the benchmark result'))
+									}
+								>
+									Copy result
+								</button>
+								<button onClick={() => downloadBenchResult(lastBench)}>Download result</button>
+							</div>
+						</>
+					)}
 
 					<h3>
 						<Icon name="paw" size={15} /> Spawn animal
