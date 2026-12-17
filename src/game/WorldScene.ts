@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
+import { StaticCuller } from './staticCull';
 import { serverNow } from '../serverClock';
 import { DogWalker, DOG_HOLD_MS } from './dogWalk';
 import { getCompanion, getDogName, setCompanion } from '../dogNames';
@@ -337,6 +338,9 @@ export class WorldScene extends Phaser.Scene {
 	private interactBadge?: Phaser.GameObjects.Text;
 	private interactVerb?: Phaser.GameObjects.Text;
 	private groundTiles: Phaser.GameObjects.Image[] = [];
+	// Off-screen culling for the static scenery drawGround lays down (ground
+	// tiles, the overgrown surround, the boundary growth); see staticCull.ts.
+	private staticCull?: StaticCuller;
 	// Living vegetation out in the unwalkable surround/edge — tinted from dead
 	// (brown) to alive as the biome's health rises, so the whole world beyond the
 	// fence recovers alongside it.
@@ -913,6 +917,7 @@ export class WorldScene extends Phaser.Scene {
 		this.lightMaskSrc = undefined;
 		this.lightBrushes = [];
 		this.lightMask = undefined;
+		this.staticCull = undefined; // drawGround builds a fresh one
 		this.dynamicSig = ''; // force a full dynamic rebuild on (re)create
 		// Same, and it is the one that bit: the animal layer is a fresh, EMPTY group
 		// after a restart, but a field initializer only runs at construction, so the
@@ -1979,6 +1984,10 @@ export class WorldScene extends Phaser.Scene {
 			return;
 		}
 		const rng = mulberry32(hashStr(this.area));
+		// Everything added from here to the end of drawEdgeGrass is static scenery,
+		// handed to the culler below. (The mountain and coast bands come after and
+		// stay out of it: they carry animated pieces.)
+		const sceneryFrom = this.children.list.length;
 		// Ground tiles fill only the playable region; in the alpine the top rows
 		// are the mountain range, drawn separately below.
 		for (let ty = this.playTop; ty < this.rows; ty++) {
@@ -1995,6 +2004,15 @@ export class WorldScene extends Phaser.Scene {
 		}
 		this.drawSurround(rng);
 		this.drawEdgeGrass(rng);
+		this.staticCull = new StaticCuller();
+		this.staticCull.add(
+			this.children.list
+				.slice(sceneryFrom)
+				.filter(
+					(o): o is Phaser.GameObjects.Image | Phaser.GameObjects.Ellipse =>
+						o instanceof Phaser.GameObjects.Image || o instanceof Phaser.GameObjects.Ellipse,
+				),
+		);
 		if (this.mtnRows > 0) this.drawMountainBand();
 		if (this.area === 'coastal') this.drawCoastBand();
 		this.tintGround();
@@ -3759,6 +3777,19 @@ export class WorldScene extends Phaser.Scene {
 	 * (see textures.ts), so every sprite renders at INV_TEX_SCALE to appear at
 	 * its logical size. Any later setScale must multiply by INV_TEX_SCALE too.
 	 */
+	/** Show only the static scenery near the view. Two rectangles go in: where
+	 *  the camera was last frame (worldView), and where it is heading (centred on
+	 *  the caretaker). Their union covers this frame's follow step, and the very
+	 *  first frame, when worldView has not caught up with the caretaker yet. */
+	private cullScenery() {
+		const cull = this.staticCull;
+		if (!cull) return;
+		const cam = this.cameras.main;
+		const w = cam.width / cam.zoom;
+		const h = cam.height / cam.zoom;
+		cull.update(cam.worldView, { x: this.player.x - w / 2, y: this.player.y - h / 2, width: w, height: h });
+	}
+
 	private img(x: number, y: number, key: string): Phaser.GameObjects.Image {
 		return this.add.image(x, y, key).setScale(INV_TEX_SCALE);
 	}
@@ -7544,6 +7575,7 @@ export class WorldScene extends Phaser.Scene {
 		this.frameTime = _time;
 		this.positionWeatherEmitter();
 		this.handleMovement(dt);
+		this.cullScenery();
 		const shadowY = this.player.y + 15;
 		if (this.playerShadow.x !== this.player.x || this.playerShadow.y !== shadowY) {
 			this.playerShadow.setPosition(this.player.x, shadowY);
