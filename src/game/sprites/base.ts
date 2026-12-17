@@ -207,7 +207,7 @@ export function makeBaseTextures(scene: Phaser.Scene) {
 			[420, 150],
 		];
 		g.fillPoints(
-			far.map(([x, y]) => new Phaser.Geom.Point(x, y)),
+			far.map(([x, y]) => new Phaser.Math.Vector2(x, y)),
 			true,
 		);
 		// near range (cool gray)
@@ -224,7 +224,7 @@ export function makeBaseTextures(scene: Phaser.Scene) {
 			[420, 150],
 		];
 		g.fillPoints(
-			near.map(([x, y]) => new Phaser.Geom.Point(x, y)),
+			near.map(([x, y]) => new Phaser.Math.Vector2(x, y)),
 			true,
 		);
 		// snow caps on the tall near peaks

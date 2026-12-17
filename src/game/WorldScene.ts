@@ -13,7 +13,6 @@ import {
 	blocksGateTrail,
 	gateEdges,
 	isOrphanedTween,
-	screenSpaceOverlayTransform,
 	arrivalKind,
 	pinwheelSpin,
 } from './interactions';
@@ -591,11 +590,11 @@ export class WorldScene extends Phaser.Scene {
 	// sunset colors the top of the view without washing the whole ground brown.
 	private skyOverlay?: Phaser.GameObjects.Image;
 	private skyTween?: Phaser.Tweens.Tween;
-	// Night lights: things that genuinely push back the dark. A screen-sized
-	// RenderTexture (off-list) is stamped each frame with one radial gradient
-	// per light source — the player's headlamp (if crafted) and every lit
-	// campfire — and drives ONE inverted bitmap mask on the night tint (WebGL
-	// only), carving a pool of true daylight color around each light.
+	// Night lights: things that genuinely push back the dark. An off-list
+	// Container holds one radial-gradient brush per light source — the player's
+	// headlamp (if crafted), every lit campfire and every lantern — and drives ONE
+	// inverted Mask filter on the night tint (WebGL only), carving a pool of true
+	// daylight color around each light.
 	// lampGlow is the headlamp's warm additive halo (works on any renderer);
 	// campfires already carry their own halo from drawPlacements.
 	private lampGlow?: Phaser.GameObjects.Image;
@@ -606,9 +605,9 @@ export class WorldScene extends Phaser.Scene {
 	// one, so a rebuilt or removed light takes its halo with it and this list is
 	// pruned of the dead on the next update.
 	private lampGlows: Phaser.GameObjects.Image[] = [];
-	private lightMaskRT?: Phaser.GameObjects.RenderTexture;
-	private lightBrush?: Phaser.GameObjects.Image;
-	private lightBitmapMask?: Phaser.Display.Masks.BitmapMask;
+	private lightMaskSrc?: Phaser.GameObjects.Container;
+	private lightBrushes: Phaser.GameObjects.Image[] = [];
+	private lightMask?: Phaser.Filters.Mask;
 	private skyState = { r: 255, g: 200, b: 150, a: 0 };
 	// Free-running day clock (mirrors the HUD's DayTimer): advances on wall time so
 	// the cycle keeps moving even when idle, and re-syncs when the snapshot's day moves.
@@ -911,9 +910,9 @@ export class WorldScene extends Phaser.Scene {
 		this.lampGlows = [];
 		this.sitting = null; // a fresh area starts you on your feet
 		this.endStillness();
-		this.lightMaskRT = undefined;
-		this.lightBrush = undefined;
-		this.lightBitmapMask = undefined;
+		this.lightMaskSrc = undefined;
+		this.lightBrushes = [];
+		this.lightMask = undefined;
 		this.dynamicSig = ''; // force a full dynamic rebuild on (re)create
 		// Same, and it is the one that bit: the animal layer is a fresh, EMPTY group
 		// after a restart, but a field initializer only runs at construction, so the
@@ -1507,10 +1506,9 @@ export class WorldScene extends Phaser.Scene {
 			if (!this.alive) return;
 			// Graphics Quality is not a repaint — it changes the canvas's PIXEL
 			// DIMENSIONS, and much of what create() builds is sized in game pixels and
-			// never rebuilt afterwards. The clearest casualty is lightMaskRT, the
-			// screen-sized RenderTexture behind the night-light mask: it keeps its old
-			// dimensions, so after a switch the firelight holes stop lining up with the
-			// fires. The camera framing has the same shape of problem, and anything
+			// never rebuilt afterwards. The clearest casualty used to be the night-light
+			// mask's screen-sized RenderTexture (Phaser 3): it kept its old dimensions,
+			// so after a switch the firelight holes stopped lining up with the fires. The camera framing has the same shape of problem, and anything
 			// screen-sized added later would inherit it silently.
 			//
 			// So don't chase each one — rebuild the scene, exactly as walking into a
@@ -1816,12 +1814,12 @@ export class WorldScene extends Phaser.Scene {
 		// and scene teardown does not collect them. create() only nulled the
 		// references, which leaked a screen-sized framebuffer per scene restart —
 		// and the scene restarts on every area transition.
-		this.lightBitmapMask?.destroy();
-		this.lightBrush?.destroy();
-		this.lightMaskRT?.destroy();
-		this.lightBitmapMask = undefined;
-		this.lightBrush = undefined;
-		this.lightMaskRT = undefined;
+		// The mask filter itself goes with the night tint it sits on; its source
+		// Container (and the brushes in it) is off-list and has to go by hand.
+		this.lightMaskSrc?.destroy();
+		this.lightMaskSrc = undefined;
+		this.lightBrushes = [];
+		this.lightMask = undefined;
 	}
 
 	/**
@@ -2505,19 +2503,19 @@ export class WorldScene extends Phaser.Scene {
 		// are drawn crisp as polygons (no texture scaling), sized to the band, so the
 		// range stays sharp however tall the band is. Returns the peak apexes.
 		const range = (color: number, base: number, lo: number, hi: number, step: number): { x: number; y: number }[] => {
-			const pts: Phaser.Geom.Point[] = [new Phaser.Geom.Point(-PAD - 4, bandH + 2)];
+			const pts: Phaser.Math.Vector2[] = [new Phaser.Math.Vector2(-PAD - 4, bandH + 2)];
 			const peaks: { x: number; y: number }[] = [];
 			let x = -PAD - step * 0.5;
 			while (x < W + PAD + step) {
 				const ph = lo + rng() * (hi - lo); // this peak's height above the base
 				const px = x + rng() * step * 0.5;
 				peaks.push({ x: px, y: base - ph });
-				pts.push(new Phaser.Geom.Point(px, base - ph)); // peak
+				pts.push(new Phaser.Math.Vector2(px, base - ph)); // peak
 				// saddle sits partway down the peak so ridges connect, not spikes
-				pts.push(new Phaser.Geom.Point(px + step * 0.5, base - ph * (0.42 + rng() * 0.18)));
+				pts.push(new Phaser.Math.Vector2(px + step * 0.5, base - ph * (0.42 + rng() * 0.18)));
 				x += step;
 			}
-			pts.push(new Phaser.Geom.Point(W + PAD + 4, bandH + 2));
+			pts.push(new Phaser.Math.Vector2(W + PAD + 4, bandH + 2));
 			g.fillStyle(color, 1);
 			g.fillPoints(pts, true);
 			return peaks;
@@ -2942,19 +2940,18 @@ export class WorldScene extends Phaser.Scene {
 			.setTint(0xffd98a)
 			.setDisplaySize(TILE * 4, TILE * 4)
 			.setVisible(false);
-		// mask: a screen-sized RenderTexture, stamped once per light source each
-		// frame and used as a single inverted bitmap mask — the tint is removed
-		// wherever ANY light shines (BitmapMask needs WebGL — on canvas the
-		// additive halos alone still read as light)
-		if (this.game.renderer.type === Phaser.WEBGL) {
-			this.lightMaskRT = this.make.renderTexture(
-				{ x: 0, y: 0, width: this.scale.width, height: this.scale.height },
-				false,
-			);
-			this.lightMaskRT.setOrigin(0, 0).setScrollFactor(0);
-			this.lightBrush = this.make.image({ key: 'headlamp-light', add: false });
-			this.lightBitmapMask = this.lightMaskRT.createBitmapMask() as Phaser.Display.Masks.BitmapMask;
-			this.lightBitmapMask.invertAlpha = true;
+		// mask: one inverted Mask filter on the night tint, fed by an off-list
+		// Container of light brushes placed in WORLD coordinates. An external mask
+		// is drawn through the camera at render time, after the camera has followed
+		// the player for this frame, so the brushes land on their lights at any zoom
+		// with no screen-space conversion (v3's BitmapMask needed a counter-transform
+		// and a hand-copied prediction of the follow lerp). Filters are WebGL only;
+		// on canvas the additive halos alone still read as light.
+		if (this.game.renderer.type === Phaser.WEBGL && this.lightOverlay) {
+			this.lightMaskSrc = this.make.container({ x: 0, y: 0 }, false);
+			this.lightOverlay.enableFilters();
+			this.lightMask = this.lightOverlay.filters!.external.addMask(this.lightMaskSrc, true, this.cameras.main);
+			this.lightMask.active = false;
 		}
 	}
 
@@ -3019,14 +3016,14 @@ export class WorldScene extends Phaser.Scene {
 		if (!dark) {
 			if (this.lampGlow?.visible) this.lampGlow.setVisible(false);
 			for (const g of lanterns) if (g.alpha) g.setAlpha(0);
-			if (this.lightOverlay?.mask) this.lightOverlay.clearMask();
+			if (this.lightMask?.active) this.lightMask.active = false;
 			return;
 		}
 		const hasLamp = this.hasHeadlamp();
 		const fires = this.firesHere();
 		if (!hasLamp && fires.length === 0 && lanterns.length === 0) {
 			if (this.lampGlow?.visible) this.lampGlow.setVisible(false);
-			if (this.lightOverlay?.mask) this.lightOverlay.clearMask();
+			if (this.lightMask?.active) this.lightMask.active = false;
 			return;
 		}
 		this.ensureHeadlamp();
@@ -3045,61 +3042,26 @@ export class WorldScene extends Phaser.Scene {
 		// The lanterns' own halos come up with the dark and go down with it.
 		const lanternAlpha = 0.3 * depth;
 		for (let i = 0; i < lanterns.length; i++) lanterns[i].setAlpha(lanternAlpha);
-		if (!this.lightMaskRT || !this.lightBrush || !this.lightBitmapMask) return; // canvas renderer: halos only
-		// The night tint is screen-space (scrollFactor 0), so the mask is too: a
-		// screen-sized RenderTexture, restamped each frame at each light's
-		// on-screen position (world → screen via the camera view + zoom).
-		const rt = this.lightMaskRT;
-		if (rt.width !== this.scale.width || rt.height !== this.scale.height) {
-			rt.resize(this.scale.width, this.scale.height);
-		}
-		const cam = this.cameras.main;
-		// Cancel the camera transform on the mask itself.
-		//
-		// A BitmapMask is rendered THROUGH the main camera (WebGLRenderer
-		// .drawBitmapMask → mask.renderWebGL(…, camera)) even though this
-		// RenderTexture was never added to the display list, and the shader then
-		// samples it in screen space. So the camera's zoom and origin apply to the
-		// mask: Phaser's matrix works out to
-		//     screen = p * zoom + origin * (1 - zoom)
-		// Left at scale 1 and position 0, the mask rendered `zoom`× too large and
-		// offset, which made every stamped light land at zoom² of its intended
-		// screen position. The halo therefore slid off its fire as the camera
-		// scrolled — the further you walked, the further it lagged — and the error
-		// vanishes only at zoom 1, which is why it survived this long.
-		//
-		// Scaling by 1/zoom and offsetting by origin·(1 − 1/zoom) makes the mask sit
-		// exactly over the screen at 1:1, so texture coords ARE screen coords and
-		// the stamping below is finally what it always read as.
-		const fit = screenSpaceOverlayTransform(cam);
-		rt.setScale(fit.scale);
-		rt.setPosition(fit.x, fit.y);
-		// worldView reflects LAST frame's scroll: the smooth camera-follow (lerp)
-		// for THIS frame isn't applied until the camera's preRender, so a fixed
-		// light (a fire) would trail behind as you walk. Predict this frame's
-		// scroll using Phaser's own follow math (no-deadzone case) so lights land
-		// where the world actually renders this frame, not a frame late.
-		let viewX = cam.worldView.x;
-		let viewY = cam.worldView.y;
-		if (!cam.deadzone) {
-			viewX += (this.player.x - cam.followOffset.x - cam.width * cam.originX - cam.scrollX) * cam.lerp.x;
-			viewY += (this.player.y - cam.followOffset.y - cam.height * cam.originY - cam.scrollY) * cam.lerp.y;
-		}
-		// RenderTexture.draw() is beginDraw + batchDraw + endDraw internally, i.e. a
-		// framebuffer bind and a pipeline flush PER LIGHT. Campfires are placeable,
-		// so that cost was unbounded — a lit path of 20 fires meant 20 binds every
-		// frame after dark. One begin/end around the whole set costs one bind total.
+		if (!this.lightMask || !this.lightMaskSrc) return; // canvas renderer: halos only
+		// One brush per light, reused frame to frame; extras are hidden, not freed.
+		// Lights nowhere near the view are skipped. worldView is last frame's, so
+		// the margin covers a frame of camera travel as well as the brush itself.
+		const view = this.cameras.main.worldView;
+		const src = this.lightMaskSrc;
+		let used = 0;
 		const stamp = (wx: number, wy: number, size: number, alpha: number) => {
-			const sz = size * cam.zoom;
-			const sx = (wx - viewX) * cam.zoom;
-			const sy = (wy - viewY) * cam.zoom;
-			// Skip lights that cannot touch the screen at all.
-			if (sx + sz < 0 || sy + sz < 0 || sx - sz > rt.width || sy - sz > rt.height) return;
-			this.lightBrush!.setDisplaySize(sz, sz).setAlpha(alpha);
-			rt.batchDraw(this.lightBrush!, sx, sy);
+			const pad = size + TILE * 2;
+			if (wx + pad < view.x || wy + pad < view.y || wx - pad > view.right || wy - pad > view.bottom) return;
+			let b = this.lightBrushes[used];
+			if (!b) {
+				b = this.make.image({ key: 'headlamp-light', add: false });
+				src.add(b);
+				this.lightBrushes.push(b);
+			}
+			b.setPosition(wx, wy).setDisplaySize(size, size).setAlpha(alpha);
+			if (!b.visible) b.setVisible(true);
+			used++;
 		};
-		rt.clear();
-		rt.beginDraw();
 		// the lamp never fully clears the night (max ~0.8 mask alpha) — a modest
 		// personal glow, dimmer and tighter than a campfire's
 		if (hasLamp) stamp(x, y, WorldScene.LAMP_MASK, Math.min(0.8, depth * 0.9));
@@ -3112,8 +3074,10 @@ export class WorldScene extends Phaser.Scene {
 		for (let i = 0; i < lanterns.length; i++) {
 			stamp(lanterns[i].x, lanterns[i].y, WorldScene.LANTERN_MASK, Math.min(0.55, depth * 0.6));
 		}
-		rt.endDraw();
-		if (!this.lightOverlay!.mask) this.lightOverlay!.setMask(this.lightBitmapMask);
+		for (let i = used; i < this.lightBrushes.length; i++) {
+			if (this.lightBrushes[i].visible) this.lightBrushes[i].setVisible(false);
+		}
+		if (!this.lightMask.active) this.lightMask.active = true;
 	}
 
 	/** Lazily build the 1-color rain streak and snow dot textures.

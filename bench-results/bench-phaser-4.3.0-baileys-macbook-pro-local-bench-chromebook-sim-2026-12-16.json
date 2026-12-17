@@ -1,0 +1,164 @@
+{
+  "v": 1,
+  "when": "2026-12-16T18:40:46.377Z",
+  "phaser": "4.3.0",
+  "label": "Baileys-MacBook-Pro.local-bench-chromebook-sim",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.34 Safari/537.36",
+  "devicePixelRatio": 1,
+  "screen": "1366x768",
+  "graphicsQuality": "high",
+  "renderer": {
+    "canvasPx": "1366x768",
+    "canvasCss": "1366x768",
+    "api": "webgl",
+    "vendor": "Google Inc. (Apple)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+    "maxTexture": 16384
+  },
+  "boot": {
+    "bootToCreateMs": 24,
+    "textureBakeMs": 305,
+    "createMs": 346,
+    "pageToWorldMs": 990
+  },
+  "scenes": [
+    {
+      "id": "meadow-day",
+      "frames": 487,
+      "seconds": 10,
+      "fps": 48.7,
+      "p50": 20.3,
+      "p95": 24.3,
+      "p99": 34.4,
+      "max": 35.1,
+      "over25": 20,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "heapMB": 133,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.3,
+          "skip": 1,
+          "runs": 4,
+          "pending": false
+        }
+      }
+    },
+    {
+      "id": "meadow-night",
+      "frames": 430,
+      "seconds": 10,
+      "fps": 43,
+      "p50": 23,
+      "p95": 26.1,
+      "p99": 29.2,
+      "max": 32.7,
+      "over25": 36,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "heapMB": 117,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.45,
+          "skip": 2,
+          "runs": 5,
+          "pending": false
+        }
+      }
+    },
+    {
+      "id": "meadow-rain",
+      "frames": 430,
+      "seconds": 10,
+      "fps": 42.9,
+      "p50": 23,
+      "p95": 26,
+      "p99": 28.7,
+      "max": 30.6,
+      "over25": 37,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "heapMB": 121,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.45,
+          "skip": 2,
+          "runs": 5,
+          "pending": false
+        }
+      }
+    },
+    {
+      "id": "meadow-snow-night",
+      "frames": 417,
+      "seconds": 10,
+      "fps": 41.7,
+      "p50": 23.8,
+      "p95": 26.4,
+      "p99": 27.5,
+      "max": 30.3,
+      "over25": 67,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "heapMB": 127,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.66,
+          "skip": 2,
+          "runs": 6,
+          "pending": false
+        }
+      }
+    },
+    {
+      "id": "meadow-fog-dusk",
+      "frames": 431,
+      "seconds": 10,
+      "fps": 43.1,
+      "p50": 23.1,
+      "p95": 25.4,
+      "p99": 26.9,
+      "max": 27.7,
+      "over25": 27,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "heapMB": 123,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.66,
+          "skip": 2,
+          "runs": 6,
+          "pending": false
+        }
+      }
+    },
+    {
+      "id": "station-meadow",
+      "frames": 6940,
+      "seconds": 10,
+      "fps": 693.3,
+      "p50": 1,
+      "p95": 1.9,
+      "p99": 3.7,
+      "max": 244,
+      "over25": 16,
+      "over50": 15,
+      "longTasks": 14,
+      "longTaskMs": 2793,
+      "heapMB": 112,
+      "flushes": {
+        "scene:1:world": {
+          "costMs": 0.87,
+          "skip": 1,
+          "runs": 7,
+          "pending": false
+        }
+      }
+    }
+  ]
+}

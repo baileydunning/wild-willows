@@ -147,15 +147,16 @@ export function PhaserGame() {
 		// Switching Graphics Quality in Settings takes effect immediately, without a
 		// reload — re-run the same resize path used for a window/monitor change.
 		let lastQuality = getPrefs().graphicsQuality;
-		// Frame-rate cap (Settings → Graphics), applied live to Phaser's loop. The
-		// TimeStep reads these three fields every frame, so setting them is all a
-		// change needs; 0 means no cap.
+		// Frame-rate cap (Settings → Graphics), applied live to Phaser's loop; 0
+		// means no cap. Through setFPSLimit (Phaser 4.2+), not the TimeStep's fields:
+		// v4 chooses its limited or unlimited step function when the loop starts, so
+		// writing fpsLimit/_limitRate by hand no longer switches a running game in or
+		// out of capped mode. setFPSLimit restarts the loop with the right one, so it
+		// is only called when the cap actually changes (not at boot with no cap).
 		const applyFrameCap = (cap: number) => {
-			const loop: any = game.current?.loop;
-			if (!loop) return;
-			loop.fpsLimit = cap;
-			loop.hasFpsLimit = cap > 0;
-			loop._limitRate = cap > 0 ? 1000 / cap : 0;
+			const loop = game.current?.loop;
+			if (!loop || cap === loop.fpsLimit) return;
+			loop.setFPSLimit(cap);
 		};
 		applyFrameCap(getPrefs().frameCap);
 		const unsubPrefs = subscribePrefs((p) => {

@@ -9,7 +9,7 @@ import { asDesktop, clearCards, loadBenchWorld, setUpScene } from './benchHelper
 // stored baselines. Made for the Phaser 3.90 -> 4.x migration: take the
 // baselines on 3.90 (`npm run test:visual:update`), upgrade, then run
 // `npm run test:visual`. Every scene that moved fails with its expected, actual
-// and diff images attached to the HTML report (`npx playwright show-report`).
+// and diff images in test-results/ and in the HTML report (`npx playwright show-report`).
 //
 // Only the canvas is compared: every DOM element is hidden first, so a HUD or
 // toast change can never read as a renderer change. The scenes are built on an
@@ -98,9 +98,15 @@ async function checkScene(testInfo: TestInfo, id: string, actual: Buffer) {
 		console.log(`  ${id}: over the cap, baseline rewritten`);
 		return;
 	}
-	await testInfo.attach(`${id}-expected.png`, { body: readFileSync(baseline), contentType: 'image/png' });
-	await testInfo.attach(`${id}-actual.png`, { body: actual, contentType: 'image/png' });
-	if (diff) await testInfo.attach(`${id}-diff.png`, { body: diff, contentType: 'image/png' });
+	// Written to test-results/ as files and attached to the HTML report.
+	const save = async (name: string, body: Buffer) => {
+		const path = testInfo.outputPath(`${id}-${name}.png`);
+		writeFileSync(path, body);
+		await testInfo.attach(`${id}-${name}.png`, { path, contentType: 'image/png' });
+	};
+	await save('expected', readFileSync(baseline));
+	await save('actual', actual);
+	if (diff) await save('diff', diff);
 	expect
 		.soft(
 			ratio,
@@ -113,6 +119,10 @@ test.beforeEach(async ({ page }) => asDesktop(page));
 
 test('bench scenes look the same', async ({ page }, testInfo) => {
 	test.setTimeout(300_000);
+	// An engine upgrade can break things that still draw: fail on any uncaught
+	// exception the page throws while the scenes are built.
+	const pageErrors: string[] = [];
+	page.on('pageerror', (e) => pageErrors.push(e.stack || e.message));
 	await loadBenchWorld(page);
 	await clearCards(page);
 	for (const scene of BENCH_SCENES) {
@@ -124,4 +134,5 @@ test('bench scenes look the same', async ({ page }, testInfo) => {
 			await checkScene(testInfo, scene.id, shot);
 		});
 	}
+	expect(pageErrors, 'uncaught exceptions in the page').toEqual([]);
 });
