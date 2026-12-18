@@ -34,7 +34,7 @@ describe('a newly unlocked recipe', () => {
 		const effect = recipeUnlockEffect();
 		expect(effect).toContain('pushLog');
 		expect(effect).toContain('app.feed.recipeUnlocked');
-		for (const locale of ['en', 'es']) expect(catalog(locale).feed.recipeUnlocked).toBeTruthy();
+		for (const locale of ['en', 'es', 'zh-Hans']) expect(catalog(locale).feed.recipeUnlocked).toBeTruthy();
 	});
 
 	it('does not toast', () => {
@@ -44,7 +44,7 @@ describe('a newly unlocked recipe', () => {
 	it('has no toast string left behind to be reached for', () => {
 		// The key is gone from the catalogs too, so a future edit that wires a toast
 		// back up has to add the copy deliberately rather than find it lying there.
-		for (const locale of ['en', 'es']) expect(catalog(locale).toast.recipeUnlocked).toBeUndefined();
+		for (const locale of ['en', 'es', 'zh-Hans']) expect(catalog(locale).toast.recipeUnlocked).toBeUndefined();
 	});
 
 	it('leaves the toasts that ARE worth interrupting for', () => {

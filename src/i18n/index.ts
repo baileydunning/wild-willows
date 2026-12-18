@@ -32,6 +32,7 @@ registerCatalog(simpleLocale('en'), simpleEn);
 export const LOCALE_NAMES: Record<string, string> = {
 	en: 'English',
 	es: 'Español',
+	'zh-Hans': '简体中文',
 };
 
 // Non-English catalogs load on demand (dynamic imports → their own Vite chunks),
@@ -57,6 +58,26 @@ const LOCALE_LOADERS: Record<string, () => Promise<void>> = {
 		});
 		registerCatalog('es', content.default); // already wrapped in { content: … }
 		registerCatalog(simpleLocale('es'), simple.default);
+	},
+	// Simplified Chinese has no plain-language overlay (no simple.json): with the
+	// option on, Chinese players get the ordinary Chinese text.
+	'zh-Hans': async () => {
+		const [app, panels, narrative, server, game, content] = await Promise.all([
+			import('./zh-Hans/app.json'),
+			import('./zh-Hans/panels.json'),
+			import('./zh-Hans/narrative.json'),
+			import('./zh-Hans/server.json'),
+			import('./zh-Hans/game.json'),
+			import('./zh-Hans/content.json'),
+		]);
+		registerCatalog('zh-Hans', {
+			app: app.default,
+			panels: panels.default,
+			narrative: narrative.default,
+			server: server.default,
+			game: game.default,
+		});
+		registerCatalog('zh-Hans', content.default); // already wrapped in { content: … }
 	},
 };
 const loadedLocales = new Set(['en']);
@@ -125,6 +146,7 @@ export {
 	availableLocales,
 	setSimpleText,
 	isSimpleText,
+	hasSimpleText,
 	simpleLocale,
 } from './core';
 export type { Params } from './core';

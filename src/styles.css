@@ -110,6 +110,25 @@
 	--hud-left-w: calc(372px * var(--panel-grow));
 }
 
+/* None of the UI faces (Fredoka, Quicksand, the rounded/classic/plain/typewriter
+   choices in Settings → Font) carry Chinese characters, so each glyph would come
+   from whatever the browser falls back to, which varies by platform and can mix
+   faces within one line. In Chinese, every stack gets the usual Simplified
+   Chinese system faces (macOS/iOS, Windows, Android/Linux) ahead of its generic
+   family, so the text is one consistent face. Latin letters and digits still come
+   from the chosen font. The [data-font] rules repoint --font-display/--font-body
+   at these variables, so overriding them here covers every font choice. */
+:root:lang(zh-Hans) {
+	--cjk-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC';
+	--cjk-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', 'Source Han Serif SC';
+	--font-storybook-display: 'Fredoka', 'Trebuchet MS', var(--cjk-sans), sans-serif;
+	--font-storybook-body: 'Quicksand', 'Avenir', 'Segoe UI', var(--cjk-sans), sans-serif;
+	--font-rounded: ui-rounded, 'SF Pro Rounded', Nunito, Avenir, 'Segoe UI', var(--cjk-sans), sans-serif;
+	--font-classic: Georgia, 'Iowan Old Style', 'Times New Roman', var(--cjk-serif), serif;
+	--font-plain: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, var(--cjk-sans), sans-serif;
+	--font-typewriter: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', var(--cjk-sans), monospace;
+}
+
 * {
 	box-sizing: border-box;
 }

@@ -75,7 +75,7 @@ const bookKeys = () => new Set([...BOOKS_SRC.matchAll(/^\t'([\w-]+)': storyBook\
 /** Sorting ids for comparison — an explicit comparator, never the default. */
 const byId = (a: string, b: string) => a.localeCompare(b);
 
-const LOCALES = ['en', 'es'] as const;
+const LOCALES = ['en', 'es', 'zh-Hans'] as const;
 const catalog = (locale: string) => json(`src/i18n/${locale}/narrative.json`).stories as Record<string, any>;
 
 describe('bookshelf stories', () => {

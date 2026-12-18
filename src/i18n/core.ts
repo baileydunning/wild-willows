@@ -110,15 +110,24 @@ export function isSimpleText(): boolean {
 }
 
 /**
- * Resolution order. Plain-language entries win when the option is on, in the
- * active language first so a Spanish player gets Spanish plain text rather than
- * English; then the ordinary catalogs, which is what makes partial coverage
- * safe.
+ * True if the active language ships a plain-language overlay. Not every
+ * language does (Simplified Chinese has none), and Settings hides the option
+ * there rather than offering a switch that changes nothing.
+ */
+export function hasSimpleText(): boolean {
+	return catalogs.has(simpleLocale(activeLocale));
+}
+
+/**
+ * Resolution order. Plain-language entries win when the option is on, but only
+ * the active language's own: a key with no plain version in this language shows
+ * its ordinary text in this language, never another language's plain text (that
+ * would put English plain wording into a Chinese session). Then the ordinary
+ * catalogs, which is what makes partial coverage safe.
  */
 function lookup(key: string): CatalogValue | undefined {
 	if (simpleText) {
-		const simple =
-			catalogs.get(simpleLocale(activeLocale))?.[key] ?? catalogs.get(simpleLocale(FALLBACK_LOCALE))?.[key];
+		const simple = catalogs.get(simpleLocale(activeLocale))?.[key];
 		if (simple !== undefined) return simple;
 	}
 	return catalogs.get(activeLocale)?.[key] ?? catalogs.get(FALLBACK_LOCALE)?.[key];

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { registerCatalog, setLocale, t } from '../../src/i18n/core';
 import enNarrative from '../../src/i18n/en/narrative.json';
 import esNarrative from '../../src/i18n/es/narrative.json';
+import zhNarrative from '../../src/i18n/zh-Hans/narrative.json';
 import weatherData from '../../data/weather.json';
 import habitatObjects from '../../data/habitat-objects.json';
 import recipes from '../../data/recipes.json';
@@ -37,6 +38,11 @@ import { AIM, BOX, PATTERNS } from '../../src/ui/skyArt';
 
 registerCatalog('en', { narrative: enNarrative });
 registerCatalog('es', { narrative: esNarrative });
+registerCatalog('zh-Hans', { narrative: zhNarrative });
+/** Length floors below are in characters, tuned on English. Chinese carries the
+ *  same sentence in roughly a third as many, so its floor is scaled to match. */
+const minLen = (locale: string, n: number) => (locale.startsWith('zh') ? Math.ceil(n / 3) : n);
+
 setLocale('en');
 
 const WEATHER_TYPES = Object.keys((weatherData as any).types);
@@ -57,7 +63,7 @@ describe('the catalog', () => {
 	});
 
 	it('says something in both languages about every one of them', () => {
-		for (const locale of ['en', 'es']) {
+		for (const locale of ['en', 'es', 'zh-Hans']) {
 			setLocale(locale);
 			for (const [mode, list] of [
 				['day', DAY_SKY],
@@ -69,7 +75,7 @@ describe('the catalog', () => {
 						expect(field, `${locale} ${mode} ${d.id}`).toBeTruthy();
 						expect(field, `${locale} ${mode} ${d.id}`).not.toMatch(/^narrative\./); // an unresolved key
 					}
-					expect(s.text.length, `${locale} ${d.id}`).toBeGreaterThan(80);
+					expect(s.text.length, `${locale} ${d.id}`).toBeGreaterThan(minLen(locale, 80));
 				}
 			}
 		}
@@ -158,7 +164,7 @@ describe('what is actually up there', () => {
 	it('gives every sign of the zodiac its dates, and a real constellation to be', () => {
 		for (const z of ZODIAC) {
 			expect(PATTERNS[z.id], `${z.id} has no star pattern`).toBeTruthy();
-			for (const locale of ['en', 'es']) {
+			for (const locale of ['en', 'es', 'zh-Hans']) {
 				setLocale(locale);
 				// The dates the sun is REALLY in it — the whole point of the line.
 				const sun = tSun(z.id);

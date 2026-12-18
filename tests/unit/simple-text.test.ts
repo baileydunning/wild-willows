@@ -4,6 +4,7 @@ import {
 	setLocale,
 	setSimpleText,
 	isSimpleText,
+	hasSimpleText,
 	simpleLocale,
 	t,
 	tList,
@@ -98,6 +99,22 @@ describe('it does not leak English into another language', () => {
 		setSimpleText(true);
 		// `demo.plain` has no plain version in either language.
 		expect(t('demo.plain')).toBe('Corto y claro.');
+	});
+
+	it('shows the ordinary text in a language with no plain overlay at all', () => {
+		// Simplified Chinese ships no simple.json. With the option on, a key that
+		// English has a plain version of must still show the Chinese line.
+		registerCatalog('zh-Test', { demo: { fancy: '一种相当复杂的说法。' } });
+		setLocale('zh-Test');
+		setSimpleText(true);
+		expect(hasSimpleText()).toBe(false);
+		expect(t('demo.fancy')).toBe('一种相当复杂的说法。');
+	});
+
+	it('reports which languages have a plain overlay', () => {
+		expect(hasSimpleText()).toBe(true);
+		setLocale('es');
+		expect(hasSimpleText()).toBe(true);
 	});
 });
 

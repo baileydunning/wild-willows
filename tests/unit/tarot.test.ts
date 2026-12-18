@@ -6,6 +6,9 @@ import enPanels from '../../src/i18n/en/panels.json';
 import esPanels from '../../src/i18n/es/panels.json';
 import enGame from '../../src/i18n/en/game.json';
 import esGame from '../../src/i18n/es/game.json';
+import zhNarrative from '../../src/i18n/zh-Hans/narrative.json';
+import zhPanels from '../../src/i18n/zh-Hans/panels.json';
+import zhGame from '../../src/i18n/zh-Hans/game.json';
 import habitatObjects from '../../data/habitat-objects.json';
 import recipes from '../../data/recipes.json';
 import animals1 from '../../data/animals-1.json';
@@ -64,10 +67,15 @@ import { SCENES, roman } from '../../src/ui/arcanaArt';
 
 registerCatalog('en', { narrative: enNarrative, panels: enPanels, game: enGame });
 registerCatalog('es', { narrative: esNarrative, panels: esPanels, game: esGame });
+registerCatalog('zh-Hans', { narrative: zhNarrative, panels: zhPanels, game: zhGame });
 setLocale('en');
 afterAll(() => setLocale('en'));
 
-const LOCALES = ['en', 'es'];
+const LOCALES = ['en', 'es', 'zh-Hans'];
+/** Length floors below are in characters, tuned on English. Chinese carries the
+ *  same sentence in roughly a third as many, so its floor is scaled to match. */
+const minLen = (locale: string, n: number) => (locale.startsWith('zh') ? Math.ceil(n / 3) : n);
+
 /** An unresolved key comes back as the key itself — the one failure mode that
  *  looks like content until you read it. */
 const unresolved = (s: string) => /^(narrative|panels|game)\./.test(s);
@@ -132,9 +140,9 @@ describe('the deck', () => {
 				// Floors, not targets: they catch a stub, not a short sentence. The copy
 				// is deliberately plain, so a complete reading can be seventy-odd
 				// characters and still be a whole thought.
-				expect(text.upright.length, `${locale} ${c.id} upright`).toBeGreaterThan(70);
-				expect(text.reversed.length, `${locale} ${c.id} reversed`).toBeGreaterThan(40);
-				expect(text.name.length, `${locale} ${c.id} name`).toBeGreaterThan(2);
+				expect(text.upright.length, `${locale} ${c.id} upright`).toBeGreaterThan(minLen(locale, 70));
+				expect(text.reversed.length, `${locale} ${c.id} reversed`).toBeGreaterThan(minLen(locale, 40));
+				expect(text.name.length, `${locale} ${c.id} name`).toBeGreaterThan(minLen(locale, 2));
 			}
 		}
 		setLocale('en');
@@ -151,7 +159,7 @@ describe('the deck', () => {
 				for (const face of [text.upright, text.reversed]) {
 					const short = gist(face);
 					expect(face.startsWith(short), `${locale} ${c.id}`).toBe(true);
-					expect(short.length, `${locale} ${c.id} gist is too short to read`).toBeGreaterThan(20);
+					expect(short.length, `${locale} ${c.id} gist is too short to read`).toBeGreaterThan(minLen(locale, 20));
 					// A one-sentence reading is its own gist, which is fine; what must never
 					// happen is a gist that runs on past the first sentence.
 					expect(short.length, `${locale} ${c.id} gist overruns`).toBeLessThanOrEqual(face.length);

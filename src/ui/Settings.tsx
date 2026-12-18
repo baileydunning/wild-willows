@@ -5,7 +5,7 @@ import { sendFeedback } from '../feedback';
 import { DEMO } from '../demo';
 import { bridge } from '../game/bridge';
 import { useGame } from '../state';
-import { hasKey, LOCALE_NAMES, chooseLocale } from '../i18n';
+import { hasKey, hasSimpleText, LOCALE_NAMES, chooseLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import {
 	usePrefs,
@@ -503,22 +503,25 @@ export function AccessibilityControls() {
 	return (
 		<>
 			<ThemeControl />
-			<div className="a11y-row">
-				<span className="a11y-label">
-					<b>{t('app.settings.simpleText')}</b>
-					<span className="muted small">{t('app.settings.simpleTextHint')}</span>
-				</span>
-				<label className="switch">
-					<input
-						type="checkbox"
-						checked={prefs.simpleText}
-						onChange={(e) => setPrefs({ simpleText: e.target.checked })}
-						aria-label={t('app.settings.simpleText')}
-					/>
-					<span className="track" />
-					<span className="thumb" />
-				</label>
-			</div>
+			{/* Only languages with a plain-language overlay get the switch. */}
+			{hasSimpleText() && (
+				<div className="a11y-row">
+					<span className="a11y-label">
+						<b>{t('app.settings.simpleText')}</b>
+						<span className="muted small">{t('app.settings.simpleTextHint')}</span>
+					</span>
+					<label className="switch">
+						<input
+							type="checkbox"
+							checked={prefs.simpleText}
+							onChange={(e) => setPrefs({ simpleText: e.target.checked })}
+							aria-label={t('app.settings.simpleText')}
+						/>
+						<span className="track" />
+						<span className="thumb" />
+					</label>
+				</div>
+			)}
 			<div className="a11y-row">
 				<span className="a11y-label">
 					<b>{t('app.settings.highContrast')}</b>

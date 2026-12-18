@@ -3,13 +3,14 @@ import { LESSONS, lessonById, lessonOpen, lessonTier, lessonsIn } from '../../sr
 import { LIVE_STATIONS, STATIONS } from '../../src/stations';
 import en from '../../src/i18n/en/narrative.json';
 import es from '../../src/i18n/es/narrative.json';
+import zh from '../../src/i18n/zh-Hans/narrative.json';
 
 // The lessons behind the stations' lesson fixtures (src/lessons.ts): every one
 // belongs to a real fixture, every word it shows exists in both languages, and
 // what a lesson steers toward is one of its own options.
 
 const get = (o: any, key: string) => key.split('.').reduce((n, k) => n?.[k], o);
-const catalogs = { en, es } as Record<string, any>;
+const catalogs = { en, es, 'zh-Hans': zh } as Record<string, any>;
 
 describe('lesson structure', () => {
 	it('has unique ids, each a lesson fixture in its own station', () => {
@@ -73,14 +74,14 @@ function keysOf(): string[] {
 }
 
 describe('lesson text', () => {
-	for (const lang of ['en', 'es'])
+	for (const lang of ['en', 'es', 'zh-Hans'])
 		it(`has every word in ${lang}`, () => {
 			const missing = keysOf().filter((k) => typeof get(catalogs[lang], k) !== 'string');
 			expect(missing).toEqual([]);
 		});
 
 	it('writes no em dashes', () => {
-		for (const lang of ['en', 'es']) expect(JSON.stringify(catalogs[lang].lessons)).not.toContain('—');
+		for (const lang of ['en', 'es', 'zh-Hans']) expect(JSON.stringify(catalogs[lang].lessons)).not.toContain('—');
 	});
 });
 

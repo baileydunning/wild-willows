@@ -26,7 +26,7 @@
 // for it. `npm run check` deliberately stays warn-only so a half-finished
 // translation doesn't block unrelated local work.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -180,7 +180,13 @@ let localeGaps = 0;
 for (const locale of localeDirs) {
 	const { flat } = loadLocale(join(I18N_DIR, locale));
 	const localeKeys = new Set(Object.keys(flat));
-	const gaps = [...enKeys].filter((k) => !isReadme(k) && !localeKeys.has(k)).sort();
+	// The plain-language overlay (simple.json) is optional per language: a locale
+	// that ships none (zh-Hans) just shows its ordinary text with the option on,
+	// so its absence is not a gap. A locale that ships one is held to all of it.
+	const hasSimple = existsSync(join(I18N_DIR, locale, 'simple.json'));
+	const gaps = [...enKeys]
+		.filter((k) => !isReadme(k) && !localeKeys.has(k) && (hasSimple || !k.startsWith('simple.')))
+		.sort();
 	if (gaps.length) {
 		localeGaps += gaps.length;
 		console.log(`\nLOCALE ${locale} (${STRICT ? 'error' : 'warning'}) — ${gaps.length} en keys untranslated:`);
