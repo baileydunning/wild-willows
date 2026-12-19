@@ -279,6 +279,66 @@ input {
 	align-items: center;
 	justify-content: center;
 }
+/* Title-screen language switch (top-right). */
+.welcome-lang {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 5;
+}
+.welcome-lang-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 11px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(20, 28, 36, 0.55);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.welcome-lang-btn:hover,
+.welcome-lang-btn:focus-visible {
+	background: rgba(20, 28, 36, 0.8);
+}
+.welcome-lang-code {
+	font-size: 0.85em;
+	letter-spacing: 0.05em;
+}
+.welcome-lang-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	min-width: 140px;
+	display: flex;
+	flex-direction: column;
+	padding: 4px;
+	border-radius: 10px;
+	background: rgba(20, 28, 36, 0.92);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.welcome-lang-menu button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.welcome-lang-menu button:hover,
+.welcome-lang-menu button:focus-visible {
+	background: rgba(255, 255, 255, 0.12);
+}
+.welcome-lang-menu button.active {
+	font-weight: 700;
+}
 .welcome-sky {
 	position: absolute;
 	inset: 0;

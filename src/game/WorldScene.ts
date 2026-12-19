@@ -240,6 +240,8 @@ interface ToyRest {
 interface Interactable {
 	x: number;
 	y: number;
+	/** Usually a getter (`get label() { return t(…) }`) so the prompt follows a
+	 *  mid-game language switch instead of keeping the text from scene build. */
 	label: string;
 	action: () => void;
 	/** Optional live-computed prompt (recomputed each frame while you're near),
@@ -2423,7 +2425,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: r.doorX * TILE + 16,
 			y: r.doorY * TILE + 16,
-			label: t('game.label.stepOutside'),
+			get label() {
+				return t('game.label.stepOutside');
+			},
 			action: () => bridge.emit('request-area', { area: outside }),
 		});
 	}
@@ -3615,7 +3619,9 @@ export class WorldScene extends Phaser.Scene {
 				const dipIt: Interactable = {
 					x,
 					y,
-					label: t('game.label.dipWater'),
+					get label() {
+						return t('game.label.dipWater');
+					},
 					action: () =>
 						bridge.emit('collect-node', {
 							biomeId: this.area,
@@ -3638,7 +3644,9 @@ export class WorldScene extends Phaser.Scene {
 		const it: Interactable = {
 			x,
 			y,
-			label: t('game.label.plantBed'),
+			get label() {
+				return t('game.label.plantBed');
+			},
 			verb: t('game.verb.plant'),
 			action: () => bridge.emit('bed-clicked', { area: this.area, x: tile.x, y: tile.y }),
 		};
@@ -4000,7 +4008,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: door.x,
 			y: door.y,
-			label: t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) }),
+			get label() {
+				return t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) });
+			},
 			action: () => bridge.emit('request-area', { area: stationArea(biome) }),
 		});
 
@@ -4016,7 +4026,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: sx,
 			y: sy,
-			label: t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) }),
+			get label() {
+				return t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) });
+			},
 			action: () => bridge.emit('open-station', { biome }),
 		});
 	}
@@ -4176,7 +4188,9 @@ export class WorldScene extends Phaser.Scene {
 			this.registerInteractable({
 				x,
 				y,
-				label: t(`panels.stations.fixtures.${f.id}.name`),
+				get label() {
+					return t(`panels.stations.fixtures.${f.id}.name`);
+				},
 				action: () => bridge.emit('open-station-fixture', { biome, id: f.id }),
 			});
 		}
@@ -4212,7 +4226,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: tx2,
 			y: ty2 + 26 * homeScale,
-			label: t('game.label.stepInside'),
+			get label() {
+				return t('game.label.stepInside');
+			},
 			action: () => bridge.emit('request-area', { area: 'home' }),
 		});
 		// the upgrade signpost — shown only while something's left to upgrade
@@ -4233,7 +4249,9 @@ export class WorldScene extends Phaser.Scene {
 			this.registerInteractable({
 				x: sgx,
 				y: sgy,
-				label: t('game.label.upgradeHome'),
+				get label() {
+					return t('game.label.upgradeHome');
+				},
 				action: () => bridge.emit('open-home'),
 			});
 		}
@@ -4291,9 +4309,11 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('meadow', 'Willow Meadow'),
-			}),
+			get label() {
+				return t('game.label.walkBackTo', {
+					name: this.biomeName('meadow', 'Willow Meadow'),
+				});
+			},
 			action: () => bridge.emit('request-area', { area: 'meadow' }),
 		});
 
@@ -4336,9 +4356,11 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('forest', 'Old Hollow Forest'),
-			}),
+			get label() {
+				return t('game.label.walkBackTo', {
+					name: this.biomeName('forest', 'Old Hollow Forest'),
+				});
+			},
 			action: () => bridge.emit('request-area', { area: 'forest' }),
 		});
 
@@ -4382,9 +4404,11 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('wetland', 'Rushwater Wetland'),
-			}),
+			get label() {
+				return t('game.label.walkBackTo', {
+					name: this.biomeName('wetland', 'Rushwater Wetland'),
+				});
+			},
 			action: () => bridge.emit('request-area', { area: 'wetland' }),
 		});
 
@@ -4431,9 +4455,11 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('desert', 'Redstone Scrubland'),
-			}),
+			get label() {
+				return t('game.label.walkBackTo', {
+					name: this.biomeName('desert', 'Redstone Scrubland'),
+				});
+			},
 			action: () => bridge.emit('request-area', { area: 'desert' }),
 		});
 
@@ -4478,9 +4504,11 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackUpTo', {
-				name: this.biomeName('alpine', 'Graywind Heights'),
-			}),
+			get label() {
+				return t('game.label.walkBackUpTo', {
+					name: this.biomeName('alpine', 'Graywind Heights'),
+				});
+			},
 			action: () => bridge.emit('request-area', { area: 'alpine' }),
 		});
 
@@ -4491,7 +4519,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: sx,
 			y: sy,
-			label: t('game.label.lookOcean'),
+			get label() {
+				return t('game.label.lookOcean');
+			},
 			action: () =>
 				bridge.emit('toast', {
 					text: t('game.toast.oceanView'),
@@ -4661,9 +4691,11 @@ export class WorldScene extends Phaser.Scene {
 		const it: Interactable = {
 			x,
 			y,
-			label: t('game.label.gather', {
-				name: content('resource', node.resourceId, 'name', res?.name || node.resourceId),
-			}),
+			get label() {
+				return t('game.label.gather', {
+					name: content('resource', node.resourceId, 'name', res?.name || node.resourceId),
+				});
+			},
 			available: () => this.nodeAvailable(node),
 			action: () => {
 				if (this.nodeAvailable(node))
@@ -5905,9 +5937,11 @@ export class WorldScene extends Phaser.Scene {
 				its.push({
 					x,
 					y,
-					label: t('game.label.harvest', {
-						name: content('habitatObject', p.objectId, 'name', def.name),
-					}),
+					get label() {
+						return t('game.label.harvest', {
+							name: content('habitatObject', p.objectId, 'name', def.name),
+						});
+					},
 					action: () => bridge.emit('harvest-placement', { placementId: p.id }),
 				});
 			} else if (readyAt != null && readyAt > serverNow()) {
@@ -6049,7 +6083,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y: y + 8,
-					label: t('game.label.stepInTent'),
+					get label() {
+						return t('game.label.stepInTent');
+					},
 					action: () => bridge.emit('request-area', { area: interior }),
 				},
 				img,
@@ -6061,7 +6097,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.openChest', { name: defName }),
+					get label() {
+						return t('game.label.openChest', { name: defName });
+					},
 					action: () => bridge.emit('open-chest', { chestId: p.id }),
 				},
 				img,
@@ -6072,7 +6110,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.openCrafting'),
+					get label() {
+						return t('game.label.openCrafting');
+					},
 					action: () => bridge.emit('open-crafting'),
 				},
 				img,
@@ -6083,7 +6123,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readJournal'),
+					get label() {
+						return t('game.label.readJournal');
+					},
 					// A stand out in the world opens the journal AT the biome you're
 					// standing in. Reopening from the menu still resumes wherever you
 					// last were, but walking up to a lectern in the wetland and being
@@ -6105,7 +6147,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readBooks'),
+					get label() {
+						return t('game.label.readBooks');
+					},
 					action: () => bridge.emit('open-stories'),
 				},
 				img,
@@ -6123,7 +6167,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.useMirror'),
+					get label() {
+						return t('game.label.useMirror');
+					},
 					action: () => bridge.emit('open-mirror'),
 				},
 				img,
@@ -6140,7 +6186,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readFindsBoard'),
+					get label() {
+						return t('game.label.readFindsBoard');
+					},
 					action: () => bridge.emit('open-finds'),
 				},
 				img,
@@ -6157,7 +6205,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.useTelescope'),
+					get label() {
+						return t('game.label.useTelescope');
+					},
 					action: () => bridge.emit('open-telescope'),
 				},
 				img,
@@ -6174,7 +6224,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readTarot'),
+					get label() {
+						return t('game.label.readTarot');
+					},
 					action: () => bridge.emit('open-tarot'),
 				},
 				img,
@@ -6188,7 +6240,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.sleep'),
+					get label() {
+						return t('game.label.sleep');
+					},
 					action: () => this.sleepAt(x, y),
 				},
 				img,
@@ -6247,7 +6301,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readWaymarker'),
+					get label() {
+						return t('game.label.readWaymarker');
+					},
 					action: () => bridge.emit('open-biomes'),
 				},
 				img,
@@ -6260,7 +6316,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.restMoment'),
+					get label() {
+						return t('game.label.restMoment');
+					},
 					action: () =>
 						bridge.emit('toast', {
 							text: t('game.toast.quietBreath'),
@@ -6311,7 +6369,9 @@ export class WorldScene extends Phaser.Scene {
 			{
 				x,
 				y,
-				label: t('game.label.spinPinwheel'),
+				get label() {
+					return t('game.label.spinPinwheel');
+				},
 				action: () => this.spinPinwheel(blades),
 			},
 			img,
@@ -6386,7 +6446,9 @@ export class WorldScene extends Phaser.Scene {
 			{
 				x,
 				y,
-				label: t(toy.label),
+				get label() {
+					return t(toy.label);
+				},
 				action: () => this.playToy(img, toy),
 			},
 			img,
@@ -8070,7 +8132,9 @@ export class WorldScene extends Phaser.Scene {
 				key: `dog:${dog.biome}`,
 				x: dog.x,
 				y: dog.y,
-				label: t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name }),
+				get label() {
+					return t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name });
+				},
 				action: () => this.petDog(dog.biome),
 				holdAction: () => this.toggleFollow(dog.biome),
 			};

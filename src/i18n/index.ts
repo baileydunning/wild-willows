@@ -71,11 +71,29 @@ export async function chooseLocale(locale: string): Promise<void> {
 	} catch {
 		/* storage unavailable (private mode etc.) — still applies for the session */
 	}
+	await applyLocale(locale);
+}
+
+/** Apply without saving it — for the first-run guess from the browser. */
+async function applyLocale(locale: string): Promise<void> {
 	if (!loadedLocales.has(locale)) {
 		await LOCALE_LOADERS[locale]?.();
 		loadedLocales.add(locale);
 	}
 	setLocale(locale);
+}
+
+/** The first of the browser's preferred languages that we ship, if any. */
+function browserLocale(): string | null {
+	if (typeof navigator === 'undefined') return null;
+	const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+	for (const tag of prefs) {
+		const base = String(tag || '')
+			.toLowerCase()
+			.split('-')[0];
+		if (base in LOCALE_NAMES) return base;
+	}
+	return null;
 }
 
 // Restore the saved language at import time. Catalog loading is async, so we
@@ -85,7 +103,16 @@ export async function chooseLocale(locale: string): Promise<void> {
 export const localeReady: Promise<void> = (async () => {
 	try {
 		const saved = localStorage.getItem(STORAGE_KEY);
-		if (saved && saved in LOCALE_NAMES && saved !== getLocale()) await chooseLocale(saved);
+		if (saved && saved in LOCALE_NAMES) {
+			if (saved !== getLocale()) await chooseLocale(saved);
+		} else {
+			// First run, nothing chosen yet: start in the browser's language when we
+			// have it, so a Spanish-speaking player isn't dropped into English and
+			// left to hunt for the setting. Not saved — the title-screen language
+			// button (or Settings) is where an explicit choice gets remembered.
+			const guess = browserLocale();
+			if (guess && guess !== getLocale()) await applyLocale(guess);
+		}
 	} catch {
 		/* storage unavailable */
 	}

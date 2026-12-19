@@ -55,8 +55,25 @@ export function registerCatalog(locale: string, dict: Record<string, unknown>): 
 	catalogs.set(locale, Object.assign(existing, flatten(dict, '', {})));
 }
 
+// Per-request locale (hosted server only). The hosted Harper bundle serves many
+// players at once from one module instance, so a single global `activeLocale`
+// can't say which language THIS request wants. The server installs a resolver
+// (backed by AsyncLocalStorage in server/hostedLocale.ts, which keeps this file
+// free of Node APIs) and every lookup asks it first. Undefined means "no request
+// in scope": fall through to the global locale, which is what the UI and the
+// in-app solo backend use.
+let localeResolver: (() => string | undefined) | null = null;
+
+export function setLocaleResolver(fn: (() => string | undefined) | null): void {
+	localeResolver = fn;
+}
+
+function current(): string {
+	return localeResolver?.() ?? activeLocale;
+}
+
 export function getLocale(): string {
-	return activeLocale;
+	return current();
 }
 
 /** Locales that have at least one registered catalog. */
@@ -117,11 +134,10 @@ export function isSimpleText(): boolean {
  */
 function lookup(key: string): CatalogValue | undefined {
 	if (simpleText) {
-		const simple =
-			catalogs.get(simpleLocale(activeLocale))?.[key] ?? catalogs.get(simpleLocale(FALLBACK_LOCALE))?.[key];
+		const simple = catalogs.get(simpleLocale(current()))?.[key] ?? catalogs.get(simpleLocale(FALLBACK_LOCALE))?.[key];
 		if (simple !== undefined) return simple;
 	}
-	return catalogs.get(activeLocale)?.[key] ?? catalogs.get(FALLBACK_LOCALE)?.[key];
+	return catalogs.get(current())?.[key] ?? catalogs.get(FALLBACK_LOCALE)?.[key];
 }
 
 function interpolate(template: string, params?: Params): string {

@@ -439,7 +439,9 @@ function snapshotResponse(reqHeaders: any, state: any) {
 		// for; it does NOT mean "don't cache".
 		'cache-control': 'private, no-cache',
 		etag,
-		vary: 'Accept-Encoding',
+		// The goal board and every other server-written line follow the request's
+		// Accept-Language (see server/hostedLocale.ts).
+		vary: 'Accept-Encoding, Accept-Language',
 	};
 
 	// Compare loosely so a weak/strong prefix or quoting mismatch still matches.

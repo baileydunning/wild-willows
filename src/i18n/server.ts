@@ -12,8 +12,8 @@
 //   is plumbed through — an accepted v1 limitation (v1 ships solo-only).
 
 import serverEn from './en/server.json';
-import { registerCatalog, t } from './core';
+import { registerCatalog, t, content } from './core';
 
 registerCatalog('en', { server: serverEn });
 
-export { t };
+export { t, content };

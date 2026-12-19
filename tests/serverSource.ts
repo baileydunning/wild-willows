@@ -29,6 +29,10 @@ export const LAYERS = [
 	// place a module can be inserted without moving anything relative to anything
 	// else, which is what the ordering note above is protecting.
 	'scan-cache',
+	// Per-request language hook: imports nothing; rate-limit calls it and
+	// hostedLocale (hosted bundle only) installs it.
+	'requestLocale',
+	'hostedLocale',
 	'core',
 	'store',
 	'keys',

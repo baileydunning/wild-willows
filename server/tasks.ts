@@ -6,7 +6,17 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
-import { t as tr } from '../src/i18n/server';
+import { t as tr, content } from '../src/i18n/server';
+
+// Data definitions carry English names; the Spanish (and any later) overlay keys
+// them as content.<kind>.<id>.name. Task and goal text interpolates these names,
+// so they go through the overlay too — otherwise a Spanish board read
+// "Fabrica un Forest Restoration Kit".
+const CONTENT_KIND = { biome: 'biome', object: 'habitatObject', resource: 'resource', animal: 'animal' } as const;
+function nameOf(d: any, kind: keyof typeof CONTENT_KIND, id: string | undefined): string {
+	if (!id) return '';
+	return content(CONTENT_KIND[kind], id, 'name', d[kind]?.get(id)?.name || id);
+}
 import { nodeRegenSecondsFor } from '../src/dogs';
 import { isWeatherGatheredResource, weatherSnapshot } from './weather';
 
@@ -143,7 +153,7 @@ function milestonePin(
 		if (!u || bs.get(biome.id)?.unlocked) continue;
 		const prereq = bs.get(u.biome);
 		if (!prereq?.unlocked) continue; // not the frontier yet
-		const prereqName = d.biome.get(u.biome)?.name || u.biome;
+		const prereqName = nameOf(d, 'biome', u.biome);
 		const steps: {
 			step: string;
 			icon: string;
@@ -194,7 +204,7 @@ function milestonePin(
 			});
 		}
 		if (u.requiresItem) {
-			const itemName = d.object.get(u.requiresItem)?.name || u.requiresItem;
+			const itemName = nameOf(d, 'object', u.requiresItem);
 			const have = (player?.craftedItems?.[u.requiresItem] || 0) + (player?.craftedEver?.[u.requiresItem] || 0);
 			steps.push({
 				step: 'kit',
@@ -270,7 +280,7 @@ function dailyTasksFor(
 			id: `${dayKey}-gather`,
 			kind: 'gather',
 			icon: 'basket',
-			text: tr('server.task.gather', { count: target, resource: d.resource.get(res)?.name || res }),
+			text: tr('server.task.gather', { count: target, resource: nameOf(d, 'resource', res) }),
 			target,
 			counter: `res:${res}`,
 			reward: bundle(),
@@ -472,8 +482,8 @@ function nextBiomeGoal(ctx: TaskCtx): any | null {
 		// surfaces what's next, not merely unlocking it (the meadow counts as
 		// visited from the start, so the very first goal still shows immediately).
 		if (!(player?.visitedBiomes || ['meadow']).includes(u.biome)) continue;
-		const prereqName = d.biome.get(u.biome)?.name || u.biome;
-		const name = d.biome.get(biome.id)?.name || biome.id;
+		const prereqName = nameOf(d, 'biome', u.biome);
+		const name = nameOf(d, 'biome', biome.id);
 		const steps: { text: string; done: boolean }[] = [];
 		if (u.minHealth)
 			steps.push({
@@ -495,7 +505,7 @@ function nextBiomeGoal(ctx: TaskCtx): any | null {
 				done: discoveries.length >= u.minTotalAnimals,
 			});
 		if (u.requiresItem) {
-			const item = d.object.get(u.requiresItem)?.name || u.requiresItem;
+			const item = nameOf(d, 'object', u.requiresItem);
 			const have = (player?.craftedItems?.[u.requiresItem] || 0) + (player?.craftedEver?.[u.requiresItem] || 0);
 			steps.push({ text: tr('server.nextbiome.craft', { item }), done: have > 0 });
 		}
@@ -550,7 +560,7 @@ function attractSteps(animalId: string, ctx: TaskCtx): { text: string; done: boo
 			text: tr('server.goal.habitatStep', {
 				have: Math.min(have, need as number),
 				need: need as number,
-				name: ctx.d.object.get(oid)?.name || oid,
+				name: nameOf(ctx.d, 'object', oid),
 			}),
 			done: have >= (need as number),
 		});
@@ -590,7 +600,7 @@ function matSteps(mats: Record<string, number>, ctx: TaskCtx): { text: string; d
 	return Object.entries(mats).map(([mid, need]) => {
 		const have = heldAmount(ctx, mid);
 		return {
-			text: tr('server.goal.matStep', { have: Math.min(have, need), need, name: ctx.d.resource.get(mid)?.name || mid }),
+			text: tr('server.goal.matStep', { have: Math.min(have, need), need, name: nameOf(ctx.d, 'resource', mid) }),
 			done: have >= need,
 		};
 	});
@@ -772,22 +782,22 @@ function goalText(goal: CustomGoal, ctx: TaskCtx): string {
 	const d = ctx.d;
 	switch (goal.kind) {
 		case 'craft':
-			return tr('server.goal.craft', { count: goal.target, item: d.object.get(goal.itemId)?.name || goal.itemId });
+			return tr('server.goal.craft', { count: goal.target, item: nameOf(d, 'object', goal.itemId) });
 		case 'build':
-			return tr('server.goal.build', { count: goal.target, item: d.object.get(goal.itemId)?.name || goal.itemId });
+			return tr('server.goal.build', { count: goal.target, item: nameOf(d, 'object', goal.itemId) });
 		case 'grow':
-			return tr('server.goal.grow', { count: goal.target, item: d.object.get(goal.itemId)?.name || goal.itemId });
+			return tr('server.goal.grow', { count: goal.target, item: nameOf(d, 'object', goal.itemId) });
 		case 'plant':
 			return tr('server.goal.plant', { count: goal.target });
 		case 'collect':
 			return tr('server.goal.collect', {
 				count: goal.target,
-				resource: d.resource.get(goal.resourceId)?.name || goal.resourceId,
+				resource: nameOf(d, 'resource', goal.resourceId),
 			});
 		case 'observe':
 			return tr('server.goal.observe', { count: goal.target });
 		case 'welcome':
-			return tr('server.goal.welcome', { animal: d.animal.get(goal.animalId)?.name || goal.animalId });
+			return tr('server.goal.welcome', { animal: nameOf(d, 'animal', goal.animalId) });
 		case 'attract':
 			return tr('server.goal.attract', { kind: d.animal.get(goal.animalId)?.kind || tr('server.goal.creature') });
 		case 'welcomeTotal':
@@ -802,13 +812,13 @@ function goalText(goal: CustomGoal, ctx: TaskCtx): string {
 			return tr('server.goal.tool', { tool: tier?.name || td?.name || goal.toolId });
 		}
 		case 'unlock':
-			return tr('server.goal.unlock', { biome: d.biome.get(goal.biomeId)?.name || goal.biomeId });
+			return tr('server.goal.unlock', { biome: nameOf(d, 'biome', goal.biomeId) });
 		case 'health':
-			return tr('server.goal.restore', { biome: d.biome.get(goal.biomeId)?.name || goal.biomeId, pct: goal.target });
+			return tr('server.goal.restore', { biome: nameOf(d, 'biome', goal.biomeId), pct: goal.target });
 		case 'biomeAnimals':
 			return tr('server.goal.biomeAnimals', {
 				count: goal.target,
-				biome: d.biome.get(goal.biomeId)?.name || goal.biomeId,
+				biome: nameOf(d, 'biome', goal.biomeId),
 			});
 		default:
 			return '';
@@ -1212,7 +1222,7 @@ export function dailyTasksBlock(ctx: TaskCtx) {
 	// of that new area's resources) — it flags the unlock in the task bar and the
 	// player has to claim it. Cleared from player.pendingUnlockRewards on claim.
 	for (const bid of pendingUnlock) {
-		const bname = d.biome.get(bid)?.name || bid;
+		const bname = nameOf(d, 'biome', bid);
 		tasks.push({
 			id: `unlock-reward:${bid}`,
 			kind: 'unlock',
