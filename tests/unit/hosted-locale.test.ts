@@ -4,7 +4,7 @@
 // board and hints in English after switching to Spanish.
 
 import { describe, expect, it, afterAll } from 'vitest';
-import { pickLocale } from '../../server/hostedLocale';
+import { pickLocale, hostedLocaleReady } from '../../server/hostedLocale';
 import { applyRequestLocale, setRequestLocaleHook } from '../../server/requestLocale';
 import { setLocaleResolver, t, content } from '../../src/i18n/core';
 import '../../src/i18n/server';
@@ -17,6 +17,10 @@ afterAll(() => {
 });
 
 describe('hosted per-request locale', () => {
+	it('installs under Node', async () => {
+		expect(await hostedLocaleReady).toBe(true);
+	});
+
 	it('picks the first supported language, else en', () => {
 		expect(pickLocale('es')).toBe('es');
 		expect(pickLocale('es-MX,es;q=0.9,en;q=0.8')).toBe('es');

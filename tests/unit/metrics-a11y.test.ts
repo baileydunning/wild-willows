@@ -66,7 +66,8 @@ const AUDIO_FIELDS = ['musicEnabled', 'sfxEnabled', 'musicVolume', 'sfxVolume'];
 // accessibility numbers — the same line the font picker and dark mode sit on. It
 // stays out of the a11y chain until that section exists.
 // frameCap is a battery and performance choice, like graphicsQuality: not assistive.
-const NOT_AGGREGATED = ['keybinds', 'graphicsQuality', 'frameCap'];
+// clickToMove is an input preference, the same kind of thing as keybinds.
+const NOT_AGGREGATED = ['keybinds', 'graphicsQuality', 'frameCap', 'clickToMove'];
 
 describe('accessibility metrics reach the dashboard', () => {
 	const prefsFields = topLevelKeys(blockAfter(PREFS, 'export interface Prefs'));
