@@ -244,3 +244,36 @@
 		transform: none;
 	}
 }
+
+/* ---------------------------------------------- the marketing and policy pages
+ *
+ * The home page, /privacy, /support and /age-rating carry their own copy of the
+ * site styles, and a few of their surfaces are cream literals rather than tokens.
+ * The hero and the closing dusk band are already night scenes and need nothing. */
+
+[data-theme='dark'] .win .winbar,
+[data-theme='dark'] .post .stamp {
+	background: var(--paper-deep);
+}
+
+[data-theme='dark'] .spec .row {
+	border-bottom-color: var(--panel-edge);
+}
+
+[data-theme='dark'] .spec .row:nth-child(odd) {
+	background: var(--paper-deep);
+}
+
+[data-theme='dark'] .post input[type='email'] {
+	background: var(--paper-deep);
+	color: var(--ink);
+}
+
+[data-theme='dark'] .chip.warm {
+	background: #33291a;
+}
+
+/* Same fix as .btn-go above: white on the dark-mode green fails contrast. */
+[data-theme='dark'] .play-btn {
+	color: #121314;
+}

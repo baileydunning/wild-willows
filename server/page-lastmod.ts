@@ -16,6 +16,17 @@ export const pageLastmod: Record<string, string> = {
 	"/developers/api": "2026-12-19",
 	"/learn": "2026-12-19",
 	"/learn/web-development": "2026-12-19",
+	"/es/privacy": "2026-12-19",
+	"/es/age-rating": "2026-12-19",
+	"/es/support": "2026-12-19",
+	"/es/about": "2026-12-19",
+	"/es/press": "2026-12-19",
+	"/es/teachers": "2026-12-19",
+	"/es/teachers/science": "2026-12-19",
+	"/es/teachers/coding": "2026-12-19",
+	"/es/developers/api": "2026-12-19",
+	"/es/learn": "2026-12-19",
+	"/es/learn/web-development": "2026-12-19",
 	"/educator-guide.pdf": "2026-08-10",
 	"/student-worksheets.pdf": "2026-08-09"
 };

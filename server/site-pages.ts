@@ -114,6 +114,90 @@ export const PUBLIC_PAGES: Record<string, SitePage> = {
 		"redirect": true,
 		"sitemap": true
 	},
+	"privacy-es": {
+		"group": "privacy",
+		"locale": "es",
+		"path": "/es/privacy",
+		"redirect": true,
+		"sitemap": true
+	},
+	"age-rating-es": {
+		"group": "age-rating",
+		"locale": "es",
+		"path": "/es/age-rating",
+		"redirect": true,
+		"sitemap": true
+	},
+	"support-es": {
+		"group": "support",
+		"locale": "es",
+		"path": "/es/support",
+		"redirect": true,
+		"sitemap": true
+	},
+	"about-es": {
+		"group": "about",
+		"locale": "es",
+		"path": "/es/about",
+		"redirect": true,
+		"sitemap": true
+	},
+	"press-es": {
+		"group": "press",
+		"locale": "es",
+		"path": "/es/press",
+		"redirect": true,
+		"sitemap": true
+	},
+	"teachers-es": {
+		"group": "teachers",
+		"locale": "es",
+		"path": "/es/teachers",
+		"redirect": true,
+		"sitemap": true
+	},
+	"teachers-science-es": {
+		"group": "teachers-science",
+		"locale": "es",
+		"path": "/es/teachers/science",
+		"redirect": true,
+		"sitemap": true
+	},
+	"teachers-coding-es": {
+		"group": "teachers-coding",
+		"locale": "es",
+		"path": "/es/teachers/coding",
+		"redirect": true,
+		"sitemap": true
+	},
+	"developers-api-es": {
+		"group": "developers-api",
+		"locale": "es",
+		"path": "/es/developers/api",
+		"redirect": true,
+		"sitemap": true
+	},
+	"learn-es": {
+		"group": "learn",
+		"locale": "es",
+		"path": "/es/learn",
+		"redirect": true,
+		"sitemap": true
+	},
+	"learn-code-builder-es": {
+		"group": "learn-code-builder",
+		"locale": "es",
+		"path": "/es/learn/code-builder",
+		"redirect": true,
+		"sitemap": false
+	},
+	"learn-web-development-es": {
+		"group": "learn-web-development",
+		"locale": "es",
+		"path": "/es/learn/web-development",
+		"redirect": true,
+		"sitemap": true
+	},
 	"educator-guide": {
 		"group": "educator-guide",
 		"locale": "en",
@@ -151,6 +235,126 @@ export const PAGE_ALTERNATES: Record<string, { locale: string; path: string }[]>
 		{
 			"locale": "es",
 			"path": "/es/"
+		}
+	],
+	"privacy": [
+		{
+			"locale": "en",
+			"path": "/privacy.html"
+		},
+		{
+			"locale": "es",
+			"path": "/es/privacy"
+		}
+	],
+	"age-rating": [
+		{
+			"locale": "en",
+			"path": "/age-rating.html"
+		},
+		{
+			"locale": "es",
+			"path": "/es/age-rating"
+		}
+	],
+	"support": [
+		{
+			"locale": "en",
+			"path": "/support.html"
+		},
+		{
+			"locale": "es",
+			"path": "/es/support"
+		}
+	],
+	"about": [
+		{
+			"locale": "en",
+			"path": "/about"
+		},
+		{
+			"locale": "es",
+			"path": "/es/about"
+		}
+	],
+	"press": [
+		{
+			"locale": "en",
+			"path": "/press"
+		},
+		{
+			"locale": "es",
+			"path": "/es/press"
+		}
+	],
+	"teachers": [
+		{
+			"locale": "en",
+			"path": "/teachers"
+		},
+		{
+			"locale": "es",
+			"path": "/es/teachers"
+		}
+	],
+	"teachers-science": [
+		{
+			"locale": "en",
+			"path": "/teachers/science"
+		},
+		{
+			"locale": "es",
+			"path": "/es/teachers/science"
+		}
+	],
+	"teachers-coding": [
+		{
+			"locale": "en",
+			"path": "/teachers/coding"
+		},
+		{
+			"locale": "es",
+			"path": "/es/teachers/coding"
+		}
+	],
+	"developers-api": [
+		{
+			"locale": "en",
+			"path": "/developers/api"
+		},
+		{
+			"locale": "es",
+			"path": "/es/developers/api"
+		}
+	],
+	"learn": [
+		{
+			"locale": "en",
+			"path": "/learn"
+		},
+		{
+			"locale": "es",
+			"path": "/es/learn"
+		}
+	],
+	"learn-code-builder": [
+		{
+			"locale": "en",
+			"path": "/learn/code-builder"
+		},
+		{
+			"locale": "es",
+			"path": "/es/learn/code-builder"
+		}
+	],
+	"learn-web-development": [
+		{
+			"locale": "en",
+			"path": "/learn/web-development"
+		},
+		{
+			"locale": "es",
+			"path": "/es/learn/web-development"
 		}
 	]
 };

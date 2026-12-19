@@ -14,6 +14,18 @@ import {
 	dashboardHtml,
 	developersApiHtml,
 	landingEsHtml,
+	privacyEsHtml,
+	ageRatingEsHtml,
+	supportEsHtml,
+	aboutEsHtml,
+	pressEsHtml,
+	teachersIndexEsHtml,
+	teachersScienceEsHtml,
+	teachersCodingEsHtml,
+	developersApiEsHtml,
+	learnIndexEsHtml,
+	learnCodeBuilderEsHtml,
+	learnWebDevelopmentEsHtml,
 	landingHtml,
 	learnCodeBuilderHtml,
 	learnIndexHtml,
@@ -186,9 +198,9 @@ function htmlPage(res: any, key: string, html: string, opts: { private?: boolean
  * plainly, not silently serve them the wrong lesson.
  */
 function sectionPage(res: any, pages: Record<string, { key: string; html: string }>) {
-	const slug = String(res.getId?.() || '')
-		.trim()
-		.replace(/^\/+|\/+$/g, '');
+	// A nested Spanish path (/es/teachers/science) can arrive as a multi-part id.
+	const raw = res.getId?.();
+	const slug = (Array.isArray(raw) ? raw.join('/') : String(raw || '')).trim().replace(/^\/+|\/+$/g, '');
 	const page = Object.prototype.hasOwnProperty.call(pages, slug) ? pages[slug] : null;
 	if (!page) {
 		return {
@@ -409,6 +421,19 @@ export class LandingPage extends PublicEndpoint {
  */
 const SPANISH_PAGES: Record<string, { key: string; html: string }> = {
 	'': { key: 'landing-es', html: landingEsHtml },
+	privacy: { key: 'privacy-es', html: privacyEsHtml },
+	'age-rating': { key: 'age-rating-es', html: ageRatingEsHtml },
+	support: { key: 'support-es', html: supportEsHtml },
+	about: { key: 'about-es', html: aboutEsHtml },
+	press: { key: 'press-es', html: pressEsHtml },
+	teachers: { key: 'teachers-es', html: teachersIndexEsHtml },
+	'teachers/science': { key: 'teachers-science-es', html: teachersScienceEsHtml },
+	'teachers/coding': { key: 'teachers-coding-es', html: teachersCodingEsHtml },
+	developers: { key: 'developers-api-es', html: developersApiEsHtml },
+	'developers/api': { key: 'developers-api-es', html: developersApiEsHtml },
+	learn: { key: 'learn-es', html: learnIndexEsHtml },
+	'learn/code-builder': { key: 'learn-code-builder-es', html: learnCodeBuilderEsHtml },
+	'learn/web-development': { key: 'learn-web-development-es', html: learnWebDevelopmentEsHtml },
 };
 
 export class SpanishPage extends PublicEndpoint {
