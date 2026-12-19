@@ -67,6 +67,7 @@
 <!-- Runs before <body> so a reader who chose dark never sees a flash of cream. -->
 <script>
 <!-- @include public/partials/ww-theme.js -->
+<!-- @include public/partials/ww-lang.js -->
 </script>
 
 <style>
@@ -639,7 +640,7 @@ section[id]{scroll-margin-top:66px}
 <section class="band" id="web"><div class="wrap">
   <div class="head"><h2>The browser version</h2></div>
   <div class="prose">
-    <p>The browser version is the free demo at <a href="https://play.wildwillows.app/">play.wildwillows.app</a>, and it works the opposite way round from the installed game: your save lives on my server instead of your device &mdash; the save name, a passcode (stored only as a salted hash, never in plaintext), your caretaker's appearance, and your world state. Play in the browser and your world is on my server; install the game and it never leaves your machine.</p>
+    <p>The browser version is the free demo at <a href="https://play.wildwillows.app/?lang=en">play.wildwillows.app</a>, and it works the opposite way round from the installed game: your save lives on my server instead of your device &mdash; the save name, a passcode (stored only as a salted hash, never in plaintext), your caretaker's appearance, and your world state. Play in the browser and your world is on my server; install the game and it never leaves your machine.</p>
     <p>Two consequences of that, worth stating plainly:</p>
     <ul>
       <li><b>The demo has no passcode you ever see.</b> It mints a random one for you so the save can exist at all, and never shows it. The only way back into a demo save is a pointer your browser keeps, which means <b>clearing site data, or moving to another browser or machine, disconnects you from it permanently.</b> It also means nobody else can reach it.</li>

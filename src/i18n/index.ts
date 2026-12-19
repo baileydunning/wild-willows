@@ -83,6 +83,22 @@ async function applyLocale(locale: string): Promise<void> {
 	setLocale(locale);
 }
 
+/** `?lang=` on the address, if it names a language we ship. Removed from the
+ *  address once read, so a reload or a shared link does not keep forcing it. */
+function linkLocale(): string | null {
+	if (typeof location === 'undefined') return null;
+	try {
+		const url = new URL(location.href);
+		const lang = (url.searchParams.get('lang') || '').toLowerCase();
+		if (!url.searchParams.has('lang')) return null;
+		url.searchParams.delete('lang');
+		history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+		return lang in LOCALE_NAMES ? lang : null;
+	} catch {
+		return null;
+	}
+}
+
 /** The first of the browser's preferred languages that we ship, if any. */
 function browserLocale(): string | null {
 	if (typeof navigator === 'undefined') return null;
@@ -102,6 +118,16 @@ function browserLocale(): string | null {
 // saved language from the start, instead of baking in English for a beat.
 export const localeReady: Promise<void> = (async () => {
 	try {
+		// A link from the website carries the language the visitor was reading in
+		// (play.wildwillows.app/?lang=es), so going from the Spanish site to the
+		// game stays in Spanish, and the English site stays in English. It counts
+		// as a choice and is saved; the parameter is then dropped from the address.
+		const fromLink = linkLocale();
+		if (fromLink) {
+			if (fromLink !== getLocale()) await chooseLocale(fromLink);
+			else localStorage.setItem(STORAGE_KEY, fromLink);
+			return;
+		}
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (saved && saved in LOCALE_NAMES) {
 			if (saved !== getLocale()) await chooseLocale(saved);
