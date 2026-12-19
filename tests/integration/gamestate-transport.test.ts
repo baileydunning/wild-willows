@@ -118,12 +118,15 @@ describe('GET /GameState/ — transport', () => {
 		expect(db.serverTime).toBeGreaterThanOrEqual(da.serverTime);
 	});
 
-	it('marks the response private, revalidate-always, and varying on encoding', async () => {
+	it('marks the response private, revalidate-always, and varying on encoding and language', async () => {
 		// One player's save, reached through a shared Cloudflare Worker: a `public`
 		// copy in any intermediary cache could be served to the next caller.
+		// Accept-Language because the goal board and every other server-written
+		// line are in the language the request asks for (server/hostedLocale.ts),
+		// so an English copy must never answer a Spanish request.
 		const res = await w.fetch<any>('GameState', BR, playerId);
 		expect(res.headers['cache-control']).toBe('private, no-cache');
-		expect(res.headers.vary).toBe('Accept-Encoding');
+		expect(res.headers.vary).toBe('Accept-Encoding, Accept-Language');
 	});
 
 	it('gives two different saves different ETags', async () => {

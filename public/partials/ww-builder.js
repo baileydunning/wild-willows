@@ -18,6 +18,378 @@
 (function () {
 	'use strict';
 
+	/* Interface text for the Spanish pages (<html lang="es">). Keys are the
+	   English strings exactly as written below; anything missing stays English. */
+	var WW_ES_ON = /^es\b/i.test(document.documentElement.lang || '');
+	var WW_ES = {
+		'Day 1 — the parts': 'Día 1 — las partes',
+		'Put your name in the page title': 'Pon tu nombre en el título de la página',
+		'Change the text between <h1> and </h1>.': 'Cambia el texto entre <h1> y </h1>.',
+		'Make the background look like a meadow': 'Haz que el fondo parezca una pradera',
+		'Add a background color to the body rule. Try #eef5e2.':
+			'Agrega un color de fondo a la regla de body. Prueba #eef5e2.',
+		'Day 2 — the data': 'Día 2 — los datos',
+		'Fetch the game data and look at it': 'Trae los datos del juego y míralos',
+		'The starter code already does this. Open the Console panel and press Run.':
+			'El código inicial ya lo hace. Abre el panel de la consola y pulsa Ejecutar.',
+		"Show one animal's name on the page": 'Muestra el nombre de un animal en la página',
+		'data.animals[0].name is the first one. Put it into #message with textContent.':
+			'data.animals[0].name es el primero. Ponlo en #message con textContent.',
+		'Show six animals, using a loop': 'Muestra seis animales, usando un bucle',
+		'Use .slice(0, 6) then .map() to build <li> items, and .join("") to glue them together.':
+			'Usa .slice(0, 6) y luego .map() para construir elementos <li>, y .join("") para pegarlos.',
+		'Day 3 — make it yours': 'Día 3 — hazlo tuyo',
+		'Say something useful when the data will not load': 'Di algo útil cuando los datos no carguen',
+		'Wrap the fetch in try / catch, and put a friendly message on the page in the catch.':
+			'Envuelve el fetch en try / catch, y pon un mensaje amable en la página dentro del catch.',
+		'Meadow Roll Call': 'Lista de la pradera',
+		'List every animal that lives in Willow Meadow.': 'Haz una lista de todos los animales que viven en Willow Meadow.',
+		'Fetch the data and log it once, so you can see the shape before you use it.':
+			'Trae los datos y regístralos una vez en la consola, para ver su forma antes de usarlos.',
+		'Filter animals down to the ones whose biome is exactly "meadow".':
+			'Filtra los animales hasta quedarte con los que tienen biome exactamente igual a "meadow".',
+		'Build one list item per animal and put the whole list into the page.':
+			'Construye un elemento de lista por animal y pon la lista completa en la página.',
+		'The page lists 25 animals, and none of them are from another biome.':
+			'La página muestra 25 animales, y ninguno es de otro bioma.',
+		'Berry Eaters': 'Comedores de bayas',
+		'Show only the animals whose diet mentions berries.':
+			'Muestra solo los animales cuya dieta menciona bayas (berries).',
+		'Log a few diet values first. They are sentences, not tidy tags.':
+			'Primero registra algunos valores de diet. Son frases, no etiquetas ordenadas.',
+		'Keep the animals whose diet contains "berr", so berry and berries both match.':
+			'Quédate con los animales cuya diet contiene "berr", para que coincidan berry y berries.',
+		'Show the diet line next to the name, so the match is visible on the page.':
+			'Muestra la línea de la dieta junto al nombre, para que la coincidencia se vea en la página.',
+		'Every animal shown has berries somewhere in its diet, and you can see where.':
+			'Cada animal que aparece tiene bayas en algún lugar de su dieta, y se ve dónde.',
+		'Name That Species': 'Ponle nombre a la especie',
+		"Show each animal's name with its scientific name in italics underneath.":
+			'Muestra el nombre de cada animal con su nombre científico en cursiva debajo.',
+		'Map each animal to a small block of HTML rather than to a single string.':
+			'Convierte cada animal en un pequeño bloque de HTML en vez de en una sola cadena.',
+		'Put the common name in a heading and the scientific name in an em below it.':
+			'Pon el nombre común en un encabezado y el nombre científico en un em debajo.',
+		'In styles.css, make the italic line smaller and lighter than the name.':
+			'En styles.css, haz la línea en cursiva más pequeña y más clara que el nombre.',
+		'150 entries, each with two lines that clearly look different from each other.':
+			'150 entradas, cada una con dos líneas que se ven claramente distintas.',
+		'Rare Finds': 'Hallazgos raros',
+		'Show only the animals marked rare.': 'Muestra solo los animales marcados como raros.',
+		'Log the rarity values first. There are only three of them.':
+			'Primero registra los valores de rarity. Solo hay tres.',
+		'Filter to the ones where rarity is "rare".': 'Filtra los que tienen rarity igual a "rare".',
+		'Put the count at the top of the page, so the number is part of the answer.':
+			'Pon el conteo arriba de la página, para que el número sea parte de la respuesta.',
+		'Only rare animals are on the page, and it says how many there are.':
+			'En la página solo hay animales raros, y dice cuántos son.',
+		'Top of the Chain': 'La cima de la cadena',
+		'Show every apex predator in the preserve.': 'Muestra todos los superdepredadores de la reserva.',
+		'Check what trophic actually contains. The value you want is "apex-predator".':
+			'Revisa qué contiene trophic en realidad. El valor que quieres es "apex-predator".',
+		'Filter to trophic === \'apex-predator\', hyphen and all. "apex" alone matches nothing.':
+			'Filtra por trophic === \'apex-predator\', con guion y todo. "apex" solo no coincide con nada.',
+		'Show each one with its biome, so the spread across the preserve is visible.':
+			'Muestra cada uno con su bioma, para que se vea cómo se reparten por la reserva.',
+		'Only apex predators, and you can tell which biome each one came from.':
+			'Solo superdepredadores, y se puede saber de qué bioma viene cada uno.',
+		'Fact of the Day': 'Dato del día',
+		'Show one random animal fact, with a button for another.':
+			'Muestra un dato al azar sobre un animal, con un botón para ver otro.',
+		'Pick one animal with Math.floor(Math.random() * animals.length).':
+			'Elige un animal con Math.floor(Math.random() * animals.length).',
+		"Show that animal's name and its fact.": 'Muestra el nombre de ese animal y su dato (fact).',
+		'Add a button whose click handler picks again and rewrites the same element.':
+			'Agrega un botón cuyo manejador de clics elija otra vez y reescriba el mismo elemento.',
+		'Pressing the button changes the fact without reloading anything.':
+			'Pulsar el botón cambia el dato sin recargar nada.',
+		'Biome Colors': 'Colores de los biomas',
+		"Show each biome's name styled with its own color from the data.":
+			'Muestra el nombre de cada bioma con su propio color sacado de los datos.',
+		'Log one biome and find where the color lives inside the object.':
+			'Registra un bioma y encuentra dónde vive el color dentro del objeto.',
+		'Map each biome to an element and set its color from palette.healthy.':
+			'Convierte cada bioma en un elemento y fija su color con palette.healthy.',
+		'Add a filled swatch next to the name, so the color reads at small sizes too.':
+			'Agrega una muestra de color junto al nombre, para que el color se lea también en tamaños pequeños.',
+		'Six biome names, each drawn in a color that came from the data rather than from you.':
+			'Seis nombres de biomas, cada uno con un color que vino de los datos y no de ti.',
+		'Tiny Things': 'Cosas diminutas',
+		'Show every animal whose kind is invertebrate.': 'Muestra todos los animales cuyo kind es invertebrate.',
+		'Log the kind values to see the exact vocabulary the data uses.':
+			'Registra los valores de kind para ver el vocabulario exacto que usan los datos.',
+		'Filter to the ones where kind is "invertebrate".': 'Filtra los que tienen kind igual a "invertebrate".',
+		'Show the kind next to each name, so the filter is visible rather than assumed.':
+			'Muestra el kind junto a cada nombre, para que el filtro se vea en vez de suponerse.',
+		'Everything on the page is an invertebrate, and nothing else got through.':
+			'Todo lo que hay en la página es un invertebrado, y no se coló nada más.',
+		'Six Biomes': 'Seis biomas',
+		'Show all six biomes with their descriptions.': 'Muestra los seis biomas con sus descripciones.',
+		'Map biomes to a card with the name as a heading and the description under it.':
+			'Convierte cada bioma en una tarjeta con el nombre como encabezado y la descripción debajo.',
+		'Join the cards together and write them into one container element.':
+			'Junta las tarjetas y escríbelas en un solo elemento contenedor.',
+		'Give the cards a border, a radius and some padding in styles.css.':
+			'Dales a las tarjetas un borde, un radio y algo de padding en styles.css.',
+		'Six cards, each with a name and its own description.':
+			'Seis tarjetas, cada una con un nombre y su propia descripción.',
+		'Shelter Notes': 'Notas de refugio',
+		'Show where each animal sleeps, nests or hides.': 'Muestra dónde duerme, anida o se esconde cada animal.',
+		'Log one shelter value. They are full sentences, so give them room to wrap.':
+			'Registra un valor de shelter. Son frases completas, así que dales espacio para ocupar varias líneas.',
+		'Map each animal to its name plus its shelter description.':
+			'Convierte cada animal en su nombre más la descripción de su refugio.',
+		'In styles.css, make the name bold and the shelter line lighter beneath it.':
+			'En styles.css, pon el nombre en negrita y la línea del refugio más clara debajo.',
+		'150 entries, each naming an animal and where it actually shelters.':
+			'150 entradas, cada una nombra un animal y dónde se refugia en realidad.',
+		'A–Z Field Guide': 'Guía de campo de la A a la Z',
+		'List all 150 animals in alphabetical order.': 'Haz una lista de los 150 animales en orden alfabético.',
+		'Copy the array before sorting. .sort() changes the original in place.':
+			'Copia el arreglo antes de ordenarlo. .sort() cambia el original.',
+		'Sort with (a, b) => a.name.localeCompare(b.name).': 'Ordena con (a, b) => a.name.localeCompare(b.name).',
+		'Map to list items and render them.': 'Conviértelos en elementos de lista y muéstralos.',
+		'150 names, A to Z, with nothing missing off either end.':
+			'150 nombres, de la A a la Z, sin que falte nada en ningún extremo.',
+		'Biome Picker': 'Selector de biomas',
+		'Six buttons, one per biome — click one and the list swaps.':
+			'Seis botones, uno por bioma — haz clic en uno y la lista cambia.',
+		'Build one button per biome, carrying the biome id on a data attribute.':
+			'Construye un botón por bioma, con el id del bioma en un atributo data.',
+		'On click, filter the animals to that biome and rewrite the list below.':
+			'Al hacer clic, filtra los animales de ese bioma y reescribe la lista de abajo.',
+		'Mark the pressed button, so it is obvious which biome is showing.':
+			'Marca el botón pulsado, para que sea obvio qué bioma se está mostrando.',
+		'Clicking any of the six buttons swaps the list underneath it.':
+			'Hacer clic en cualquiera de los seis botones cambia la lista de abajo.',
+		'Search Box': 'Buscador',
+		'Type a name and filter the list as you go.': 'Escribe un nombre y filtra la lista a medida que escribes.',
+		'Add an input and listen for its input event, not its change event.':
+			'Agrega un input y escucha su evento input, no su evento change.',
+		'Compare with .toLowerCase() on both sides, or capitals will break the match.':
+			'Compara con .toLowerCase() en los dos lados, o las mayúsculas romperán la coincidencia.',
+		'Handle the no-match case with a message instead of an empty page.':
+			'Maneja el caso sin coincidencias con un mensaje en vez de una página vacía.',
+		'Typing narrows the list as you go, and a search that matches nothing says so.':
+			'Escribir reduce la lista a medida que avanzas, y una búsqueda sin coincidencias lo dice.',
+		'Habitat Checklist': 'Lista de hábitat',
+		'Show what one animal needs before it will come home.': 'Muestra lo que necesita un animal antes de volver a casa.',
+		"Log one animal's requirements. objects is an object, not an array.":
+			'Registra los requirements de un animal. objects es un objeto, no un arreglo.',
+		'Use Object.keys() for the habitat items and the value for how many are needed.':
+			'Usa Object.keys() para los objetos de hábitat y el valor para saber cuántos se necesitan.',
+		'Show them as a checklist, with minHealth as the heading above it.':
+			'Muéstralos como una lista de verificación, con minHealth como encabezado arriba.',
+		'One animal, the list of what it needs, and the health level it is waiting for.':
+			'Un animal, la lista de lo que necesita y el nivel de salud que está esperando.',
+		'Hardest to Please': 'Los más exigentes',
+		'Sort animals by how healthy their biome must be, toughest first.':
+			'Ordena los animales según qué tan sano tiene que estar su bioma, los más exigentes primero.',
+		'Copy the array, then sort by requirements.minHealth, largest first.':
+			'Copia el arreglo y luego ordénalo por requirements.minHealth, de mayor a menor.',
+		'Show the number beside each name, so the ordering can be checked.':
+			'Muestra el número junto a cada nombre, para que se pueda comprobar el orden.',
+		'Take the top 20 with .slice(0, 20) to keep the page readable.':
+			'Toma los 20 primeros con .slice(0, 20) para que la página se pueda leer.',
+		'The list runs from the fussiest animal downwards, with the numbers visible.':
+			'La lista va del animal más exigente hacia abajo, con los números a la vista.',
+		'Diet Cards': 'Fichas de dieta',
+		'A card per animal with its diet, shelter and preferred habitat.':
+			'Una tarjeta por animal con su dieta, su refugio y su hábitat preferido.',
+		'Map each animal to a card holding name, diet, shelter and preferredHabitat.':
+			'Convierte cada animal en una tarjeta con name, diet, shelter y preferredHabitat.',
+		'Label every line, so a reader can tell which fact is which.':
+			'Etiqueta cada línea, para que quien lea sepa qué dato es cuál.',
+		'Lay the cards out with CSS grid in styles.css.': 'Organiza las tarjetas con CSS grid en styles.css.',
+		'A grid of cards, each carrying four labeled facts about one animal.':
+			'Una cuadrícula de tarjetas, cada una con cuatro datos etiquetados sobre un animal.',
+		'What Eats What': 'Quién come qué',
+		'Pick an animal and show what it eats and what eats it.': 'Elige un animal y muestra qué come y quién se lo come.',
+		'eats and eatenBy hold ids, not names. Build a lookup from id to animal first.':
+			'eats y eatenBy guardan ids, no nombres. Primero construye una tabla de búsqueda de id a animal.',
+		'Show one animal with two lists: what it eats, and what eats it.':
+			'Muestra un animal con dos listas: lo que come y quién se lo come.',
+		'Handle the empty case. An apex predator has nothing in eatenBy.':
+			'Maneja el caso vacío. Un superdepredador no tiene nada en eatenBy.',
+		'Both lists show real names, and an apex predator says so rather than showing a blank.':
+			'Las dos listas muestran nombres reales, y un superdepredador lo dice en vez de mostrar un hueco.',
+		'Resource Map': 'Mapa de recursos',
+		'Show each biome with the resources you can gather there.':
+			'Muestra cada bioma con los recursos que se pueden recolectar ahí.',
+		'Log one biome to see how resources is stored before you loop over it.':
+			'Registra un bioma para ver cómo se guarda resources antes de recorrerlo.',
+		'Map each biome to its name plus its resources joined with commas.':
+			'Convierte cada bioma en su nombre más sus recursos unidos con comas.',
+		"Color each biome heading with that biome's own palette color.":
+			'Colorea el encabezado de cada bioma con el color de su propia paleta.',
+		'Six biomes, each listing what you can gather there.': 'Seis biomas, cada uno con lo que se puede recolectar ahí.',
+		'Sources Page': 'Página de fuentes',
+		"Show one animal's real-world sources as clickable links.":
+			'Muestra las fuentes reales de un animal como enlaces en los que se puede hacer clic.',
+		"Log one animal's sources to see what each entry actually contains.":
+			'Registra las sources de un animal para ver qué contiene en realidad cada entrada.',
+		'Map them to anchor elements with the href set and the title as the text.':
+			'Conviértelas en elementos de enlace con el href fijado y el título como texto.',
+		'Add target="_blank" and rel="noopener", so a click does not lose your page.':
+			'Agrega target="_blank" y rel="noopener", para que un clic no te haga perder tu página.',
+		'A list of real references for one animal, and every one of them opens.':
+			'Una lista de referencias reales para un animal, y todas se abren.',
+		'Rarity Badges': 'Insignias de rareza',
+		'Give every animal a badge — common, uncommon or rare.':
+			'Dale a cada animal una insignia — common, uncommon o rare.',
+		'Map each animal to its name plus a span carrying its rarity as a class name.':
+			'Convierte cada animal en su nombre más un span con su rareza como nombre de clase.',
+		'Style the three classes differently in styles.css.': 'Dales un estilo distinto a las tres clases en styles.css.',
+		'Put the word inside the badge as well. Color on its own is not a label.':
+			'Pon también la palabra dentro de la insignia. El color por sí solo no es una etiqueta.',
+		'Every animal has a badge, and the three kinds are still tellable apart in gray.':
+			'Cada animal tiene una insignia, y los tres tipos se distinguen incluso en gris.',
+		'Species Census': 'Censo de especies',
+		'Count the animals in each biome and draw bars to compare them.':
+			'Cuenta los animales de cada bioma y dibuja barras para compararlos.',
+		'Reduce the animals into an object mapping each biome to a count.':
+			'Reduce los animales a un objeto que asocie cada bioma con un conteo.',
+		'Turn that object into rows with Object.entries().': 'Convierte ese objeto en filas con Object.entries().',
+		'Draw each bar as a div whose width is its share of the largest count.':
+			'Dibuja cada barra como un div cuyo ancho es su parte respecto del conteo más grande.',
+		'Six bars whose lengths match the numbers printed beside them.':
+			'Seis barras cuyos largos coinciden con los números impresos al lado.',
+		'Food Web': 'Red trófica',
+		'Pick an animal and walk outwards through what eats it.':
+			'Elige un animal y avanza hacia fuera por quienes se lo comen.',
+		'Build the id-to-animal lookup once, at the start, not inside the loop.':
+			'Construye la tabla de id a animal una vez, al principio, no dentro del bucle.',
+		'Show one animal, and make every name in its two lists clickable.':
+			'Muestra un animal, y haz que cada nombre de sus dos listas se pueda pulsar.',
+		'A click re-renders the whole view centered on the animal that was clicked.':
+			'Un clic vuelve a dibujar toda la vista centrada en el animal pulsado.',
+		'You can walk from any animal to its neighbors, and back again.':
+			'Puedes ir de cualquier animal a sus vecinos, y volver.',
+		'Trophic Pyramid': 'Pirámide trófica',
+		'Stack the animals by their role in the food chain.': 'Apila los animales según su papel en la cadena alimentaria.',
+		'Reduce into a count for each trophic value.': 'Reduce a un conteo por cada valor de trophic.',
+		'Write the level order yourself. The data is not stored in pyramid order.':
+			'Escribe tú el orden de los niveles. Los datos no están guardados en orden de pirámide.',
+		'Draw each level as a row, widest at the bottom.': 'Dibuja cada nivel como una fila, la más ancha abajo.',
+		'A pyramid whose rows are in food-chain order rather than data order.':
+			'Una pirámide cuyas filas están en el orden de la cadena alimentaria y no en el de los datos.',
+		'Restoration Planner': 'Planificador de restauración',
+		'Pick a health level and show which animals would return.':
+			'Elige un nivel de salud y muestra qué animales regresarían.',
+		'Add a range input running from 0 to 100.': 'Agrega un input de tipo range que vaya de 0 a 100.',
+		'On input, keep the animals whose requirements.minHealth is at or below it.':
+			'Con cada input, quédate con los animales cuyo requirements.minHealth sea igual o menor.',
+		'Show the count, so moving the slider visibly changes something every time.':
+			'Muestra el conteo, para que mover el control deslizante cambie algo visible cada vez.',
+		'Dragging the slider adds and removes animals as the threshold moves.':
+			'Arrastrar el control agrega y quita animales a medida que se mueve el umbral.',
+		'Rarity Breakdown': 'Desglose por rareza',
+		'Count common, uncommon and rare, and draw it as a chart.':
+			'Cuenta los common, uncommon y rare, y dibújalo como una gráfica.',
+		'Reduce into counts for the three rarity values.': 'Reduce a conteos para los tres valores de rarity.',
+		"Work out each one's share of the total as a percentage.":
+			'Calcula qué parte del total es cada uno, como porcentaje.',
+		'Draw three bars, each labeled with its count and its share.':
+			'Dibuja tres barras, cada una etiquetada con su conteo y su parte.',
+		'Three bars whose percentages add up to 100.': 'Tres barras cuyos porcentajes suman 100.',
+		'Two-Biome Comparison': 'Comparación de dos biomas',
+		'Show two biomes side by side and compare their species.': 'Muestra dos biomas lado a lado y compara sus especies.',
+		'Two select elements, one per side, both built from the biome list.':
+			'Dos elementos select, uno por lado, ambos construidos con la lista de biomas.',
+		'Filter the animals twice, once per chosen biome, and render two columns.':
+			'Filtra los animales dos veces, una por cada bioma elegido, y muestra dos columnas.',
+		'Print how many species each side has, so the columns can be compared.':
+			'Imprime cuántas especies tiene cada lado, para poder comparar las columnas.',
+		'Two columns you can change independently, each with its own count.':
+			'Dos columnas que puedes cambiar por separado, cada una con su propio conteo.',
+		'Quiz Mode': 'Modo cuestionario',
+		'Show a fact and ask which animal it belongs to.': 'Muestra un dato y pregunta a qué animal pertenece.',
+		'Pick a random animal and show its fact, without the name.':
+			'Elige un animal al azar y muestra su dato, sin el nombre.',
+		'Offer four buttons: the right answer and three others picked at random.':
+			'Ofrece cuatro botones: la respuesta correcta y otras tres elegidas al azar.',
+		'Say whether the guess was right, then offer the next question.':
+			'Di si la respuesta fue correcta y luego ofrece la siguiente pregunta.',
+		'You can answer several in a row, and it keeps the score.':
+			'Puedes responder varias seguidas, y lleva la puntuación.',
+		'Water Dependents': 'Dependientes del agua',
+		'Find every animal that needs water to come home.':
+			'Encuentra todos los animales que necesitan agua para volver a casa.',
+		'Log a requirements.objects to see what the habitat items are called.':
+			'Registra un requirements.objects para ver cómo se llaman los objetos de hábitat.',
+		'Keep the animals whose object names mention pond, water or pool.':
+			'Quédate con los animales cuyos nombres de objetos mencionan pond, water o pool.',
+		'Show which item matched, so the filter can be checked rather than trusted.':
+			'Muestra qué objeto coincidió, para que el filtro se pueda comprobar en vez de creerse.',
+		'Every animal listed needs water, and the page names the item that proves it.':
+			'Cada animal de la lista necesita agua, y la página nombra el objeto que lo demuestra.',
+		'Guess the Biome': 'Adivina el bioma',
+		'Show a habitat description and let the player guess where it is.':
+			'Muestra una descripción de hábitat y deja que el jugador adivine dónde es.',
+		"Show one animal's preferredHabitat, with any biome name taken out of it.":
+			'Muestra el preferredHabitat de un animal, quitándole cualquier nombre de bioma.',
+		'Offer the six biomes as buttons.': 'Ofrece los seis biomas como botones.',
+		'After a guess, reveal both the answer and the animal it described.':
+			'Después de adivinar, revela la respuesta y el animal que describía.',
+		'A round plays all the way through: read, guess, reveal, next.':
+			'Una ronda se juega completa: leer, adivinar, revelar, siguiente.',
+		'Field Journal': 'Diario de campo',
+		'Keep a running list of favorites you can add to and clear.':
+			'Lleva una lista de favoritos a la que puedes agregar y que puedes borrar.',
+		'Keep a favorites array in your own code, and add to it on a button click.':
+			'Guarda un arreglo de favoritos en tu propio código, y agrégale cosas al pulsar un botón.',
+		'Re-render both lists after every change, rather than patching one of them.':
+			'Vuelve a dibujar las dos listas después de cada cambio, en vez de parchar una de ellas.',
+		'Handle the empty journal with a line of text, not an empty box.':
+			'Maneja el diario vacío con una línea de texto, no con una caja vacía.',
+		'You can add, see and clear favorites, and the empty state says something.':
+			'Puedes agregar, ver y borrar favoritos, y el estado vacío dice algo.',
+		'HTML creates the things you see on the page.': 'HTML crea las cosas que ves en la página.',
+		'A heading': 'Un encabezado',
+		'A paragraph with an id': 'Un párrafo con un id',
+		'An empty list to fill in': 'Una lista vacía para llenar',
+		'CSS changes how those things look.': 'CSS cambia cómo se ven esas cosas.',
+		'Color a heading': 'Colorear un encabezado',
+		'A card': 'Una tarjeta',
+		'Side by side': 'Lado a lado',
+		'JavaScript can change the page and fetch data.': 'JavaScript puede cambiar la página y traer datos.',
+		'Fetch the game data': 'Traer los datos del juego',
+		'Show one value': 'Mostrar un valor',
+		'Keep only some animals': 'Quedarse solo con algunos animales',
+		'Build a list': 'Construir una lista',
+		'Handle nothing found': 'Manejar cuando no se encuentra nada',
+		'Brought your code over from the lesson.': 'Trajiste tu código desde la lección.',
+		'Picking up where you left off.': 'Retomando donde lo dejaste.',
+		'Your saved work could not be opened, so this is a fresh start.':
+			'No se pudo abrir tu trabajo guardado, así que esto es un comienzo nuevo.',
+		'This browser will not let the page save. Use Download to keep your work.':
+			'Este navegador no deja que la página guarde. Usa Descargar para conservar tu trabajo.',
+		'Downloaded. Open it any time, or bring it back here with Open.':
+			'Descargado. Ábrelo cuando quieras, o tráelo de vuelta aquí con Abrir.',
+		'That file was not a page saved from here.': 'Ese archivo no era una página guardada desde aquí.',
+		'Opened. Carry on where you left off.': 'Abierto. Sigue donde lo dejaste.',
+		'Start over with the original files? Your current work will be replaced.':
+			'¿Empezar de nuevo con los archivos originales? Tu trabajo actual se reemplazará.',
+		'Back to the starting files.': 'Volviste a los archivos iniciales.',
+		'Put back the way it was.': 'Volvió a como estaba.',
+		'Show the side panel': 'Mostrar el panel lateral',
+		'Hide the side panel': 'Ocultar el panel lateral',
+		'Show panel': 'Mostrar panel',
+		'Hide panel': 'Ocultar panel',
+		'No ideas match those filters — try widening them.':
+			'Ninguna idea coincide con esos filtros — prueba a ampliarlos.',
+		'Start this': 'Empezar esta',
+		'Added to main.js — the brief is in the sidebar. Undo is in the toolbar.':
+			'Se agregó a main.js — la descripción está en el panel lateral. Deshacer está en la barra de herramientas.',
+		'Show me': 'Muéstrame',
+		Hide: 'Ocultar',
+		Copy: 'Copiar',
+		Copied: 'Copiado',
+	};
+	function T(s) {
+		return (WW_ES_ON && WW_ES[s]) || s;
+	}
+
 	var SAVE_KEY = 'wildWillowsCodeLab';
 	var SAVE_VERSION = 1;
 	var SEEN_KEY = 'wildWillowsCodeLabSeen';
@@ -49,18 +421,18 @@
 	var CHECKPOINTS = [
 		{
 			id: 'title',
-			day: 'Day 1 — the parts',
+			day: T('Day 1 — the parts'),
 			file: 'index.html',
-			goal: 'Put your name in the page title',
-			hint: 'Change the text between <h1> and </h1>.',
+			goal: T('Put your name in the page title'),
+			hint: T('Change the text between <h1> and </h1>.'),
 			show: { 'index.html': '<h1>Ada’s Wild Willows Explorer</h1>\n<p id="message">Loading game data...</p>' },
 		},
 		{
 			id: 'meadow',
-			day: 'Day 1 — the parts',
+			day: T('Day 1 — the parts'),
 			file: 'styles.css',
-			goal: 'Make the background look like a meadow',
-			hint: 'Add a background color to the body rule. Try #eef5e2.',
+			goal: T('Make the background look like a meadow'),
+			hint: T('Add a background color to the body rule. Try #eef5e2.'),
 			show: {
 				'styles.css':
 					'body {\n  font-family: sans-serif;\n  padding: 2rem;\n  background: #eef5e2;\n}\n\nh1 {\n  color: seagreen;\n}',
@@ -68,10 +440,10 @@
 		},
 		{
 			id: 'fetch',
-			day: 'Day 2 — the data',
+			day: T('Day 2 — the data'),
 			file: 'main.js',
-			goal: 'Fetch the game data and look at it',
-			hint: 'The starter code already does this. Open the Console panel and press Run.',
+			goal: T('Fetch the game data and look at it'),
+			hint: T('The starter code already does this. Open the Console panel and press Run.'),
 			show: {
 				'main.js':
 					'async function loadGameData() {\n  const response = await fetch("' +
@@ -81,10 +453,10 @@
 		},
 		{
 			id: 'one',
-			day: 'Day 2 — the data',
+			day: T('Day 2 — the data'),
 			file: 'main.js',
-			goal: "Show one animal's name on the page",
-			hint: 'data.animals[0].name is the first one. Put it into #message with textContent.',
+			goal: T("Show one animal's name on the page"),
+			hint: T('data.animals[0].name is the first one. Put it into #message with textContent.'),
 			show: {
 				'main.js':
 					'async function loadGameData() {\n  const response = await fetch("' +
@@ -94,10 +466,10 @@
 		},
 		{
 			id: 'many',
-			day: 'Day 2 — the data',
+			day: T('Day 2 — the data'),
 			file: 'main.js',
-			goal: 'Show six animals, using a loop',
-			hint: 'Use .slice(0, 6) then .map() to build <li> items, and .join("") to glue them together.',
+			goal: T('Show six animals, using a loop'),
+			hint: T('Use .slice(0, 6) then .map() to build <li> items, and .join("") to glue them together.'),
 			show: {
 				'index.html': '<h1>Wild Willows Explorer</h1>\n<ul id="animal-list"></ul>',
 				'main.js':
@@ -108,10 +480,10 @@
 		},
 		{
 			id: 'fails',
-			day: 'Day 3 — make it yours',
+			day: T('Day 3 — make it yours'),
 			file: 'main.js',
-			goal: 'Say something useful when the data will not load',
-			hint: 'Wrap the fetch in try / catch, and put a friendly message on the page in the catch.',
+			goal: T('Say something useful when the data will not load'),
+			hint: T('Wrap the fetch in try / catch, and put a friendly message on the page in the catch.'),
 			show: {
 				'main.js':
 					'async function loadGameData() {\n  try {\n    const response = await fetch("' +
@@ -179,7 +551,7 @@
 			level: 'easy',
 			uses: ['map'],
 			title: 'Name That Species',
-			what: 'Show each animal\'s name with its scientific name in italics underneath.',
+			what: "Show each animal's name with its scientific name in italics underneath.",
 			data: 'animals[].scientificName',
 			steps: [
 				'Map each animal to a small block of HTML rather than to a single string.',
@@ -225,7 +597,7 @@
 			data: 'animals[].fact',
 			steps: [
 				'Pick one animal with Math.floor(Math.random() * animals.length).',
-				'Show that animal\'s name and its fact.',
+				"Show that animal's name and its fact.",
 				'Add a button whose click handler picks again and rewrites the same element.',
 			],
 			done: 'Pressing the button changes the fact without reloading anything.',
@@ -235,7 +607,7 @@
 			level: 'easy',
 			uses: ['map'],
 			title: 'Biome Colors',
-			what: 'Show each biome\'s name styled with its own color from the data.',
+			what: "Show each biome's name styled with its own color from the data.",
 			data: 'biomes[].palette.healthy',
 			steps: [
 				'Log one biome and find where the color lives inside the object.',
@@ -338,7 +710,7 @@
 			what: 'Show what one animal needs before it will come home.',
 			data: 'animals[].requirements.objects',
 			steps: [
-				'Log one animal\'s requirements. objects is an object, not an array.',
+				"Log one animal's requirements. objects is an object, not an array.",
 				'Use Object.keys() for the habitat items and the value for how many are needed.',
 				'Show them as a checklist, with minHealth as the heading above it.',
 			],
@@ -396,7 +768,7 @@
 			steps: [
 				'Log one biome to see how resources is stored before you loop over it.',
 				'Map each biome to its name plus its resources joined with commas.',
-				'Color each biome heading with that biome\'s own palette color.',
+				"Color each biome heading with that biome's own palette color.",
 			],
 			done: 'Six biomes, each listing what you can gather there.',
 		},
@@ -405,10 +777,10 @@
 			level: 'medium',
 			uses: ['map'],
 			title: 'Sources Page',
-			what: 'Show one animal\'s real-world sources as clickable links.',
+			what: "Show one animal's real-world sources as clickable links.",
 			data: 'animals[].sources',
 			steps: [
-				'Log one animal\'s sources to see what each entry actually contains.',
+				"Log one animal's sources to see what each entry actually contains.",
 				'Map them to anchor elements with the href set and the title as the text.',
 				'Add target="_blank" and rel="noopener", so a click does not lose your page.',
 			],
@@ -495,7 +867,7 @@
 			data: 'animals[].rarity',
 			steps: [
 				'Reduce into counts for the three rarity values.',
-				'Work out each one\'s share of the total as a percentage.',
+				"Work out each one's share of the total as a percentage.",
 				'Draw three bars, each labeled with its count and its share.',
 			],
 			done: 'Three bars whose percentages add up to 100.',
@@ -550,7 +922,7 @@
 			what: 'Show a habitat description and let the player guess where it is.',
 			data: 'animals[].preferredHabitat',
 			steps: [
-				'Show one animal\'s preferredHabitat, with any biome name taken out of it.',
+				"Show one animal's preferredHabitat, with any biome name taken out of it.",
 				'Offer the six biomes as buttons.',
 				'After a guess, reveal both the answer and the animal it described.',
 			],
@@ -572,36 +944,56 @@
 		},
 	];
 
+	/* The Spanish pages show the ideas in Spanish. IDEAS stays plain English data
+	   (tests/unit/builder-ideas.test.ts reads it as such), so each field is
+	   translated here rather than in the literals above. */
+	if (WW_ES_ON)
+		IDEAS.forEach(function (idea) {
+			idea.title = T(idea.title);
+			idea.what = T(idea.what);
+			idea.done = T(idea.done);
+			idea.steps = (idea.steps || []).map(T);
+		});
+
 	/* --------------------------------------------------------------- help text */
 
 	var HELP = {
 		'index.html': {
 			title: 'HTML',
-			body: 'HTML creates the things you see on the page.',
+			body: T('HTML creates the things you see on the page.'),
 			snippets: [
-				{ label: 'A heading', code: '<h1>My page</h1>' },
-				{ label: 'A paragraph with an id', code: '<p id="message">Loading...</p>' },
-				{ label: 'An empty list to fill in', code: '<ul id="animal-list"></ul>' },
+				{ label: T('A heading'), code: '<h1>My page</h1>' },
+				{ label: T('A paragraph with an id'), code: '<p id="message">Loading...</p>' },
+				{ label: T('An empty list to fill in'), code: '<ul id="animal-list"></ul>' },
 			],
 		},
 		'styles.css': {
 			title: 'CSS',
-			body: 'CSS changes how those things look.',
+			body: T('CSS changes how those things look.'),
 			snippets: [
-				{ label: 'Color a heading', code: 'h1 {\n  color: seagreen;\n}' },
-				{ label: 'A card', code: '.card {\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  padding: 1rem;\n}' },
-				{ label: 'Side by side', code: '.list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}' },
+				{ label: T('Color a heading'), code: 'h1 {\n  color: seagreen;\n}' },
+				{ label: T('A card'), code: '.card {\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  padding: 1rem;\n}' },
+				{ label: T('Side by side'), code: '.list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}' },
 			],
 		},
 		'main.js': {
 			title: 'JavaScript',
-			body: 'JavaScript can change the page and fetch data.',
+			body: T('JavaScript can change the page and fetch data.'),
 			snippets: [
-				{ label: 'Fetch the game data', code: 'const response = await fetch("' + API + '");\nconst data = await response.json();' },
-				{ label: 'Show one value', code: 'document.querySelector("#message").textContent = value;' },
-				{ label: 'Keep only some animals', code: 'const meadow = data.animals.filter(animal => animal.biome === "meadow");' },
-				{ label: 'Build a list', code: 'const items = list.map(animal => `<li>${animal.name}</li>`).join("");' },
-				{ label: 'Handle nothing found', code: 'if (matches.length === 0) {\n  list.textContent = "Nothing matched.";\n}' },
+				{
+					label: T('Fetch the game data'),
+					code: 'const response = await fetch("' + API + '");\nconst data = await response.json();',
+				},
+				{ label: T('Show one value'), code: 'document.querySelector("#message").textContent = value;' },
+				{
+					label: T('Keep only some animals'),
+					code: 'const meadow = data.animals.filter(animal => animal.biome === "meadow");',
+				},
+				{ label: T('Build a list'), code: 'const items = list.map(animal => `<li>${animal.name}</li>`).join("");' },
+				{
+					label: T('Handle nothing found'),
+					code: 'if (matches.length === 0) {\n  list.textContent = "Nothing matched.";\n}',
+				},
 			],
 		},
 	};
@@ -940,7 +1332,7 @@
 			for (var name in carried) if (carried[name] !== undefined) only[name] = carried[name];
 			if (Object.keys(only).length) {
 				runner.wwSet(only);
-				status('Brought your code over from the lesson.', 'ok');
+				status(T('Brought your code over from the lesson.'), 'ok');
 				bump('carried_in');
 			} else {
 				carried = null;
@@ -953,10 +1345,10 @@
 			runner.wwSet({ 'index.html': restored.html, 'styles.css': restored.css, 'main.js': restored.js });
 			doneSet = restored.done || {};
 			ui = restored.ui || {};
-			status('Picking up where you left off.', 'ok');
+			status(T('Picking up where you left off.'), 'ok');
 			bump('restored');
 		} else if (localStorage.getItem(SAVE_KEY)) {
-			status('Your saved work could not be opened, so this is a fresh start.', 'warn');
+			status(T('Your saved work could not be opened, so this is a fresh start.'), 'warn');
 			bump('save_unreadable');
 		}
 
@@ -969,7 +1361,7 @@
 				if (!save(files(), doneSet, ui) && !warnedNoStorage) {
 					warnedNoStorage = true;
 					bump('storage_unavailable');
-					status('This browser will not let the page save. Use Download to keep your work.', 'warn');
+					status(T('This browser will not let the page save. Use Download to keep your work.'), 'warn');
 				}
 			}, 800);
 		});
@@ -990,7 +1382,7 @@
 					URL.revokeObjectURL(url);
 				}, 1000);
 				bump('download');
-				status('Downloaded. Open it any time, or bring it back here with Open.', 'ok');
+				status(T('Downloaded. Open it any time, or bring it back here with Open.'), 'ok');
 			});
 
 		/* ---- import ---- */
@@ -1008,12 +1400,12 @@
 					var parsed = parseProject(String(reader.result));
 					if (!parsed) {
 						bump('import_failed');
-						status('That file was not a page saved from here.', 'warn');
+						status(T('That file was not a page saved from here.'), 'warn');
 						return;
 					}
 					runner.wwSet({ 'index.html': parsed.html, 'styles.css': parsed.css, 'main.js': parsed.js });
 					bump('import');
-					status('Opened. Carry on where you left off.', 'ok');
+					status(T('Opened. Carry on where you left off.'), 'ok');
 				};
 				reader.readAsText(file);
 				picker.value = '';
@@ -1024,13 +1416,13 @@
 		var reset = $('#lab-reset');
 		if (reset)
 			reset.addEventListener('click', function () {
-				if (!window.confirm('Start over with the original files? Your current work will be replaced.')) return;
+				if (!window.confirm(T('Start over with the original files? Your current work will be replaced.'))) return;
 				runner.wwSet({ 'index.html': starter.html, 'styles.css': starter.css, 'main.js': starter.js });
 				doneSet = {};
 				save(files(), doneSet, ui);
 				renderCheckpoints();
 				bump('reset_project');
-				status('Back to the starting files.', 'ok');
+				status(T('Back to the starting files.'), 'ok');
 			});
 
 		/* ---- checkpoints ---- */
@@ -1124,7 +1516,10 @@
 				var tick = el('button', 'cp-tick');
 				tick.type = 'button';
 				tick.setAttribute('aria-pressed', doneSet[cp.id] ? 'true' : 'false');
-				tick.setAttribute('aria-label', 'Mark "' + cp.goal + '" as done');
+				tick.setAttribute(
+					'aria-label',
+					WW_ES_ON ? 'Marcar "' + cp.goal + '" como hecho' : 'Mark "' + cp.goal + '" as done',
+				);
 				/* Drawn, not typed. A check character is a different font on every
 				 * platform and lands anywhere from a hairline to a green emoji tick. */
 				if (doneSet[cp.id]) {
@@ -1160,7 +1555,7 @@
 				 * their decision rather than a modal's. Nothing in the editor moves,
 				 * so the checkpoint is not ticked either: looking is not finishing.
 				 */
-				var show = el('button', 'cp-show', 'Show me');
+				var show = el('button', 'cp-show', T('Show me'));
 				show.type = 'button';
 				show.setAttribute('aria-expanded', 'false');
 				main.appendChild(show);
@@ -1171,23 +1566,33 @@
 					var head = el('div', 'cp-code-head');
 					head.appendChild(el('span', 'cp-code-name', name));
 
-					var copy = el('button', 'cp-copy', 'Copy');
+					var copy = el('button', 'cp-copy', T('Copy'));
 					copy.type = 'button';
 					copy.addEventListener('click', function () {
 						var pre = codeBox.querySelector('[data-file="' + name + '"]');
 						copyText(cp.show[name], pre).then(
 							function () {
-								copy.textContent = 'Copied';
-								status('Copied. Paste it into ' + name + ' and change it until it is yours.', 'ok');
+								copy.textContent = T('Copied');
+								status(
+									WW_ES_ON
+										? 'Copiado. Pégalo en ' + name + ' y cámbialo hasta que sea tuyo.'
+										: 'Copied. Paste it into ' + name + ' and change it until it is yours.',
+									'ok',
+								);
 								setTimeout(function () {
-									copy.textContent = 'Copy';
+									copy.textContent = T('Copy');
 								}, 1600);
 								bump('copy_' + cp.id);
 							},
 							function () {
 								/* Everything refused. The block is highlighted by now, so the
 								   one thing left to say is which two keys to press. */
-								status('Highlighted for you — press ' + COPY_KEYS + ' to copy it.', '');
+								status(
+									WW_ES_ON
+										? 'Lo resalté por ti — pulsa ' + COPY_KEYS + ' para copiarlo.'
+										: 'Highlighted for you — press ' + COPY_KEYS + ' to copy it.',
+									'',
+								);
 							},
 						);
 					});
@@ -1203,7 +1608,7 @@
 
 				if (openHints[cp.id]) {
 					codeBox.hidden = false;
-					show.textContent = 'Hide';
+					show.textContent = T('Hide');
 					show.setAttribute('aria-expanded', 'true');
 				}
 
@@ -1211,7 +1616,7 @@
 					var open = codeBox.hidden;
 					codeBox.hidden = !open;
 					openHints[cp.id] = open;
-					show.textContent = open ? 'Hide' : 'Show me';
+					show.textContent = open ? T('Hide') : T('Show me');
 					show.setAttribute('aria-expanded', open ? 'true' : 'false');
 					paintHintWidth();
 					if (open) bump('hint_' + cp.id);
@@ -1232,7 +1637,7 @@
 				undo = null;
 				undoBtn.hidden = true;
 				bump('undo');
-				status('Put back the way it was.', 'ok');
+				status(T('Put back the way it was.'), 'ok');
 			});
 		}
 		renderCheckpoints();
@@ -1259,10 +1664,10 @@
 				var hidden = document.body.classList.contains('side-hidden');
 				sideToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
 				// The control says what pressing it will DO, not what the state is.
-				sideToggle.title = hidden ? 'Show the side panel' : 'Hide the side panel';
+				sideToggle.title = hidden ? T('Show the side panel') : T('Hide the side panel');
 				// The bubble shows a chevron and nothing else, so this label is the
 				// only wording a screen reader has. It is hidden, not absent.
-				if (sideLabel) sideLabel.textContent = hidden ? 'Show panel' : 'Hide panel';
+				if (sideLabel) sideLabel.textContent = hidden ? T('Show panel') : T('Hide panel');
 			}
 
 			if (ui.sideHidden === true) document.body.classList.add('side-hidden');
@@ -1330,7 +1735,11 @@
 				var chips = [idea.level].concat(idea.uses || []);
 				for (var t = 0; t < chips.length; t++)
 					tags.appendChild(
-						el('span', 'brief-tag' + (t === 0 ? ' is-level' : ''), t === 0 ? chips[t] : METHOD_LABEL[chips[t]] || chips[t]),
+						el(
+							'span',
+							'brief-tag' + (t === 0 ? ' is-level' : ''),
+							t === 0 ? chips[t] : METHOD_LABEL[chips[t]] || chips[t],
+						),
 					);
 			}
 
@@ -1346,7 +1755,7 @@
 
 			var doneLine = $('#lab-brief-done');
 			if (doneLine) {
-				doneLine.textContent = idea.done ? 'Done when: ' + idea.done : '';
+				doneLine.textContent = idea.done ? (WW_ES_ON ? 'Listo cuando: ' : 'Done when: ') + idea.done : '';
 				doneLine.hidden = !idea.done;
 			}
 		}
@@ -1398,15 +1807,15 @@
 			cards.innerHTML = '';
 			var chosen = pick(3);
 			if (!chosen.length) {
-				cards.appendChild(el('p', 'idea-empty', 'No ideas match those filters — try widening them.'));
+				cards.appendChild(el('p', 'idea-empty', T('No ideas match those filters — try widening them.')));
 				return;
 			}
 			chosen.forEach(function (idea) {
 				var card = el('article', 'idea');
 				card.appendChild(el('h3', 'idea-title', idea.title));
 				card.appendChild(el('p', 'idea-what', idea.what));
-				card.appendChild(el('p', 'idea-data', 'Uses ' + idea.data));
-				var go = el('button', 'idea-start', 'Start this');
+				card.appendChild(el('p', 'idea-data', (WW_ES_ON ? 'Usa ' : 'Uses ') + idea.data));
+				var go = el('button', 'idea-start', T('Start this'));
 				go.type = 'button';
 				go.addEventListener('click', function () {
 					startIdea(idea);
@@ -1424,24 +1833,26 @@
 			undo = current;
 			if (undoBtn) undoBtn.hidden = false;
 			var scaffold =
-				'// Idea: ' +
+				'// ' +
+				(WW_ES_ON ? 'Idea' : 'Idea') +
+				': ' +
 				idea.title +
 				' — ' +
 				idea.what +
 				'\n' +
-				'// Data you need: ' +
+				(WW_ES_ON ? '// Datos que necesitas: ' : '// Data you need: ') +
 				idea.data +
 				'\n' +
 				'//\n' +
-				'// 1. fetch the game data\n' +
-				'// 2. pick out the part you want\n' +
-				'// 3. put it on the page\n\n' +
+				(WW_ES_ON
+					? '// 1. trae los datos del juego\n// 2. saca la parte que quieres\n// 3. ponla en la página\n\n'
+					: '// 1. fetch the game data\n' + '// 2. pick out the part you want\n' + '// 3. put it on the page\n\n') +
 				'async function loadGameData() {\n' +
 				'  const response = await fetch("' +
 				API +
 				'");\n' +
 				'  const data = await response.json();\n\n' +
-				'  // your code goes here\n' +
+				(WW_ES_ON ? '  // tu código va aquí\n' : '  // your code goes here\n') +
 				'  console.log(data);\n' +
 				'}\n\n' +
 				'loadGameData();\n';
@@ -1455,7 +1866,7 @@
 			closeModal();
 			bump('idea_started');
 			bump('idea_' + idea.id);
-			status('Added to main.js — the brief is in the sidebar. Undo is in the toolbar.', 'ok');
+			status(T('Added to main.js — the brief is in the sidebar. Undo is in the toolbar.'), 'ok');
 		}
 
 		/* WHERE FOCUS GOES WHEN THIS SHUTS.
@@ -1575,14 +1986,14 @@
 				var row = el('div', 'help-snip');
 				row.appendChild(el('div', 'help-label', s.label));
 				row.appendChild(el('pre', 'help-code', s.code));
-				var insert = el('button', 'help-insert', 'Copy');
+				var insert = el('button', 'help-insert', T('Copy'));
 				insert.type = 'button';
 				insert.addEventListener('click', function () {
 					try {
 						navigator.clipboard.writeText(s.code);
-						insert.textContent = 'Copied';
+						insert.textContent = T('Copied');
 						setTimeout(function () {
-							insert.textContent = 'Copy';
+							insert.textContent = T('Copy');
 						}, 1500);
 						bump('help_copy');
 					} catch (e) {

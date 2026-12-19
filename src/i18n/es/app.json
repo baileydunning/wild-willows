@@ -524,6 +524,8 @@
 		"simpleTextHint": "Usa frases más cortas y palabras de todos los días en todo el juego, incluidas las notas sobre animales. No se oculta nada — solo se dice de forma más sencilla.",
 		"interactHint": "Resaltado de interacción",
 		"interactHintHint": "Muestra el aro y la tecla sobre los objetos con los que puedes interactuar.",
+		"clickToMove": "Clic para moverse",
+		"clickToMoveHint": "Haz clic en un lugar para caminar hasta ahí, o en algo lejano para acercarte y usarlo.",
 		"colorblind": "Modo daltónico",
 		"colorblindOff": "Desactivado",
 		"colorblindRedGreen": "Rojo–verde",

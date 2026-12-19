@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kits gratuitos para el aula: ecosistemas y programación &mdash; Wild Willows</title>
+<meta name="description" content="Dos kits gratuitos para el aula: ecosistemas y hábitat para los grados 5.º a 8.º, e introducción a las API y al desarrollo web para los grados 9.º a 12.º. Incluyen hojas de trabajo y solucionarios.">
+<link rel="canonical" href="https://wildwillows.app/es/teachers">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f4eeda">
+<meta name="keywords" content="kit gratuito para el aula, guía para docentes, plan de clase de ecosistemas, lección de introducción a las API, desarrollo web para preparatoria, plan de clase de informática, hojas de trabajo de ciencias imprimibles, juego educativo, Wild Willows">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wild Willows">
+<meta property="og:title" content="Wild Willows para docentes: dos kits gratuitos para el aula">
+<meta property="og:description" content="Ecosistemas y hábitat para los grados 5.º a 8.º, e introducción a las API y al desarrollo web para los grados 9.º a 12.º. Guías gratuitas, hojas de trabajo y un editor de código en el navegador.">
+<meta property="og:url" content="https://wildwillows.app/es/teachers">
+<meta property="og:image" content="https://wildwillows.app/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de Wild Willows sobre los seis biomas restaurados: pradera, bosque, humedal, matorral, cumbres alpinas y costa, cada uno lleno de plantas, estanques y animales.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wild Willows para docentes: dos kits gratuitos para el aula">
+<meta name="twitter:description" content="Ecosistemas para los grados 5.º a 8.º, API y desarrollo web para los grados 9.º a 12.º. Gratis y sin nada que instalar.">
+<meta name="twitter:image" content="https://wildwillows.app/og-image.jpg?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PRELOAD, NOT media=print, AND ONE LINK RATHER THAN TWO.
+     The swap trick below fetches this at LOW priority, which is right when the
+     font is decoration and wrong when the page is a long document somebody
+     deep-links into: the stylesheet arrives after first paint, the face swaps,
+     everything reflows, and a browser that already jumped to a #hash does not
+     jump again. Measured on /developers/api, that put the linked section 832px
+     above the viewport.
+     `rel=preload as=style` fetches it at high priority and `onload` promotes it
+     to a real stylesheet. Note this REPLACES the media=print link rather than
+     joining it: the pair is what fetched the same file twice and cost LCP the
+     last time a preload was here. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"></noscript>
+
+<!-- The hub describes ITSELF as a collection of two kits, and nothing more.
+     The LearningResource markup for the science lesson moved to
+     /teachers/science with the lesson; leaving a copy here would have two URLs
+     claiming to be the same grades 5-8 activity, which is the one thing a split
+     like this must not do. The FAQ below is only the questions that belong to
+     BOTH kits; each kit page answers its own. -->
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "CollectionPage",
+			"@id": "https://wildwillows.app/es/teachers",
+			"url": "https://wildwillows.app/es/teachers",
+			"name": "Wild Willows para docentes",
+			"description": "Dos kits gratuitos y listos para usar en el aula, construidos sobre Wild Willows: ecosistemas y hábitat para los grados 5.º a 8.º, e introducción a las API y al desarrollo web para los grados 9.º a 12.º.",
+			"isPartOf": {
+				"@type": "WebSite",
+				"name": "Wild Willows",
+				"url": "https://wildwillows.app/"
+			},
+			"hasPart": [
+				{
+					"@type": "LearningResource",
+					"name": "Ecosistemas y hábitat",
+					"url": "https://wildwillows.app/teachers/science",
+					"educationalLevel": "Grados 5.º a 8.º",
+					"learningResourceType": "Plan de clase"
+				},
+				{
+					"@type": "LearningResource",
+					"name": "Introducción a las API y al desarrollo web",
+					"url": "https://wildwillows.app/teachers/coding",
+					"educationalLevel": "Grados 9.º a 12.º",
+					"learningResourceType": "Plan de clase"
+				}
+			]
+		},
+		{
+			"@type": "FAQPage",
+			"mainEntity": [
+				{
+					"@type": "Question",
+					"name": "¿Tengo que comprar algo?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "No. Los dos kits son gratuitos y todo lo que necesitan funciona en un navegador. El kit de ciencias usa la demo gratuita en play.wildwillows.app y el kit de programación usa dos páginas de este sitio. Las guías y las hojas de trabajo también son gratuitas."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Los estudiantes necesitan cuentas?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Sin cuentas, sin correo y sin iniciar sesión, en ninguno de los dos kits. Nada de lo que escribe un estudiante se envía a ningún lado."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Puedo fotocopiar las hojas de trabajo?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Sí. Imprímelas, fotocópialas, tradúcelas y adáptalas para tus clases tanto como quieras. Solo te pido que no las revendas."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Qué datos se recopilan sobre los estudiantes?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Depende del kit. El kit de programación solo registra conteos, nunca vinculados a una persona, y el código de los estudiantes nunca sale del navegador. El kit de ciencias usa el juego, que mientras está en línea envía una instantánea de la partida cada pocos minutos: contadores de juego, plataforma e idioma, los ajustes en uso, un identificador aleatorio de la partida y el nombre de cuidador que escribió el estudiante. Nunca se transmite el archivo del mundo, el diario ni las respuestas de las hojas de trabajo. Ninguno de los dos kits usa cuentas, cookies de rastreo, analítica de terceros ni identificadores publicitarios. La política completa está en wildwillows.app/es/privacy."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Qué kit debería usar?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "El kit de ciencias es para los grados 5.º a 8.º y dura una clase: los estudiantes restauran una pradera y descubren por qué cada animal regresó cuando lo hizo. El kit de programación es para los grados 9.º a 12.º y dura de una a tres clases: los estudiantes construyen una página web con datos reales de Wild Willows. Comparten un mundo, pero ninguno depende del otro."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Puedo conseguir copias gratuitas del juego para mi aula?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Sí. Hay un número limitado de códigos promocionales gratuitos reservados para docentes, sin costo y sin fecha de vencimiento. Escribe a bailey@wildwillows.app desde tu correo escolar con el nombre de tu escuela, el grado, aproximadamente cuántos equipos necesitas y una o dos frases sobre cómo te gustaría usar el juego con tu clase."
+					}
+				}
+			]
+		},
+		{
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Wild Willows",
+					"item": "https://wildwillows.app/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "Para docentes",
+					"item": "https://wildwillows.app/teachers"
+				}
+			]
+		}
+	]
+}
+</script>
+
+<!-- Runs before <body> so a teacher who chose dark never sees a flash of cream. -->
+<script>
+<!-- @include public/partials/ww-theme.js -->
+<!-- @include public/partials/ww-lang.js -->
+</script>
+
+<style>
+<!-- @include public/partials/site-core.css -->
+<!-- @include public/partials/ww-teachers.css -->
+<!-- @include public/partials/ww-a11y.css -->
+<!-- @include public/partials/ww-dark.css -->
+/* Language picker in the nav, right of the main button. Styled to match the
+   theme toggle (same size, border, color, hover) so the two read as one set.
+   <details> so it works with no script; the resets undo the FAQ's details and
+   summary styles, which otherwise apply here too. Each language is written in
+   itself so it can be found whichever one is showing. Spanish exists for the
+   home page, so Español always leads to /es/. Same block on every page. */
+.nav details.lang-pick{position:relative;flex:none;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.nav .lang-pick summary{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;padding:0;gap:0;border:1.5px solid var(--panel-edge);border-radius:999px;background:var(--panel);color:var(--ink-soft);cursor:pointer;list-style:none;transition:color .12s ease,transform .12s ease}
+.nav .lang-pick summary::-webkit-details-marker{display:none}
+.nav .lang-pick summary:after{content:none;display:none}
+.nav .lang-pick summary:hover,.nav .lang-pick[open] summary{color:var(--green-deep)}
+.nav .lang-pick summary:active{transform:scale(.94)}
+.nav .lang-pick summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.nav .lang-pick summary svg{width:19px;height:19px;display:block}
+.nav .lang-pick summary .bubble{fill:var(--panel)}
+.nav .lang-pick .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:9rem;display:flex;flex-direction:column;padding:.3rem;background:var(--panel);border:1.5px solid var(--panel-edge);border-radius:var(--r);box-shadow:var(--shadow);z-index:40}
+.nav .lang-pick .lang-menu a,.nav .lang-pick .lang-menu span{padding:.5rem .75rem;border-radius:calc(var(--r) - 4px);color:var(--ink);font-weight:600;font-size:.93rem;text-decoration:none;white-space:nowrap}
+.nav .lang-pick .lang-menu a:hover{background:var(--paper-deep);color:var(--green-deep)}
+.nav .lang-pick .lang-menu span{color:var(--green-deep);font-weight:700}
+/* Narrow phones: the nav carries a button and two icon buttons, so the wordmark
+   text gives way (the leaf stays, and the link keeps its accessible name). */
+@media(max-width:520px){.nav .wrap{gap:.5rem}.nav .links{gap:.45rem}.brand{font-size:0;gap:0}.nav .links .btn{font-size:.82rem;padding:.4rem .7rem}.nav .lang-pick summary,.nav .theme-toggle{width:1.9rem;height:1.9rem}}
+</style>
+</head>
+<body class="edu-hub">
+
+<a class="skip-link" href="#main">Ir a los kits</a>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/es/"><svg viewBox="80 110 860 860" aria-hidden="true"><path d="M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z" fill="#E3A35B"/><path d="M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z" fill="#8DBA4F"/><path d="M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z" fill="#4F7A55"/><path d="M460 291 412 328 373 364 695 655 727 609 758 559Z" fill="#46AE8C"/><path d="M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z" fill="#4F8AC9"/><path d="M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z" fill="#A7BBCF"/><path d="M 256 832 L 168 930" stroke="#C4C8CC" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404" stroke="#C4C8CC" stroke-width="27" stroke-linecap="round" fill="none"/></svg> Wild Willows</a>
+  <div class="links">
+    <a class="hide-sm" href="/es/teachers/science" data-track="science-kit">Kit de ciencias</a>
+    <a class="hide-sm" href="/es/teachers/coding" data-track="coding-kit">Kit de programación</a>
+    <a class="hide-sm" href="/es/">El juego</a>
+    <details class="lang-pick">
+      <summary aria-label="Idioma / Language" title="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="9.5" r="7.5"/><path d="M7 9.5h15M14.5 2c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/><path class="bubble" d="M3.5 12.5h7a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5L4 22v-2.5h-.5A1.5 1.5 0 0 1 2 18v-4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M4.8 15h4.4M4.8 17h3"/></svg></summary>
+      <div class="lang-menu">
+        <a href="/teachers" hreflang="en" lang="en">English</a>
+        <span lang="es" aria-current="true">Español</span>
+      </div>
+    </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </div>
+</div></nav>
+
+<main class="twrap" id="main" tabindex="-1">
+
+<header class="thero">
+  <p class="kicker">Para docentes</p>
+  <h1>Wild Willows en el aula</h1>
+  <p class="lead">Dos kits gratuitos y listos para usar, construidos sobre el mismo juego. Uno es de ciencias y otro de informática, y funcionan igual de bien por separado. Sin cuentas, sin costo, sin nada que instalar.</p>
+  <div class="tmeta">
+    <span class="chip">Gratis</span> <span class="chip">Sin cuentas</span> <span class="chip">Nada que instalar</span> <span class="chip">Imprimible</span>
+  </div>
+</header>
+
+<div class="kits">
+
+  <section class="kit">
+    <svg class="kit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5c0-6 3-10.5 8.5-11.5C20.5 16 17 21 12 21.5z"/><path d="M12 21.5C12 15 8.5 11 3.5 10.5 3.5 16 7 21 12 21.5z"/><path d="M12 21.5V13"/></svg>
+    <h2>Ecosistemas y hábitat</h2>
+    <div class="kit-facts">
+      <span class="chip">Grados 5.º&ndash;8.º</span> <span class="chip">45&ndash;60 minutos</span> <span class="chip">Ciencias</span>
+    </div>
+    <p>Los estudiantes restauran una pradera dañada, anotan qué animales regresan y cuándo, y descubren que el hábitat significa comida, agua, refugio y espacio juntos. No se caza ni se pierde nada, y no hay forma de fracasar.</p>
+    <ul>
+      <li>Guía para docentes y seis hojas de trabajo imprimibles</li>
+      <li>Funciona con la demo gratuita en el navegador, o sin conexión una vez instalado</li>
+      <li>Inglés y español</li>
+      <li>Preguntas para la discusión y una hoja de análisis &ldquo;juego frente a naturaleza&rdquo;</li>
+      <li><a href="/es/teachers/science#standards">Alineado con NGSS</a>, código por código, con lo que cubre cada uno en realidad</li>
+    </ul>
+    <p class="kit-go"><a class="btn btn-go" href="/es/teachers/science" data-track="science-kit">Abrir el kit de ciencias</a></p>
+  </section>
+
+  <section class="kit">
+    <svg class="kit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5 4 13l4.5 4.5M15.5 8.5 20 13l-4.5 4.5M13.5 5l-3 16"/></svg>
+    <h2>Introducción a las API y al desarrollo web</h2>
+    <div class="kit-facts">
+      <span class="chip">Grados 9.º&ndash;12.º</span> <span class="chip">1&ndash;3 clases</span> <span class="chip">Informática</span>
+    </div>
+    <p>Los estudiantes aprenden cómo funcionan juntos HTML, CSS, JavaScript y las API trayendo datos reales de Wild Willows a una página web que construyen ellos mismos. Todos los ejemplos de código de la lección se pueden editar y se ejecutan al pulsar Ejecutar.</p>
+    <ul>
+      <li>Lección interactiva de diez capítulos y un editor de código en el navegador</li>
+      <li>No hace falta experiencia previa en programación, ni para los estudiantes ni para ti</li>
+      <li>Una API pública real, no un conjunto de datos de prueba</li>
+      <li>Planes de clase para una, dos o tres sesiones, y un solucionario</li>
+      <li><a href="/es/teachers/coding#standards">Alineado con CSTA</a>, códigos de 2026 y sus equivalentes de 2017</li>
+    </ul>
+    <p class="kit-go"><a class="btn btn-go" href="/es/teachers/coding" data-track="coding-kit">Abrir el kit de programación</a></p>
+  </section>
+
+</div>
+
+<section class="tsec">
+  <h2>Copias gratuitas para tu aula</h2>
+  <p>Hay un número limitado de códigos promocionales reservados para docentes: copias completas del juego, sin costo y sin fecha de vencimiento. Escribe a <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a> desde tu correo escolar con el nombre de tu escuela, tu grado y aproximadamente cuántos equipos necesitas, junto con una o dos frases sobre cómo te gustaría usar el juego con tu clase.</p>
+  <p class="sub">Ningún kit lo necesita. El kit de ciencias funciona con la demo gratuita en el navegador y el de programación funciona en este sitio, así que puedes dar los dos hoy y pedirlas después.</p>
+</section>
+
+<section class="tsec">
+  <h2>Lo primero que preguntan los docentes</h2>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Tengo que comprar algo?</span></summary>
+    <div class="tfaq-body"><p>No. Los dos kits son gratuitos y todo lo que necesitan funciona en un navegador. El kit de ciencias usa la demo gratuita y el de programación usa dos páginas de este sitio. Las guías y las hojas de trabajo también son gratuitas.</p></div>
+  </details>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Los estudiantes necesitan cuentas?</span></summary>
+    <div class="tfaq-body"><p>Sin cuentas, sin correo y sin iniciar sesión, en ninguno de los dos kits. Nada de lo que un estudiante escribe en el editor de código se envía a ningún lado: se queda en ese navegador hasta que lo descargue.</p></div>
+  </details>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Puedo fotocopiar las hojas de trabajo?</span></summary>
+    <div class="tfaq-body"><p>Sí. Imprímelas, fotocópialas, tradúcelas, recórtalas y adáptalas para tus clases tanto como quieras. Lo único que te pido es que no las revendas.</p></div>
+  </details>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Qué datos se recopilan sobre los estudiantes?</span></summary>
+    <div class="tfaq-body">
+      <p>Depende del kit, así que aquí van los dos.</p>
+      <p><b>El kit de programación</b> solo registra conteos, nunca vinculados a una persona: a qué capítulos se llegó, qué errores explicó el editor y cuánto duró más o menos una sesión. El código de los estudiantes nunca sale del navegador.</p>
+      <p><b>El kit de ciencias</b> usa el juego, y el juego reporta más que eso. Mientras un equipo está en línea, envía una instantánea de la partida cada pocos minutos: contadores de juego, la plataforma y el idioma, los ajustes en uso, un identificador aleatorio de la partida y <b>el nombre de cuidador que escribió el estudiante</b>. Ese último campo es texto libre, así que pide a la clase que use el botón del dado que está al lado en vez de sus propios nombres. Nunca se transmite el archivo del mundo, el diario ni las respuestas de las hojas de trabajo.</p>
+      <p>Ninguno de los dos kits usa cuentas, cookies de rastreo, analítica de terceros ni identificadores publicitarios. Una instantánea se puede borrar si lo pides. Si tu distrito necesita esto por escrito, la <a href="/es/privacy" data-track="privacy">política de privacidad</a> detalla cada campo y tiene una sección dirigida a las escuelas.</p>
+    </div>
+  </details>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Qué kit debería usar?</span></summary>
+    <div class="tfaq-body">
+      <p>El que corresponda a tu materia. Comparten un mundo y ninguno depende del otro, así que no hay un orden que seguir ni motivo para dar los dos.</p>
+      <p>Si das las dos materias, el kit de ciencias es una buena introducción en la primera semana al mundo que luego consulta el kit de programación. Es una conexión bonita, no un requisito.</p>
+    </div>
+  </details>
+
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>¿Funcionará en nuestra red?</span></summary>
+    <div class="tfaq-body">
+      <p>Los dos kits necesitan acceso a <code>wildwillows.app</code> y <code>play.wildwillows.app</code>. Compruébalo una semana antes de la clase, no esa misma mañana: un dominio filtrado es la causa más común de que una de estas lecciones salga mal, y arreglarlo requiere un ticket a soporte técnico.</p>
+      <p>Una vez instalado, el juego funciona por completo sin conexión &mdash; un equipo que nunca se conecta a la red puede hacer toda la lección de ciencias y no envía nada. Sí reporta contadores de juego cuando <em>está</em> en línea; la <a href="/es/privacy#stats" data-track="privacy">política de privacidad</a> detalla cuáles. El kit de programación necesita la conexión todo el tiempo, porque traer datos reales a través de una red real es justo lo que enseña.</p>
+    </div>
+  </details>
+</section>
+
+<div class="tcontact">
+  <h2>¿Lo usas con una clase?</h2>
+  <p>Cuéntame cómo te fue. Qué confundió a los estudiantes, qué se alargó, qué tuviste que cambiar: todo sirve, y es a partir de eso que se reescriben estas páginas.</p>
+  <div class="cta-row">
+    <a class="btn btn-go" href="mailto:bailey@wildwillows.app">Escríbeme</a> <a class="btn btn-paper" href="/es/" data-track="play">Ver el juego</a>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  /* One counter, once per browser session, on the same contract as the rest of
+     the classroom pages (see PRIVACY.md): a name from a fixed list and a
+     number, and nothing else.
+
+     This page used to report itself as a click on 'edu-page' to the landing
+     beacon, because visits there are one undifferentiated series shared by
+     every page that sends them. It has its own key in the classroom counters
+     now, which is where the rest of the teaching funnel already lives. */
+  function report(counts) {
+    try {
+      var body = JSON.stringify({ page: 'teachers', counts: counts });
+      if (navigator.sendBeacon) navigator.sendBeacon('/LessonEvent/', new Blob([body], { type: 'application/json' }));
+    } catch (e) {
+      /* analytics never gets to break a page */
+    }
+  }
+
+  /* Two flags, two questions. The session one is traffic: how many visits. The
+     localStorage one is REACH: how many different browsers have ever seen this
+     page. The gap between them is how much of the traffic is the same people
+     coming back, which is the difference between a page that is working and a
+     page that a few enthusiasts keep reloading. Neither is an identifier: both
+     are one bit that says "not the first time", readable only by this origin. */
+  var fresh = true;
+  var everFresh = false;
+  try {
+    fresh = !sessionStorage.getItem('ww_edu_hub_seen');
+    sessionStorage.setItem('ww_edu_hub_seen', '1');
+  } catch (e) {
+    /* Guest mode or a locked-down profile: counting it is the better failure. */
+  }
+  try {
+    everFresh = !localStorage.getItem('ww_ever_hub');
+    if (everFresh) localStorage.setItem('ww_ever_hub', '1');
+  } catch (e) {
+    /* storage refused — counting the visit as a first one overstates reach by a
+       little, which is a better failure than losing the visit entirely. */
+    everFresh = true;
+  }
+
+  if (fresh) {
+    var opening = { view_hub: 1 };
+    if (everFresh) opening.unique_hub = 1;
+    if (window.requestIdleCallback) requestIdleCallback(function () { report(opening); }, { timeout: 3000 });
+    else setTimeout(function () { report(opening); }, 500);
+  }
+
+  /* WHICH KIT THEY TOOK. The one number worth having about a hub. */
+  var NAV = { 'science-kit': 'nav_science', 'coding-kit': 'nav_coding' };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-track]');
+    if (!a) return;
+    var key = NAV[a.getAttribute('data-track')];
+    if (!key) return;
+    var counts = {};
+    counts[key] = 1;
+    report(counts);
+  });
+})();
+</script>
+</body>
+</html>

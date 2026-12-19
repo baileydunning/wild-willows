@@ -477,7 +477,11 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 	let res: Response;
 	try {
 		res = await fetch(base + path, {
-			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			// Accept-Language carries the player's chosen language (not the browser's)
+			// so the hosted server writes goals, hints and errors in it — see
+			// server/hostedLocale.ts. It's a CORS-safelisted header, so it adds no
+			// preflight requirement for the cross-origin itch demo.
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Accept-Language': getLocale() },
 			...options,
 		});
 	} catch (e: any) {

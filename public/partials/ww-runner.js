@@ -27,6 +27,88 @@
 (function () {
 	'use strict';
 
+	/* Interface text for the Spanish pages (<html lang="es">). Keys are the
+	   English strings exactly as written below; anything missing stays English. */
+	var WW_ES_ON = /^es\b/i.test(document.documentElement.lang || '');
+	var WW_ES = {
+		"Couldn't reach the Wild Willows data": 'No se pudo llegar a los datos de Wild Willows',
+		'The request for the game data did not get through. Check the address is exactly https://wildwillows.app/GameData and if it looks right, ask your teacher: some school networks block outside websites.':
+			'La petición de los datos del juego no llegó. Comprueba que la dirección sea exactamente https://wildwillows.app/GameData y, si se ve bien, pregúntale a tu docente: algunas redes escolares bloquean sitios externos.',
+		'That answer was not the data': 'Esa respuesta no eran los datos',
+		'The server sent back a webpage (usually an error page) where your code expected JSON. Check the address you passed to fetch().':
+			'El servidor devolvió una página web (normalmente una página de error) donde tu código esperaba JSON. Revisa la dirección que le pasaste a fetch().',
+		'That element is not on the page': 'Ese elemento no está en la página',
+		'querySelector gives you null when it cannot find what you asked for, and null means "deliberately nothing". Check the spelling in your HTML and your JavaScript, and remember #name looks for id="name", while .name looks for class="name".':
+			'querySelector te da null cuando no encuentra lo que pediste, y null significa "nada, a propósito". Revisa cómo está escrito en tu HTML y en tu JavaScript, y recuerda que #name busca id="name", mientras que .name busca class="name".',
+		'That piece of the data is not there': 'Esa parte de los datos no está ahí',
+		'undefined means "nothing found". You asked for something the data does not have. Check the spelling of the property, and check you are not one level too deep (data.animals[0].name, not data.animals.name).':
+			'undefined significa "no se encontró nada". Pediste algo que los datos no tienen. Revisa cómo está escrita la propiedad, y comprueba que no te falte un nivel (data.animals[0].name, no data.animals.name).',
+		'JavaScript does not recognize that name': 'JavaScript no reconoce ese nombre',
+		'Either it is spelled differently from where you created it, or it does not exist yet. Capital letters count: animal and Animal are two different names.':
+			'O está escrito distinto de donde lo creaste, o todavía no existe. Las mayúsculas cuentan: animal y Animal son dos nombres distintos.',
+		'That is not something you can call': 'Eso no es algo que puedas llamar',
+		'You put () after something that is not a function, often a typo in the method name, or a value that turned out to be undefined.':
+			'Pusiste () después de algo que no es una función: muchas veces es un error al escribir el nombre del método, o un valor que resultó ser undefined.',
+		'await needs an async function': 'await necesita una función async',
+		'await only works inside a function marked async. Check that the word async is on the function it sits in.':
+			'await solo funciona dentro de una función marcada como async. Comprueba que la palabra async esté en la función donde está.',
+		'That value cannot be changed': 'Ese valor no se puede cambiar',
+		'A const can be set once. Use let instead if you need to change it later.':
+			'Una const se asigna una sola vez. Usa let si necesitas cambiarla después.',
+		'That is not a list': 'Eso no es una lista',
+		'for...of and the array methods need an array. Check what you actually got: it may be a single object, or undefined.':
+			'for...of y los métodos de arreglos necesitan un arreglo. Revisa qué recibiste en realidad: puede ser un solo objeto, o undefined.',
+		'Something was left open': 'Algo quedó abierto',
+		'Usually a missing } or ) or a missing closing quote. Check the end of the last few lines you wrote.':
+			'Normalmente falta una } o una ), o unas comillas de cierre. Revisa el final de las últimas líneas que escribiste.',
+		'Your code stopped, and the browser would not say why': 'Tu código se detuvo y el navegador no quiso decir por qué',
+		'Safari hides the details of some errors for security reasons. Check the last thing you changed, and try commenting lines out until the page runs again. The last line you removed is the one to look at.':
+			'Safari oculta los detalles de algunos errores por seguridad. Revisa lo último que cambiaste y prueba a comentar líneas hasta que la página vuelva a funcionar. La última línea que quitaste es la que hay que mirar.',
+		'JavaScript could not read that': 'JavaScript no pudo leer eso',
+		'A typo somewhere in the shape of the code: a missing comma, bracket or quote. The line number is where JavaScript gave up, so the real mistake is often just above it.':
+			'Un error de escritura en algún lugar de la forma del código: falta una coma, un corchete o unas comillas. El número de línea es donde JavaScript se rindió, así que el error real suele estar justo arriba.',
+		'Something went wrong': 'Algo salió mal',
+		'Read the message above and check the line it names.': 'Lee el mensaje de arriba y revisa la línea que nombra.',
+		'Your page is showing [object Object]': 'Tu página muestra [object Object]',
+		'You are putting a whole object on the page where you meant one part of it. Try adding the piece you want, for example .name instead of the whole animal.':
+			'Estás poniendo un objeto entero en la página donde querías una parte. Prueba a agregar la parte que quieres, por ejemplo .name en vez del animal completo.',
+		'Your page is showing the word "undefined"': 'Tu página muestra la palabra "undefined"',
+		'Something you asked for was not there. Check the spelling of the property, and check the data actually arrived before you used it.':
+			'Algo que pediste no estaba ahí. Revisa cómo está escrita la propiedad, y comprueba que los datos de verdad llegaron antes de usarlos.',
+		', code editor': ', editor de código',
+		'Tab inserts two spaces. To move focus out of the editor, press Escape and then Tab.':
+			'Tab inserta dos espacios. Para salir del editor, pulsa Escape y luego Tab.',
+		'What to show': 'Qué mostrar',
+		Split: 'Dividido',
+		Code: 'Código',
+		Page: 'Página',
+		Show: 'Mostrar',
+		Run: 'Ejecutar',
+		Reset: 'Restablecer',
+		Open: 'Abrir',
+		'Open your page in a new tab': 'Abrir tu página en una pestaña nueva',
+		'Live preview': 'Vista previa en vivo',
+		'Nothing logged yet. Use console.log(...) in your JavaScript to print something here.':
+			'Todavía no hay nada registrado. Usa console.log(...) en tu JavaScript para imprimir algo aquí.',
+		'Press Run to update this.': 'Pulsa Ejecutar para actualizar esto.',
+		'Press Run to send the request and log the answer.':
+			'Pulsa Ejecutar para enviar la petición y registrar la respuesta.',
+		'Press Run to send the request.': 'Pulsa Ejecutar para enviar la petición.',
+		'Press Run to see the output.': 'Pulsa Ejecutar para ver la salida.',
+		'Press Run to see your page.': 'Pulsa Ejecutar para ver tu página.',
+		'Drag to resize, or double-click to collapse': 'Arrastra para cambiar el tamaño, o haz doble clic para plegar',
+		Console: 'Consola',
+		'Show the console': 'Mostrar la consola',
+		'Hide the console': 'Ocultar la consola',
+		'Console size': 'Tamaño de la consola',
+		'Could not open a new tab': 'No se pudo abrir una pestaña nueva',
+		'Your browser blocked the pop-up. Allow pop-ups for this page and try again.':
+			'Tu navegador bloqueó la ventana emergente. Permite las ventanas emergentes en esta página y vuelve a intentarlo.',
+	};
+	function T(s) {
+		return (WW_ES_ON && WW_ES[s]) || s;
+	}
+
 	/* ---------------------------------------------------------------- assembly */
 
 	/**
@@ -121,73 +203,72 @@
 		{
 			key: 'fetch-failed',
 			match: /failed to fetch|networkerror|load failed/i,
-			title: "Couldn't reach the Wild Willows data",
-			help:
-				'The request for the game data did not get through. Check the address is exactly ' +
-				'https://wildwillows.app/GameData and if it looks right, ask your teacher: some school ' +
-				'networks block outside websites.',
+			title: T("Couldn't reach the Wild Willows data"),
+			help: T(
+				'The request for the game data did not get through. Check the address is exactly https://wildwillows.app/GameData and if it looks right, ask your teacher: some school networks block outside websites.',
+			),
 		},
 		{
 			key: 'json-parse',
 			match: /unexpected token '?<'?|is not valid json/i,
-			title: 'That answer was not the data',
-			help:
-				'The server sent back a webpage (usually an error page) where your code expected JSON. ' +
-				'Check the address you passed to fetch().',
+			title: T('That answer was not the data'),
+			help: T(
+				'The server sent back a webpage (usually an error page) where your code expected JSON. Check the address you passed to fetch().',
+			),
 		},
 		{
 			key: 'null-property',
 			match: /(reading|properties) (of )?'?null'?|of null/i,
-			title: 'That element is not on the page',
-			help:
-				'querySelector gives you null when it cannot find what you asked for, and null means ' +
-				'"deliberately nothing". Check the spelling in your HTML and your JavaScript, and remember ' +
-				'#name looks for id="name", while .name looks for class="name".',
+			title: T('That element is not on the page'),
+			help: T(
+				'querySelector gives you null when it cannot find what you asked for, and null means "deliberately nothing". Check the spelling in your HTML and your JavaScript, and remember #name looks for id="name", while .name looks for class="name".',
+			),
 		},
 		{
 			key: 'undefined-property',
 			match: /(reading|properties) (of )?'?undefined'?|of undefined/i,
-			title: 'That piece of the data is not there',
-			help:
-				'undefined means "nothing found". You asked for something the data does not have. Check the ' +
-				'spelling of the property, and check you are not one level too deep (data.animals[0].name, ' +
-				'not data.animals.name).',
+			title: T('That piece of the data is not there'),
+			help: T(
+				'undefined means "nothing found". You asked for something the data does not have. Check the spelling of the property, and check you are not one level too deep (data.animals[0].name, not data.animals.name).',
+			),
 		},
 		{
 			key: 'not-defined',
 			match: /is not defined/i,
-			title: 'JavaScript does not recognize that name',
-			help:
-				'Either it is spelled differently from where you created it, or it does not exist yet. ' +
-				'Capital letters count: animal and Animal are two different names.',
+			title: T('JavaScript does not recognize that name'),
+			help: T(
+				'Either it is spelled differently from where you created it, or it does not exist yet. Capital letters count: animal and Animal are two different names.',
+			),
 		},
 		{
 			key: 'not-a-function',
 			match: /is not a function/i,
-			title: 'That is not something you can call',
-			help:
-				'You put () after something that is not a function, often a typo in the method name, or a ' +
-				'value that turned out to be undefined.',
+			title: T('That is not something you can call'),
+			help: T(
+				'You put () after something that is not a function, often a typo in the method name, or a value that turned out to be undefined.',
+			),
 		},
 		{
 			key: 'await-async',
 			match: /await is only valid|await outside/i,
-			title: 'await needs an async function',
-			help: 'await only works inside a function marked async. Check that the word async is on the function it sits in.',
+			title: T('await needs an async function'),
+			help: T(
+				'await only works inside a function marked async. Check that the word async is on the function it sits in.',
+			),
 		},
 		{
 			key: 'const-assign',
 			match: /assignment to constant|invalid assignment/i,
-			title: 'That value cannot be changed',
-			help: 'A const can be set once. Use let instead if you need to change it later.',
+			title: T('That value cannot be changed'),
+			help: T('A const can be set once. Use let instead if you need to change it later.'),
 		},
 		{
 			key: 'not-iterable',
 			match: /is not iterable/i,
-			title: 'That is not a list',
-			help:
-				'for...of and the array methods need an array. Check what you actually got: it may be a single ' +
-				'object, or undefined.',
+			title: T('That is not a list'),
+			help: T(
+				'for...of and the array methods need an array. Check what you actually got: it may be a single object, or undefined.',
+			),
 		},
 		{
 			key: 'unexpected-eof',
@@ -196,8 +277,8 @@
 			 * students most likely to hit it are the least able to tell that those
 			 * are the same thing. */
 			match: /unexpected end of (input|script)|unexpected eof/i,
-			title: 'Something was left open',
-			help: 'Usually a missing } or ) or a missing closing quote. Check the end of the last few lines you wrote.',
+			title: T('Something was left open'),
+			help: T('Usually a missing } or ) or a missing closing quote. Check the end of the last few lines you wrote.'),
 		},
 		{
 			key: 'masked',
@@ -206,19 +287,18 @@
 			 * reaching this means something rarer — but it still must not leave a
 			 * student staring at two words. */
 			match: /^\s*script error\.?\s*$/i,
-			title: 'Your code stopped, and the browser would not say why',
-			help:
-				'Safari hides the details of some errors for security reasons. Check the last thing you ' +
-				'changed, and try commenting lines out until the page runs again. The last line you removed ' +
-				'is the one to look at.',
+			title: T('Your code stopped, and the browser would not say why'),
+			help: T(
+				'Safari hides the details of some errors for security reasons. Check the last thing you changed, and try commenting lines out until the page runs again. The last line you removed is the one to look at.',
+			),
 		},
 		{
 			key: 'syntax',
 			match: /syntaxerror|unexpected token|unexpected identifier/i,
-			title: 'JavaScript could not read that',
-			help:
-				'A typo somewhere in the shape of the code: a missing comma, bracket or quote. The line number ' +
-				'is where JavaScript gave up, so the real mistake is often just above it.',
+			title: T('JavaScript could not read that'),
+			help: T(
+				'A typo somewhere in the shape of the code: a missing comma, bracket or quote. The line number is where JavaScript gave up, so the real mistake is often just above it.',
+			),
 		},
 	];
 
@@ -292,7 +372,11 @@
 		for (var i = 0; i < ERROR_HELP.length; i++) {
 			if (ERROR_HELP[i].match.test(message)) return ERROR_HELP[i];
 		}
-		return { key: 'other', title: 'Something went wrong', help: 'Read the message above and check the line it names.' };
+		return {
+			key: 'other',
+			title: T('Something went wrong'),
+			help: T('Read the message above and check the line it names.'),
+		};
 	}
 
 	/* --------------------------------------------------------------- telemetry */
@@ -492,16 +576,16 @@
 
 	var SILENT_HINTS = {
 		'object-object': {
-			title: 'Your page is showing [object Object]',
-			help:
-				'You are putting a whole object on the page where you meant one part of it. ' +
-				'Try adding the piece you want, for example .name instead of the whole animal.',
+			title: T('Your page is showing [object Object]'),
+			help: T(
+				'You are putting a whole object on the page where you meant one part of it. Try adding the piece you want, for example .name instead of the whole animal.',
+			),
 		},
 		'undefined-text': {
-			title: 'Your page is showing the word "undefined"',
-			help:
-				'Something you asked for was not there. Check the spelling of the property, and check the data ' +
-				'actually arrived before you used it.',
+			title: T('Your page is showing the word "undefined"'),
+			help: T(
+				'Something you asked for was not there. Check the spelling of the property, and check the data actually arrived before you used it.',
+			),
 		},
 	};
 
@@ -562,7 +646,7 @@
 		area.className = 'wwr-code';
 		area.value = value || '';
 		area.spellcheck = false;
-		area.setAttribute('aria-label', file + ', code editor');
+		area.setAttribute('aria-label', file + T(', code editor'));
 		/* Real keyboards, real settings: without these a browser will happily
 		 * autocapitalise a student's first line of JavaScript into a SyntaxError. */
 		area.setAttribute('autocomplete', 'off');
@@ -578,7 +662,7 @@
 		var howto = document.createElement('span');
 		howto.className = 'sr-only';
 		howto.id = 'wwr-howto-' + file.replace(/[^a-z0-9]/gi, '-') + '-' + Math.round(performance.now() * 1000);
-		howto.textContent = 'Tab inserts two spaces. To move focus out of the editor, press Escape and then Tab.';
+		howto.textContent = T('Tab inserts two spaces. To move focus out of the editor, press Escape and then Tab.');
 		area.setAttribute('aria-describedby', howto.id);
 
 		wrap.appendChild(howto);
@@ -718,12 +802,20 @@
 		var views = document.createElement('div');
 		views.className = 'wwr-views';
 		views.setAttribute('role', 'group');
-		views.setAttribute('aria-label', 'What to show');
+		views.setAttribute('aria-label', T('What to show'));
 
 		var VIEWS = [
-			{ id: 'split', label: 'Split', icon: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/>' },
-			{ id: 'code', label: 'Code', icon: '<path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5"/>' },
-			{ id: 'preview', label: 'Page', icon: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/>' },
+			{
+				id: 'split',
+				label: T('Split'),
+				icon: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/>',
+			},
+			{ id: 'code', label: T('Code'), icon: '<path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5"/>' },
+			{
+				id: 'preview',
+				label: T('Page'),
+				icon: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/>',
+			},
 		];
 		var viewBtns = {};
 		VIEWS.forEach(function (v) {
@@ -731,7 +823,7 @@
 			b.type = 'button';
 			b.className = 'wwr-view' + (v.id === 'split' ? ' is-on' : '');
 			b.title = v.label;
-			b.setAttribute('aria-label', 'Show ' + v.label.toLowerCase());
+			b.setAttribute('aria-label', T('Show') + ' ' + v.label.toLowerCase());
 			b.setAttribute('aria-pressed', v.id === 'split' ? 'true' : 'false');
 			b.innerHTML =
 				'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
@@ -746,10 +838,10 @@
 		});
 		if (!consoleOnly) bar.appendChild(views);
 
-		var runBtn = button('Run', 'wwr-run', ICON_RUN);
-		var resetBtn = button('Reset', 'wwr-reset', ICON_RESET);
-		var openBtn = button('Open', 'wwr-open', ICON_OPEN);
-		openBtn.title = 'Open your page in a new tab';
+		var runBtn = button(T('Run'), 'wwr-run', ICON_RUN);
+		var resetBtn = button(T('Reset'), 'wwr-reset', ICON_RESET);
+		var openBtn = button(T('Open'), 'wwr-open', ICON_OPEN);
+		openBtn.title = T('Open your page in a new tab');
 		/* Opening a blank page in a new tab is not a thing worth offering. */
 		if (!consoleOnly) bar.appendChild(openBtn);
 		bar.appendChild(runBtn);
@@ -860,7 +952,7 @@
 		function makeFrame() {
 			var f = document.createElement('iframe');
 			f.className = 'wwr-preview';
-			f.title = 'Live preview' + (label ? ': ' + label : '');
+			f.title = T('Live preview') + (label ? ': ' + label : '');
 			/* allow-scripts WITHOUT allow-same-origin: student code runs on an opaque
 			 * origin and cannot reach this page, its storage, or its cookies. */
 			f.setAttribute('sandbox', 'allow-scripts');
@@ -901,12 +993,15 @@
 
 		/* The console's own empty-state line, rendered by CSS from this attribute so
 		 * that there is one of them rather than one per state. */
-		var CONSOLE_EMPTY = 'Nothing logged yet. Use console.log(...) in your JavaScript to print something here.';
+		var CONSOLE_EMPTY = T('Nothing logged yet. Use console.log(...) in your JavaScript to print something here.');
 
 		function promptText() {
-			if (rendered) return 'Press Run to update this.';
-			if (callsNetwork) return consoleOnly ? 'Press Run to send the request and log the answer.' : 'Press Run to send the request.';
-			return consoleOnly ? 'Press Run to see the output.' : 'Press Run to see your page.';
+			if (rendered) return T('Press Run to update this.');
+			if (callsNetwork)
+				return consoleOnly
+					? T('Press Run to send the request and log the answer.')
+					: T('Press Run to send the request.');
+			return consoleOnly ? T('Press Run to see the output.') : T('Press Run to see your page.');
 		}
 
 		function showPrompt() {
@@ -940,10 +1035,10 @@
 		if (showConsole) {
 			var chead = document.createElement('div');
 			chead.className = 'wwr-console-head';
-			chead.title = 'Drag to resize, or double-click to collapse';
+			chead.title = T('Drag to resize, or double-click to collapse');
 
 			var ctitle = document.createElement('span');
-			ctitle.textContent = 'Console';
+			ctitle.textContent = T('Console');
 			chead.appendChild(ctitle);
 
 			var cspace = document.createElement('span');
@@ -972,7 +1067,7 @@
 				consoleBox.classList.toggle('is-collapsed', collapsed);
 				consoleBox.style.height = collapsed ? '' : lastHeight + 'px';
 				cfold.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-				cfold.setAttribute('aria-label', collapsed ? 'Show the console' : 'Hide the console');
+				cfold.setAttribute('aria-label', collapsed ? T('Show the console') : T('Hide the console'));
 				metric(collapsed ? 'console_collapsed' : 'console_expanded', host);
 			}
 
@@ -1022,7 +1117,7 @@
 			chead.tabIndex = 0;
 			chead.setAttribute('role', 'separator');
 			chead.setAttribute('aria-orientation', 'horizontal');
-			chead.setAttribute('aria-label', 'Console size');
+			chead.setAttribute('aria-label', T('Console size'));
 			chead.addEventListener('keydown', function (e) {
 				if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
 					e.preventDefault();
@@ -1165,7 +1260,10 @@
 			if (syntaxProblem) {
 				var si = explain(syntaxProblem.message);
 				showError(si.title, syntaxProblem.message, si.help, syntaxProblem.line);
-				logToConsole('error', syntaxProblem.message + (syntaxProblem.line ? '  (line ' + syntaxProblem.line + ')' : ''));
+				logToConsole(
+					'error',
+					syntaxProblem.message + (syntaxProblem.line ? '  (line ' + syntaxProblem.line + ')' : ''),
+				);
 				metric('errors_' + si.key, host);
 			}
 
@@ -1220,7 +1318,12 @@
 				window.open(openedUrl, '_blank', 'noopener');
 				metric('open_tab', host);
 			} catch (e) {
-				showError('Could not open a new tab', '', 'Your browser blocked the pop-up. Allow pop-ups for this page and try again.', null);
+				showError(
+					T('Could not open a new tab'),
+					'',
+					T('Your browser blocked the pop-up. Allow pop-ups for this page and try again.'),
+					null,
+				);
 			}
 		}
 
@@ -1424,8 +1527,7 @@
 	var ICON_OPEN =
 		'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5 11 13"/>' +
 		'<path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>';
-	var ICON_RESET =
-		'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.2 4v5h5"/>';
+	var ICON_RESET = '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.2 4v5h5"/>';
 
 	function button(text, cls, icon) {
 		var b = document.createElement('button');
@@ -1471,7 +1573,9 @@
 	/** Starter code is indented to match the page's HTML; students should not see
 	 *  that indentation. Strip the common leading whitespace, tabs or spaces. */
 	function dedent(text) {
-		var lines = String(text).replace(/^\n+|\s+$/g, '').split('\n');
+		var lines = String(text)
+			.replace(/^\n+|\s+$/g, '')
+			.split('\n');
 		var indent = null;
 		lines.forEach(function (l) {
 			if (!l.trim()) return;

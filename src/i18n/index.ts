@@ -71,11 +71,45 @@ export async function chooseLocale(locale: string): Promise<void> {
 	} catch {
 		/* storage unavailable (private mode etc.) — still applies for the session */
 	}
+	await applyLocale(locale);
+}
+
+/** Apply without saving it — for the first-run guess from the browser. */
+async function applyLocale(locale: string): Promise<void> {
 	if (!loadedLocales.has(locale)) {
 		await LOCALE_LOADERS[locale]?.();
 		loadedLocales.add(locale);
 	}
 	setLocale(locale);
+}
+
+/** `?lang=` on the address, if it names a language we ship. Removed from the
+ *  address once read, so a reload or a shared link does not keep forcing it. */
+function linkLocale(): string | null {
+	if (typeof location === 'undefined') return null;
+	try {
+		const url = new URL(location.href);
+		const lang = (url.searchParams.get('lang') || '').toLowerCase();
+		if (!url.searchParams.has('lang')) return null;
+		url.searchParams.delete('lang');
+		history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+		return lang in LOCALE_NAMES ? lang : null;
+	} catch {
+		return null;
+	}
+}
+
+/** The first of the browser's preferred languages that we ship, if any. */
+function browserLocale(): string | null {
+	if (typeof navigator === 'undefined') return null;
+	const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+	for (const tag of prefs) {
+		const base = String(tag || '')
+			.toLowerCase()
+			.split('-')[0];
+		if (base in LOCALE_NAMES) return base;
+	}
+	return null;
 }
 
 // Restore the saved language at import time. Catalog loading is async, so we
@@ -84,8 +118,27 @@ export async function chooseLocale(locale: string): Promise<void> {
 // saved language from the start, instead of baking in English for a beat.
 export const localeReady: Promise<void> = (async () => {
 	try {
+		// A link from the website carries the language the visitor was reading in
+		// (play.wildwillows.app/?lang=es), so going from the Spanish site to the
+		// game stays in Spanish, and the English site stays in English. It counts
+		// as a choice and is saved; the parameter is then dropped from the address.
+		const fromLink = linkLocale();
+		if (fromLink) {
+			if (fromLink !== getLocale()) await chooseLocale(fromLink);
+			else localStorage.setItem(STORAGE_KEY, fromLink);
+			return;
+		}
 		const saved = localStorage.getItem(STORAGE_KEY);
-		if (saved && saved in LOCALE_NAMES && saved !== getLocale()) await chooseLocale(saved);
+		if (saved && saved in LOCALE_NAMES) {
+			if (saved !== getLocale()) await chooseLocale(saved);
+		} else {
+			// First run, nothing chosen yet: start in the browser's language when we
+			// have it, so a Spanish-speaking player isn't dropped into English and
+			// left to hunt for the setting. Not saved — the title-screen language
+			// button (or Settings) is where an explicit choice gets remembered.
+			const guess = browserLocale();
+			if (guess && guess !== getLocale()) await applyLocale(guess);
+		}
 	} catch {
 		/* storage unavailable */
 	}

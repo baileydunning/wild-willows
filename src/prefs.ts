@@ -66,6 +66,9 @@ export interface Prefs {
 	keybinds: Record<string, string[]>;
 	/** Show the pulsing ring + key badge over the nearest interactable. */
 	interactHint: boolean;
+	/** Click (or tap) a spot to walk there, and click something far away to walk
+	 *  over and use it. On by default; the keys and sticks work either way. */
+	clickToMove: boolean;
 	/** Swap the game's wording for plainer phrasing (~5th-grade reading level):
 	 *  shorter sentences, everyday words, jargon dropped or explained in place.
 	 *  Applies to the interface AND the nature writing. */
@@ -102,6 +105,7 @@ const DEFAULTS: Prefs = {
 	sfxVolume: 0.75,
 	keybinds: {},
 	interactHint: true,
+	clickToMove: true,
 	simpleText: false,
 	graphicsQuality: 'high',
 	frameCap: 0,
@@ -242,6 +246,7 @@ export function normalizePrefs(raw: any, fallbackReduce = false, fallbackQuality
 		sfxVolume: normalizeVolume(o.sfxVolume, DEFAULTS.sfxVolume),
 		keybinds: normalizeKeybinds(o.keybinds),
 		interactHint: typeof o.interactHint === 'boolean' ? o.interactHint : DEFAULTS.interactHint,
+		clickToMove: typeof o.clickToMove === 'boolean' ? o.clickToMove : DEFAULTS.clickToMove,
 		simpleText: typeof o.simpleText === 'boolean' ? o.simpleText : DEFAULTS.simpleText,
 		graphicsQuality: GRAPHICS_QUALITIES.includes(o.graphicsQuality) ? o.graphicsQuality : fallbackQuality,
 		frameCap: FRAME_CAPS.includes(o.frameCap) ? o.frameCap : DEFAULTS.frameCap,

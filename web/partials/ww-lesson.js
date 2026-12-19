@@ -21,6 +21,31 @@
 (function () {
 	'use strict';
 
+	/* Interface text for the Spanish pages (<html lang="es">). Keys are the
+	   English strings exactly as written below; anything missing stays English. */
+	var WW_ES_ON = /^es\b/i.test(document.documentElement.lang || '');
+	var WW_ES = {
+		'null: nothing, on purpose': 'null: nada, a propósito',
+		'undefined: there is nothing here': 'undefined: aquí no hay nada',
+		'Asking…': 'Preguntando…',
+		'top-level keys': 'claves de primer nivel',
+		'The request did not get through. That is usually the school network blocking it rather than anything on this page. Try again, and tell your teacher if it keeps happening.':
+			'La petición no llegó. Normalmente es la red de la escuela bloqueándola, no algo de esta página. Vuelve a intentarlo, y avísale a tu docente si sigue pasando.',
+		'Start the path with `data`.': 'Empieza la ruta con `data`.',
+		'undefined: there is nothing at that path. Not an error, not zero, not empty. It is JavaScript saying "nothing here".':
+			'undefined: no hay nada en esa ruta. No es un error, ni cero, ni vacío. Es JavaScript diciendo "aquí no hay nada".',
+		'Could not load the data to look in. Check the network and try the button in chapter 3.':
+			'No se pudieron cargar los datos para buscar. Revisa la red y prueba el botón del capítulo 4.',
+		status: 'estado',
+		took: 'tardó',
+		size: 'tamaño',
+		cached: 'en caché',
+		'n/a': 'n/d',
+	};
+	function T(s) {
+		return (WW_ES_ON && WW_ES[s]) || s;
+	}
+
 	var CHAPTERS = 10;
 	var API_URL = 'https://wildwillows.app/GameData';
 	var DONE_KEY = 'wwLessonDone'; // chapters seen, for the rail's ticks
@@ -372,13 +397,18 @@
 	 *  chapter 5 explorer, so chapter 3's table gets used rather than read once. */
 	function describe(v) {
 		var t = typeOf(v);
-		if (t === 'array') return 'an array of ' + v.length + ' thing' + (v.length === 1 ? '' : 's');
+		if (t === 'array') {
+			if (WW_ES_ON) return 'un arreglo de ' + v.length + (v.length === 1 ? ' elemento' : ' elementos');
+			return 'an array of ' + v.length + ' thing' + (v.length === 1 ? '' : 's');
+		}
 		if (t === 'object') {
 			var n = Object.keys(v).length;
+			if (WW_ES_ON) return 'un objeto con ' + n + (n === 1 ? ' parte' : ' partes');
 			return 'an object with ' + n + ' part' + (n === 1 ? '' : 's');
 		}
-		if (t === 'null') return 'null: nothing, on purpose';
-		if (t === 'undefined') return 'undefined: there is nothing here';
+		if (t === 'null') return T('null: nothing, on purpose');
+		if (t === 'undefined') return T('undefined: there is nothing here');
+		if (WW_ES_ON) return 'un valor de tipo ' + t;
 		return 'a ' + t;
 	}
 
@@ -540,7 +570,7 @@
 		btn.addEventListener('click', function () {
 			btn.disabled = true;
 			var label = btn.textContent;
-			btn.textContent = 'Asking…';
+			btn.textContent = T('Asking…');
 			out.hidden = false;
 			out.innerHTML = '';
 			loadGameData()
@@ -551,10 +581,10 @@
 					/* REAL NUMBERS FROM THEIR OWN NETWORK. A screenshot of a response
 					 * teaches nothing; "412 ms, 318 KB, on this school's wifi" is a
 					 * fact about the machine in front of them. */
-					out.appendChild(stat(r.cached ? 'n/a' : r.status, 'status'));
-					out.appendChild(stat(r.cached ? 'cached' : r.ms + ' ms', 'took'));
-					out.appendChild(stat(r.cached ? 'n/a' : Math.round(r.bytes / 1024) + ' KB', 'size'));
-					out.appendChild(stat(Object.keys(r.data).length, 'top-level keys'));
+					out.appendChild(stat(r.cached ? T('n/a') : r.status, T('status')));
+					out.appendChild(stat(r.cached ? T('cached') : r.ms + ' ms', T('took')));
+					out.appendChild(stat(r.cached ? T('n/a') : Math.round(r.bytes / 1024) + ' KB', T('size')));
+					out.appendChild(stat(Object.keys(r.data).length, T('top-level keys')));
 					showCacheNote(probe, r.cached);
 					if (tree) renderTree(tree, r.data, 1);
 				})
@@ -562,8 +592,9 @@
 					btn.disabled = false;
 					btn.textContent = label;
 					bump('fetch_failed');
-					out.textContent =
-						'The request did not get through. That is usually the school network blocking it rather than anything on this page. Try again, and tell your teacher if it keeps happening.';
+					out.textContent = T(
+						'The request did not get through. That is usually the school network blocking it rather than anything on this page. Try again, and tell your teacher if it keeps happening.',
+					);
 				});
 		});
 	}
@@ -588,12 +619,17 @@
 		var note = $('.probe-cache', probe);
 		if (!note) {
 			note = el('p', 'probe-note probe-cache');
-			note.innerHTML =
-				'<b>That one did not leave your computer.</b> The page already had the answer from the first press, so it used its copy instead of asking again. ' +
-				'Keeping a copy of an answer so you do not have to ask for it again is called <b>caching</b>, and it is why there is no status, time or size this round: nothing crossed the network. ' +
-				'It is worth doing because asking again is slow, costs whoever runs the server, and can fail. This answer is about half a megabyte, is the same for everybody, and only changes when the game ships an update, ' +
-				'so a class of thirty asking for it should not mean thirty trips. Your browser caches, and so does Wild Willows, in ' +
-				'<a href="/developers/api#caching-explained" target="_blank" rel="noopener">a few different places at once</a>. Reload the page if you want to watch a real request again.';
+			note.innerHTML = WW_ES_ON
+				? '<b>Esa no salió de tu computadora.</b> La página ya tenía la respuesta de la primera vez, así que usó su copia en vez de volver a preguntar. ' +
+					'Guardar una copia de una respuesta para no tener que volver a pedirla se llama <b>caché</b>, y es la razón por la que esta vez no hay estado, tiempo ni tamaño: nada cruzó la red. ' +
+					'Vale la pena porque volver a preguntar es lento, le cuesta a quien mantiene el servidor y puede fallar. Esta respuesta pesa alrededor de medio megabyte, es igual para todos y solo cambia cuando el juego publica una actualización, ' +
+					'así que una clase de treinta pidiéndola no debería significar treinta viajes. Tu navegador guarda copias, y Wild Willows también, en ' +
+					'<a href="/es/developers/api#caching-explained" target="_blank" rel="noopener">varios lugares distintos a la vez</a>. Recarga la página si quieres volver a ver una petición real.'
+				: '<b>That one did not leave your computer.</b> The page already had the answer from the first press, so it used its copy instead of asking again. ' +
+					'Keeping a copy of an answer so you do not have to ask for it again is called <b>caching</b>, and it is why there is no status, time or size this round: nothing crossed the network. ' +
+					'It is worth doing because asking again is slow, costs whoever runs the server, and can fail. This answer is about half a megabyte, is the same for everybody, and only changes when the game ships an update, ' +
+					'so a class of thirty asking for it should not mean thirty trips. Your browser caches, and so does Wild Willows, in ' +
+					'<a href="/developers/api#caching-explained" target="_blank" rel="noopener">a few different places at once</a>. Reload the page if you want to watch a real request again.';
 			if (standing && standing.parentNode) standing.parentNode.insertBefore(note, standing);
 			else probe.appendChild(note);
 		}
@@ -618,13 +654,16 @@
 
 	function parsePath(text) {
 		var src = String(text).trim();
-		if (src.indexOf('data') !== 0) return { error: 'Start the path with `data`.' };
+		if (src.indexOf('data') !== 0) return { error: T('Start the path with `data`.') };
 		var rest = src.slice(4);
 		var steps = [];
 		var re = /^\s*(?:\.([A-Za-z_$][\w$]*)|\[\s*(\d+)\s*\]|\[\s*'([^']*)'\s*\]|\[\s*"([^"]*)"\s*\])/;
 		while (rest.length) {
 			var m = re.exec(rest);
-			if (!m) return { error: 'I could not read this part: `' + rest.trim() + '`' };
+			if (!m)
+				return {
+					error: (WW_ES_ON ? 'No pude leer esta parte: `' : 'I could not read this part: `') + rest.trim() + '`',
+				};
 			steps.push(m[1] != null ? m[1] : m[2] != null ? Number(m[2]) : m[3] != null ? m[3] : m[4]);
 			rest = rest.slice(m[0].length);
 			if (/^\s*$/.test(rest)) break;
@@ -662,13 +701,19 @@
 				.then(function (r) {
 					var got = walk(r.data, parsed.steps);
 					if (got.missing)
-						return show('That path stops early: `' + parsed.steps.slice(0, got.at).join('.') + '` is not there.');
+						return show(
+							WW_ES_ON
+								? 'Esa ruta se corta antes: `' + parsed.steps.slice(0, got.at).join('.') + '` no existe.'
+								: 'That path stops early: `' + parsed.steps.slice(0, got.at).join('.') + '` is not there.',
+						);
 					var v = got.value;
 					if (v === undefined) {
 						/* The undefined callout from the plan, delivered by the student's
 						 * own typo rather than by a paragraph they skimmed. */
 						show(
-							'undefined: there is nothing at that path. Not an error, not zero, not empty. It is JavaScript saying "nothing here".',
+							T(
+								'undefined: there is nothing at that path. Not an error, not zero, not empty. It is JavaScript saying "nothing here".',
+							),
 						);
 					} else {
 						show(describe(v) + (typeOf(v) === 'string' ? ': ' + literal(v) : ''));
@@ -681,7 +726,7 @@
 					bump('types_tree-expanded');
 				})
 				.catch(function () {
-					show('Could not load the data to look in. Check the network and try the button in chapter 3.');
+					show(T('Could not load the data to look in. Check the network and try the button in chapter 3.'));
 				});
 		}
 
