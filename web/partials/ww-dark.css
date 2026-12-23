@@ -277,3 +277,13 @@
 [data-theme='dark'] .play-btn {
 	color: #121314;
 }
+
+/* The Mac App Store button only sits in the night-sky bands (the hero and the
+   closing call to action), which stay dark in both themes. Repointed --panel
+   turned it into a charcoal slab there, so it keeps its light-theme paper look:
+   #39604a on #fdfaf1 is 6.9. */
+[data-theme='dark'] .btn-paper[data-track='appstore'] {
+	background: #fdfaf1;
+	color: #39604a;
+	box-shadow: 0 3px 0 #e3d9bc, 0 8px 22px rgba(0, 0, 0, 0.28);
+}

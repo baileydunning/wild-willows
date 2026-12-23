@@ -4354,13 +4354,13 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('meadow', 'Willow Meadow') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
 			get label() {
-				return t('game.label.walkBackTo', {
-					name: this.biomeName('meadow', 'Willow Meadow'),
-				});
+				return backLabel();
 			},
 			action: () => bridge.emit('request-area', { area: 'meadow' }),
 		});
@@ -4401,13 +4401,13 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('forest', 'Old Hollow Forest') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
 			get label() {
-				return t('game.label.walkBackTo', {
-					name: this.biomeName('forest', 'Old Hollow Forest'),
-				});
+				return backLabel();
 			},
 			action: () => bridge.emit('request-area', { area: 'forest' }),
 		});
@@ -4449,13 +4449,13 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('wetland', 'Rushwater Wetland') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
 			get label() {
-				return t('game.label.walkBackTo', {
-					name: this.biomeName('wetland', 'Rushwater Wetland'),
-				});
+				return backLabel();
 			},
 			action: () => bridge.emit('request-area', { area: 'wetland' }),
 		});
@@ -4500,13 +4500,13 @@ export class WorldScene extends Phaser.Scene {
 		// gate back to the desert on the west edge
 		const gx = 1.2 * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('desert', 'Redstone Scrubland') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
 			get label() {
-				return t('game.label.walkBackTo', {
-					name: this.biomeName('desert', 'Redstone Scrubland'),
-				});
+				return backLabel();
 			},
 			action: () => bridge.emit('request-area', { area: 'desert' }),
 		});
@@ -4549,13 +4549,13 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackUpTo', { name: this.biomeName('alpine', 'Graywind Heights') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
 			get label() {
-				return t('game.label.walkBackUpTo', {
-					name: this.biomeName('alpine', 'Graywind Heights'),
-				});
+				return backLabel();
 			},
 			action: () => bridge.emit('request-area', { area: 'alpine' }),
 		});
