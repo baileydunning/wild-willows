@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { bridge } from './bridge';
 import { serverNow } from '../serverClock';
+import { ClickWalk, type WalkTarget } from './clickWalk';
 import { DogWalker, DOG_HOLD_MS } from './dogWalk';
 import { getCompanion, getDogName, setCompanion } from '../dogNames';
 import { DOG_POWERS, dogPower, regrowScaleFor, ridesLight, walkScale } from '../dogs';
@@ -240,6 +241,8 @@ interface ToyRest {
 interface Interactable {
 	x: number;
 	y: number;
+	/** Usually a getter (`get label() { return t(…) }`) so the prompt follows a
+	 *  mid-game language switch instead of keeping the text from scene build. */
 	label: string;
 	action: () => void;
 	/** Optional live-computed prompt (recomputed each frame while you're near),
@@ -470,6 +473,14 @@ export class WorldScene extends Phaser.Scene {
 	 *  rather than sit on — which changes the pose, the tilt, and what the animals
 	 *  that come over do once they get here. */
 	private sitting: { x: number; y: number; recline?: boolean } | null = null;
+	// Click to move (playtest: a tester asked to be able to click a spot and walk
+	// there rather than only steering with the keys). Set by a click on open
+	// ground, on something too far away to use, or on a tile a tool cannot reach
+	// yet; walked toward in handleMovement through the same collision as the keys,
+	// and dropped the moment any key, stick or joystick asks for movement. The
+	// rules for when a walk ends live in clickWalk.ts.
+	private walk = new ClickWalk(() => this.hideMoveMarker());
+	private moveMarker: Phaser.GameObjects.Graphics | null = null;
 	// When the caretaker sat down. Sitting still is the one thing in the game
 	// that pays for doing nothing — animals with a reason to be near this seat
 	// work their way over (see the stillness block in worldRules.ts, which
@@ -906,6 +917,11 @@ export class WorldScene extends Phaser.Scene {
 		this.lampGlow = undefined;
 		this.lampGlows = [];
 		this.sitting = null; // a fresh area starts you on your feet
+		// A walk belongs to the area it was clicked in: its spot, its action and its
+		// ring are all in a world that is gone. The ring first, so ending the walk
+		// does not reach for a destroyed one.
+		this.moveMarker = null;
+		this.walk.cancel();
 		this.endStillness();
 		this.lightMaskRT = undefined;
 		this.lightBrush = undefined;
@@ -1646,7 +1662,13 @@ export class WorldScene extends Phaser.Scene {
 		// restart. (Indoors always rebuilds, so the decorated room updates too.)
 		this.unsubs.push(bridge.on('home-upgraded', () => this.playBuild()));
 		this.unsubs.push(bridge.on('station-upgraded', () => this.playBuild()));
-		this.unsubs.push(bridge.on('tool-selected', (toolId: string) => (this.activeTool = toolId)));
+		this.unsubs.push(
+			bridge.on('tool-selected', (toolId: string) => {
+				// What the walk was going to do was decided for the tool you just put away.
+				if (toolId !== this.activeTool) this.walk.cancelAction();
+				this.activeTool = toolId;
+			}),
+		);
 		this.unsubs.push(bridge.on('collected', (p: any) => this.playPickup(p)));
 		this.unsubs.push(bridge.on('terraformed', (p: any) => this.playTerraformFx(p)));
 		this.unsubs.push(
@@ -1664,6 +1686,8 @@ export class WorldScene extends Phaser.Scene {
 				// makes a redundant event harmless no matter where it came from.
 				if (area === this.area) return;
 				this.exitPlacement();
+				// The restart waits for the next step; the walk must not arrive before it.
+				this.walk.cancel();
 				this.scene.restart({ area, spawn: this.spawnFor(area, this.area) });
 			}),
 		);
@@ -1697,6 +1721,10 @@ export class WorldScene extends Phaser.Scene {
 
 	private installPointer() {
 		this.input.on('pointerdown', (pointer: Phaser.Input.Pointer, over: any[]) => {
+			// Every click comes through here after the handler of whatever it landed on,
+			// so this is the one place a new click ends the walk before it, whether it
+			// did something on the spot or nothing at all.
+			this.walk.clicked(pointer.event);
 			// A panel/card/help overlay is open — swallow the click so it doesn't
 			// move the player or place items on the world behind the modal.
 			if (bridge.shared.uiBlocking) return;
@@ -1764,16 +1792,41 @@ export class WorldScene extends Phaser.Scene {
 				}
 				return;
 			}
-			// terraform with shovel / watering can on an empty reachable tile
-			if (
-				this.terraformAction() &&
-				(!over || over.length === 0) &&
-				this.tileReachable(tx, ty) &&
-				!this.terraformRepeatGuard(tx, ty)
-			) {
-				bridge.emit('terraform-at', this.terraformPayload(tx, ty));
-			}
+			if (over && over.length > 0) return; // the thing under the pointer handled it
+			if (this.terraformClick(pointer, tx, ty)) return;
+			if (this.clickToMoveOn(pointer)) this.walkTo(pointer, pointer.worldX, pointer.worldY);
 		});
+	}
+
+	/**
+	 * A click on a tile with the shovel or watering can in hand: work it now if it
+	 * is in reach, otherwise walk over and work it on arrival. Bare ground, garden
+	 * beds and gathering spots all come through here, and both the now and the
+	 * later go through the repeat guard. `before` runs just ahead of the command.
+	 * Returns false when the tool had no use for the click.
+	 */
+	private terraformClick(
+		pointer: Phaser.Input.Pointer,
+		tx: number,
+		ty: number,
+		before?: (tx: number, ty: number) => void,
+	): boolean {
+		if (!this.terraformAction()) return false;
+		const work = () => {
+			if (!this.terraformAction() || !this.tileReachable(tx, ty) || this.terraformRepeatGuard(tx, ty)) return;
+			before?.(tx, ty);
+			bridge.emit('terraform-at', this.terraformPayload(tx, ty));
+		};
+		if (this.tileReachable(tx, ty)) {
+			work();
+			return true; // a swallowed repeat is still this click's answer
+		}
+		if (!this.clickToMoveOn(pointer) || !this.canPlaceAt(tx, ty, true)) return false;
+		this.walkTo(pointer, tx * TILE + TILE / 2, ty * TILE + TILE / 2, {
+			arrived: () => this.tileReachable(tx, ty),
+			onArrive: work,
+		});
+		return true;
 	}
 
 	/**
@@ -1784,6 +1837,8 @@ export class WorldScene extends Phaser.Scene {
 	 */
 	private shutdown() {
 		this.alive = false;
+		this.moveMarker = null; // goes with the display list
+		this.walk.cancel();
 		this.dogWalker?.destroy();
 		this.dogWalker = null;
 		bridge.shared.dogs = null;
@@ -2423,7 +2478,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: r.doorX * TILE + 16,
 			y: r.doorY * TILE + 16,
-			label: t('game.label.stepOutside'),
+			get label() {
+				return t('game.label.stepOutside');
+			},
 			action: () => bridge.emit('request-area', { area: outside }),
 		});
 	}
@@ -3615,7 +3672,9 @@ export class WorldScene extends Phaser.Scene {
 				const dipIt: Interactable = {
 					x,
 					y,
-					label: t('game.label.dipWater'),
+					get label() {
+						return t('game.label.dipWater');
+					},
 					action: () =>
 						bridge.emit('collect-node', {
 							biomeId: this.area,
@@ -3638,7 +3697,9 @@ export class WorldScene extends Phaser.Scene {
 		const it: Interactable = {
 			x,
 			y,
-			label: t('game.label.plantBed'),
+			get label() {
+				return t('game.label.plantBed');
+			},
 			verb: t('game.verb.plant'),
 			action: () => bridge.emit('bed-clicked', { area: this.area, x: tile.x, y: tile.y }),
 		};
@@ -3696,15 +3757,27 @@ export class WorldScene extends Phaser.Scene {
 			if (this.terraformAction() && opts.terraformPassthrough) {
 				const tx = Math.floor(pointer.worldX / TILE);
 				const ty = Math.floor(pointer.worldY / TILE);
-				if (this.tileReachable(tx, ty) && !this.terraformRepeatGuard(tx, ty)) {
-					opts.beforeTerraform?.(tx, ty);
-					bridge.emit('terraform-at', this.terraformPayload(tx, ty));
-				}
+				this.terraformClick(pointer, tx, ty, opts.beforeTerraform);
 				return;
 			}
 			if (pointer.event && (pointer.event as MouseEvent).shiftKey) return; // shift = pick up
+			// Nothing to do here right now (a gathering spot still regrowing): the
+			// click is just a click on the ground, so walk to it. You should be able
+			// to click anywhere to move there.
+			if (it.available && !it.available()) {
+				if (this.clickToMoveOn(pointer)) this.walkTo(pointer, pointer.worldX, pointer.worldY);
+				return;
+			}
 			const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, it.x, it.y);
 			if (dist <= 155) it.action();
+			else if (this.clickToMoveOn(pointer))
+				// Too far to use: walk over, then use it. Arriving at 120 rather than
+				// the 155 reach leaves room for the last step to land short.
+				this.walkTo(pointer, it.x, it.y, {
+					arrived: () => Phaser.Math.Distance.Between(this.player.x, this.player.y, it.x, it.y) <= 120,
+					onArrive: () => it.action(),
+					stuckToast: t('game.toast.walkCloser'),
+				});
 			else bridge.emit('toast', { text: t('game.toast.walkCloser'), kind: 'info' });
 		});
 	}
@@ -4000,7 +4073,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: door.x,
 			y: door.y,
-			label: t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) }),
+			get label() {
+				return t('game.label.enterStation', { name: t(`panels.stations.${biome}.name`) });
+			},
 			action: () => bridge.emit('request-area', { area: stationArea(biome) }),
 		});
 
@@ -4016,7 +4091,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: sx,
 			y: sy,
-			label: t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) }),
+			get label() {
+				return t('game.label.readStationSign', { name: t(`panels.stations.${biome}.name`) });
+			},
 			action: () => bridge.emit('open-station', { biome }),
 		});
 	}
@@ -4176,7 +4253,9 @@ export class WorldScene extends Phaser.Scene {
 			this.registerInteractable({
 				x,
 				y,
-				label: t(`panels.stations.fixtures.${f.id}.name`),
+				get label() {
+					return t(`panels.stations.fixtures.${f.id}.name`);
+				},
 				action: () => bridge.emit('open-station-fixture', { biome, id: f.id }),
 			});
 		}
@@ -4212,7 +4291,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: tx2,
 			y: ty2 + 26 * homeScale,
-			label: t('game.label.stepInside'),
+			get label() {
+				return t('game.label.stepInside');
+			},
 			action: () => bridge.emit('request-area', { area: 'home' }),
 		});
 		// the upgrade signpost — shown only while something's left to upgrade
@@ -4233,7 +4314,9 @@ export class WorldScene extends Phaser.Scene {
 			this.registerInteractable({
 				x: sgx,
 				y: sgy,
-				label: t('game.label.upgradeHome'),
+				get label() {
+					return t('game.label.upgradeHome');
+				},
 				action: () => bridge.emit('open-home'),
 			});
 		}
@@ -4288,12 +4371,14 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('meadow', 'Willow Meadow') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('meadow', 'Willow Meadow'),
-			}),
+			get label() {
+				return backLabel();
+			},
 			action: () => bridge.emit('request-area', { area: 'meadow' }),
 		});
 
@@ -4333,12 +4418,14 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('forest', 'Old Hollow Forest') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('forest', 'Old Hollow Forest'),
-			}),
+			get label() {
+				return backLabel();
+			},
 			action: () => bridge.emit('request-area', { area: 'forest' }),
 		});
 
@@ -4379,12 +4466,14 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('wetland', 'Rushwater Wetland') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('wetland', 'Rushwater Wetland'),
-			}),
+			get label() {
+				return backLabel();
+			},
 			action: () => bridge.emit('request-area', { area: 'wetland' }),
 		});
 
@@ -4428,12 +4517,14 @@ export class WorldScene extends Phaser.Scene {
 		// gate back to the desert on the west edge
 		const gx = 1.2 * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackTo', { name: this.biomeName('desert', 'Redstone Scrubland') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackTo', {
-				name: this.biomeName('desert', 'Redstone Scrubland'),
-			}),
+			get label() {
+				return backLabel();
+			},
 			action: () => bridge.emit('request-area', { area: 'desert' }),
 		});
 
@@ -4475,12 +4566,14 @@ export class WorldScene extends Phaser.Scene {
 		const gx = 1.2 * TILE;
 		const gy = this.dimsOf(this.area).gateY * TILE;
 		this.addDyn(this.img(gx, gy, 'gate').setDepth(gy));
+		// `this` inside the getter would be the interactable, not the scene.
+		const backLabel = () => t('game.label.walkBackUpTo', { name: this.biomeName('alpine', 'Graywind Heights') });
 		this.registerInteractable({
 			x: gx,
 			y: gy,
-			label: t('game.label.walkBackUpTo', {
-				name: this.biomeName('alpine', 'Graywind Heights'),
-			}),
+			get label() {
+				return backLabel();
+			},
 			action: () => bridge.emit('request-area', { area: 'alpine' }),
 		});
 
@@ -4491,7 +4584,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable({
 			x: sx,
 			y: sy,
-			label: t('game.label.lookOcean'),
+			get label() {
+				return t('game.label.lookOcean');
+			},
 			action: () =>
 				bridge.emit('toast', {
 					text: t('game.toast.oceanView'),
@@ -4661,9 +4756,11 @@ export class WorldScene extends Phaser.Scene {
 		const it: Interactable = {
 			x,
 			y,
-			label: t('game.label.gather', {
-				name: content('resource', node.resourceId, 'name', res?.name || node.resourceId),
-			}),
+			get label() {
+				return t('game.label.gather', {
+					name: content('resource', node.resourceId, 'name', res?.name || node.resourceId),
+				});
+			},
 			available: () => this.nodeAvailable(node),
 			action: () => {
 				if (this.nodeAvailable(node))
@@ -4677,11 +4774,10 @@ export class WorldScene extends Phaser.Scene {
 						// send.
 						alsoNodeIds: this.sweepNeighbours(node),
 					});
-				else
-					bridge.emit('toast', {
-						text: t('game.toast.stillRegrowing'),
-						kind: 'error',
-					});
+				// A spot that is still regrowing says nothing when clicked. The sprout
+				// already shows it is coming back, and with click to move a stray click
+				// on one used to end in an error toast after the walk over (playtest:
+				// too much noise).
 			},
 		};
 		// Terraform clicks pass THROUGH a gather node. Shaping the land used to stop
@@ -4699,7 +4795,9 @@ export class WorldScene extends Phaser.Scene {
 		this.registerInteractable(it, container, {
 			terraformPassthrough: true,
 			beforeTerraform: (tx, ty) => {
-				if (tx !== node.tx || ty !== node.ty) return;
+				// Looked up again: after a walk over, the spot may have moved on.
+				const now = this.nodes.find((n) => n.id === node.id);
+				if (!now || tx !== now.tx || ty !== now.ty) return;
 				if (this.terraformActionFor(tx, ty) !== 'dig' || !this.nodeAvailable(node)) return;
 				bridge.emit('collect-node', {
 					biomeId: this.area,
@@ -5347,6 +5445,7 @@ export class WorldScene extends Phaser.Scene {
 	private sleepAt(bx: number, by: number) {
 		if (this.sleeping) return;
 		this.sleeping = true;
+		this.walk.cancel();
 		// lie the caretaker down on the bed
 		this.player.setPosition(bx, by - 4);
 		this.player.setDepth(by + 30);
@@ -5905,9 +6004,11 @@ export class WorldScene extends Phaser.Scene {
 				its.push({
 					x,
 					y,
-					label: t('game.label.harvest', {
-						name: content('habitatObject', p.objectId, 'name', def.name),
-					}),
+					get label() {
+						return t('game.label.harvest', {
+							name: content('habitatObject', p.objectId, 'name', def.name),
+						});
+					},
 					action: () => bridge.emit('harvest-placement', { placementId: p.id }),
 				});
 			} else if (readyAt != null && readyAt > serverNow()) {
@@ -6001,6 +6102,15 @@ export class WorldScene extends Phaser.Scene {
 			if (this.terraformAction() === 'dig' && def.plantable && p.plantedAt) {
 				const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, x, y);
 				if (dist <= 155) bridge.emit('dig-up', { placementId: p.id, name: defName });
+				else if (this.clickToMoveOn(pointer))
+					// Walk into reach, then dig it up, as with the shovel on bare ground.
+					this.walkTo(pointer, x, y, {
+						arrived: () => Phaser.Math.Distance.Between(this.player.x, this.player.y, x, y) <= 120,
+						onArrive: () => {
+							if (this.terraformAction() === 'dig') bridge.emit('dig-up', { placementId: p.id, name: defName });
+						},
+						stuckToast: t('game.toast.walkCloser'),
+					});
 				else bridge.emit('toast', { text: t('game.toast.walkCloser'), kind: 'info' });
 				return;
 			}
@@ -6028,6 +6138,9 @@ export class WorldScene extends Phaser.Scene {
 						y: p.y,
 						rotation: p.rotation || 0,
 					});
+				// Too far to open its menu. A meadow fills up with placed grass and
+				// flowers, so a far click on one is a click on the ground: walk there.
+				else if (this.clickToMoveOn(pointer)) this.walkTo(pointer, pointer.worldX, pointer.worldY);
 				else
 					bridge.emit('toast', {
 						text: t('game.toast.walkCloser'),
@@ -6049,7 +6162,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y: y + 8,
-					label: t('game.label.stepInTent'),
+					get label() {
+						return t('game.label.stepInTent');
+					},
 					action: () => bridge.emit('request-area', { area: interior }),
 				},
 				img,
@@ -6061,7 +6176,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.openChest', { name: defName }),
+					get label() {
+						return t('game.label.openChest', { name: defName });
+					},
 					action: () => bridge.emit('open-chest', { chestId: p.id }),
 				},
 				img,
@@ -6072,7 +6189,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.openCrafting'),
+					get label() {
+						return t('game.label.openCrafting');
+					},
 					action: () => bridge.emit('open-crafting'),
 				},
 				img,
@@ -6083,7 +6202,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readJournal'),
+					get label() {
+						return t('game.label.readJournal');
+					},
 					// A stand out in the world opens the journal AT the biome you're
 					// standing in. Reopening from the menu still resumes wherever you
 					// last were, but walking up to a lectern in the wetland and being
@@ -6105,7 +6226,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readBooks'),
+					get label() {
+						return t('game.label.readBooks');
+					},
 					action: () => bridge.emit('open-stories'),
 				},
 				img,
@@ -6123,7 +6246,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.useMirror'),
+					get label() {
+						return t('game.label.useMirror');
+					},
 					action: () => bridge.emit('open-mirror'),
 				},
 				img,
@@ -6140,7 +6265,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readFindsBoard'),
+					get label() {
+						return t('game.label.readFindsBoard');
+					},
 					action: () => bridge.emit('open-finds'),
 				},
 				img,
@@ -6157,7 +6284,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.useTelescope'),
+					get label() {
+						return t('game.label.useTelescope');
+					},
 					action: () => bridge.emit('open-telescope'),
 				},
 				img,
@@ -6174,7 +6303,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readTarot'),
+					get label() {
+						return t('game.label.readTarot');
+					},
 					action: () => bridge.emit('open-tarot'),
 				},
 				img,
@@ -6188,7 +6319,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.sleep'),
+					get label() {
+						return t('game.label.sleep');
+					},
 					action: () => this.sleepAt(x, y),
 				},
 				img,
@@ -6247,7 +6380,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.readWaymarker'),
+					get label() {
+						return t('game.label.readWaymarker');
+					},
 					action: () => bridge.emit('open-biomes'),
 				},
 				img,
@@ -6260,7 +6395,9 @@ export class WorldScene extends Phaser.Scene {
 				{
 					x,
 					y,
-					label: t('game.label.restMoment'),
+					get label() {
+						return t('game.label.restMoment');
+					},
 					action: () =>
 						bridge.emit('toast', {
 							text: t('game.toast.quietBreath'),
@@ -6311,7 +6448,9 @@ export class WorldScene extends Phaser.Scene {
 			{
 				x,
 				y,
-				label: t('game.label.spinPinwheel'),
+				get label() {
+					return t('game.label.spinPinwheel');
+				},
 				action: () => this.spinPinwheel(blades),
 			},
 			img,
@@ -6386,7 +6525,9 @@ export class WorldScene extends Phaser.Scene {
 			{
 				x,
 				y,
-				label: t(toy.label),
+				get label() {
+					return t(toy.label);
+				},
 				action: () => this.playToy(img, toy),
 			},
 			img,
@@ -7336,6 +7477,7 @@ export class WorldScene extends Phaser.Scene {
 			return;
 		}
 		this.exitPlacement();
+		this.walk.cancelAction(); // your hands are full now
 		this.placementObjectId = objectId;
 		this.placeRotation = 0;
 		const def = this.objectDef(objectId);
@@ -7355,6 +7497,7 @@ export class WorldScene extends Phaser.Scene {
 		this.exitPlacement();
 		const placement = bridge.shared.state?.placements.find((p) => p.id === placementId);
 		if (!placement) return;
+		this.walk.cancelAction();
 		this.movingPlacementId = placementId;
 		this.placeRotation = (placement as any).rotation || 0;
 		const def = this.objectDef(placement.objectId);
@@ -7703,6 +7846,50 @@ export class WorldScene extends Phaser.Scene {
 		return false;
 	}
 
+	/** Click to move applies to a plain left click (or a tap), with the setting on. */
+	private clickToMoveOn(pointer: Phaser.Input.Pointer): boolean {
+		if (!getPrefs().clickToMove) return false;
+		if (this.sleeping || bridge.shared.uiBlocking) return false;
+		if (pointer.button !== 0) return false;
+		const ev = pointer.event as MouseEvent | undefined;
+		return !(ev && (ev.shiftKey || ev.ctrlKey || ev.metaKey || ev.altKey));
+	}
+
+	/** Start walking toward a world point; see `walk`. */
+	private walkTo(
+		pointer: Phaser.Input.Pointer,
+		x: number,
+		y: number,
+		opts: Omit<WalkTarget, 'x' | 'y' | 'click'> = {},
+	) {
+		const tx = Phaser.Math.Clamp(x, 18, this.worldW - 18);
+		const ty = Phaser.Math.Clamp(y, this.playTop * TILE + 20, this.worldH - 18);
+		this.walk.start({ ...opts, x: tx, y: ty, click: pointer.event });
+		// A small ring where you clicked, so the click visibly landed. It fades on
+		// its own; with reduced motion it simply stays until you arrive.
+		if (!this.moveMarker || !this.moveMarker.scene) {
+			this.moveMarker = this.add.graphics();
+			this.moveMarker.lineStyle(3, 0xfff1a8, 0.9).strokeEllipse(0, 0, 26, 14);
+			this.moveMarker.lineStyle(6, 0xfff1a8, 0.25).strokeEllipse(0, 0, 32, 18);
+		}
+		this.tweens.killTweensOf(this.moveMarker);
+		this.moveMarker
+			.setPosition(tx, ty + 8)
+			.setDepth(ty)
+			.setAlpha(1)
+			.setScale(1)
+			.setVisible(true);
+		if (!getPrefs().reduceMotion)
+			this.tweens.add({ targets: this.moveMarker, alpha: 0, scale: 0.6, duration: 700, ease: 'Sine.easeIn' });
+	}
+
+	private hideMoveMarker() {
+		if (this.moveMarker?.scene) {
+			this.tweens.killTweensOf(this.moveMarker);
+			this.moveMarker.setVisible(false);
+		}
+	}
+
 	private handleMovement(dt: number) {
 		if (this.sleeping) {
 			this.setWalkAudio(false);
@@ -7739,6 +7926,14 @@ export class WorldScene extends Phaser.Scene {
 		if (bridge.shared.uiBlocking) {
 			vx = 0;
 			vy = 0;
+		}
+		// Click to move. Any real input takes over at once, and an open panel
+		// cancels the walk rather than pausing it.
+		const steer = this.walk.steer(this.player.x, this.player.y, vx !== 0 || vy !== 0 || bridge.shared.uiBlocking);
+		const steering = !!steer;
+		if (steer) {
+			vx = steer.vx;
+			vy = steer.vy;
 		}
 		// Sitting ends the moment you ask to go somewhere, and the step you asked
 		// for happens on this same frame — so leaving a bench is just walking.
@@ -7797,7 +7992,9 @@ export class WorldScene extends Phaser.Scene {
 		nx = Phaser.Math.Clamp(nx, 18, this.worldW - 18);
 		ny = Phaser.Math.Clamp(ny, this.playTop * TILE + 20, this.worldH - 18);
 
-		if (vx !== 0) this.player.setFlipX(vx < 0);
+		// A click-to-move walk that is nearly straight up or down should not flicker
+		// the caretaker left and right on every frame.
+		if (steering ? Math.abs(vx) > 0.25 : vx !== 0) this.player.setFlipX(vx < 0);
 
 		// open water blocks walking — unless a bridge spans that tile. On Pelican
 		// Shore the ocean band along the east edge is always impassable.
@@ -7815,7 +8012,13 @@ export class WorldScene extends Phaser.Scene {
 			}
 		}
 
+		if (steering) ({ x: nx, y: ny } = this.walk.limitStep(this.player.x, this.player.y, nx, ny, blocked));
+
 		const moved = Phaser.Math.Distance.Between(this.player.x, this.player.y, nx, ny) > 0.1;
+		if (steering) {
+			const say = this.walk.stepped(moved, dt * 1000);
+			if (say) bridge.emit('toast', { text: say, kind: 'info' });
+		}
 		this.player.setPosition(nx, ny);
 		// Phaser's depth setter calls displayList.queueDepthSort() unconditionally —
 		// it does not check whether the value actually changed. Guarding it keeps
@@ -8070,7 +8273,9 @@ export class WorldScene extends Phaser.Scene {
 				key: `dog:${dog.biome}`,
 				x: dog.x,
 				y: dog.y,
-				label: t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name }),
+				get label() {
+					return t(dog.companion ? 'game.label.dogFollowing' : 'game.label.dog', { name });
+				},
 				action: () => this.petDog(dog.biome),
 				holdAction: () => this.toggleFollow(dog.biome),
 			};
@@ -8287,6 +8492,7 @@ export class WorldScene extends Phaser.Scene {
 				holdable: true,
 				holdMs: DOG_HOLD_MS,
 			});
+			this.walk.cancel(); // you stopped for the dog
 			this.holdIt = r.pending?.target ?? null;
 			this.holdAt = r.pending?.at ?? 0;
 			if (r.fire === 'tap') r.target?.action();
@@ -8294,6 +8500,8 @@ export class WorldScene extends Phaser.Scene {
 			return;
 		}
 		if (!interactPressed) return;
+		// Using what is beside you replaces what you were on your way to do.
+		if (near || padAnimal) this.walk.cancel();
 		// A on a controller with a tool or an object in hand, or aimed at a placed
 		// item: the controller layer clicks the marked tile, the same path a mouse
 		// click takes (place, dig, water, paint, open the item's menu).

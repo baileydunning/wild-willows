@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lección gratuita de introducción a las API, grados 9.º a 12.º &mdash; Wild Willows</title>
+<meta name="description" content="Un kit gratuito para los grados 9.º a 12.º: los estudiantes traen datos reales de una API pública en vivo y construyen una página web con ellos. Plan de clase, solucionario y tabla para resolver problemas.">
+<link rel="canonical" href="https://wildwillows.app/es/teachers/coding">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f4eeda">
+<meta name="keywords" content="plan de clase de introducción a las API, lección de desarrollo web para preparatoria, enseñar JavaScript a principiantes, lección de la API fetch, plan de clase de JSON, lección de informática para los grados 9.º a 12.º, currículo de programación gratuito, Wild Willows">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wild Willows">
+<meta property="og:title" content="Construye una página web con datos reales de un juego: una lección gratuita de introducción a las API">
+<meta property="og:description" content="Grados 9.º a 12.º. Los estudiantes traen datos reales de una API pública en vivo y construyen una página web con ellos. Nada que instalar, sin cuentas, y no necesitas saber JavaScript para darla.">
+<meta property="og:url" content="https://wildwillows.app/es/teachers/coding">
+<meta property="og:image" content="https://wildwillows.app/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de Wild Willows sobre los seis biomas restaurados: pradera, bosque, humedal, matorral, cumbres alpinas y costa, cada uno lleno de plantas, estanques y animales.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Construye una página web con datos reales de un juego: una lección gratuita de introducción a las API">
+<meta name="twitter:description" content="Grados 9.º a 12.º. Una API pública real, un editor de código en el navegador, sin instalar nada y sin cuentas.">
+<meta name="twitter:image" content="https://wildwillows.app/og-image.jpg?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PRELOAD, NOT media=print, AND ONE LINK RATHER THAN TWO.
+     The swap trick below fetches this at LOW priority, which is right when the
+     font is decoration and wrong when the page is a long document somebody
+     deep-links into: the stylesheet arrives after first paint, the face swaps,
+     everything reflows, and a browser that already jumped to a #hash does not
+     jump again. Measured on /developers/api, that put the linked section 832px
+     above the viewport.
+     `rel=preload as=style` fetches it at high priority and `onload` promotes it
+     to a real stylesheet. Note this REPLACES the media=print link rather than
+     joining it: the pair is what fetched the same file twice and cost LCP the
+     last time a preload was here. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"></noscript>
+
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "LearningResource",
+			"@id": "https://wildwillows.app/es/teachers/coding",
+			"url": "https://wildwillows.app/es/teachers/coding",
+			"name": "Introducción a las API y al desarrollo web con Wild Willows",
+			"description": "Los estudiantes aprenden cómo funcionan juntos HTML, CSS, JavaScript y las API trayendo datos reales de la API pública en vivo de un juego y usándolos para construir su propia página web.",
+			"learningResourceType": "Plan de clase",
+			"educationalLevel": "Grados 9.º a 12.º",
+			"educationalUse": [
+				"instruction",
+				"assignment"
+			],
+			"timeRequired": "PT60M",
+			"inLanguage": "es",
+			"isAccessibleForFree": true,
+			"typicalAgeRange": "14-18",
+			"teaches": [
+				{
+					"@type": "Thing",
+					"name": "HTML, CSS y JavaScript"
+				},
+				{
+					"@type": "Thing",
+					"name": "Interfaces de programación de aplicaciones"
+				},
+				{
+					"@type": "Thing",
+					"name": "Peticiones y respuestas HTTP"
+				},
+				{
+					"@type": "Thing",
+					"name": "JSON y tipos de datos"
+				},
+				{
+					"@type": "Thing",
+					"name": "Condicionales e iteración"
+				},
+				{
+					"@type": "Thing",
+					"name": "Mostrar datos en el DOM"
+				}
+			],
+			"author": {
+				"@type": "Person",
+				"name": "Bailey Dunning"
+			},
+			"publisher": {
+				"@type": "Person",
+				"name": "Bailey Dunning"
+			},
+			"hasPart": [
+				{
+					"@type": "LearningResource",
+					"name": "Lección para estudiantes",
+					"url": "https://wildwillows.app/learn/web-development"
+				},
+				{
+					"@type": "LearningResource",
+					"name": "Constructor de código",
+					"url": "https://wildwillows.app/learn/code-builder"
+				}
+			]
+		},
+		{
+			"@type": "FAQPage",
+			"mainEntity": [
+				{
+					"@type": "Question",
+					"name": "¿Necesito saber JavaScript para enseñar esto?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "No. Cada capítulo de la lección para estudiantes se resuelve en la propia página, cada ejemplo de código se ejecuta cuando un estudiante pulsa Ejecutar, y el editor explica los errores en lenguaje claro en vez de mostrar un seguimiento de pila. La tabla para resolver problemas de esta página cubre lo que de verdad sale mal en un aula."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Qué necesitan los estudiantes?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Un navegador y un teclado. Sin cuentas, sin instalar nada, sin extensiones. Funciona en una Chromebook de la escuela. Su trabajo se guarda en su propio navegador y se puede descargar como un archivo HTML de verdad."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Cuánto tiempo lleva?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "De una a tres clases, según hasta dónde llegues. En esta página hay tres planes sugeridos: una sola clase de 60 minutos, dos clases o tres."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿La API es real?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "Sí. https://wildwillows.app/GameData es el endpoint en vivo con el que funciona el propio juego, abierto a cualquiera y sin clave. Los estudiantes ven tiempos de respuesta reales y datos reales, y su código sigue funcionando fuera de la lección."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "¿Y si nuestra red la bloquea?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "La lección necesita acceso a wildwillows.app todo el tiempo, porque traer datos a través de una red real es lo que enseña. Compruébalo una semana antes, no esa misma mañana. Un dominio bloqueado aparece en el editor como 'Failed to fetch' y necesita un ticket a soporte técnico, no un arreglo en el código."
+					}
+				}
+			]
+		},
+		{
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Wild Willows",
+					"item": "https://wildwillows.app/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "Para docentes",
+					"item": "https://wildwillows.app/teachers"
+				},
+				{
+					"@type": "ListItem",
+					"position": 3,
+					"name": "Introducción a las API y al desarrollo web",
+					"item": "https://wildwillows.app/teachers/coding"
+				}
+			]
+		}
+	]
+}
+</script>
+
+<!-- Runs before <body> so a teacher who chose dark never sees a flash of cream. -->
+<script>
+<!-- @include public/partials/ww-theme.js -->
+<!-- @include public/partials/ww-lang.js -->
+</script>
+
+<style>
+<!-- @include public/partials/site-core.css -->
+<!-- @include public/partials/ww-teachers.css -->
+<!-- @include public/partials/ww-guide.css -->
+<!-- @include public/partials/ww-a11y.css -->
+<!-- @include public/partials/ww-dark.css -->
+/* Language picker in the nav, right of the main button. Styled to match the
+   theme toggle (same size, border, color, hover) so the two read as one set.
+   <details> so it works with no script; the resets undo the FAQ's details and
+   summary styles, which otherwise apply here too. Each language is written in
+   itself so it can be found whichever one is showing. Spanish exists for the
+   home page, so Español always leads to /es/. Same block on every page. */
+.nav details.lang-pick{position:relative;flex:none;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.nav .lang-pick summary{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;padding:0;gap:0;border:1.5px solid var(--panel-edge);border-radius:999px;background:var(--panel);color:var(--ink-soft);cursor:pointer;list-style:none;transition:color .12s ease,transform .12s ease}
+.nav .lang-pick summary::-webkit-details-marker{display:none}
+.nav .lang-pick summary:after{content:none;display:none}
+.nav .lang-pick summary:hover,.nav .lang-pick[open] summary{color:var(--green-deep)}
+.nav .lang-pick summary:active{transform:scale(.94)}
+.nav .lang-pick summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.nav .lang-pick summary svg{width:19px;height:19px;display:block}
+.nav .lang-pick summary .bubble{fill:var(--panel)}
+.nav .lang-pick .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:9rem;display:flex;flex-direction:column;padding:.3rem;background:var(--panel);border:1.5px solid var(--panel-edge);border-radius:var(--r);box-shadow:var(--shadow);z-index:40}
+.nav .lang-pick .lang-menu a,.nav .lang-pick .lang-menu span{padding:.5rem .75rem;border-radius:calc(var(--r) - 4px);color:var(--ink);font-weight:600;font-size:.93rem;text-decoration:none;white-space:nowrap}
+.nav .lang-pick .lang-menu a:hover{background:var(--paper-deep);color:var(--green-deep)}
+.nav .lang-pick .lang-menu span{color:var(--green-deep);font-weight:700}
+/* Narrow phones: the nav carries a button and two icon buttons, so the wordmark
+   text gives way (the leaf stays, and the link keeps its accessible name). */
+@media(max-width:520px){.nav .wrap{gap:.5rem}.nav .links{gap:.45rem}.brand{font-size:0;gap:0}.nav .links .btn{font-size:.82rem;padding:.4rem .7rem}.nav .lang-pick summary,.nav .theme-toggle{width:1.9rem;height:1.9rem}}
+</style>
+</head>
+<body class="edu-hub guide">
+
+<a class="skip-link" href="#main">Ir a la guía</a>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/es/"><svg viewBox="80 110 860 860" aria-hidden="true"><path d="M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z" fill="#E3A35B"/><path d="M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z" fill="#8DBA4F"/><path d="M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z" fill="#4F7A55"/><path d="M460 291 412 328 373 364 695 655 727 609 758 559Z" fill="#46AE8C"/><path d="M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z" fill="#4F8AC9"/><path d="M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z" fill="#A7BBCF"/><path d="M 256 832 L 168 930" stroke="#C4C8CC" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404" stroke="#C4C8CC" stroke-width="27" stroke-linecap="round" fill="none"/></svg> Wild Willows</a>
+  <div class="links">
+    <a class="hide-sm" href="/es/teachers" data-track="edu-nav">Todos los kits</a>
+    <a class="hide-sm" href="#flow">Plan de la lección</a>
+    <a class="hide-sm" href="#standards">Estándares</a>
+    <a class="hide-sm" href="#trouble">Resolver problemas</a>
+    <a class="btn btn-go" href="/es/learn/web-development" data-track="lesson-nav">Abrir la lección</a>
+    <details class="lang-pick">
+      <summary aria-label="Idioma / Language" title="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="9.5" r="7.5"/><path d="M7 9.5h15M14.5 2c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/><path class="bubble" d="M3.5 12.5h7a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5L4 22v-2.5h-.5A1.5 1.5 0 0 1 2 18v-4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M4.8 15h4.4M4.8 17h3"/></svg></summary>
+      <div class="lang-menu">
+        <a href="/teachers/coding" hreflang="en" lang="en">English</a>
+        <span lang="es" aria-current="true">Español</span>
+      </div>
+    </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </div>
+</div></nav>
+
+<main class="twrap" id="main" tabindex="-1">
+
+<header class="thero">
+  <p class="kicker">Kit de programación &middot; Grados 9.º&ndash;12.º</p>
+  <h1>Construye una página web con datos reales de un juego</h1>
+  <p class="lead">Los estudiantes aprenden cómo funcionan juntos HTML, CSS, JavaScript y las API trayendo datos reales de Wild Willows y usándolos para construir su propia página web interactiva.</p>
+  <div class="tmeta">
+    <span class="chip">Grados 9.º&ndash;12.º</span> <span class="chip">60&ndash;120 minutos</span> <span class="chip">Sin instalación</span> <span class="chip">Sin cuentas para estudiantes</span> <span class="chip">HTML &middot; CSS &middot; JS &middot; API &middot; JSON</span> <span class="chip warm">API real en vivo</span>
+  </div>
+</header>
+
+<div class="reassure">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5.2c0 4.4 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.4 7.5-8.8V6.5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+  <div>
+    <h2>No necesitas saber JavaScript para enseñar esto</h2>
+    <p>Cada capítulo se resuelve en la propia página, así que nada depende de que escribas código en el pizarrón. Cada ejemplo se ejecuta cuando un estudiante pulsa Ejecutar, así que un error aparece en el mismo minuto en que lo cometió y no al final. El editor explica los errores en lenguaje claro en vez de mostrar un seguimiento de pila, y la <a href="#trouble">tabla para resolver problemas</a> de abajo cubre lo que de verdad sale mal en un salón de treinta.</p>
+    <p>La versión honesta: te harán preguntas que no sabrás responder. &ldquo;Vamos a averiguarlo&rdquo; es una buena respuesta, y buscarlo juntos frente a ellos es lo más fiel que puedes mostrar sobre este oficio.</p>
+  </div>
+</div>
+
+<div class="two-up">
+  <a class="tile" href="/es/learn/web-development" data-track="lesson-nav"> <span class="tile-k">Para estudiantes</span> <b>La lección</b> <span>Diez capítulos, cada ejemplo editable y en vivo. Esto es lo que proyectas y lo que ellos recorren.</span> </a> <a class="tile" href="/es/learn/code-builder" data-track="builder-nav"> <span class="tile-k">Para estudiantes</span> <b>El constructor de código</b> <span>Tres archivos y una vista previa, para el reto de construcción y para quien termine antes.</span> </a>
+</div>
+
+<section class="tsec" id="objectives">
+  <h2>Lo que los estudiantes pueden hacer al final</h2>
+  <ul class="objectives">
+    <li>Explicar los distintos papeles de HTML, CSS y JavaScript</li>
+    <li>Explicar qué hace una API, y describir la petición y la respuesta entre un navegador y una API</li>
+    <li>Reconocer JSON como un formato común para enviar datos entre programas</li>
+    <li>Identificar los tipos de datos básicos en una respuesta JSON, y explicar por qué importan las comillas</li>
+    <li>Usar <code>fetch()</code> para pedir datos a un endpoint real</li>
+    <li>Leer valores de un objeto o un arreglo de JavaScript siguiendo su ruta</li>
+    <li>Escribir un <code>if</code> / <code>else</code> que haga que la página se comporte distinto según los datos</li>
+    <li>Recorrer una lista de datos y transformarla, filtrarla y ordenarla</li>
+    <li>Usar los datos de la API para actualizar el HTML que ve un visitante</li>
+    <li>Modificar los tres archivos para construir una página web propia</li>
+  </ul>
+  <p class="sub">El objetivo de los bucles es el que distingue esta lección de una introducción típica. La mayoría se detiene en mostrar un solo valor; el capítulo 8 es donde los estudiantes dejan de copiar y empiezan a hacerles sus propias preguntas a los datos.</p>
+</section>
+
+<section class="tsec" id="standards">
+  <h2>Estándares que apoya</h2>
+  <p>Cada código de abajo se comparó con el estándar publicado, y cada fila dice <b>qué capítulo lo cumple de verdad</b>.</p>
+  <p class="sub"><b>Lee esto primero si estás haciendo coincidir un mapa curricular de tu distrito.</b> CSTA publicó una revisión completa en julio de 2026 y renumeró todo: los niveles <code>3A</code> y <code>3B</code> desaparecieron, reemplazados por una sola banda <code>HS</code> para los grados 9.º a 12.º. La mayoría de los mapas curriculares en uso todavía citan los códigos de 2017, así que abajo están los dos &mdash; primero el de 2026, con su antecesor de 2017 al lado. CSTA publica una <a href="https://csteachers.org/pk12standards/resources/">tabla de equivalencias oficial</a> entre ambos. Los estándares de CSTA son de Estados Unidos y están en inglés.</p>
+
+  <h3>CSTA 2026 &mdash; los códigos que cumple esta lección</h3>
+  <p class="sub">Banda de preparatoria, grados 9.º a 12.º. &ldquo;Antes&rdquo; da el código de 2017 más cercano, según la tabla de equivalencias de CSTA.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Código</th><th>Antes</th><th>Qué pide</th><th>Dónde lo hace la lección</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tight">HS&#8209;PRO&#8209;PD&#8209;13</td>
+          <td class="tight">3B&#8209;AP&#8209;16</td>
+          <td>Usar documentación, bibliotecas y API como parte de la construcción de un programa.</td>
+          <td><b>Capítulos 4 y 5</b>, y lo más parecido aquí a dar en el blanco &mdash; el estándar nombra las API directamente. El capítulo 4 hace una petición real por la red de tu propia escuela y reporta su estado, su tiempo y su tamaño; el capítulo 5 es <code>fetch()</code>. La <a href="/es/developers/api">referencia de campos</a> es la parte de documentación.</td>
+        </tr>
+        <tr>
+          <td class="tight">HS&#8209;PRO&#8209;VD&#8209;16</td>
+          <td class="tight">3A&#8209;AP&#8209;14</td>
+          <td>Escribir un programa que use estructuras de datos adecuadas para guardar, acceder a y manipular datos.</td>
+          <td><b>Capítulos 6 y 8.</b> El capítulo 6 trata de leer valores de objetos y arreglos anidados siguiendo su ruta; el capítulo 8 es <code>.filter()</code>, <code>.map()</code> y <code>.sort()</code> sobre unos 150 registros de animales, con <code>.reduce()</code> como reto adicional.</td>
+        </tr>
+        <tr>
+          <td class="tight">HS&#8209;PRO&#8209;RD&#8209;17</td>
+          <td class="tight">&mdash; nuevo en 2026</td>
+          <td>Analizar cómo funciona un fragmento de código, incluido lo que hacen sus parámetros, sus valores de retorno y sus estructuras de datos.</td>
+          <td><b>El material de depuración, que no tenía lugar en los estándares de 2017.</b> La <a href="#answers">versión rota con tres errores sembrados</a> es un ejercicio de lectura y diagnóstico, no de escritura; el panel de errores del editor nombra la línea y explica el problema en lenguaje claro; y el capítulo 1 empieza con cómo leer código que no escribiste tú.</td>
+        </tr>
+        <tr>
+          <td class="tight">HS&#8209;ALG&#8209;PS&#8209;02</td>
+          <td class="tight">3A&#8209;AP&#8209;15,&nbsp;&#8209;17,&nbsp;&#8209;18</td>
+          <td>Refinar el diseño de un algoritmo usando estructuras de control y abstracción procedimental.</td>
+          <td><b>Capítulos 7 y 8.</b> <code>if</code> / <code>else</code>, comparaciones, valores verdaderos y falsos, y la protección para el estado vacío; luego encadenar métodos en el capítulo 8 y preguntarse qué orden se lee mejor. Tres códigos distintos de 2017 se reúnen en este.</td>
+        </tr>
+        <tr>
+          <td class="tight">HS&#8209;PRO&#8209;PD&#8209;12</td>
+          <td class="tight">3B&#8209;AP&#8209;14</td>
+          <td>Construir un programa modular, usando procedimientos, bibliotecas externas u objetos para que se pueda reutilizar y leer.</td>
+          <td><b>Capítulo 10, en el constructor de código.</b> Tres archivos &mdash; <code>index.html</code>, <code>styles.css</code>, <code>main.js</code> &mdash; hacen concreto el argumento de la separación de responsabilidades, y los estudiantes tienen que mantener los tres coherentes para que algo se muestre.</td>
+        </tr>
+        <tr>
+          <td class="tight">HS&#8209;PRO&#8209;TR&#8209;20</td>
+          <td class="tight">3A&#8209;AP&#8209;21,&nbsp;&#8209;19</td>
+          <td>Refinar lo construido a partir de pruebas, comentarios de usuarios y valores de diseño responsable.</td>
+          <td><b>El ciclo de Ejecutar, durante toda la lección.</b> Nada se ejecuta hasta que el estudiante lo decide, y el panel de errores convierte un fallo en la siguiente edición dentro del mismo minuto. La banda <b>Creativa</b> de la evaluación de abajo pide una página que comunique algo en vez de solo mostrarlo, que es donde entran los valores de diseño.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>El código de 2017 sin sucesor en 2026</h3>
+  <p>Si tu mapa curricular todavía usa los estándares de 2017, vale la pena reclamar este, porque es la mejor coincidencia individual de esa versión para la parte de la lección que funciona con más seguridad &mdash; y CSTA lo eliminó.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Código</th><th>Qué pide</th><th>Dónde lo hace la lección</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tight">3A&#8209;CS&#8209;03</td>
+          <td>Escribir estrategias sistemáticas para resolver problemas que otras personas puedan usar para encontrar y corregir errores.</td>
+          <td><b>Toda la columna vertebral de la depuración:</b> el panel de errores, los tres errores sembrados y la <a href="#trouble">tabla para resolver problemas</a> de esta página. CSTA retiró en 2026 el subconcepto independiente de resolución de problemas y no asignó este código a nada; con los nuevos estándares, el lugar más cercano es HS&#8209;PRO&#8209;RD&#8209;17, arriba.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Lo que esta lección no cubre</h3>
+  <p>Códigos que parecen encajar y no encajan. Están aquí porque un mapeo solo sirve si se puede confiar en él donde sí afirma algo.</p>
+  <ul class="tlist">
+    <li><b>Colaboración y documentación.</b> El 3A&#8209;AP&#8209;22 de 2017 pide roles de equipo y herramientas colaborativas; el 3A&#8209;AP&#8209;23 pide decisiones de diseño documentadas para programas complejos. Esto es trabajo individual en un editor del navegador, así que ninguno se cumple a menos que lo agregues tú.</li>
+    <li><b>Datos y análisis.</b> Mostrar registros traídos en una lista no es una visualización de datos, y leer JSON no es construir un modelo computacional. De hecho, la tabla de equivalencias de CSTA <i>baja</i> el estándar de visualización a secundaria. Si tus estudiantes construyen gráficas, revisa esto &mdash; si no, sáltate esta línea.</li>
+    <li><b>Hardware y software del sistema.</b> La abstracción de los tres lenguajes es real, pero nunca llega al sistema operativo, que es de lo que trata explícitamente el sucesor en 2026 del 3A&#8209;CS&#8209;02.</li>
+    <li><b>Redes.</b> El capítulo 4 envía una petición real por la red de tu escuela y reporta lo que volvió, lo cual vale la pena &mdash; pero la lección nunca llega al enrutamiento, el direccionamiento ni la topología, así que por sí sola no cumple el estándar de redes.</li>
+    <li><b>Ciberseguridad.</b> Un filtro escolar que bloquea un dominio es una realidad de la red, no malware. Es otro tema.</li>
+  </ul>
+
+  <p class="sub"><b>Texto de los estándares.</b> Las descripciones de arriba están escritas para esta página en lenguaje claro &mdash; no son la redacción oficial de CSTA. CSTA no publica enlaces por código, así que lee el texto completo en el <a href="https://csteachers.org/pk12standards/view/">visor de estándares de 2026</a> o en el <a href="https://csteachers.org/2017standards/interactive/">explorador interactivo de 2017</a>. Citas: Computer Science Teachers Association. (2026). <i>2026 CSTA PK&ndash;12 Computer Science Standards</i>. Y: Computer Science Teachers Association (2017). <i>CSTA K&ndash;12 Computer Science Standards, Revised 2017</i>. Ambos se publican con una licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional.</p>
+</section>
+
+<section class="tsec" id="vocab">
+  <h2>Vocabulario</h2>
+  <p class="sub">Una línea cada uno. Cópialo en el pizarrón o imprime la página.</p>
+  <div class="vocab">
+    <div class="vrow"><b>HTML</b><span>Estructura. Lo que hay en la página.</span></div>
+    <div class="vrow"><b>CSS</b><span>Apariencia. Cómo se ve.</span></div>
+    <div class="vrow"><b>JavaScript</b><span>Comportamiento. Lo que hace.</span></div>
+    <div class="vrow"><b>API</b><span>Una forma de que los programas se comuniquen.</span></div>
+    <div class="vrow"><b>Endpoint</b><span>Una dirección específica donde una API ofrece algo.</span></div>
+    <div class="vrow"><b>Petición</b><span>Pedirle algo a una API.</span></div>
+    <div class="vrow"><b>Respuesta</b><span>Lo que la API devuelve.</span></div>
+    <div class="vrow"><b>JSON</b><span>Un formato de texto estructurado que se usa mucho para enviar datos.</span></div>
+    <div class="vrow"><b><code>fetch()</code></b><span>La función de JavaScript que hace una petición web.</span></div>
+    <div class="vrow"><b>Cadena (string)</b><span>Texto. Siempre entre comillas.</span></div>
+    <div class="vrow"><b>Número</b><span>Un valor con el que puedes hacer cuentas. Sin comillas.</span></div>
+    <div class="vrow"><b>Booleano</b><span><code>true</code> o <code>false</code>.</span></div>
+    <div class="vrow"><b>Arreglo (array)</b><span>Una lista ordenada de cosas.</span></div>
+    <div class="vrow"><b>Objeto</b><span>Una cosa con partes que tienen nombre.</span></div>
+    <div class="vrow"><b><code>null</code> / <code>undefined</code></b><span>Nada a propósito / no se encontró nada.</span></div>
+    <div class="vrow"><b>Condición</b><span>Una pregunta que se responde con sí o no.</span></div>
+    <div class="vrow"><b><code>if</code> / <code>else</code></b><span>Hacer una cosa cuando una condición es verdadera y otra cuando no.</span></div>
+    <div class="vrow"><b><code>===</code></b><span>Pregunta si dos cosas son exactamente iguales. Un <code>=</code> asigna, tres <code>===</code> preguntan.</span></div>
+    <div class="vrow"><b>Bucle</b><span>Hacer algo una vez por cada elemento de una lista.</span></div>
+    <div class="vrow"><b><code>.map()</code></b><span>Crear una lista nueva cambiando cada elemento.</span></div>
+    <div class="vrow"><b><code>.filter()</code></b><span>Crear una lista más corta quedándote solo con algunos elementos.</span></div>
+  </div>
+</section>
+
+<section class="tsec" id="prep">
+  <h2>Antes de la lección</h2>
+  <ol class="steps">
+    <li><b>Recorre tú la lección para estudiantes una vez.</b> Media hora, y es la mejor preparación posible. Encontrarás los dos o tres lugares donde tu clase va a ir más lento.</li>
+    <li><b>Comprueba que la red pueda llegar a <code>wildwillows.app</code>.</b> Hazlo una semana antes, no esa misma mañana. Un dominio filtrado es la causa más común de que esta lección falle, al estudiante le parece código roto, y necesita un ticket a soporte técnico, no un arreglo que puedas hacer en el salón.</li>
+    <li><b>Opcional: muestra cinco minutos del juego.</b> Los estudiantes que han visto la pradera entienden qué significa <code>biome: "meadow"</code>, y los datos dejan de ser abstractos.</li>
+    <li><b>Elige un plan.</b> Hay tres abajo. De sesenta a ciento veinte minutos significa cosas distintas en escuelas distintas.</li>
+  </ol>
+  <p class="sub">No hay nada que instalar, ningún software que solicitar, ninguna cuenta que crear de antemano y ningún código de clase que repartir.</p>
+</section>
+
+<section class="tsec" id="flow">
+  <h2>Tres formas de darla</h2>
+
+  <div class="flowcard">
+    <h3>Una clase, 60 minutos</h3>
+    <div class="timeline">
+      <div class="tl"><b>10 min</b><span>¿Qué es una página web? Muestra una página y pregunta qué controla las palabras, los colores y lo que pasa al hacer clic. Déjalos adivinar antes de nombrar HTML, CSS y JavaScript.</span></div>
+      <div class="tl"><b>10 min</b><span>¿Qué es una API? Llega rápido al endpoint real. Luego pulsa el botón del capítulo 4 en el proyector y muestra la respuesta real.</span></div>
+      <div class="tl"><b>30 min</b><span>Programación guiada, capítulos 1 a 9, recortados. Abajo verás qué recortar.</span></div>
+      <div class="tl"><b>10 min</b><span>Reto de construcción en el constructor de código. Una probadita más que un proyecto.</span></div>
+    </div>
+  </div>
+
+  <div class="flowcard">
+    <h3>Dos clases</h3>
+    <div class="timeline">
+      <div class="tl"><b>Día 1</b><span>Capítulos 1 a 6: los tres lenguajes, el DOM, qué es una API, cómo traerla y cómo leer valores de la respuesta. Termina en el constructor de código con los retos 1 y 2.</span></div>
+      <div class="tl"><b>Día 2</b><span>Capítulos 7 a 10: decisiones, bucles, mostrar en la página y su propia construcción.</span></div>
+    </div>
+  </div>
+
+  <div class="flowcard">
+    <h3>Tres clases</h3>
+    <div class="timeline">
+      <div class="tl"><b>Día 1</b><span>Las capas de la web. Capítulos 1 a 3, terminando con JavaScript cambiando la página.</span></div>
+      <div class="tl"><b>Día 2</b><span>La API y sus datos. Capítulos 4 a 6: la petición, la respuesta, los tipos que contiene y cómo llegar a ellos.</span></div>
+      <div class="tl"><b>Día 3</b><span>Decisiones, bucles, mostrar en la página y construir. Capítulos 7 a 10.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tsec" id="cut">
+  <h2>Qué recortar cuando falta tiempo</h2>
+  <p>Puedes decidirlo a mitad de la clase. Las tres cosas que sostienen el capítulo 9, que es donde está la recompensa, son <code>if</code> / <code>else</code>, <code>.map()</code> y <code>.filter()</code>. Mantén esas.</p>
+  <div class="cuts">
+    <div class="cut keep">
+      <b>Mantener</b>
+      <ul>
+        <li><code>if</code> / <code>else</code>, capítulo 7</li>
+        <li><code>.filter()</code> y <code>.map()</code>, capítulo 8</li>
+        <li>Capítulo 9, poner los datos en la página</li>
+        <li>La protección para el estado vacío, capítulo 7. Sin ella, un filtro que no encuentra nada muestra una página en blanco y cada estudiante supone que la rompió.</li>
+      </ul>
+    </div>
+    <div class="cut skip">
+      <b>Ampliación, se puede omitir</b>
+      <ul>
+        <li><code>.reduce()</code>, marcado como reto adicional en la propia página</li>
+        <li><code>.sort()</code> y encadenar métodos</li>
+        <li><code>&amp;&amp;</code> y <code>||</code></li>
+        <li>La forma abreviada <code>?</code> <code>:</code></li>
+        <li>Todos los paneles de Para profundizar. Vienen cerrados de forma predeterminada y nada posterior depende de ellos.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">También están marcados como opcionales en la interfaz de la página para estudiantes, así que omitirlos no le parece a un estudiante que se está quedando atrás.</p>
+</section>
+
+<section class="tsec" id="opener">
+  <h2>Dos aperturas que funcionan</h2>
+  <h3>¿Qué es una página web?</h3>
+  <p>Proyecta cualquier página. Haz tres preguntas y déjalos adivinar antes de nombrar nada: qué decide las palabras, qué decide los colores y qué pasa cuando hago clic aquí. Llegarás a estructura, apariencia y comportamiento por tu cuenta, con sus palabras, que es mejor punto de partida que tres definiciones.</p>
+  <h3>¿Qué es una API?</h3>
+  <p>No la definas primero. Abre el capítulo 4 en el proyector y pulsa <b>Ver la respuesta real de la API</b>. La página reporta el estado, el tiempo y el tamaño de la petición que acaba de hacer por la red de tu propia escuela, y luego muestra los datos que volvieron. Pregunta qué creen que pasó antes de nombrar nada.</p>
+  <p>La definición después cabe en una línea: un programa le pidió algo a otro programa, en otra computadora, y lo recibió como texto. El resto de la lección es leer ese texto.</p>
+</section>
+
+<section class="tsec" id="assessment">
+  <h2>Evaluación</h2>
+  <p>A propósito, sin muchos exámenes. Tres bandas que puedes calificar como completado, por puntos o como proyecto.</p>
+  <div class="rubric">
+    <div class="rcol">
+      <b>Comprensión</b>
+      <ul>
+        <li>Puede explicar qué hace cada uno: HTML, CSS y JavaScript</li>
+        <li>Puede explicar qué es una API, y qué son una petición y una respuesta</li>
+      </ul>
+    </div>
+    <div class="rcol">
+      <b>Técnica</b>
+      <ul>
+        <li>Trae correctamente los datos de la API</li>
+        <li>Muestra al menos un valor de ellos en la página</li>
+        <li>Usa <code>if</code> / <code>else</code> para manejar un caso que los datos podrían no cubrir</li>
+        <li>Modifica HTML, CSS y JavaScript</li>
+      </ul>
+    </div>
+    <div class="rcol">
+      <b>Creativa</b>
+      <ul>
+        <li>Construye una página que comunica algo sobre los datos de Wild Willows, en vez de solo mostrarlos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note-line"><b>Califica con más rigor la columna de comprensión.</b> Un estudiante que usó el ejemplo resuelto y puede explicar qué hace el código aprendió más que uno que escribió código más desordenado sin ayuda y no puede explicarlo.</p>
+</section>
+
+<section class="tsec" id="trouble">
+  <h2>Resolver problemas</h2>
+  <p class="sub">Seis cosas que de verdad salen mal, y qué hacer con cada una. Ninguna requiere que leas el código del estudiante.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Lo que ven</th><th>Qué significa</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>&ldquo;Failed to fetch&rdquo;</td>
+          <td>La red bloqueó la petición. Este es el importante.</td>
+          <td>Abre <code>wildwillows.app/GameData</code> en una pestaña. Si eso también falla, es el filtro de la escuela y lo tiene que resolver soporte técnico. Nada en el código lo va a arreglar.</td>
+        </tr>
+        <tr>
+          <td>La vista previa está en blanco</td>
+          <td>Normalmente, un error antes de que se dibujara algo.</td>
+          <td>Mira el panel debajo del editor. Nombra la línea y explica el problema. Si el panel está vacío, el código todavía no se ha ejecutado: pulsa Ejecutar.</td>
+        </tr>
+        <tr>
+          <td>&ldquo;<code>is not defined</code>&rdquo;</td>
+          <td>Un nombre que no existe. Casi siempre un error de escritura o una mayúscula.</td>
+          <td>Compara cómo está escrito en los dos lugares donde aparece. <code>animal</code> y <code>Animal</code> son nombres distintos.</td>
+        </tr>
+        <tr>
+          <td>&ldquo;Cannot read properties of null&rdquo;</td>
+          <td><code>querySelector</code> no encontró nada, así que no hay nada que cambiar.</td>
+          <td>Comprueba que el <code>id</code> del HTML coincida con el del JavaScript, incluido el <code>#</code>.</td>
+        </tr>
+        <tr>
+          <td>Desapareció el trabajo de ayer</td>
+          <td>Otro equipo, modo invitado, o el navegador borró su almacenamiento.</td>
+          <td>El trabajo se guarda en ese navegador, no en una cuenta. Pídeles que pulsen Descargar al final de cada clase; ese archivo se vuelve a abrir con Abrir.</td>
+        </tr>
+        <tr>
+          <td>La vista previa no se actualiza</td>
+          <td>El código tiene un error, o todavía está esperando.</td>
+          <td>Pulsa Ejecutar. Si sigue sin cambiar, lee el panel de errores: una página que no se actualiza casi siempre es una página que lanzó un error.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tsec" id="answers">
+  <h2>Solucionario</h2>
+  <p>El reto del capítulo 10 terminado, los tres archivos. Ábrelo en el constructor de código para ejecutarlo, o léelo aquí.</p>
+  <div class="answer">
+    <div class="answer-head"><b>index.html</b></div>
+    <pre class="hcode">&lt;h1 id="title"&gt;Meadow Apex Predators&lt;/h1&gt;
+&lt;ul id="animal-list"&gt;&lt;/ul&gt;</pre>
+    <div class="answer-head"><b>styles.css</b></div>
+    <pre class="hcode">body { font-family: system-ui, sans-serif; padding: 1rem; color: #3b4232; }
+h1   { color: #6b3fa0; }
+li   { margin-bottom: .3rem; }</pre>
+    <div class="answer-head"><b>main.js</b></div>
+    <pre class="hcode">async function loadGameData() {
+  const response = await fetch("https://wildwillows.app/GameData");
+  const data = await response.json();
+
+  const matches = data.animals
+    .filter(animal =&gt; animal.trophic === "apex-predator")
+    .sort((a, b) =&gt; a.name.localeCompare(b.name));
+
+  const list = document.querySelector("#animal-list");
+
+  if (matches.length === 0) {
+    list.innerHTML = "&lt;li&gt;No animals matched.&lt;/li&gt;";
+  } else {
+    list.innerHTML = matches.map(animal =&gt; `&lt;li&gt;${animal.name}&lt;/li&gt;`).join("");
+  }
+}
+
+loadGameData();</pre>
+    <p class="sub">Diecisiete superdepredadores, en orden alfabético. El reto 5 del capítulo 10 es exactamente esto, y el número es la forma en que un estudiante comprueba su propia respuesta.</p>
+  </div>
+
+  <h3>Una versión rota, para calentar o para un suplente</h3>
+  <p>Tres errores sembrados. Dales el archivo a los estudiantes y pídeles que los encuentren usando el panel de errores. Es un buen plan para un suplente y una mejor prueba de comprensión que escribirlo desde cero.</p>
+  <pre class="hcode">async function loadGameData() {
+  const response = fetch("https://wildwillows.app/GameData");   // bug 1
+  const data = await response.json();
+
+  const matches = data.animal                                     // bug 2
+    .filter(animal =&gt; animal.trophic === "apex-predator");
+
+  document.querySelector("#animals-list").innerHTML =             // bug 3
+    matches.map(animal =&gt; `&lt;li&gt;${animal.name}&lt;/li&gt;`).join("");
+}
+
+loadGameData();</pre>
+  <details class="tfaq">
+    <summary><svg class="tfaq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Los tres errores</span></summary>
+    <div class="tfaq-body">
+      <p><b>1.</b> Falta un <code>await</code> antes de <code>fetch</code>. <code>response.json</code> no es una función en una Promise, y eso es lo que dirá el panel.</p>
+      <p><b>2.</b> <code>data.animal</code> debería ser <code>data.animals</code>. El panel reporta que no puedes llamar a <code>.filter</code> sobre <code>undefined</code>.</p>
+      <p><b>3.</b> El selector dice <code>#animals-list</code> y el HTML dice <code>animal-list</code>. El panel reporta que el elemento no está en la página.</p>
+    </div>
+  </details>
+</section>
+
+<section class="tsec" id="privacy">
+  <h2>Qué recopila esto</h2>
+  <p>Conteos anónimos y nada más: a qué capítulos se llegó, qué errores explicó el editor, cuánto duró más o menos una sesión en el constructor y si la red dejó pasar los datos. Sin cuentas, sin cookies de rastreo, sin analítica de terceros.</p>
+  <p><b>El código de los estudiantes nunca sale del navegador.</b> Se guarda en el almacenamiento de ese navegador para que siga ahí en la siguiente clase, y no se envía a ningún lado: ni al ejecutarlo, ni cuando produce un error, ni en los conteos de uso. La única forma en que su trabajo sale del equipo es si pulsan Descargar.</p>
+  <p class="sub">Como nada identifica a un estudiante, una clase o una escuela, no hay ningún registro de estudiante que solicitar, corregir o borrar. La <a href="/es/privacy" data-track="privacy">política de privacidad</a> tiene una sección dirigida a escuelas y distritos.</p>
+  <p class="sub">Esto describe <em>este kit</em> &mdash; la lección, el constructor y la documentación de la API. El juego es un programa aparte y reporta más que estas páginas, incluido el nombre de cuidador escrito en la partida; si también das el kit de ciencias, su <a href="/es/teachers/science#privacy" data-track="edu-nav">propia sección</a> lo cubre.</p>
+</section>
+
+<div class="tcontact">
+  <h2>¿Listo para darla?</h2>
+  <p>Abre la lección en el proyector y recorre el capítulo 1 con la clase. Si la das y algo confunde a los estudiantes o se alarga, cuéntamelo &mdash; para eso se reescriben estas páginas.</p>
+  <div class="cta-row">
+    <a class="btn btn-go" href="/es/learn/web-development" data-track="lesson-nav">Abrir la lección</a> <a class="btn btn-paper" href="/es/learn/code-builder" data-track="builder-nav">Abrir el constructor de código</a> <a class="btn btn-paper" href="/es/teachers/science" data-track="science-kit">El kit de ciencias</a>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  /* Same contract as the rest of the classroom pages (see PRIVACY.md): a name
+     from a fixed list and a number, nothing else. `view_coding` closes the
+     middle of the teaching funnel, which runs hub, kit, lesson, builder. */
+  function report(counts) {
+    try {
+      var body = JSON.stringify({ page: 'teachers-coding', counts: counts });
+      if (navigator.sendBeacon) navigator.sendBeacon('/LessonEvent/', new Blob([body], { type: 'application/json' }));
+    } catch (e) {
+      /* analytics never gets to break a page */
+    }
+  }
+
+  /* Two flags, two questions. The session one is traffic: how many visits. The
+     localStorage one is REACH: how many different browsers have ever seen this
+     page. The gap between them is how much of the traffic is the same people
+     coming back, which is the difference between a page that is working and a
+     page that a few enthusiasts keep reloading. Neither is an identifier: both
+     are one bit that says "not the first time", readable only by this origin. */
+  var fresh = true;
+  var everFresh = false;
+  try {
+    fresh = !sessionStorage.getItem('ww_coding_kit_seen');
+    sessionStorage.setItem('ww_coding_kit_seen', '1');
+  } catch (e) {
+    /* Guest mode or a locked-down profile: counting it is the better failure. */
+  }
+  try {
+    everFresh = !localStorage.getItem('ww_ever_coding');
+    if (everFresh) localStorage.setItem('ww_ever_coding', '1');
+  } catch (e) {
+    /* storage refused — counting the visit as a first one overstates reach by a
+       little, which is a better failure than losing the visit entirely. */
+    everFresh = true;
+  }
+
+  if (fresh) {
+    var opening = { view_coding: 1 };
+    if (everFresh) opening.unique_coding = 1;
+    if (window.requestIdleCallback) requestIdleCallback(function () { report(opening); }, { timeout: 3000 });
+    else setTimeout(function () { report(opening); }, 500);
+  }
+
+  var NAV = { 'lesson-nav': 'nav_lesson', 'builder-nav': 'nav_builder', 'science-kit': 'nav_science', 'edu-nav': 'nav_hub' };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-track]');
+    if (!a) return;
+    var key = NAV[a.getAttribute('data-track')];
+    if (!key) return;
+    var counts = {};
+    counts[key] = 1;
+    report(counts);
+  });
+})();
+</script>
+</body>
+</html>

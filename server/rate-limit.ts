@@ -5,6 +5,7 @@
 //
 // Split out of the single server/resources.ts; see that file for the whole map.
 
+import { applyRequestLocale } from './requestLocale';
 import { t as tr } from '../src/i18n/server';
 
 import { GameError } from './core';
@@ -164,6 +165,9 @@ let warnedNoClientAddress = false;
 export function rateLimit(res: any, tier: RateTier): void {
 	const headers: any = res?.getContext?.()?.headers;
 	if (!headers || typeof headers.get !== 'function') return; // solo / internal caller
+	// Every HTTP request passes through here first, so it is also where the
+	// request's language is scoped (a no-op outside the hosted bundle).
+	applyRequestLocale(headers);
 	// ONCE PER REQUEST, not once per call. The endpoint instance is per-request, so
 	// it is the right place to remember. Four endpoints (Heartbeat, Plant,
 	// SetHomeStyle, SyncPlayer) are a thin `post` that takes the player lock and

@@ -73,6 +73,12 @@
 }
 </script>
 
+<!-- Runs before <body> so a reader who chose dark never sees a flash of cream. -->
+<script>
+<!-- @include public/partials/ww-theme.js -->
+<!-- @include public/partials/ww-lang.js -->
+</script>
+
 <style>
 /* Wild Willows — Age suitability.
    The style block below is the landing page's, copied verbatim so the two
@@ -459,6 +465,29 @@ body.lb-open{overflow:hidden}
 
 /* section anchors clear the sticky nav */
 section[id]{scroll-margin-top:66px}
+<!-- @include public/partials/ww-dark.css -->
+/* Language picker in the nav, right of the main button. Styled to match the
+   theme toggle (same size, border, color, hover) so the two read as one set.
+   <details> so it works with no script; the resets undo the FAQ's details and
+   summary styles, which otherwise apply here too. Each language is written in
+   itself so it can be found whichever one is showing. Spanish exists for the
+   home page, so Español always leads to /es/. Same block on every page. */
+.nav details.lang-pick{position:relative;flex:none;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.nav .lang-pick summary{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;padding:0;gap:0;border:1.5px solid var(--panel-edge);border-radius:999px;background:var(--panel);color:var(--ink-soft);cursor:pointer;list-style:none;transition:color .12s ease,transform .12s ease}
+.nav .lang-pick summary::-webkit-details-marker{display:none}
+.nav .lang-pick summary:after{content:none;display:none}
+.nav .lang-pick summary:hover,.nav .lang-pick[open] summary{color:var(--green-deep)}
+.nav .lang-pick summary:active{transform:scale(.94)}
+.nav .lang-pick summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.nav .lang-pick summary svg{width:19px;height:19px;display:block}
+.nav .lang-pick summary .bubble{fill:var(--panel)}
+.nav .lang-pick .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:9rem;display:flex;flex-direction:column;padding:.3rem;background:var(--panel);border:1.5px solid var(--panel-edge);border-radius:var(--r);box-shadow:var(--shadow);z-index:40}
+.nav .lang-pick .lang-menu a,.nav .lang-pick .lang-menu span{padding:.5rem .75rem;border-radius:calc(var(--r) - 4px);color:var(--ink);font-weight:600;font-size:.93rem;text-decoration:none;white-space:nowrap}
+.nav .lang-pick .lang-menu a:hover{background:var(--paper-deep);color:var(--green-deep)}
+.nav .lang-pick .lang-menu span{color:var(--green-deep);font-weight:700}
+/* Narrow phones: the nav carries a button and two icon buttons, so the wordmark
+   text gives way (the leaf stays, and the link keeps its accessible name). */
+@media(max-width:520px){.nav .wrap{gap:.5rem}.nav .links{gap:.45rem}.brand{font-size:0;gap:0}.nav .links .btn{font-size:.82rem;padding:.4rem .7rem}.nav .lang-pick summary,.nav .theme-toggle{width:1.9rem;height:1.9rem}}
 </style>
 </head>
 <body>
@@ -471,7 +500,18 @@ section[id]{scroll-margin-top:66px}
     <a class="hide-sm" href="#contents">What's in it</a>
     <a class="hide-sm" href="#parents">For parents</a>
     <a class="hide-sm" href="/">The game</a>
-    <a class="btn btn-go" href="https://play.wildwillows.app/" rel="noopener" data-track="play">Try the demo</a>
+    <a class="btn btn-go" href="https://play.wildwillows.app/?lang=en" rel="noopener" data-track="play">Try the demo</a>
+    <details class="lang-pick">
+      <summary aria-label="Language / Idioma" title="Language / Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="9.5" r="7.5"/><path d="M7 9.5h15M14.5 2c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/><path class="bubble" d="M3.5 12.5h7a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5L4 22v-2.5h-.5A1.5 1.5 0 0 1 2 18v-4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M4.8 15h4.4M4.8 17h3"/></svg></summary>
+      <div class="lang-menu">
+        <span lang="en" aria-current="true">English</span>
+        <a href="/es/age-rating" hreflang="es" lang="es">Español</a>
+      </div>
+    </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
   </div>
 </div></nav>
 
@@ -643,7 +683,7 @@ section[id]{scroll-margin-top:66px}
   <div class="faq">
     <details open><summary>Is Wild Willows rated by ESRB or PEGI?</summary><p>No. Wild Willows is sold on the Mac App Store and on itch.io, and only Apple has issued it a rating: <b>9+</b>. It has not been submitted to the ESRB or to PEGI, so this page doesn't claim a rating from either &mdash; the content descriptions above are the honest version of the same information.</p></details>
     <details><summary>Can a younger child play it?</summary><p>Yes, with a hand nearby or with Simpler wording turned on. Nothing in the game is unsuitable for a younger player &mdash; the only barrier is the amount of text, and <a href="#reading">Simpler wording</a>, the four text sizes and the five interface fonts all exist to lower it.</p></details>
-    <details><summary>Does the browser demo differ?</summary><p>No, not in content. The free demo at <a href="https://play.wildwillows.app/" data-track="play">play.wildwillows.app</a> is the same game with less of it &mdash; same art, same tone, same absence of ads, purchases and chat.</p></details>
+    <details><summary>Does the browser demo differ?</summary><p>No, not in content. The free demo at <a href="https://play.wildwillows.app/?lang=en" data-track="play">play.wildwillows.app</a> is the same game with less of it &mdash; same art, same tone, same absence of ads, purchases and chat.</p></details>
     <details><summary>Does it need an internet connection?</summary><p>No. The game is fully playable offline, with no account and no sign-in required.</p></details>
     <details><summary>What data does it collect?</summary><p>Gameplay counters, the platform, the settings in use, a random save ID and the caretaker name you typed &mdash; plus an optional feedback message if you choose to send one. No accounts, no email unless you ask for a reply, no advertising identifiers, no location. The <a href="/privacy.html" data-track="privacy">privacy policy</a> lists exactly what and why.</p></details>
     <details><summary>Where do I report something?</summary><p>Email <a href="mailto:bailey@wildwillows.app">bailey@wildwillows.app</a>, or use the <a href="/support.html" data-track="support">support page</a>. Feedback from Settings inside the game reaches the same inbox.</p></details>
@@ -658,7 +698,7 @@ section[id]{scroll-margin-top:66px}
     <h2>See it for yourself</h2>
     <p>The free browser demo needs no download and no sign-in. It's the fastest way to judge whether it suits your reader.</p>
     <div class="cta-row">
-      <a class="btn btn-go" href="https://play.wildwillows.app/" data-track="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.4v13.2L18 12z" fill="currentColor"/></svg> Play the free demo</a>
+      <a class="btn btn-go" href="https://play.wildwillows.app/?lang=en" data-track="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.4v13.2L18 12z" fill="currentColor"/></svg> Play the free demo</a>
       <a class="btn btn-paper" href="https://apps.apple.com/us/app/wild-willows/id6787300760?mt=12" rel="noopener" data-track="appstore">Mac App Store</a>
       <a class="btn btn-night" href="/privacy.html" data-track="privacy">Privacy policy</a>
     </div>

@@ -190,7 +190,7 @@ describe('"Show me" reveals the answer, it does not apply it', () => {
 		// The async clipboard needs a secure context and a permission a managed
 		// school profile can refuse. Then execCommand on a selection, which needs
 		// neither. Then the text stays highlighted and we name the two keys.
-		expect(SRC).toContain("var copy = el('button', 'cp-copy', 'Copy');");
+		expect(SRC).toContain("var copy = el('button', 'cp-copy', T('Copy'));");
 		expect(SRC).toContain('navigator.clipboard.writeText');
 		expect(SRC).toContain("document.execCommand('copy')");
 		expect(SRC).toMatch(/COPY_KEYS = .*'Cmd\+C' : 'Ctrl\+C'/);

@@ -524,6 +524,8 @@
 		"simpleTextHint": "Uses shorter sentences and everyday words across the whole game, including the animal notes. Nothing is hidden — it is just said more plainly.",
 		"interactHint": "Interaction highlight",
 		"interactHintHint": "Show the pulsing ring and key badge over things you can interact with.",
+		"clickToMove": "Click to move",
+		"clickToMoveHint": "Click a spot to walk there, or click something far away to walk over and use it.",
 		"colorblind": "Colorblind mode",
 		"colorblindOff": "Off",
 		"colorblindRedGreen": "Red–green",

@@ -569,6 +569,22 @@ export function AccessibilityControls() {
 			</div>
 			<div className="a11y-row">
 				<span className="a11y-label">
+					<b>{t('app.settings.clickToMove')}</b>
+					<span className="muted small">{t('app.settings.clickToMoveHint')}</span>
+				</span>
+				<label className="switch">
+					<input
+						type="checkbox"
+						checked={prefs.clickToMove}
+						onChange={(e) => setPrefs({ clickToMove: e.target.checked })}
+						aria-label={t('app.settings.clickToMove')}
+					/>
+					<span className="track" />
+					<span className="thumb" />
+				</label>
+			</div>
+			<div className="a11y-row">
+				<span className="a11y-label">
 					<b>{t('app.settings.colorblind')}</b>
 					{/* The hint is per-mode so the menu teaches what each condition is and
 					    what the setting does — not just a label. */}

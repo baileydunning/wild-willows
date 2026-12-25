@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API pública gratuita: 150 especies y sus redes tróficas</title>
+<meta name="description" content="Un endpoint público, sin clave y sin registro: 150 animales reales con dieta, relaciones en la red trófica y requisitos de hábitat, más seis biomas. Ejemplos en JavaScript, Python y curl.">
+<link rel="canonical" href="https://wildwillows.app/es/developers/api">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f4eeda">
+<meta name="keywords" content="API pública gratuita, datos abiertos de un juego, API JSON sin clave, conjunto de datos de ecología, API de especies, datos de redes tróficas, API para estudiantes, aprender la API fetch, conjunto de datos público para enseñar, Wild Willows">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='80 110 860 860'%3E%3Cpath d='M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z' fill='%23E3A35B'/%3E%3Cpath d='M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z' fill='%238DBA4F'/%3E%3Cpath d='M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z' fill='%234F7A55'/%3E%3Cpath d='M460 291 412 328 373 364 695 655 727 609 758 559Z' fill='%2346AE8C'/%3E%3Cpath d='M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z' fill='%234F8AC9'/%3E%3Cpath d='M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z' fill='%23A7BBCF'/%3E%3Cpath d='M 256 832 L 168 930' stroke='%23C4C8CC' stroke-width='28' stroke-linecap='round' fill='none'/%3E%3Cpath d='M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404' stroke='%23C4C8CC' stroke-width='27' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wild Willows">
+<meta property="og:title" content="Datos abiertos de Wild Willows: una API pública gratuita de 150 especies reales">
+<meta property="og:description" content="Un endpoint, sin clave. 150 animales reales con dieta, refugio, relaciones en la red trófica y requisitos de hábitat. Ejemplos en JavaScript, Python y curl.">
+<meta property="og:url" content="https://wildwillows.app/es/developers/api">
+<meta property="og:image" content="https://wildwillows.app/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de Wild Willows sobre los seis biomas restaurados: pradera, bosque, humedal, matorral, cumbres alpinas y costa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Datos abiertos de Wild Willows">
+<meta name="twitter:description" content="Una API pública gratuita de 150 especies reales, sus dietas, su red trófica y lo que cada una necesita para volver a casa. Sin clave y sin registro.">
+<meta name="twitter:image" content="https://wildwillows.app/og-image.jpg?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PRELOAD, NOT media=print, AND ONE LINK RATHER THAN TWO.
+     The swap trick below fetches this at LOW priority, which is right when the
+     font is decoration and wrong when the page is a long document somebody
+     deep-links into: the stylesheet arrives after first paint, the face swaps,
+     everything reflows, and a browser that already jumped to a #hash does not
+     jump again. Measured on /developers/api, that put the linked section 832px
+     above the viewport.
+     `rel=preload as=style` fetches it at high priority and `onload` promotes it
+     to a real stylesheet. Note this REPLACES the media=print link rather than
+     joining it: the pair is what fetched the same file twice and cost LCP the
+     last time a preload was here. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"></noscript>
+
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebAPI",
+			"name": "Datos abiertos de Wild Willows",
+			"url": "https://wildwillows.app/es/developers/api",
+			"description": "Un único endpoint JSON público que sirve todas las definiciones con las que está construido el juego Wild Willows: 150 especies de animales reales con dieta, refugio, hábitat preferido, relaciones en la red trófica y los requisitos de hábitat que deciden cuándo regresa cada una, además de seis biomas, 436 objetos de hábitat, 406 recetas y 37 recursos recolectables.",
+			"documentation": "https://wildwillows.app/developers/api",
+			"termsOfService": "https://wildwillows.app/developers/api#terms",
+			"provider": {
+				"@type": "Person",
+				"name": "Bailey Dunning"
+			},
+			"isAccessibleForFree": true,
+			"license": "https://wildwillows.app/developers/api#terms",
+			"potentialAction": {
+				"@type": "ConsumeAction",
+				"target": {
+					"@type": "EntryPoint",
+					"urlTemplate": "https://wildwillows.app/GameData",
+					"httpMethod": "GET",
+					"contentType": "application/json"
+				}
+			}
+		},
+		{
+			"@type": "Dataset",
+			"name": "Datos de especies y hábitats de Wild Willows",
+			"url": "https://wildwillows.app/es/developers/api",
+			"description": "150 especies de animales reales en seis tipos de hábitat de Norteamérica, cada una con nombre científico, dieta, refugio, hábitat preferido, papel trófico, rareza, fuentes citadas, qué come, qué se la come y las condiciones de hábitat necesarias para que regrese a un paisaje restaurado.",
+			"keywords": [
+				"ecología",
+				"especies",
+				"red trófica",
+				"hábitat",
+				"biodiversidad",
+				"restauración",
+				"datos abiertos"
+			],
+			"isAccessibleForFree": true,
+			"license": "https://wildwillows.app/developers/api#terms",
+			"creator": {
+				"@type": "Person",
+				"name": "Bailey Dunning"
+			},
+			"publisher": {
+				"@type": "Organization",
+				"name": "Wild Willows",
+				"url": "https://wildwillows.app/"
+			},
+			"identifier": "https://wildwillows.app/GameData",
+			"inLanguage": "es",
+			"measurementTechnique": "Recopilado a partir de guías de campo y fichas de especies citadas; cada registro lleva sus propias fuentes.",
+			"variableMeasured": [
+				"species",
+				"scientificName",
+				"diet",
+				"shelter",
+				"biome",
+				"role",
+				"rarity",
+				"eats",
+				"eatenBy",
+				"requirements"
+			],
+			"temporalCoverage": "2026/..",
+			"spatialCoverage": {
+				"@type": "Place",
+				"name": "Norteamérica"
+			},
+			"distribution": {
+				"@type": "DataDownload",
+				"name": "Catálogo del juego Wild Willows (JSON)",
+				"encodingFormat": "application/json",
+				"contentUrl": "https://wildwillows.app/GameData"
+			}
+		},
+		{
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Wild Willows",
+					"item": "https://wildwillows.app/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "Datos abiertos",
+					"item": "https://wildwillows.app/developers/api"
+				}
+			]
+		}
+	]
+}
+</script>
+
+<!-- Runs before <body> so a reader who chose dark never sees a flash of cream. -->
+<script>
+<!-- @include public/partials/ww-theme.js -->
+<!-- @include public/partials/ww-lang.js -->
+</script>
+
+<style>
+<!-- @include public/partials/site-core.css -->
+<!-- @include public/partials/ww-teachers.css -->
+<!-- @include public/partials/ww-guide.css -->
+<!-- @include public/partials/ww-a11y.css -->
+<!-- @include public/partials/ww-dark.css -->
+/* Language picker in the nav, right of the main button. Styled to match the
+   theme toggle (same size, border, color, hover) so the two read as one set.
+   <details> so it works with no script; the resets undo the FAQ's details and
+   summary styles, which otherwise apply here too. Each language is written in
+   itself so it can be found whichever one is showing. Spanish exists for the
+   home page, so Español always leads to /es/. Same block on every page. */
+.nav details.lang-pick{position:relative;flex:none;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.nav .lang-pick summary{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;padding:0;gap:0;border:1.5px solid var(--panel-edge);border-radius:999px;background:var(--panel);color:var(--ink-soft);cursor:pointer;list-style:none;transition:color .12s ease,transform .12s ease}
+.nav .lang-pick summary::-webkit-details-marker{display:none}
+.nav .lang-pick summary:after{content:none;display:none}
+.nav .lang-pick summary:hover,.nav .lang-pick[open] summary{color:var(--green-deep)}
+.nav .lang-pick summary:active{transform:scale(.94)}
+.nav .lang-pick summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.nav .lang-pick summary svg{width:19px;height:19px;display:block}
+.nav .lang-pick summary .bubble{fill:var(--panel)}
+.nav .lang-pick .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:9rem;display:flex;flex-direction:column;padding:.3rem;background:var(--panel);border:1.5px solid var(--panel-edge);border-radius:var(--r);box-shadow:var(--shadow);z-index:40}
+.nav .lang-pick .lang-menu a,.nav .lang-pick .lang-menu span{padding:.5rem .75rem;border-radius:calc(var(--r) - 4px);color:var(--ink);font-weight:600;font-size:.93rem;text-decoration:none;white-space:nowrap}
+.nav .lang-pick .lang-menu a:hover{background:var(--paper-deep);color:var(--green-deep)}
+.nav .lang-pick .lang-menu span{color:var(--green-deep);font-weight:700}
+/* Narrow phones: the nav carries a button and two icon buttons, so the wordmark
+   text gives way (the leaf stays, and the link keeps its accessible name). */
+@media(max-width:520px){.nav .wrap{gap:.5rem}.nav .links{gap:.45rem}.brand{font-size:0;gap:0}.nav .links .btn{font-size:.82rem;padding:.4rem .7rem}.nav .lang-pick summary,.nav .theme-toggle{width:1.9rem;height:1.9rem}}
+</style>
+</head>
+
+<a class="skip-link" href="#main">Ir a la documentación</a>
+
+<body class="edu-hub guide">
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/es/"><svg viewBox="80 110 860 860" aria-hidden="true"><path d="M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z" fill="#E3A35B"/><path d="M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z" fill="#8DBA4F"/><path d="M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z" fill="#4F7A55"/><path d="M460 291 412 328 373 364 695 655 727 609 758 559Z" fill="#46AE8C"/><path d="M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z" fill="#4F8AC9"/><path d="M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z" fill="#A7BBCF"/><path d="M 256 832 L 168 930" stroke="#C4C8CC" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404" stroke="#C4C8CC" stroke-width="27" stroke-linecap="round" fill="none"/></svg> Wild Willows</a>
+  <div class="links">
+    <a class="hide-sm" href="#start">Inicio rápido</a>
+    <a class="hide-sm" href="#animal">El objeto animal</a>
+    <a class="hide-sm" href="#limits">Límites</a>
+    <a class="hide-sm" href="#corrections">Correcciones</a>
+    <a class="hide-sm" href="#terms">Condiciones</a>
+    <a class="btn btn-go" href="/es/learn" data-track="learn-nav">Aprende a usarla</a>
+    <details class="lang-pick">
+      <summary aria-label="Idioma / Language" title="Idioma / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="9.5" r="7.5"/><path d="M7 9.5h15M14.5 2c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/><path class="bubble" d="M3.5 12.5h7a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5L4 22v-2.5h-.5A1.5 1.5 0 0 1 2 18v-4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M4.8 15h4.4M4.8 17h3"/></svg></summary>
+      <div class="lang-menu">
+        <a href="/developers/api" hreflang="en" lang="en">English</a>
+        <span lang="es" aria-current="true">Español</span>
+      </div>
+    </details>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </div>
+</div></nav>
+
+<main class="twrap" id="main" tabindex="-1">
+
+<header class="thero">
+  <p class="kicker">Datos abiertos</p>
+  <h1>Un endpoint, sin clave</h1>
+  <p class="lead">Todo aquello con lo que está construido Wild Willows se sirve desde una única URL pública: 150 especies reales con sus dietas, su red trófica y lo que cada una necesita antes de volver a casa, en seis tipos de hábitat. Son los mismos datos con los que funciona el propio juego. Los nombres de los campos y los textos de los datos están en inglés.</p>
+  <div class="tmeta">
+    <span class="chip">Sin clave ni registro</span> <span class="chip">CORS activado</span> <span class="chip">150 especies</span> <span class="chip">6 biomas</span> <span class="chip">JSON</span> <span class="chip warm">De uso libre</span>
+  </div>
+</header>
+
+<div class="reassure">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5.2c0 4.4 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.4 7.5-8.8V6.5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+  <div>
+    <h2>No hay nada en lo que registrarse</h2>
+    <p>Sin clave de API, sin cuenta y sin panel en el que darse de alta. Una petición GET, desde un navegador o desde cualquier otro lugar, y tienes todo el conjunto de datos. Envía <code>Access-Control-Allow-Origin: *</code>, así que una página que estés construyendo puede leerlo directamente sin un servidor propio.</p>
+    <p>Hay un límite de frecuencia: <b>60 peticiones por minuto por dirección</b>, contadas en el origen &mdash; adonde nunca llegan las peticiones en caché, así que ningún uso honesto de un conjunto de datos que cambia una vez por versión se le acercará. <a href="#limits">Los números, y las cuentas detrás de ellos, están más abajo.</a></p>
+    <p>Existe porque una lección para el aula necesitaba una API real con la que enseñar, en vez de una de mentira. Resultó útil para más gente que los estudiantes, así que está documentada en lugar de simplemente ser pública.</p>
+  </div>
+</div>
+
+<section class="tsec" id="start">
+  <h2>Inicio rápido</h2>
+  <p>Un endpoint. No hay parámetros, ni paginación, ni otras rutas: te llevas todo y eliges lo que quieras.</p>
+  <pre class="hcode">GET https://wildwillows.app/GameData</pre>
+
+  <p class="answer-head">JavaScript &mdash; navegador o Node</p>
+  <pre class="hcode">const res = await fetch("https://wildwillows.app/GameData");
+const data = await res.json();
+
+const meadow = data.animals.filter((a) =&gt; a.biome === "meadow");
+console.log(`${meadow.length} animals live in Willow Meadow`);
+console.log(meadow.slice(0, 3).map((a) =&gt; `${a.name} — ${a.diet}`).join("\n"));</pre>
+
+  <p class="answer-head">Python &mdash; biblioteca estándar, nada que instalar</p>
+  <pre class="hcode">import json, urllib.request
+
+with urllib.request.urlopen("https://wildwillows.app/GameData") as r:
+    data = json.load(r)
+
+meadow = [a for a in data["animals"] if a["biome"] == "meadow"]
+print(f"{len(meadow)} animals live in Willow Meadow")
+for a in meadow[:3]:
+    print(f"{a['name']} — {a['diet']}")</pre>
+
+  <p class="answer-head">Los dos imprimen</p>
+  <pre class="hcode">25 animals live in Willow Meadow
+Grasshopper — grasses, sedges and broadleaf forbs
+Prairie Vole — grasses, sedges, seeds and roots, plus bark in winter
+Monarch Butterfly — caterpillars eat only milkweed; adults sip flower nectar</pre>
+
+  <p class="answer-head">curl</p>
+  <pre class="hcode">curl -s https://wildwillows.app/GameData \
+  | jq -r '.animals[] | select(.biome == "meadow" and .trophic == "apex-predator") | .name'
+
+Red-tailed Hawk
+Coyote
+Barn Owl</pre>
+
+  <p class="note-line">Cada fragmento de esta página se ejecutó contra los datos en vivo antes de publicarse, y la salida debajo de cada uno es lo que realmente imprimió. Si alguno deja de funcionar, es un error y me gustaría saberlo.</p>
+</section>
+
+<section class="tsec" id="response">
+  <h2>Qué devuelve</h2>
+  <p>Un objeto JSON. Estas son sus claves, todas son arreglos excepto las dos últimas.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Clave</th><th>Cantidad</th><th>Qué contiene</th></tr></thead>
+      <tbody>
+        <tr><td><code>animals</code></td><td class="num">150</td><td>Cada especie, 25 por bioma. La interesante, y de la que trata la mayor parte de esta página.</td></tr>
+        <tr><td><code>biomes</code></td><td class="num">6</td><td>Los seis tipos de hábitat, con sus paletas, el tamaño de su cuadrícula y lo que se puede recolectar en cada uno.</td></tr>
+        <tr><td><code>habitatObjects</code></td><td class="num">450</td><td>Todo lo que se puede plantar o construir, y lo que aporta cada cosa al hábitat.</td></tr>
+        <tr><td><code>recipes</code></td><td class="num">416</td><td>De qué está hecho cada objeto.</td></tr>
+        <tr><td><code>resources</code></td><td class="num">37</td><td>Materiales recolectables, y qué herramienta los recoge.</td></tr>
+        <tr><td><code>achievements</code></td><td class="num">50</td><td>Metas con nombre, su categoría y su requisito.</td></tr>
+        <tr><td><code>tools</code></td><td class="num">9</td><td>Las herramientas y sus niveles de mejora.</td></tr>
+        <tr><td><code>appearanceOptions</code></td><td class="num">&mdash;</td><td>Un objeto con listas para personalizar personajes. Solo interesa si estás construyendo algo que dibuje a un cuidador.</td></tr>
+        <tr><td><code>nodeRegenSeconds</code></td><td class="num">&mdash;</td><td>Un solo número, una constante de equilibrio del juego. Ignóralo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">Más o menos medio megabyte de JSON, alrededor de una quinta parte de eso por la red una vez comprimido. No hay versión más ligera: consulta <a href="#terms">usarla con consideración</a> para ver cómo pedirla una vez en lugar de muchas.</p>
+</section>
+
+<section class="tsec" id="animal">
+  <h2>El objeto animal</h2>
+  <p>El que vale la pena conocer. Cada campo de abajo está en los 150 registros, y ninguno es de relleno: las dietas, los refugios y las relaciones de la red trófica se escribieron a partir de fuentes citadas, que viajan con el registro.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td class="tight">string</td><td>Identificador estable en kebab-case, <code>"red-fox"</code>. Es a lo que se refieren <code>eats</code>, <code>eatenBy</code> y <code>requirements.animals</code>.</td></tr>
+        <tr><td><code>name</code></td><td class="tight">string</td><td>Nombre común, <code>"Red Fox"</code>.</td></tr>
+        <tr><td><code>scientificName</code></td><td class="tight">string</td><td><code>"Vulpes vulpes"</code>.</td></tr>
+        <tr><td><code>biome</code></td><td class="tight">string</td><td>Uno de los seis ids de bioma. Exactamente 25 especies por bioma.</td></tr>
+        <tr><td><code>kind</code></td><td class="tight">string</td><td>Grupo general: <code>mammal</code>, <code>bird</code>, <code>insect</code>, <code>invertebrate</code>, <code>reptile</code>, <code>amphibian</code>, <code>fish</code>.</td></tr>
+        <tr><td><code>trophic</code></td><td class="tight">string</td><td>Papel en la red trófica. Nueve valores, que aparecen más abajo.</td></tr>
+        <tr><td><code>rarity</code></td><td class="tight">string</td><td><code>common</code> (68), <code>uncommon</code> (41) o <code>rare</code> (41).</td></tr>
+        <tr><td><code>diet</code></td><td class="tight">string</td><td>Una frase, no una lista de etiquetas. <code>"grasses, sedges and broadleaf forbs"</code>.</td></tr>
+        <tr><td><code>shelter</code></td><td class="tight">string</td><td>Dónde anida, hace su madriguera o se esconde, en una frase.</td></tr>
+        <tr><td><code>preferredHabitat</code></td><td class="tight">string</td><td>Las condiciones que busca, en una frase.</td></tr>
+        <tr><td><code>fact</code></td><td class="tight">string</td><td>Un dato verdadero y comprobable sobre la especie. Bueno para una tarjeta, un cuestionario o un dato del día.</td></tr>
+        <tr><td><code>fieldSign</code></td><td class="tight">string</td><td>Lo que deja la especie a su paso, o el sonido que la delata &mdash; huellas, excrementos, egagrópilas, nidos, capullos, tallos mordidos, cantos. Escrito para no repetir nada más de este registro.</td></tr>
+        <tr><td><code>fieldSignSource</code></td><td class="tight">object</td><td><code>{ name, url }</code> solo para la línea de <code>fieldSign</code>. Se mantiene fuera de <code>sources</code>, que respalda la ecología.</td></tr>
+        <tr><td><code>role</code></td><td class="tight">string</td><td>Un párrafo sobre lo que hace en su ecosistema y quién depende de ella.</td></tr>
+        <tr><td><code>eats</code></td><td class="tight">string[]</td><td>Ids de otros animales del conjunto de datos. Vacío para un herbívoro.</td></tr>
+        <tr><td><code>eatsOther</code></td><td class="tight">string[]</td><td>Alimento que no es un animal del conjunto de datos: <code>["grasses", "leaves and forbs", "sedges"]</code>.</td></tr>
+        <tr><td><code>eatenBy</code></td><td class="tight">string[]</td><td>Ids de sus depredadores. Vacío para un superdepredador, algo útil de comprobar.</td></tr>
+        <tr><td><code>sources</code></td><td class="tight">object[]</td><td>Referencias <code>{ name, url }</code> de las afirmaciones anteriores. Citas reales, sobre todo de Animal Diversity Web y de agencias estatales de vida silvestre.</td></tr>
+        <tr><td><code>requirements</code></td><td class="tight">object</td><td>Lo que tiene que cumplirse antes de que regrese esta especie. Tiene su propia sección más abajo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Papeles tróficos</h3>
+  <div class="vocab">
+    <div class="vrow"><b>herbivore</b><span>Come plantas. 44 especies, el grupo más grande.</span></div>
+    <div class="vrow"><b>insectivore</b><span>Come insectos. 29.</span></div>
+    <div class="vrow"><b>mesopredator</b><span>Un cazador que también es cazado. 24.</span></div>
+    <div class="vrow"><b>omnivore</b><span>Come de todo. 19.</span></div>
+    <div class="vrow"><b>apex-predator</b><span>Nada del conjunto de datos se lo come. 17, y <code>eatenBy</code> está vacío en todos ellos.</span></div>
+    <div class="vrow"><b>detritivore</b><span>Come materia muerta y en descomposición. 10.</span></div>
+    <div class="vrow"><b>filter-feeder</b><span>Filtra su alimento del agua. 4.</span></div>
+    <div class="vrow"><b>scavenger</b><span>Come lo que no cazó. 2.</span></div>
+    <div class="vrow"><b>decomposer</b><span>Vuelve a descomponer la materia. 1.</span></div>
+  </div>
+</section>
+
+<section class="tsec" id="requirements">
+  <h2>Los requisitos, y por qué son la parte interesante</h2>
+  <p>La mayoría de los conjuntos de datos de especies te dicen qué es un animal. Este también codifica en qué tiene que convertirse un lugar antes de que ese animal viva en él, porque el juego tenía que decidir cuándo regresa cada uno. Eso convierte el conjunto de datos en algo de lo que se puede calcular un <em>orden</em>.</p>
+  <pre class="hcode">"requirements": {
+  "minHealth": 65,
+  "minBalance": 40,
+  "objects": { "earthen-fox-den": 1, "native-grass-patch": 2, "brush-pile": 1, "oak-tree": 1 },
+  "signature": "earthen-fox-den",
+  "water": { "tiles": 1 },
+  "animals": ["cottontail-rabbit", "prairie-vole"],
+  "hint": "This one comes back once the small animals do — and she needs an old burrow she can widen into a nursery."
+}</pre>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><code>minHealth</code></td><td class="tight">number</td><td>Porcentaje de recuperación del hábitat que necesita antes el bioma. 8 para la primera llegada, 80 para la última.</td></tr>
+        <tr><td><code>minBalance</code></td><td class="tight">number</td><td>Qué tan pareja tiene que ser esa recuperación. Opcional.</td></tr>
+        <tr><td><code>objects</code></td><td class="tight">object</td><td>Id de objeto de hábitat y cuántos se necesitan. Los ids están en <code>habitatObjects</code>.</td></tr>
+        <tr><td><code>signature</code></td><td class="tight">string</td><td>El objeto más asociado con esta especie, si tiene uno.</td></tr>
+        <tr><td><code>water</code></td><td class="tight">object</td><td><code>{ tiles: n }</code> cuando necesita agua abierta. No aparece cuando no.</td></tr>
+        <tr><td><code>animals</code></td><td class="tight">string[]</td><td><b>El bueno.</b> Otras especies que ya tienen que estar presentes. Esto es lo que hace que los depredadores lleguen al final.</td></tr>
+        <tr><td><code>hint</code></td><td class="tight">string</td><td>Una pista escrita, en lenguaje claro, para un jugador que intenta averiguar qué falta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tsec" id="biome">
+  <h2>El objeto bioma</h2>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td class="tight">string</td><td><code>meadow</code>, <code>forest</code>, <code>wetland</code>, <code>desert</code>, <code>alpine</code>, <code>coastal</code>.</td></tr>
+        <tr><td><code>name</code></td><td class="tight">string</td><td>Willow Meadow, Old Hollow Forest, Rushwater Wetland, Redstone Scrubland, Graywind Heights, Pelican Shore.</td></tr>
+        <tr><td><code>order</code></td><td class="tight">number</td><td>El orden en que se restauran, del 1 al 6.</td></tr>
+        <tr><td><code>description</code></td><td class="tight">string</td><td>Qué es el lugar y qué le pasó.</td></tr>
+        <tr><td><code>restorationGoal</code></td><td class="tight">string</td><td>Lo que se le pide al jugador que haga ahí.</td></tr>
+        <tr><td><code>palette</code></td><td class="tight">object</td><td><code>{ damaged, healthy }</code>, dos colores hexadecimales. Útil si vas a dibujar algo.</td></tr>
+        <tr><td><code>grid</code></td><td class="tight">object</td><td><code>{ cols, rows }</code> &mdash; la pradera mide 44 &times; 26.</td></tr>
+        <tr><td><code>resources</code></td><td class="tight">string[]</td><td>Lo que se puede recolectar en la superficie.</td></tr>
+        <tr><td><code>digResources</code></td><td class="tight">string[]</td><td>Lo que aparece al cavar. Las repeticiones son ponderaciones, no errores.</td></tr>
+        <tr><td><code>unlock</code></td><td class="tight">object</td><td>Lo que abre este bioma. <code>null</code> para la pradera, que es donde empieza todo el mundo.</td></tr>
+        <tr><td><code>explorable</code></td><td class="tight">boolean</td><td>Si es un lugar al que se puede ir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tsec" id="recipes">
+  <h2>Tres cosas que vale la pena construir</h2>
+  <p>Cada una se ejecuta tal como está escrita, y la salida debajo es lo que imprimió.</p>
+
+  <h3>1. La escalera de llegadas</h3>
+  <p>Ordena un bioma por <code>minHealth</code> y obtienes el orden en que vuelve la vida. Lee <code>requirements.animals</code> al lado y verás por qué los cazadores quedan al final de la lista.</p>
+  <pre class="hcode">const data = await (await fetch("https://wildwillows.app/GameData")).json();
+
+const ladder = data.animals
+  .filter((a) =&gt; a.biome === "meadow")
+  .sort((a, b) =&gt; a.requirements.minHealth - b.requirements.minHealth);
+
+const name = Object.fromEntries(data.animals.map((a) =&gt; [a.id, a.name]));
+
+for (const a of ladder.slice(0, 8)) {
+  const waiting = (a.requirements.animals || []).map((id) =&gt; name[id]).join(", ");
+  console.log(`${String(a.requirements.minHealth).padStart(3)}%  ${a.name}${waiting ? "  (needs " + waiting + ")" : ""}`);
+}</pre>
+  <pre class="hcode">  8%  Grasshopper
+  9%  Pillbug
+ 10%  Prairie Vole
+ 10%  Snail
+ 12%  Ladybug
+ 14%  Ground Squirrel  (needs Grasshopper)
+ 15%  Monarch Butterfly
+ 16%  Song Sparrow  (needs Grasshopper)</pre>
+
+  <h3>2. Un censo de la red trófica</h3>
+  <pre class="hcode">import requests
+from collections import Counter
+
+data = requests.get("https://wildwillows.app/GameData", timeout=30).json()
+
+counts = Counter(a["trophic"] for a in data["animals"])
+for role, n in counts.most_common():
+    print(f"{role:16} {n}")</pre>
+  <pre class="hcode">herbivore        44
+insectivore      29
+mesopredator     24
+omnivore         19
+apex-predator    17
+detritivore      10
+filter-feeder    4
+scavenger        2
+decomposer       1</pre>
+
+  <h3>3. Quién se come a quién</h3>
+  <p><code>eats</code> y <code>eatenBy</code> guardan ids en vez de nombres, así que construye la tabla de búsqueda una vez y podrás recorrer toda la red. Un <code>eatenBy</code> vacío significa que llegaste a la cima.</p>
+  <pre class="hcode">const byId = Object.fromEntries(data.animals.map((a) =&gt; [a.id, a]));
+const names = (ids) =&gt; ids.map((id) =&gt; byId[id].name).join(", ");
+
+const fox = byId["red-fox"];
+console.log(`${fox.name} eats ${names(fox.eats)}`);
+console.log(`and is eaten by ${names(fox.eatenBy) || "nothing in this dataset"}`);</pre>
+  <p class="sub">Cada id de <code>eats</code> y <code>eatenBy</code> corresponde a un registro de la misma respuesta, así que el grafo está cerrado y nunca tienes que lidiar con una referencia colgante.</p>
+</section>
+
+<section class="tsec" id="caching">
+  <h2>Caché, compresión y lo que ve un cliente</h2>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Cabecera</th><th>Valor</th><th>Qué significa para ti</th></tr></thead>
+      <tbody>
+        <tr><td><code>access-control-allow-origin</code></td><td class="tight"><code>*</code></td><td>Léelo directamente desde un navegador. Un <code>fetch(url)</code> simple sin cabeceras personalizadas nunca pasa por una petición previa (preflight), así que no hay nada más que configurar.</td></tr>
+        <tr><td><code>cache-control</code></td><td class="tight"><code>public, max-age=600,<br>s-maxage=86400</code></td><td>Dos respuestas en una cabecera: tu navegador puede guardarla diez minutos, una caché compartida un día. Consulta <a href="#caching-explained">qué significa eso</a> más abajo.</td></tr>
+        <tr><td><code>etag</code></td><td class="tight">sello de la versión</td><td>Devuélvelo como <code>If-None-Match</code> y un catálogo sin cambios responde con un 304 y un cuerpo vacío en vez de medio megabyte. Barato, no gratis: sigue siendo una petición y un viaje de ida y vuelta, así que es un recurso para el código que necesita comprobar, no un sustituto de guardar el resultado.</td></tr>
+        <tr><td><code>content-encoding</code></td><td class="tight">br / gzip</td><td>Se negocia a partir de tu <code>Accept-Encoding</code>. Cualquier cliente HTTP que vayas a usar lo pide de forma predeterminada.</td></tr>
+        <tr><td><code>vary</code></td><td class="tight"><code>Accept-Encoding</code></td><td>Para que una caché compartida no le entregue un cuerpo gzip a un cliente que no lo puede leer.</td></tr>
+        <tr><td><code>retry-after</code></td><td class="tight"><code>60</code></td><td>Solo en un <code>429</code>. Espera ese tiempo y vuelves con el presupuesto completo, no con otro rechazo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="caching-explained">Qué es la caché, y qué tipo está haciendo qué aquí</h3>
+
+  <p><b>La caché es guardar una copia de una respuesta para no tener que volver a pedirla.</b> Esa es toda la idea. Todo lo demás son variaciones sobre dónde se guarda la copia y cuánto tiempo se confía en ella, y el motivo por el que alguien se molesta es que volver a pedirla es lento, le cuesta dinero a alguien y puede fallar. Esta respuesta pesa alrededor de medio megabyte y cambia cuando el juego publica una versión, lo que la hace casi ideal para guardar en caché: grande, idéntica para todos y rara vez distinta.</p>
+
+  <p>Entre este servidor y tu código hay tres copias en juego, y vale la pena distinguirlas.</p>
+
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Tipo</th><th>Dónde vive la copia</th><th>Cómo está configurada aquí</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Caché del navegador</b><br><span class="tight">privada</span></td>
+          <td>En el equipo que hizo la petición. Solo tuya, por eso se llama caché privada: puede guardar una respuesta que nadie más puede ver.</td>
+          <td><b>Diez minutos.</b> Pulsa Ejecutar veinte veces en una lección y envías una petición, no veinte. Publica una versión y se ve en diez minutos sin que nadie tenga que borrar nada.</td>
+        </tr>
+        <tr>
+          <td><b>Caché compartida</b><br><span class="tight">CDN / borde</span></td>
+          <td>En un equipo entre tú y el origen, que guarda una copia para todos los que preguntan. Este sitio está detrás de Cloudflare, así que ese equipo suele estar a pocos kilómetros de ti.</td>
+          <td><b>Un día</b>, y cada despliegue la purga. La mayoría de las peticiones se responden aquí y nunca llegan a la base de datos, que es lo que permite que los límites de abajo sean generosos.</td>
+        </tr>
+        <tr>
+          <td><b>Tu propia copia</b><br><span class="tight">en tu programa</span></td>
+          <td>Una variable, un archivo en disco, una fila en tu base de datos. No tiene nada que ver con HTTP: tú decides cuándo descartarla.</td>
+          <td><b>Depende de ti, y es la que importa.</b> Pide el catálogo una vez cuando arranca tu programa y guárdalo. Esa es la diferencia entre una petición y una por cada visita a la página.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Cómo decide una caché si todavía puede responder</h4>
+
+  <p>Dos mecanismos, y este endpoint usa los dos.</p>
+
+  <p><b>Una caducidad.</b> <code>cache-control</code> lleva un número de segundos, y hasta que se agota la copia en caché se sirve sin ninguna petición. <code>max-age</code> es el número para una caché privada y <code>s-maxage</code> el de una caché compartida, que es como una sola cabecera le da diez minutos a tu navegador y un día a Cloudflare. Durante ese tiempo no pasa nada por la red, por eso es la respuesta más rápida posible y también la que puede estar desactualizada.</p>
+
+  <p><b>Un validador.</b> Cuando la copia caduca, la caché no empieza de cero: envía el <code>etag</code> que guardó y pregunta si esa versión sigue vigente. Si lo está, la respuesta es <code>304 Not Modified</code> sin cuerpo, y se reutiliza la copia anterior. Medio megabyte se convierte en unos cientos de bytes. Pero no es gratis, y esta es la parte en la que es fácil equivocarse: un 304 sigue siendo una petición, sigue siendo un viaje de ida y vuelta y sigue contando para el <a href="#limits">límite de frecuencia</a>. Barato no es lo mismo que nada.</p>
+
+  <h4>Por qué todo esto es asunto tuyo</h4>
+
+  <ul class="tlist">
+    <li><b>Es la mayor parte de lo que hace que una página se sienta rápida.</b> Una respuesta en caché llega en milisegundos de un dígito. Medio megabyte por el wifi de una escuela, no.</li>
+    <li><b>Es lo que mantiene gratuita una API gratuita.</b> Una clase volviendo a ejecutar un ejemplo de fetch son treinta equipos haciendo la misma pregunta al mismo tiempo. Si responde una caché, no cuesta nada; si responde una base de datos, es una factura y, tarde o temprano, un límite.</li>
+    <li><b>Funciona sin conexión, por un rato.</b> Una respuesta dentro de su tiempo de caducidad se sirve aunque no haya red.</li>
+    <li><b>Y es la fuente clásica del &ldquo;pero si ya lo arreglé&rdquo;.</b> Cada caché es una promesa de que algo no ha cambiado, así que toda caché puede equivocarse. Para eso están la purga en cada despliegue y los diez minutos del navegador: un retraso acotado en lugar de ninguno, elegido a propósito.</li>
+  </ul>
+
+  <p class="sub">Hay un caso en que la caché no puede ayudar al cliente, y vale la pena saber por qué: el editor del aula ejecuta el código de los estudiantes en un marco aislado con un origen opaco, así que siempre envía una petición real y nunca una condicional. Esas peticiones igual caen en la caché compartida de arriba, que es lo que las mantiene lejos de la base de datos. Cuentan para el <a href="#limits">límite de frecuencia</a>, y de eso tratan las cuentas de abajo.</p>
+
+  <p class="note-line">Solo <code>GET</code> y <code>HEAD</code>. No hay parámetros de petición ni operaciones de escritura, lo que mantiene a propósito pequeña la superficie expuesta al público.</p>
+</section>
+
+<section class="tsec" id="limits">
+  <h2>Límites de frecuencia</h2>
+  <p>Un límite, en un endpoint, y está calculado según lo que de verdad llega a este servidor y no según lo que se envía a la dirección. Tienes que esforzarte para alcanzarlo.</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Límite</th><th>Valor</th><th>Por qué ese número</th></tr></thead>
+      <tbody>
+        <tr><td>Por dirección, ráfaga</td><td class="num">60</td><td>Lo que puedes gastar de golpe, desde cero. Una clase entera empezando a la vez cabe sin problema.</td></tr>
+        <tr><td>Por dirección, sostenido</td><td class="num">60 / min</td><td>A lo que se recarga la ráfaga. Nada de lo que llega honestamente a este servidor es un flujo constante: son picos con calma entre medio.</td></tr>
+        <tr><td>Recarga</td><td class="num">1 / s</td><td>Continua, no un reinicio cada minuto. Treinta segundos de calma te devuelven treinta peticiones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>De dónde salen esos números</h3>
+  <p>No de una suposición, ni del tamaño de una clase. <b>El límite cuenta lo que llega al origen</b>, y casi nada llega. Las peticiones las responde la <a href="#caching-explained">caché compartida</a>, normalmente a pocos kilómetros de quien preguntó; lo que este servidor realmente recibe son las peticiones que <em>no encuentra</em> esa caché.</p>
+  <p>Así que el número con el que hay que calcular no es &ldquo;cuánto envía una clase&rdquo; sino &ldquo;cuánto puede escaparse de la caché&rdquo;. Con la caché vacía, treinta estudiantes en un salón pulsando Ejecutar al mismo tiempo: llegan unas treinta peticiones en uno o dos segundos, y luego nada en todo el día. Ese es el peor caso honesto, y la ráfaga es el doble.</p>
+  <p>Para que conste, la cifra del aula es real y es mayor: el editor ejecuta el código de los estudiantes en un marco aislado con un origen opaco, así que no comparte caché y nunca envía <code>If-None-Match</code> &mdash; medido en un navegador, treinta ediciones produjeron treinta respuestas completas y cero <code>304</code> &mdash; lo que pone a una clase trabajando en unas 600 peticiones por minuto. Son peticiones reales. Caen en el borde.</p>
+  <p class="note-line">La versión corta de toda la página: el límite no está para obligarte a usar caché, porque la caché ya lo hace. Está para que una sola dirección no pueda bajar medio megabyte en un bucle y arruinarle el endpoint a todos los demás.</p>
+  <p class="sub">Si lo alcanzas por accidente, la solución casi siempre es pedirlo una vez y guardar el resultado &mdash; a diferencia del editor, tu código puede hacerlo. Devolver el <code>etag</code> hace que repetir sea barato, no gratis: medio megabyte se convierte en unos cientos de bytes, pero sigue siendo una petición, y el límite cuenta peticiones.</p>
+
+  <h3>Cómo se ve un rechazo</h3>
+  <p>Un <code>429</code> con la cabecera CORS, para que llegue a tu <code>catch</code> como un estado real y no como un fallo de red opaco, y un cuerpo en lenguaje claro que puedes mostrarle a un usuario.</p>
+  <pre class="hcode">HTTP/1.1 429 Too Many Requests
+access-control-allow-origin: *
+retry-after: 60
+cache-control: no-store
+
+Too many requests for the game catalog. It changes only when the game
+ships a build, so fetch it once and keep it. Wait a minute and try again.</pre>
+  <pre class="hcode">const res = await fetch("https://wildwillows.app/GameData");
+if (res.status === 429) {
+  const wait = Number(res.headers.get("retry-after") || 60);
+  console.log(`Rate limited. Try again in ${wait}s.`);
+} else {
+  const data = await res.json();
+}</pre>
+  <p class="note-line">Nada más aquí tiene límite, porque no hay nada más: un endpoint, sin autenticación, sin escrituras. Si necesitas un límite más alto para algo real, <a href="mailto:bailey@wildwillows.app">escríbeme</a> &mdash; es un número en un archivo de configuración y prefiero subirlo a que tengas que esquivarlo.</p>
+</section>
+
+<section class="tsec" id="stability">
+  <h2>Qué puede cambiar y qué no</h2>
+  <p>Este es el catálogo interno de un juego que se hizo público, y ser honesto al respecto es más útil que prometer un contrato de API que luego tendría que cumplir.</p>
+  <div class="cuts">
+    <div class="cut keep">
+      <b>Seguro para construir encima</b>
+      <ul>
+        <li>La URL. Está fija en cada copia del juego que ya se publicó, así que no puede moverse.</li>
+        <li>Los <code>id</code> de las especies. Son las claves que usan los archivos de partida.</li>
+        <li>Los campos de las tablas de arriba. Una prueba en este repositorio hace fallar la compilación si se renombra alguno, y nombra esta página cuando pasa.</li>
+        <li>Los seis ids de bioma, y 25 especies en cada uno.</li>
+      </ul>
+    </div>
+    <div class="cut skip">
+      <b>Puede cambiar sin aviso</b>
+      <ul>
+        <li>Especies que se agregan o cambian. Toma 150 como un mínimo, no como una constante.</li>
+        <li>La redacción de <code>diet</code>, <code>shelter</code>, <code>fact</code>, <code>fieldSign</code> y <code>role</code>, que se corrige a medida que se revisan las fuentes.</li>
+        <li>Los números de equilibrio, incluidos <code>minHealth</code> y los costos de los objetos.</li>
+        <li>Cualquier cosa dentro de <code>appearanceOptions</code>, <code>recipes</code> o <code>achievements</code> &mdash; eso sigue al juego.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">Si construyes algo que depende de esto y me dices de qué dependes, lo trataré como algo que no se puede romper. Es una mejor oferta que un número de versión que podría no respetar. Si lo que encontraste no es un cambio sino un error, <a href="#corrections">pídeme que lo corrija</a>.</p>
+</section>
+
+<section class="tsec" id="corrections">
+  <h2>Algo de los datos está mal. ¿Y ahora qué?</h2>
+  <p>Pídeme que lo cambie, y lo haré. El catálogo es un solo archivo compilado a partir de fuentes citadas, así que una corrección es una edición de los datos de origen y no una nota añadida a una página: una vez que se publica, cada copia del juego y cada persona que lee este endpoint recibe la versión corregida.</p>
+
+  <p><b>Escribe a <a href="mailto:bailey@wildwillows.app?subject=Wild%20Willows%20data">bailey@wildwillows.app</a></b> con todo lo que tengas de esto. Nada es obligatorio, pero cada parte es una cosa menos que tengo que averiguar:</p>
+  <div class="ltable-scroll">
+    <table class="trouble">
+      <thead><tr><th>Dime</th><th>Ejemplo</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>El <code>id</code></td><td class="tight"><code>red-fox</code></td><td>Los nombres se repiten entre regiones y los ids no. Es el primer campo de cada registro.</td></tr>
+        <tr><td>El campo</td><td class="tight"><code>diet</code>, <code>eats</code>, <code>fact</code></td><td>Dice si es una corrección de redacción, una relación de la red trófica o un número.</td></tr>
+        <tr><td>Qué debería decir</td><td class="tight">&ldquo;also takes insects and fruit&rdquo; (los datos están en inglés)</td><td>Una corrección propuesta avanza más rápido que un aviso de que algo no cuadra.</td></tr>
+        <tr><td>De dónde sale</td><td class="tight">un enlace, un artículo, una guía de campo</td><td>Cada registro lleva sus propias <code>sources</code>, y una corrección tiene que poder sumarse a ellas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Qué pasa después</h3>
+  <p>Compruebo la afirmación con las <code>sources</code> que ya tiene el registro y con las tuyas. Si no coinciden, te diré con cuál me quedé y por qué. La corrección entra en el archivo de datos, tienen que pasar las pruebas que protegen la forma de cada registro, y se publica con la siguiente versión &mdash; en ese momento cambia el <code>etag</code>, se purga la copia del borde y tu siguiente petición recibe el catálogo nuevo sin que hagas nada.</p>
+  <p>Hay cosas en las que no estaré de acuerdo, y es más justo decirlo aquí que en una respuesta. Este es el catálogo de un juego: las dietas se simplifican a lo que un niño de diez años puede usar, una especie come unas pocas otras y no cuarenta, y los <code>requirements</code> son el modelo de sucesión de un diseñador y no uno publicado. Una corrección que hace un registro más preciso y sigue siendo jugable, entra. Una que lo hace más preciso pero injugable probablemente no, y te diré cuál de las dos creo que es.</p>
+
+  <h3>Otros tipos de solicitudes</h3>
+  <ul class="tlist">
+    <li><b>Falta una especie.</b> Envíala con una fuente y un bioma. Los seis biomas tienen 25 cada uno y ese número es fijo, así que agregar una suele ser un cambio por otra; dime cuál crees que debería reemplazar y por qué.</li>
+    <li><b>Un campo que te gustaría que existiera.</b> Cuéntame qué harías con él. Los campos con un uso real se agregan mucho más fácil que los que estaría bien tener.</li>
+    <li><b>Dependes de algo.</b> No es una corrección, pero es el correo más útil que recibo. Dime qué campos lee tu proyecto y los trataré como algo que no se puede romper, en vez de enterarme rompiéndote algo.</li>
+  </ul>
+  <p class="sub">Una sola persona lee este buzón, así que no hay número de ticket ni promesa de nivel de servicio. Hay una respuesta, y las correcciones de datos pasan al frente de la fila &mdash; un dato equivocado que lee una clase es peor que un error en el juego.</p>
+</section>
+
+<section class="tsec" id="terms">
+  <h2>Usarla, y usarla con consideración</h2>
+  <p><b>Úsala para lo que quieras</b> &mdash; un proyecto de clase, una visualización, un bot, un juego propio, un artículo. No necesitas permiso ni atribución, aunque se agradece un enlace y de verdad me gustaría ver lo que hagas.</p>
+  <p><b>Pídela una vez, no en un bucle.</b> Todo el catálogo llega en una respuesta y no cambia entre despliegues, así que nunca hay motivo para pedirlo más de una vez por sesión. Si se lo sirves a otras personas, guárdalo en caché y respeta el <code>etag</code>. El <a href="#limits">límite de frecuencia</a> está muy por encima de eso, y no te pasa nada malo por quedarte cómodamente por debajo.</p>
+  <p class="sub">No sirve como referencia científica. Es un catálogo de juego con fuentes cuidadosas: especies reales con dietas reales y relaciones reales, simplificadas lo suficiente para poder jugar. Los <code>requirements</code> son el modelo de sucesión de un diseñador de juegos, no uno publicado.</p>
+</section>
+
+<section class="tsec" id="learn">
+  <h2>Si esta es tu primera API</h2>
+  <p>Hay una lección gratuita de diez capítulos construida justo sobre este endpoint, con un editor que ejecuta tu código al pulsar un botón y explica los errores en lenguaje claro. Se escribió para una clase de preparatoria y funciona perfectamente por tu cuenta.</p>
+  <div class="two-up">
+    <a class="tile" href="/es/learn/web-development" data-track="learn-nav"> <span class="tile-k">Empieza aquí</span> <b>La lección</b> <span>HTML, CSS y JavaScript, qué es una API, una petición real que puedes ver ocurrir y cómo construir una página con la respuesta.</span> </a> <a class="tile" href="/es/learn/code-builder" data-track="learn-nav"> <span class="tile-k">O construye algo</span> <b>El constructor de código</b> <span>Tres archivos y una vista previa, treinta ideas de proyectos y un botón de descarga. Tu código se queda en tu navegador.</span> </a>
+  </div>
+  <p class="sub">¿Vas a enseñar con ella? Hay una <a href="/es/teachers/coding" data-track="edu-nav">guía para docentes</a> con un plan de clase, un solucionario y una tabla para resolver problemas.</p>
+</section>
+
+<div class="tcontact">
+  <h2>¿Construiste algo?</h2>
+  <p>Me gustaría verlo, y si dependes de parte de esto prefiero saberlo a enterarme rompiéndolo. Los reportes de errores sobre los datos son especialmente bienvenidos &mdash; una dieta equivocada es algo que puedo arreglar.</p>
+  <div class="cta-row">
+    <a class="btn btn-go" href="https://www.reddit.com/r/wildwillows/" target="_blank" rel="noopener" data-track="reddit">r/wildwillows<span class="sr-only"> (se abre en una pestaña nueva)</span></a> <a class="btn btn-paper" href="mailto:bailey@wildwillows.app">Escríbeme</a>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  /* One counter, once per browser session, on the same contract as the rest of
+     the site (see PRIVACY.md): a name from a fixed list and a number. */
+  function report(counts) {
+    try {
+      var body = JSON.stringify({ page: 'developers', counts: counts });
+      if (navigator.sendBeacon) navigator.sendBeacon('/LessonEvent/', new Blob([body], { type: 'application/json' }));
+    } catch (e) {
+      /* analytics never gets to break a page */
+    }
+  }
+
+  /* Two flags, two questions. The session one is traffic: how many visits. The
+     localStorage one is REACH: how many different browsers have ever seen this
+     page. The gap between them is how much of the traffic is the same people
+     coming back, which is the difference between a page that is working and a
+     page that a few enthusiasts keep reloading. Neither is an identifier: both
+     are one bit that says "not the first time", readable only by this origin. */
+  var fresh = true;
+  var everFresh = false;
+  try {
+    fresh = !sessionStorage.getItem('ww_dev_seen');
+    sessionStorage.setItem('ww_dev_seen', '1');
+  } catch (e) {
+    /* a locked-down profile: counting it is the better failure */
+  }
+  try {
+    everFresh = !localStorage.getItem('ww_ever_developers');
+    if (everFresh) localStorage.setItem('ww_ever_developers', '1');
+  } catch (e) {
+    /* storage refused — counting the visit as a first one overstates reach by a
+       little, which is a better failure than losing the visit entirely. */
+    everFresh = true;
+  }
+
+  if (fresh) {
+    var opening = { view_developers: 1 };
+    if (everFresh) opening.unique_developers = 1;
+    if (window.requestIdleCallback) requestIdleCallback(function () { report(opening); }, { timeout: 3000 });
+    else setTimeout(function () { report(opening); }, 500);
+  }
+
+  var NAV = { 'learn-nav': 'nav_learn', 'edu-nav': 'nav_hub', play: 'nav_game', reddit: 'nav_reddit' };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-track]');
+    if (!a) return;
+    var key = NAV[a.getAttribute('data-track')];
+    if (!key) return;
+    var counts = {};
+    counts[key] = 1;
+    report(counts);
+  });
+})();
+</script>
+</body>
+</html>

@@ -423,6 +423,7 @@ export function WelcomeScreen() {
 		<div className="welcome">
 			<div className="welcome-sky" />
 			<Scenery />
+			<LanguageCorner locale={locale} />
 			<div className="welcome-stack">
 				<h1 className="game-title welcome-title">{t('app.title')}</h1>
 				<div className={`welcome-card${mode === 'new' ? ' welcome-card-wide' : ''}`}>
@@ -887,6 +888,68 @@ export function WelcomeScreen() {
 							<AccessibilityControls />
 						</div>
 					</div>
+				</div>
+			)}
+		</div>
+	);
+}
+
+/**
+ * Language switch in the title screen's top-right corner. Tester feedback: a
+ * Spanish speaker had to start a game in English before finding the language
+ * option inside Settings. This puts it on the very first screen; Settings keeps
+ * its own picker too. Each option is written in its own language so it can be
+ * found whichever language is showing.
+ */
+function LanguageCorner({ locale }: { locale: string }) {
+	const { t } = useI18n();
+	const [open, setOpen] = useState(false);
+	const ref = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (!open) return;
+		const onDown = (e: PointerEvent) => {
+			if (!ref.current?.contains(e.target as Node)) setOpen(false);
+		};
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') setOpen(false);
+		};
+		document.addEventListener('pointerdown', onDown);
+		document.addEventListener('keydown', onKey);
+		return () => {
+			document.removeEventListener('pointerdown', onDown);
+			document.removeEventListener('keydown', onKey);
+		};
+	}, [open]);
+	return (
+		<div className="welcome-lang" ref={ref}>
+			<button
+				className="welcome-lang-btn"
+				aria-haspopup="menu"
+				aria-expanded={open}
+				aria-label={t('app.settings.language')}
+				title={t('app.settings.language')}
+				onClick={() => setOpen((o) => !o)}
+			>
+				<Icon name="globe" size={18} />
+				<span className="welcome-lang-code">{locale.toUpperCase()}</span>
+			</button>
+			{open && (
+				<div className="welcome-lang-menu" role="menu">
+					{Object.entries(LOCALE_NAMES).map(([code, name]) => (
+						<button
+							key={code}
+							role="menuitemradio"
+							aria-checked={code === locale}
+							lang={code}
+							className={code === locale ? 'active' : ''}
+							onClick={() => {
+								setOpen(false);
+								void chooseLocale(code);
+							}}
+						>
+							{code === locale && <Icon name="check" size={14} />} {name}
+						</button>
+					))}
 				</div>
 			)}
 		</div>

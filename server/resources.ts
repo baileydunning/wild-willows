@@ -41,6 +41,10 @@
  * Harper globals (`databases`, `Resource`) are declared once in harper.d.ts.
  */
 
+// Per-request language (Accept-Language). Hosted only, so it is imported here
+// and nowhere else — see hostedLocale.ts.
+import './hostedLocale';
+
 export { healthCapForReturns } from './biome';
 export {
 	AppendFeed,

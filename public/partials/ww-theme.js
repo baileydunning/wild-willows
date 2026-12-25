@@ -61,8 +61,13 @@
 			var dark = root.getAttribute('data-theme') === 'dark';
 			// The control describes what pressing it will DO. "Dark mode: on" reads
 			// as a state and leaves people guessing what the click does.
-			btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-			btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+			// Spanish pages say it in Spanish; <html lang> is the page's own language.
+			var es = /^es\b/i.test(root.lang || '');
+			var text = es
+				? dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+				: dark ? 'Switch to light mode' : 'Switch to dark mode';
+			btn.setAttribute('aria-label', text);
+			btn.setAttribute('title', text);
 			btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
 		}
 
