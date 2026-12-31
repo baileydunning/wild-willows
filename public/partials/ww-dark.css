@@ -287,3 +287,86 @@
 	color: #39604a;
 	box-shadow: 0 3px 0 #e3d9bc, 0 8px 22px rgba(0, 0, 0, 0.28);
 }
+
+/* ------------------------------------------- the home page: woodland twilight
+ *
+ * The home page gets its own dark palette, scoped to `body.marketing` (both
+ * / and /es/ carry the class). The near-neutral grays at the top of this file
+ * are right for the classroom pages, where people read code for an hour. On the
+ * home page they sat next to the dusk hero and the screenshots looking like a
+ * settings screen, so here the surfaces are deep greens and the text is cream.
+ *
+ * Nothing above this line changes, and no classroom page may carry the class.
+ * tests/unit/marketing-dark-mode.test.ts holds both halves of that, and the
+ * ratios. Those below are against --panel, the lightest of the three surfaces
+ * that carry running text, so the other two are higher. */
+
+[data-theme='dark'] body.marketing {
+	--paper: #1b2924;
+	--paper-deep: #15221e;
+	--panel: #293b32;
+	--panel-edge: #4e6252;
+
+	--ink: #f2eddd; /* 10.16 */
+	--ink-soft: #d5d8c8; /*  8.20 */
+	--ink-faint: #b5bdab; /*  6.13 */
+
+	--green: #a9c99a; /*  6.52 as text */
+	--green-deep: #b8d6a8; /*  7.49 */
+	--green-bright: #c5e0b5; /*  8.33 */
+	--sprout: #304739;
+	--gold: #e2bd78; /*  6.67 */
+	--toast: #293b32;
+
+	/* The ledge under a primary button. In daylight that is --green-deep, but here
+	   --green-deep is a heading color and LIGHTER than the button, which would
+	   light the button from below. */
+	--btn-edge: #6c916b;
+
+	/* Shorter and softer than the classroom one: the surfaces separate by color
+	   here, so the drop does not have to do it. */
+	--shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Section headings are cream and the smaller ones under them stay sage. The
+   closing dusk band is the same night scene in both themes and is left alone. */
+[data-theme='dark'] body.marketing section:not(.final) h2 {
+	color: var(--ink);
+}
+
+[data-theme='dark'] body.marketing .nav {
+	background: rgba(27, 41, 36, 0.95);
+}
+
+[data-theme='dark'] body.marketing .btn-go {
+	box-shadow:
+		0 3px 0 var(--btn-edge),
+		var(--shadow);
+}
+
+/* Restated because the rule above outranks site-core's own :active, which would
+   leave the button moving down without its ledge closing up. */
+[data-theme='dark'] body.marketing .btn-go:active {
+	box-shadow: 0 1px 0 var(--btn-edge);
+}
+
+[data-theme='dark'] body.marketing .play-btn {
+	box-shadow: 0 3px 0 var(--btn-edge);
+}
+
+/* Secondary buttons use the card's own fill, so they need an outline to read as
+   buttons. The Mac App Store one keeps its paper look, set above. */
+[data-theme='dark'] body.marketing .btn-paper:not([data-track='appstore']) {
+	background: var(--sprout);
+	color: var(--ink);
+	box-shadow:
+		inset 0 0 0 1.5px #7f9a80,
+		var(--shadow);
+}
+
+/* Both borders are literals elsewhere: the icon tile's is the daylight
+   #cfe0bd, the chip's is a gray-green that vanishes into this --sprout. */
+[data-theme='dark'] body.marketing .apanel h3 .ai,
+[data-theme='dark'] body.marketing .chip {
+	border-color: var(--panel-edge);
+}

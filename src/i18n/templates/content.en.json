@@ -306,7 +306,7 @@
 			},
 			"anemone": {
 				"diet": "crabs, detached mussels and small fish stung by its tentacles",
-				"fact": "That glowing green comes from algae living inside the anemone's own body, making sugar out of sunlight and handing it over like rent. An anemone stuck in the shade goes pale and goes hungry.",
+				"fact": "That glowing green comes from algae living inside the anemone's own body, making sugar out of sunlight and handing it over like rent. An anemone stuck in the shade goes pale and has to live on what it catches.",
 				"fieldSign": "At low tide it pulls in its tentacles and closes to a firm greenish-brown knob, the column stuck over with scattered shell chips and sand grains. Columns reach nearly 7 inches across.",
 				"hint": "A sunlit pool with surge running through it, sitting below a mussel bed. Dinner falls in from upstairs.",
 				"name": "Anemone",
@@ -396,7 +396,7 @@
 			},
 			"black-bear": {
 				"diet": "berries, acorns and nuts above all; also grasses and forbs, insects and grubs, carrion, and fawns in spring",
-				"fact": "Black bear cubs are born in the middle of winter, blind and weighing less than a pound, and their mother barely wakes up for it.",
+				"fact": "Black bear cubs are born in the middle of winter, blind and weighing less than a pound, and their mother wakes up to clean and nurse them.",
 				"fieldSign": "Rub trees look mangled, with clumps of coarse hair caught in the bark along the trails bears mark. Their scat often holds whole seeds, berry skins, grass, or hair from the last meal.",
 				"hint": "A full larder and a winter bed: heavy berry crops, acorn-bearing oaks, water, and a den under the tipped-up roots of a fallen tree.",
 				"name": "Black Bear",
@@ -506,7 +506,7 @@
 			},
 			"bumblebee": {
 				"diet": "nectar for fuel and pollen for protein, from a wide range of flowers",
-				"fact": "Some flowers will not let go of their pollen unless they are shaken. A bumblebee grabs on and buzzes its flight muscles until the pollen falls out. Tomatoes and blueberries depend on it.",
+				"fact": "Some flowers will not let go of their pollen unless they are shaken. A bumblebee grabs on and buzzes its flight muscles until the pollen falls out. Tomatoes and blueberries set more fruit when bees do this.",
 				"fieldSign": "Bumblebees nest in cavities they did not dig, usually an old rodent burrow or the base of a bunch grass. Entrance tunnels can run several feet, and the sign is light traffic at a small hole.",
 				"hint": "Flowers are only half of it. A queen also needs an abandoned vole hole under a thick grass tussock to start her colony in.",
 				"name": "Bumblebee",
@@ -926,7 +926,7 @@
 			},
 			"hermit-crab": {
 				"diet": "algae, detritus, and scavenged carrion",
-				"fact": "Hermit crabs queue up by size and swap houses in a chain: the biggest one moves into the new shell, the next takes the house it left, and so on all the way down the line until the smallest crab gets an upgrade.",
+				"fact": "Some hermit crabs queue up by size and swap houses in a chain: the biggest one moves into the new shell, the next takes the house it left, and so on all the way down the line until the smallest crab gets an upgrade.",
 				"fieldSign": "A black turban snail shell that gets up and walks holds a hermit crab, not a snail. This one reaches about three-quarters of an inch and moves into larger empty shells as it grows, fighting other crabs for them.",
 				"hint": "A pool is not enough. Leave a supply of empty snail shells, or there is nothing to move into.",
 				"name": "Hermit Crab",
@@ -996,7 +996,7 @@
 			},
 			"ladybug": {
 				"diet": "aphids and other small soft-bodied insects, as both larva and adult",
-				"fact": "One ladybug can put away around 5,000 aphids in a lifetime. Pinch it and it bleeds bitter yellow blood out of its knees, which is why most birds spit it straight back out.",
+				"fact": "One ladybug can eat around 100 aphids in a day. Pinch it and it bleeds bitter yellow blood out of its knees, which is why most birds spit it straight back out.",
 				"fieldSign": "Convergent lady beetles lay oblong yellow eggs about a twenty-fifth of an inch long, standing on end in clusters of 10 to 30 on leaves and green stems near aphids. The orange pupa is glued to the leaf.",
 				"hint": "A patch of clover. The aphids arrive on their own, and that is the whole invitation.",
 				"name": "Ladybug",
@@ -1186,7 +1186,7 @@
 			},
 			"octopus": {
 				"diet": "shore crabs, clams, mussels, snails and shrimp, cracked open or drilled through",
-				"fact": "An octopus has three hearts, blue blood, and tastes everything it touches with its arms. The only hard part of it is its beak, so a big one can squeeze through a hole the size of a grape.",
+				"fact": "An octopus has three hearts, blue blood, and tastes everything it touches with its arms. The only hard part of it is its beak, so it can squeeze through a surprisingly small hole.",
 				"fieldSign": "A red octopus leaves a midden of empty shells outside its den. Check the snail shells for the small hole it drilled with its radula before injecting a chemical to loosen the flesh.",
 				"hint": "Broken rock with gaps to hide in, and plenty of crabs. Leave the shell pile outside the den alone — that is how you know somebody is home.",
 				"name": "Octopus",
@@ -1195,13 +1195,13 @@
 				"shelter": "A crevice or empty shell it pulls a rock across behind itself, with a heap of emptied shells outside the door"
 			},
 			"opossum": {
-				"diet": "almost anything — insects, fruit, eggs, carrion, and an enormous number of ticks",
+				"diet": "almost anything — insects, fruit, eggs and carrion",
 				"fact": "An opossum has 50 teeth, more than any other North American land mammal, and a tail that can grip a branch.",
 				"fieldSign": "The hind track is handlike, 2 inches long, with a thumb sticking out at a right angle that leaves no claw print. The front track is a 2-inch star of five spread toes, and the tail often drags a wavy line.",
 				"hint": "Hollow wood to sleep the day away in and berries within a night's walk. It moves house constantly, so give it more than one option.",
 				"name": "Opossum",
 				"preferredHabitat": "Brushy edges with hollow wood, water nearby and plenty to scavenge",
-				"role": "The meadow's clean-up crew. It eats what everything else has left, including carrion and vast quantities of ticks, and it is the only animal here that carries its young around on its back.",
+				"role": "The meadow's clean-up crew. It eats what everything else has left, including carrion, and it is the only animal here that carries its young around on its back.",
 				"shelter": "Sleeps the day out in a hollow log or a borrowed burrow, and rarely uses the same one twice"
 			},
 			"orca": {
@@ -2435,9 +2435,6 @@
 			},
 			"thrips": {
 				"name": "thrips"
-			},
-			"ticks": {
-				"name": "ticks"
 			},
 			"tiny drifting scraps": {
 				"name": "tiny drifting scraps"

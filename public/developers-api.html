@@ -280,14 +280,14 @@ Barn Owl</pre>
 
   <h3>Trophic roles</h3>
   <div class="vocab">
-    <div class="vrow"><b>herbivore</b><span>Eats plants. 44 species, the widest group.</span></div>
-    <div class="vrow"><b>insectivore</b><span>Eats insects. 29.</span></div>
-    <div class="vrow"><b>mesopredator</b><span>A hunter that is also hunted. 24.</span></div>
-    <div class="vrow"><b>omnivore</b><span>Eats both. 19.</span></div>
-    <div class="vrow"><b>apex-predator</b><span>Nothing in the dataset eats it. 17, and <code>eatenBy</code> is empty for all of them.</span></div>
+    <div class="vrow"><b>herbivore</b><span>Eats plants. 38 species, the widest group.</span></div>
+    <div class="vrow"><b>insectivore</b><span>Eats insects. 28.</span></div>
+    <div class="vrow"><b>mesopredator</b><span>A hunter that is also hunted. 27.</span></div>
+    <div class="vrow"><b>omnivore</b><span>Eats both. 25.</span></div>
+    <div class="vrow"><b>apex-predator</b><span>Nothing in the dataset eats it. 15, and <code>eatenBy</code> is empty for all of them.</span></div>
     <div class="vrow"><b>detritivore</b><span>Eats dead and rotting material. 10.</span></div>
-    <div class="vrow"><b>filter-feeder</b><span>Strains food from water. 4.</span></div>
-    <div class="vrow"><b>scavenger</b><span>Eats what it did not kill. 2.</span></div>
+    <div class="vrow"><b>filter-feeder</b><span>Strains food from water. 5.</span></div>
+    <div class="vrow"><b>scavenger</b><span>Eats what it did not kill. 1.</span></div>
     <div class="vrow"><b>decomposer</b><span>Breaks matter back down. 1.</span></div>
   </div>
 </section>
@@ -378,14 +378,14 @@ data = requests.get("https://wildwillows.app/GameData", timeout=30).json()
 counts = Counter(a["trophic"] for a in data["animals"])
 for role, n in counts.most_common():
     print(f"{role:16} {n}")</pre>
-  <pre class="hcode">herbivore        44
-insectivore      29
-mesopredator     24
-omnivore         19
-apex-predator    17
+  <pre class="hcode">herbivore        38
+insectivore      28
+mesopredator     27
+omnivore         25
+apex-predator    15
 detritivore      10
-filter-feeder    4
-scavenger        2
+filter-feeder    5
+scavenger        1
 decomposer       1</pre>
 
   <h3>3. Who eats whom</h3>

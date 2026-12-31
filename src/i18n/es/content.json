@@ -709,7 +709,7 @@
 			},
 			"hermit-crab": {
 				"diet": "Algas, detritos y carroña recolectada",
-				"fact": "Cuando aparece una concha mejor, los cangrejos ermitaños se ordenan por tamaño e intercambian conchas en cadena.",
+				"fact": "Cuando aparece una concha mejor, algunos cangrejos ermitaños se ordenan por tamaño e intercambian conchas en cadena.",
 				"hint": "Con una poza no basta. Deja un surtido de conchas de caracol vacías, o no habrá a dónde mudarse.",
 				"name": "Cangrejo ermitaño",
 				"preferredHabitat": "Pozas de marea con suministro de conchas vacías",
@@ -763,7 +763,7 @@
 			},
 			"ladybug": {
 				"diet": "Depredadora de pulgones y otros insectos pequeños de cuerpo blando",
-				"fact": "Una sola mariquita puede comer unos 5.000 pulgones a lo largo de su vida, aproximadamente 50 al día.",
+				"fact": "Una sola mariquita puede comer unos 100 pulgones en un día.",
 				"hint": "Un macizo de trébol. Los pulgones llegan solos, y esa es toda la invitación.",
 				"name": "Mariquita",
 				"preferredHabitat": "Praderas y jardines con plantas infestadas de pulgones",
@@ -1540,7 +1540,7 @@
 				"diet": "Cangrejos de orilla, almejas, mejillones, caracoles y camarones, abiertos a la fuerza o perforados",
 				"shelter": "Una grieta o una concha vacía a la que le arrastra una roca por detrás, con un montón de conchas vacías afuera de la puerta",
 				"preferredHabitat": "Fondo rocoso submareal y pozas de marea profundas con muchas grietas y agua fría y limpia",
-				"fact": "Un pulpo tiene tres corazones, sangre azul y saborea con los brazos todo lo que toca; y como lo único duro que tiene es el pico, uno del tamaño de un plato puede colarse por un agujero del tamaño de una uva.",
+				"fact": "Un pulpo tiene tres corazones, sangre azul y saborea con los brazos todo lo que toca; y como lo único duro que tiene es el pico, puede colarse por agujeros sorprendentemente pequeños.",
 				"role": "El pulpo es el máximo cazador invertebrado de la costa rocosa, y el montón de conchas vacías de cangrejo y almeja frente a su guarida es la forma más fácil de encontrar uno. Puede cambiar de color y de textura de piel en menos de un segundo para desaparecer contra la roca o el kelp, aunque no distingue los colores; y a una almeja terca le perfora un agujero limpio y le inyecta algo para que la concha se relaje. Cada pulpo despacha una cantidad enorme de cangrejos, lo que mantiene a raya a los herbívoros y carroñeros de las pozas de marea.",
 				"hint": "Roca partida con huecos donde esconderse, y muchos cangrejos. Deja en paz el montón de conchas de la entrada: así es como sabes que hay alguien en casa."
 			},
@@ -1573,11 +1573,11 @@
 			},
 			"opossum": {
 				"name": "Zarigüeya",
-				"diet": "Casi cualquier cosa: insectos, fruta, huevos, carroña y una cantidad enorme de garrapatas",
+				"diet": "Casi cualquier cosa: insectos, fruta, huevos y carroña",
 				"shelter": "Pasa el día durmiendo en un tronco hueco o una madriguera prestada, y casi nunca usa la misma dos veces",
 				"preferredHabitat": "Bordes con matorral, madera hueca, agua cerca y mucho que carroñear",
 				"fact": "Cuando una zarigüeya se hace la muerta no está actuando: se desmaya. El cuerpo se le pone rígido, le cuelga la lengua y despide un olor a cosa muerta hace rato, y no puede salir de ese estado durante varios minutos, aunque te alejes.",
-				"role": "El equipo de limpieza de la pradera. Come lo que todos los demás dejaron, incluida la carroña y cantidades enormes de garrapatas, y es el único animal de aquí que carga a sus crías en el lomo.",
+				"role": "El equipo de limpieza de la pradera. Come lo que todos los demás dejaron, incluida la carroña, y es el único animal de aquí que carga a sus crías en el lomo.",
 				"hint": "Madera hueca donde dormir el día y bayas a una noche de camino. Cambia de casa todo el tiempo, así que dale más de una opción."
 			},
 			"coyote": {

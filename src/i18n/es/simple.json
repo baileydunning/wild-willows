@@ -334,7 +334,7 @@
 				"shelter": "El propio cardumen. Agua abierta junto a la costa, con algas y pasto marino para las crías"
 			},
 			"anemone": {
-				"fact": "Su brillo verde viene de algas que viven dentro de su cuerpo. Ellas hacen azúcar con el sol y se lo entregan. Una anémona a la sombra se pone pálida y pasa hambre.",
+				"fact": "Su brillo verde viene de algas que viven dentro de su cuerpo. Ellas hacen azúcar con el sol y se lo entregan. Una anémona a la sombra se pone pálida y tiene que vivir de lo que atrapa.",
 				"role": "Un cazador que espera quieto bajo los bancos de mejillones y atrapa lo que las olas sueltan desde arriba. Además cultiva sus propias algas para comer más. La mitad de su comida le llega por accidente, cayendo de las rocas de encima."
 			},
 			"antelope-squirrel": {
@@ -385,7 +385,7 @@
 				"role": "Come pasto en laderas abiertas, siempre al borde del acantilado. Nunca se aleja de la roca rota más de lo que puede correr. Los pumas cazan adultos y corderos, y las águilas se llevan de las repisas a los corderos recién nacidos."
 			},
 			"black-bear": {
-				"fact": "Los oseznos nacen en pleno sueño invernal. Son ciegos y pesan menos de medio kilo, y su madre casi ni se despierta.",
+				"fact": "Los oseznos nacen en pleno sueño invernal. Son ciegos y pesan menos de medio kilo, y su madre se despierta para limpiarlos y amamantarlos.",
 				"hint": "Una despensa llena y una cama de invierno: muchas bayas, robles con bellotas, agua y una guarida bajo las raíces levantadas de un árbol caído.",
 				"preferredHabitat": "Bosque espeso con mucha maleza y buenas cosechas de bayas y bellotas",
 				"role": "Un oso negro junta el bosque entero en un solo animal: bayas, bellotas, larvas sacadas de troncos podridos y una cría de alce en primavera. Lleva las semillas de las bayas durante kilómetros antes de soltarlas, y cada tronco que rompe se pudre más rápido. El año del oso es en realidad el año de las bellotas. Cuando falla la cosecha, los osos recorren distancias enormes, y un bosque sin robles no los retiene. Aquí nada caza a un oso adulto.",
@@ -458,7 +458,7 @@
 			},
 			"bumblebee": {
 				"diet": "Néctar y polen, de muchas clases de flores",
-				"fact": "Algunas flores no sueltan el polen si no las sacuden. El abejorro se agarra y hace vibrar sus músculos de vuelo hasta que el polen cae. El tomate y el arándano dependen de esto.",
+				"fact": "Algunas flores no sueltan el polen si no las sacuden. El abejorro se agarra y hace vibrar sus músculos de vuelo hasta que el polen cae. El tomate y el arándano dan más fruto cuando las abejas hacen esto.",
 				"role": "Grande, peludo y con calor de sobra para volar en las mañanas frías y grises, cuando las demás abejas siguen en el suelo. Es el polinizador más fuerte del prado. Una colonia entera empieza con una reina que en primavera busca un agujero viejo de ratón de campo donde meterse, así que los huecos para anidar importan tanto como las flores. Las arañas tejedoras y las arañas cangrejo la cazan en las flores, y los tejones desentierran nidos enteros.",
 				"shelter": "Anida en madrigueras de roedores vacías, matas y huecos del suelo"
 			},
@@ -737,7 +737,7 @@
 			},
 			"ladybug": {
 				"diet": "Caza pulgones y otros bichos pequeños y blandos",
-				"fact": "Una mariquita puede comer unos 5.000 pulgones en su vida. Si la aprietas, suelta por las rodillas una sangre amarilla y amarga, y por eso casi todas las aves la escupen enseguida.",
+				"fact": "Una mariquita puede comer unos 100 pulgones en un día. Si la aprietas, suelta por las rodillas una sangre amarilla y amarga, y por eso casi todas las aves la escupen enseguida.",
 				"hint": "Un parche de trébol. Los pulgones llegan solos, y esa es toda la invitación.",
 				"role": "La larva y el adulto cazan pulgones, así que toda su vida depende de ellos. En este prado son los pulgones amarillos de la adelfa que llenan los tallos de algodoncillo. Su caparazón brillante avisa del mal sabor y funciona con casi todas las aves. Las mantis y las arañas tejedoras no son aves.",
 				"shelter": "Pasa el invierno en las hojas caídas, en grupos. Descansa en las hojas"
@@ -840,18 +840,18 @@
 			},
 			"octopus": {
 				"diet": "Cangrejos, almejas, mejillones, caracoles y camarones, abiertos a la fuerza o perforados",
-				"fact": "El pulpo tiene tres corazones y sangre azul, y saborea con los brazos todo lo que toca. Lo único duro que tiene es el pico. Por eso uno del tamaño de un plato puede pasar por un agujero del tamaño de una uva.",
+				"fact": "El pulpo tiene tres corazones y sangre azul, y saborea con los brazos todo lo que toca. Lo único duro que tiene es el pico. Por eso puede pasar por agujeros muy pequeños.",
 				"hint": "Roca partida con huecos donde esconderse, y muchos cangrejos. Deja en paz el montón de conchas de la entrada. Ese montón es como sabes que hay alguien en casa.",
 				"preferredHabitat": "Fondo de mar rocoso y pozas de marea hondas, con muchas grietas y agua fría y limpia",
 				"role": "El mayor cazador sin huesos de la costa rocosa. El montón de conchas vacías de cangrejo y almeja frente a su guarida es la forma más fácil de encontrar uno. Puede cambiar de color y de piel en menos de un segundo para desaparecer contra la roca o las algas, aunque no distingue los colores. Si una almeja no se abre, le hace un agujero limpio y le mete algo que relaja la concha. Cada pulpo se come muchísimos cangrejos, y así mantiene a raya a los herbívoros y a los limpiadores de las pozas de marea.",
 				"shelter": "Una grieta o una concha vacía, con una roca arrastrada por detrás y un montón de conchas vacías en la puerta"
 			},
 			"opossum": {
-				"diet": "Casi cualquier cosa: bichos, fruta, huevos, animales muertos y muchísimas garrapatas",
+				"diet": "Casi cualquier cosa: bichos, fruta, huevos y animales muertos",
 				"fact": "Cuando una zarigüeya se hace la muerta, no está actuando. Se desmaya. El cuerpo se le pone rígido, le cuelga la lengua y suelta un olor a cosa muerta hace días. No puede salir de ese estado en varios minutos, aunque te alejes.",
 				"hint": "Madera hueca donde dormir el día, y bayas a una noche de camino. Cambia de casa todo el tiempo, así que dale más de una opción.",
 				"preferredHabitat": "Bordes con matorral, madera hueca, agua cerca y mucho que rebuscar",
-				"role": "El equipo de limpieza del prado. Come lo que todos los demás dejaron, incluidos animales muertos y cantidades enormes de garrapatas. Es el único animal de aquí que lleva a sus crías en el lomo.",
+				"role": "El equipo de limpieza del prado. Come lo que todos los demás dejaron, incluidos los animales muertos. Es el único animal de aquí que lleva a sus crías en el lomo.",
 				"shelter": "Duerme el día en un tronco hueco o una madriguera prestada. Casi nunca usa la misma dos veces"
 			},
 			"orca": {
