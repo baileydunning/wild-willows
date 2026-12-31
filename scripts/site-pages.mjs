@@ -38,6 +38,8 @@ export const DEFAULT_LOCALE = 'en';
  * `locale`   — the language the page is written in.
  * `const`    — the export name in the generated server/pages.ts.
  * `src`      — the file in public/ it is inlined from.
+ * `data`     — optional second source file the page is rendered from, so an edit
+ *              there moves the page's <lastmod> too.
  * `path`     — the URL. Also the key into pageLastmod.
  * `redirect` — requests arriving on the ORIGIN hostname are 301'd to the apex.
  *              See the note in server/endpoints-pages.ts for why this is a
@@ -142,6 +144,7 @@ export const SITE_PAGES = [
 		locale: 'en',
 		const: 'pressHtml',
 		src: 'public/press.html',
+		data: 'scripts/press-content.mjs',
 		path: '/press',
 		redirect: true,
 		sitemap: true,
@@ -285,6 +288,7 @@ export const SITE_PAGES = [
 		locale: 'es',
 		const: 'pressEsHtml',
 		src: 'public/es/press.html',
+		data: 'scripts/press-content.mjs',
 		path: '/es/press',
 		redirect: true,
 		sitemap: true,
