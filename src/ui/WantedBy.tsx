@@ -54,7 +54,7 @@ export function WantedBy({ data, state, def }: { data: GameData; state: GameStat
 			<span className="area-tags-label">{t('panels.crafting.wantedBy')}</span>
 			{shown.map(({ a, p }) => {
 				const known = back.has(a.id);
-				const kind = content('animal', a.id, 'kind', a.kind);
+				const kind = content('kind', a.kind, 'name', a.kind);
 				const name = known ? content('animal', a.id, 'name', a.name) : t('app.habitat.unknown', { kind });
 				const title = p
 					? `${name}: ${p.ready ? t('panels.crafting.wantedReady') : t('app.habitat.needs', { met: p.met, total: p.total })}`

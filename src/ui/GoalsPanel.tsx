@@ -38,7 +38,7 @@ const HOME_TRACKS = ['space', 'comfort', 'decor', 'light'];
  */
 export function GoalsPanel() {
 	const { data, state, setPanel, setGoals } = useGame();
-	const { t, content } = useI18n();
+	const { t, content, locale } = useI18n();
 
 	// Draft for the "add a goal" form.
 	const [kind, setKind] = useState<CustomGoalKind>('craft');
@@ -97,8 +97,13 @@ export function GoalsPanel() {
 	const homeMax = (tk: string) => data?.homeTracks?.[tk]?.levels?.length || 5;
 	// The three buildable house styles, with their material costs.
 	const styles = useMemo(
-		() => Object.entries(data?.homeStyles || {}).map(([id, s]) => ({ id, name: s.name, materials: s.materials || {} })),
-		[data],
+		() =>
+			Object.entries(data?.homeStyles || {}).map(([id, s]) => ({
+				id,
+				name: t(`server.homeStyle.${id}`),
+				materials: s.materials || {},
+			})),
+		[data, t, locale],
 	);
 	// Tools with a next tier you can work toward NOW: the required biome is open and
 	// healthy enough, but you don't already have the materials (that'd be busywork,
@@ -230,7 +235,7 @@ export function GoalsPanel() {
 			case 'attract': {
 				const a = data.animals.find((x) => x.id === g.animalId);
 				return t('panels.goals.label.attract', {
-					kind: a ? content('animal', a.id, 'kind', a.kind) : t('panels.goals.creature'),
+					kind: a ? content('kind', a.kind, 'name', a.kind) : t('panels.goals.creature'),
 				});
 			}
 			case 'home':

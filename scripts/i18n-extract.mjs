@@ -10,7 +10,7 @@
 //     src/i18n/templates/content.en.json
 //
 // shaped { "content": { "<kind>": { "<id>": { "<field>": "English…" } } } }
-// with kinds: animal, biome, recipe, habitatObject, resource, tool,
+// with kinds: animal, kind, biome, recipe, habitatObject, resource, tool,
 // achievement, weather.
 //
 // Translator workflow:
@@ -23,8 +23,9 @@
 //
 // Output is deterministic (keys sorted at every level) so diffs stay stable.
 // Zero dependencies; run from anywhere: `node scripts/i18n-extract.mjs`.
+// `--check` writes nothing and exits 1 if the committed template is out of date.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -96,6 +97,19 @@ const kinds = {
 				if (hint) entry.hint = hint;
 			},
 		),
+
+	// What an animal is called before you have met it ("Unknown bird"), and how
+	// recipe unlocks count them ("2 mammals"). One entry per kind, not per animal.
+	kind: () => {
+		const plurals = { fish: 'fish', invertebrate: 'small invertebrates' };
+		const bucket = {};
+		for (const file of ['data/animals-1.json', 'data/animals-2.json']) {
+			for (const { kind } of readJson(file).records) {
+				if (kind) put(bucket, kind, { name: kind, plural: plurals[kind] ?? `${kind}s` });
+			}
+		}
+		return bucket;
+	},
 
 	biome: () =>
 		extractRecords(['data/biomes.json'], ['name', 'description', 'restorationGoal'], (rec, entry) => {
@@ -208,8 +222,17 @@ const template = sortDeep({
 	content,
 });
 
-mkdirSync(dirname(OUT_PATH), { recursive: true });
 const json = JSON.stringify(template, null, '\t') + '\n';
+if (process.argv.includes('--check')) {
+	const current = existsSync(OUT_PATH) && readFileSync(OUT_PATH, 'utf8').replaceAll('\r\n', '\n') === json;
+	console.log(
+		current
+			? 'i18n-extract: the content template matches data/*.json.'
+			: 'i18n-extract: data/*.json has changed since the template was made. Run `npm run i18n:extract` and translate what is new.',
+	);
+	process.exit(current ? 0 : 1);
+}
+mkdirSync(dirname(OUT_PATH), { recursive: true });
 writeFileSync(OUT_PATH, json);
 
 let totalRecords = 0;

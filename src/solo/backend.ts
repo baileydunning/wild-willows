@@ -8,6 +8,7 @@
 // globalThis BEFORE importing the module (its `class … extends Resource` runs at
 // import time), then dispatch HTTP-shaped calls to the exported endpoint classes.
 
+import { t } from '../i18n';
 import {
 	dbWriteVersion,
 	hydrateSave,
@@ -106,7 +107,7 @@ async function dispatch(path: string, method: string, body?: any): Promise<SoloR
 	} catch (e: any) {
 		// Mirror the server's GameError → HTTP status mapping.
 		const status = e?.statusCode || 400;
-		return { status, body: { title: e?.message || 'Solo action failed' } };
+		return { status, body: { title: e?.message || t('app.error.generic') } };
 	}
 }
 
@@ -128,7 +129,7 @@ export async function newSoloGame(
 		onboarding,
 	});
 	if (res.status !== 200)
-		throw Object.assign(new Error(res.body?.title || 'Could not start game'), { status: res.status });
+		throw Object.assign(new Error(res.body?.title || t('app.error.generic')), { status: res.status });
 	return res.body;
 }
 
@@ -138,7 +139,7 @@ export async function loadSoloGame(playerId: string, saveData: Record<string, an
 	hydrateSave(activeDb!, saveData);
 	const res = await soloRequest(`/GameState/${encodeURIComponent(playerId)}`, 'GET');
 	if (res.status !== 200)
-		throw Object.assign(new Error(res.body?.title || 'Could not load save'), { status: res.status });
+		throw Object.assign(new Error(res.body?.title || t('app.error.loadSave')), { status: res.status });
 	return res.body;
 }
 

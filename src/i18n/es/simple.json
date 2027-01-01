@@ -19,7 +19,7 @@
 				"touch": "Tus herramientas están abajo. La cesta recoge. La pala cava. La regadera riega. Toca el botón de herramientas para mejorarlas. Las mejores recogen y cavan más."
 			},
 			"tools": {
-				"text": "Pulsa T para abrir Herramientas. Gasta materiales para mejorar tu cesta, tu pala, tu regadera o tu diario. Las mejores recogen y cavan más. Algunas mejoras se abren cuando la tierra sana.",
+				"text": "Pulsa T para abrir Herramientas. Gasta materiales para mejorar tu cesta, tu pala, tu regadera o tu diario. Las mejores recogen y cavan más. También abren el siguiente nivel del diario de campo. Algunas mejoras se abren cuando la tierra sana.",
 				"touch": "Toca el botón de herramientas. Gasta materiales para mejorar tu cesta, tu pala, tu regadera o tu diario. Algunas mejoras se abren cuando la tierra sana."
 			},
 			"map": {
@@ -87,7 +87,7 @@
 			"goals": "Metas. Ponte tus propias tareas y míralas en el tablero. Crea, planta, trae un animal o sana una zona.",
 			"home": "Tu casa. Un espacio para hacerlo tuyo. Llénalo con cosas que creas. Usa el cartel junto a tu tienda para construir y mejorar. Una casa más grande te deja cargar más.",
 			"settings": "Ajustes. Sonido, opciones de ayuda, tu aspecto y guardado.",
-			"tools": "Herramientas. Gasta materiales en una cesta más grande, mejor pala y regadera, y guías nuevas.",
+			"tools": "Herramientas. Gasta materiales en una cesta más grande, mejor pala y regadera, y un mejor diario de campo.",
 			"weather": "Clima y estaciones. Mira cómo cambia el clima en la reserva. Algunas cosas y animales solo salen con el clima justo."
 		},
 		"goals": {
@@ -122,10 +122,10 @@
 		"journal": {
 			"comfortGrows": "La comodidad sube con buenos hogares. Pon más de lo que le gusta, como {items}, y se quedará.",
 			"foodWebIntro": "Las filas de arriba comen a las de abajo. Encontraste {returned} de {total}. Construye más hogares para ver el resto.",
-			"lockedCard": "Redacta la Guía de Campo de {biome} para leer la ficha completa. Muestra su papel, su comida y a quién come.",
+			"lockedCard": "Redacta la Guía de Campo de {biome} en Mejoras de herramientas (T) para leer la ficha completa. Muestra su papel, su comida y a quién come.",
 			"overviewEmpty": "Todavía no volvió ningún animal. Construye hogares y empezarán a llegar. Vuelve aquí para verlos.",
-			"upsell": "Redacta la Guía de Campo de {biome}. Abre la ficha completa de cada animal de aquí. Búscala en Herramientas.",
-			"upsellExpanded": "Redacta la Guía Grande de {biome}. Dice exactamente qué espera cada animal de aquí. Búscala en Herramientas.",
+			"upsell": "Redacta la Guía de Campo de {biome}. Abre la ficha completa de cada animal de aquí. Está en Mejoras de herramientas (T).",
+			"upsellExpanded": "Redacta la Guía Grande de {biome}. Dice exactamente qué espera cada animal de aquí. Está en Mejoras de herramientas (T).",
 			"guessPrompt": "¡Adivina primero! ¿Cuál crees que necesita más?",
 			"guessSkip": "Saltar — muéstrame la lista",
 			"guessCorrect": "¡Sí! El {name} es lo que más necesita.",
@@ -1307,10 +1307,10 @@
 		},
 		"habitatObject": {
 			"wildflower-patch": {
-				"description": "Flores silvestres nativas. Las abejas lo ven desde lejos."
+				"description": "Una mezcla suelta de flores silvestres, plantadas sin orden. Una mancha ancha de color que se ve desde muy lejos."
 			},
 			"sunflower-patch": {
-				"description": "Girasoles altos que dan semillas a las aves toda la temporada."
+				"description": "Girasoles altos, silvestres en Norteamérica, que se dejan en pie todo el otoño. Las semillas se secan en el tallo y ahí se quedan."
 			},
 			"prairie-flax": {
 				"description": "Un lino azul silvestre de las praderas y colinas del oeste. Sus tallos tienen hilos fuertes que la gente retorcía para hacer cuerdas y redes. Corta los tallos para sacar fibra vegetal y crecerán más."
@@ -1319,10 +1319,10 @@
 				"description": "El árbol que da nombre a este sitio, crecido de un bancal regado."
 			},
 			"butterfly-flowers": {
-				"description": "Algodoncillo y flores de néctar, plantadas para las mariposas."
+				"description": "Un bancal mixto de flores silvestres con néctar, abiertas desde mediados del verano hasta el otoño. El algodoncillo ahora es otra planta: siémbralo aparte."
 			},
 			"pollinator-garden": {
-				"description": "Un banquete espeso y de toda la temporada para abejas y mariposas."
+				"description": "Un bancal denso de flores, planeado para florecer toda la temporada. Néctar y polen de la primera semana cálida a la última."
 			},
 			"small-pond": {
 				"description": "Una charca con fondo de arcilla. El agua limpia lo cambia todo."
@@ -1331,31 +1331,31 @@
 				"description": "Un manantial con musgo rodeado de helechos. La tierra húmeda despierta todo el suelo del bosque."
 			},
 			"rock-pile": {
-				"description": "Piedras calientes con huecos frescos debajo. A los bichos, lagartos y picas les encanta."
+				"description": "Piedras planas amontonadas sin apretar. El sol calienta las de arriba y los huecos de abajo siguen frescos y húmedos."
 			},
 			"wooden-bridge": {
 				"description": "Un puente de tablas firme. Ponlo sobre el agua para cruzar ríos y lagos."
 			},
 			"nesting-tree": {
-				"description": "Un árbol nativo de rápido crecimiento para ardillas, búhos y trepadores."
+				"description": "Un árbol nativo joven que crece rápido. Dale unas temporadas y su copa podrá sostener peso."
 			},
 			"standing-deadwood": {
-				"description": "Un árbol seco sujeto con seguridad. Propiedad ideal para carpinteros."
+				"description": "Un árbol muerto que se deja en pie y bien sujeto. Cuanto más grueso, mejor, porque uno delgado aguanta poco."
 			},
 			"reed-bed": {
-				"description": "Juncos replantados y espesos. Guardería de ranas, libélulas y tordos."
+				"description": "Juncos espesos en agua poco profunda. Crecen tanto que puedes meterte y perder de vista la orilla."
 			},
 			"mud-bank": {
 				"description": "Una orilla blanda para cavar y tomar el sol. Necesita la pala de restauración."
 			},
 			"cattail-stand": {
-				"description": "Espadañas altas al borde del agua. Cobijo para aves y sombra para la orilla."
+				"description": "Espadañas altas y juntas en la orilla del agua. Son densas en la base y dan sombra al agua baja de detrás."
 			},
 			"marsh-log": {
-				"description": "Un tronco medio hundido. Tortugas y ranas se asolean encima y las nutrias pasan debajo."
+				"description": "Un tronco medio hundido, con una punta al sol y la otra bajo el agua. Por debajo hay huecos oscuros y estrechos de punta a punta."
 			},
 			"lily-pool": {
-				"description": "Agua quieta y limpia cubierta de nenúfares. Aquí crían libélulas y ranas."
+				"description": "Agua quieta y limpia cubierta por completo de nenúfares. Debajo, el agua sigue fresca y con sombra."
 			},
 			"burrow-mound": {
 				"description": "Una orilla inicial para los que cavan. Necesita la pala de restauración."
@@ -1391,7 +1391,7 @@
 				"description": "Trineos y esquejes duros para llevar este trabajo al matorral seco. Hacerlo ayuda a abrir el Matorral Piedraroja."
 			},
 			"garden-arch": {
-				"description": "Un arco con flores que enmarca un camino y alimenta a las abejas."
+				"description": "Un arco con flores sobre un camino, lleno de flores a mitad del verano. Es bonito, pero es un adorno de jardín y aquí nadie lo necesita."
 			},
 			"trail-signpost": {
 				"description": "Un cartel pintado a mano para guiar a los visitantes."
@@ -1400,7 +1400,7 @@
 				"description": "Un refugio abierto con techo. Un centro bonito y un sitio con sombra para mirar."
 			},
 			"clover-patch": {
-				"description": "Trébol bajo. Néctar para abejas y comida para conejos."
+				"description": "Trébol y loto traídos de fuera, suaves y verdes al pisar. Les quitan sitio a las flores silvestres. Son jardín, no restauración de verdad."
 			},
 			"fern-grove": {
 				"description": "Helechos arqueados y sombríos que cubren el suelo del bosque."
@@ -1409,7 +1409,7 @@
 				"description": "Un aliso seco en pie. Percha y hueco para anidar sobre el agua."
 			},
 			"agave-rosette": {
-				"description": "Una planta con pinchos cuya flor alta alimenta a las abejas del desierto."
+				"description": "Una roseta con espinas que pasa años a ras de suelo. Luego lanza un solo tallo con flores, más alto que tú."
 			},
 			"ocotillo": {
 				"description": "Varas largas con puntas rojas. Cobijo y néctar en el llano abierto."
@@ -1418,10 +1418,10 @@
 				"description": "Una alfombra baja de brezo en flor sobre las rocas."
 			},
 			"eelgrass-bed": {
-				"description": "Zostera que se mece. Guardería de peces y comida para gansos marinos."
+				"description": "Zostera que se mece en el lodo blando de una bahía tranquila. Es una pradera bajo el agua, tan densa que puedes perderte en ella."
 			},
 			"oyster-bed": {
-				"description": "Un grupo de mariscos que limpia la marea y alimenta a las aves."
+				"description": "Un arrecife reconstruido de conchas nativas pequeñas. Son las propias de la costa del Pacífico, no las traídas de lejos."
 			},
 			"daisy-patch": {
 				"description": "Margaritas blancas que se abren con el sol de la mañana."
@@ -1433,10 +1433,10 @@
 				"description": "Gencianas azules de montaña, bajitas por el viento."
 			},
 			"nectar-feeder": {
-				"description": "Un bebedero dulce de agave que atrae colibríes y murciélagos."
+				"description": "Un bebedero de agua con azúcar en un gancho. Es divertido de mirar, pero el agua con azúcar no es comida de verdad. Es solo decoración."
 			},
 			"shore-pine": {
-				"description": "Un pino doblado por la sal que sujeta las dunas y cobija aves."
+				"description": "Un pino que el viento salado dobló, bajo y ancho. Sujeta las dunas de atrás y frena el viento del agua."
 			},
 			"bald-cypress": {
 				"description": "Un ciprés de pantano alto con agujas suaves y una base ancha y nudosa."
@@ -1448,7 +1448,7 @@
 				"description": "Álamo de corteza blanca cuyas hojas doradas tiemblan con el viento."
 			},
 			"birdhouse": {
-				"description": "Una casita para aves hecha a mano sobre un poste. Bonita aunque esté vacía."
+				"description": "Una casita de madera sobre un poste. Es bonita aunque no haya nadie dentro."
 			},
 			"flower-cart": {
 				"description": "Un carrito de madera rebosante de flores cortadas."
@@ -1460,25 +1460,25 @@
 				"description": "Una fila ordenada de macetas de barro llenas de flores."
 			},
 			"insect-hotel": {
-				"description": "Un montón de tallos huecos y corteza donde anidan abejas y escarabajos."
+				"description": "Un marco lleno de tallos huecos, bloques con agujeros y corteza vieja, bajo un techito. Hay tubos de todos los anchos, desde un lápiz hasta un pelo."
 			},
 			"duck-nest-box": {
-				"description": "Una caja de madera elevada donde las aves de agua crían."
+				"description": "Una caja de madera en un poste sobre el agua. Tiene un agujero redondo arriba, en un lado, y virutas de madera dentro."
 			},
 			"rock-crevice": {
-				"description": "Losas apiladas con grietas con sombra donde los lagartos escapan del calor."
+				"description": "Losas apiladas con grietas estrechas y con sombra. Llegan más adentro de lo que puedes ver."
 			},
 			"dew-basin": {
 				"description": "Un cuenco de barro poco hondo que junta rocío y lluvia. Agua valiosa en el desierto."
 			},
 			"talus-pile": {
-				"description": "Un montón de roca partida. Los túneles y caminos que aman las picas."
+				"description": "Un montón de roca partida con espacios hondos entre los bloques. Pasillos y huecos bajan hasta el fondo."
 			},
 			"nesting-bluff": {
-				"description": "Una orilla de arena elevada con repisas para aves marinas de acantilado."
+				"description": "Un barranco de arena elevado con repisas estrechas. Por debajo cae a pico y no se alcanza desde el suelo."
 			},
 			"pika-haypile": {
-				"description": "Un montón de hierba y flores secas, curadas como las picas guardan heno para el invierno."
+				"description": "Un montón de pasto y flores cortados en verde y secados bajo un techo de roca. Está bien apretado y a salvo de la lluvia."
 			},
 			"lichen-boulder": {
 				"description": "Una roca gastada cubierta de liquen. Pasto lento de montaña y apoyo para vida nueva."
@@ -1487,10 +1487,10 @@
 				"description": "Una ladera movediza de roca partida, llena de caminos y escondites de la montaña."
 			},
 			"snowbank-roost": {
-				"description": "Un montón de nieve tardía. Un descanso fresco y un hilo de agua para liebres y aves."
+				"description": "Un montón compacto de nieve tardía, firme arriba y blando abajo. Dentro, el viento se detiene por completo."
 			},
 			"whitebark-cache": {
-				"description": "Una despensa escondida de piñones. El banco de semillas del que viven cascanueces y picogordos."
+				"description": "Una reserva escondida de piñones, enterrada a unos centímetros. La semilla es rica y aceitosa y dura todo el invierno."
 			},
 			"juniper-thicket": {
 				"description": "Un enebro bajo y duro lleno de bayas escarchadas. Cobijo y comida donde casi nada crece."
@@ -1556,10 +1556,10 @@
 				"description": "Una pasarela de tablas elevada. Cruza el humedal sin pisar los juncos ni el barro."
 			},
 			"heron-rookery": {
-				"description": "Un tronco alto de humedal con un nido de palos arriba. Justo la percha alta y segura que necesitan las garzas."
+				"description": "Un grupo de árboles muertos y altos con una docena de grandes plataformas de ramas."
 			},
 			"dragonfly-pond": {
-				"description": "Una poza clara rodeada de juncos. Agua abierta donde cazan libélulas y crían ranas y tritones."
+				"description": "Una poza clara rodeada de juncos. Agua abierta y soleada en el centro, con tallos que van del fondo hasta por encima del agua."
 			},
 			"hiking-boots": {
 				"description": "Botas fuertes de corteza dura, musgo elástico y juncos tejidos. Una vez hechas son tuyas para siempre. Póntelas para ir más rápido."
@@ -2673,7 +2673,7 @@
 				"Mariposas, abejas y escarabajos trabajan las mismas flores. Ya está el equipo completo del polen.",
 				"Un búho tomó el turno de noche. Caza los ratones que las aves de día nunca ven.",
 				"Venados y conejos comen la misma hierba a distinta altura. Entre los dos evitan que se desborde.",
-				"Un arbusto de bayas junto a otro arbusto da comida y escondite. Es justo lo que quieren las aves chicas.",
+				"Un guillomo junto a otro arbusto da comida y escondite. Es justo lo que quieren las aves chicas.",
 				"Ya está el parche de flores y el jardín de abejas. Este rincón es una autopista de abejas.",
 				"Cayeron el montón de ramas y el de piedras. Ahora hay refugio para todos, de topillos a culebras.",
 				"El roble y el sauce ya tienen raíz. Por fin la pradera tiene sombra de verdad.",
@@ -2739,7 +2739,7 @@
 				"Un árbol muerto de pie y un árbol de anidar, juntos. Los carpinteros tallan y los demás se mudan.",
 				"Un tronco con hongos y un tronco hueco, los dos pudriéndose. Se alimenta el hongo, se refugian los tritones y se rehace la tierra.",
 				"Una charca de bosque junto a un manantial con helechos. Eso les da a las salamandras la humedad que necesitan.",
-				"Un arbusto de bayas en el matorral y helechos abajo. Es comida y escondite en el suelo del bosque a la vez."
+				"Un guillomo en el matorral y helechos abajo. Es comida y escondite en el suelo del bosque a la vez."
 			],
 			"wetland": [
 				"Los juncos suenan bajito con el viento. Por ahí una rana se aclara la garganta.",
@@ -2981,7 +2981,7 @@
 				"Pelícanos y cormoranes se lanzan sobre los mismos cardúmenes. Los peces que guarda el kelp alimentan a las alas de arriba.",
 				"Las aves de playa vuelven a trabajar la arena abierta. Le corren a las olas por lo que el agua destapa.",
 				"Una charca y una franja de kelp juntas. Los cangrejos y las gaviotas tienen casa y banquete.",
-				"Hierba de duna y arbusto de playa anclando la arena: la costa ya puede aguantar una tormenta.",
+				"Hierba de duna y arbusto coyote que sujetan la arena: la costa ya puede aguantar una tormenta.",
 				"El pasto marino y los bancos de ostras están colando la orilla. El agua se aclara y vuelven los peces.",
 				"Hay terreno seguro para anidar arriba de la marea. Por fin las aves de playa pueden criar aquí."
 			]

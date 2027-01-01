@@ -7,6 +7,7 @@ import { homePerkStrength } from '../types';
 import { COZY_TIERS, readCoziness } from '../../server/cozy';
 import { HOME_ABILITIES, cozyOptsFor, craftCostWith, homeAbilitiesOf, hasHomeAbility } from '../homeAbilities';
 import { recipeUnlocked, recipeSearchScore, upcomingRecipes } from '../recipes';
+import { recipeUnlockText } from '../unlockText';
 import { useGear, setGear, GEAR_IDS, type GearId } from '../gear';
 import { nextHealthMilestone } from '../health';
 import {
@@ -449,6 +450,18 @@ export function CraftingPanel() {
 		return i === -1 ? 50 : i;
 	};
 	const objOf = (r: RecipeDef) => data.habitatObjects.find((o) => o.id === r.output.itemId);
+	// The same two with the text the player is reading, so search works in any language.
+	const shownRecipe = (r: RecipeDef): RecipeDef => ({ ...r, name: content('recipe', r.id, 'name', r.name) });
+	const shownObj = (r: RecipeDef) => {
+		const o = objOf(r);
+		return (
+			o && {
+				...o,
+				name: content('habitatObject', o.id, 'name', o.name),
+				description: content('habitatObject', o.id, 'description', o.description || ''),
+			}
+		);
+	};
 	// The Place filter asks where a thing GOES, not where its recipe unlocks:
 	// "home" shows only indoor-placeable decor; a biome shows what fits there plus
 	// the area-less kits; "all" shows everything. One predicate, shared by the
@@ -474,8 +487,8 @@ export function CraftingPanel() {
 		// mention the query in their description or ingredients
 		.filter((r) => {
 			const s = recipeSearchScore(
-				r,
-				objOf(r),
+				shownRecipe(r),
+				shownObj(r),
 				catLabel[r.category] || r.category,
 				query,
 				Object.keys(r.materials).map((m) => resName(data, m)),
@@ -544,8 +557,8 @@ export function CraftingPanel() {
 				.map((r) => ({
 					r,
 					s: recipeSearchScore(
-						r,
-						objOf(r),
+						shownRecipe(r),
+						shownObj(r),
 						catLabel[r.category] || r.category,
 						query,
 						Object.keys(r.materials).map((m) => resName(data, m)),
@@ -574,7 +587,9 @@ export function CraftingPanel() {
 						(o.biomes || []).some((b) => player.unlockedBiomes.includes(b)) &&
 						(o.name.toLowerCase().includes(q) ||
 							content('habitatObject', o.id, 'name', o.name).toLowerCase().includes(q) ||
-							(o.description || '').toLowerCase().includes(q)),
+							content('habitatObject', o.id, 'description', o.description || '')
+								.toLowerCase()
+								.includes(q)),
 				)
 				.slice(0, 4)
 		: [];
@@ -807,7 +822,7 @@ export function CraftingPanel() {
 								<div className="grow">
 									<b>{content('recipe', r.id, 'name', r.name)}</b>
 									<div className="small unlock-req">
-										<b>{t('panels.crafting.needs')}</b> {content('recipe', r.id, 'unlock.label', r.unlock!.label)}
+										<b>{t('panels.crafting.needs')}</b> {recipeUnlockText(r)}
 									</div>
 								</div>
 							</div>
@@ -828,7 +843,7 @@ export function CraftingPanel() {
 								<div className="grow">
 									<b>{content('recipe', r.id, 'name', r.name)}</b>
 									<div className="small unlock-req">
-										<b>{t('panels.crafting.needs')}</b> {content('recipe', r.id, 'unlock.label', r.unlock!.label)}
+										<b>{t('panels.crafting.needs')}</b> {recipeUnlockText(r)}
 									</div>
 								</div>
 							</div>
@@ -1258,7 +1273,7 @@ export function HomePanel() {
 							<div className={`recipe ${gateMet && afford ? '' : 'recipe-off'}`} key={id}>
 								<ObjectIcon shape={`house-${id}`} color={s.accent || s.floor} size={44} />
 								<div className="grow">
-									<b>{s.name}</b>
+									<b>{t(`server.homeStyle.${id}`)}</b>
 									{s.perk && (
 										<div className="small home-perk">
 											<Icon name="sparkle" size={12} /> <b>{t(`panels.home.perkName.${s.perk.id}`)}</b> —{' '}
@@ -1336,7 +1351,9 @@ export function HomePanel() {
 	return (
 		<Panel title={t('panels.home.title')} icon="home" onClose={() => setPanel(null)} wide>
 			<p className="muted">
-				{t('panels.home.builtIntro', { style: styles[home.style]?.name || t('panels.home.fallbackName') })}
+				{t('panels.home.builtIntro', {
+					style: styles[home.style] ? t(`server.homeStyle.${home.style}`) : t('panels.home.fallbackName'),
+				})}
 			</p>
 			{perk && (
 				<div className="recipe home-perk-card">
@@ -1362,7 +1379,8 @@ export function HomePanel() {
 						<div className="home-ability" key={a.id}>
 							<Icon name="sparkle" size={12} />
 							<span>
-								<b>{a.name}</b> <span className="muted">{a.blurb}</span>
+								<b>{t(`panels.home.ability.${a.id}.name`)}</b>{' '}
+								<span className="muted">{t(`panels.home.ability.${a.id}.blurb`)}</span>
 							</span>
 						</div>
 					))}
@@ -1381,8 +1399,9 @@ export function HomePanel() {
 					<div className={`recipe ${!next || (gateMet && canAfford) ? '' : 'recipe-off'}`} key={key}>
 						<ObjectIcon shape={TRACK_SHAPE[key]} size={34} />
 						<div className="grow">
-							<b>{def.name}</b> <span className="muted small">{t('panels.home.level', { level, max: maxLevel })}</span>
-							<div className="muted small">{def.blurb}</div>
+							<b>{t(`panels.home.track.${key}.name`)}</b>{' '}
+							<span className="muted small">{t('panels.home.level', { level, max: maxLevel })}</span>
+							<div className="muted small">{t(`panels.home.track.${key}.blurb`)}</div>
 							{next ? (
 								<>
 									{/* What the NEXT level opens — the named ability it switches on, or,
@@ -1392,7 +1411,8 @@ export function HomePanel() {
 										<div className="small home-ability home-ability-next">
 											<Icon name="sparkle" size={12} />
 											<span>
-												<b>{nextAbility.name}</b> <span className="muted">{nextAbility.blurb}</span>
+												<b>{t(`panels.home.ability.${nextAbility.id}.name`)}</b>{' '}
+												<span className="muted">{t(`panels.home.ability.${nextAbility.id}.blurb`)}</span>
 											</span>
 										</div>
 									)}
@@ -1400,7 +1420,7 @@ export function HomePanel() {
 										<div className="small home-ability home-ability-next">
 											<Icon name="sparkle" size={12} />
 											<span>
-												<b>{next.label}</b>{' '}
+												<b>{t(`panels.home.plan.${level + 1}`)}</b>{' '}
 												<span className="muted">
 													{t('panels.home.roomCount', { count: (next.rooms || []).length || 1 })}
 												</span>

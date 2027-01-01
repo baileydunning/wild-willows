@@ -274,8 +274,8 @@ var require_server = __commonJS({
         track: {
           space: "el espacio",
           comfort: "la comodidad",
-          decor: "la decoraci\xF3n",
-          light: "la luz"
+          decor: "el mobiliario",
+          light: "la calidez"
         },
         hint: {
           craft: "Abre la fabricaci\xF3n (C) y cr\xE9alo \u2014 la caja emergente indica los materiales que necesita.",
@@ -339,6 +339,44 @@ var require_server = __commonJS({
         comma: ", ",
         and: " y ",
         or: " o "
+      },
+      homeStyle: {
+        cabin: "Caba\xF1a de Troncos",
+        cottage: "Casita de la Pradera",
+        stone: "Casa de Piedra"
+      },
+      unlockNeed: {
+        health: "{biome} al {pct}% de salud",
+        balance: "{biome} al {pct}% de equilibrio ecol\xF3gico",
+        animal: "{animal} de regreso en {biome}",
+        animals: {
+          one: "{count} animal de regreso en {biome}",
+          other: "{count} animales de regreso en {biome}"
+        },
+        kind: "{count} {kind} de regreso en {biome}",
+        totalAnimals: {
+          one: "{count} animal de regreso en toda la reserva",
+          other: "{count} animales de regreso en toda la reserva"
+        },
+        crafted: "fabricar {item}",
+        craftedDistinct: "fabricar {count} cosas distintas",
+        placed: "tener {count}\xD7 {item} en {biome}",
+        water: "{count} casillas de agua abierta en {biome}",
+        lake: "un estanque de {count} casillas de agua conectadas en {biome}",
+        river: "un arroyo de {count} casillas de largo en {biome}",
+        tool: "conseguir {tool}",
+        home: "mejorar {track} de tu hogar al nivel {level}",
+        station: "llevar {station} al nivel {tier}",
+        homeBuilt: "construir tu hogar",
+        phase: "ver por primera vez: {phase}",
+        achievement: "conseguir el logro \xAB{name}\xBB",
+        biomesOpen: "{count} \xE1reas de la reserva abiertas"
+      },
+      homeTrack: {
+        space: "espacio",
+        comfort: "comodidad",
+        decor: "mobiliario",
+        light: "calidez"
       }
     };
   }
@@ -461,7 +499,7 @@ var require_content = __commonJS({
             name: "Moradores de las Cavidades"
           },
           "forest-night-shift": {
-            flavor: "Tras el anochecer un segundo bosque despierta. Los b\xFAhos cazan lo que las aves del d\xEDa nunca ven, y los murci\xE9lagos toman los insectos de la noche.",
+            flavor: "Tras el anochecer un segundo bosque despierta. El b\xFAho caza lo que las aves del d\xEDa nunca ven, y la mofeta remueve la hojarasca en busca de larvas.",
             hint: "Despierta el bosque que solo se agita tras el anochecer.",
             name: "Turno Nocturno"
           },
@@ -516,8 +554,8 @@ var require_content = __commonJS({
             name: "La Pradera de los Sauces Renace"
           },
           naturalist: {
-            flavor: "Cada gu\xEDa completada, cada secreto de cada animal desbloqueado. Ya no solo alojas a la fauna: la comprendes.",
-            hint: "Completa la gu\xEDa de campo de cada \xE1rea.",
+            flavor: "Doce libros en el estante: una gu\xEDa de cada \xE1rea y, al lado, su edici\xF3n anotada. Ya no solo alojas a la fauna, la comprendes.",
+            hint: "Redacta la gu\xEDa de campo de cada \xE1rea y su edici\xF3n ampliada.",
             name: "Naturalista"
           },
           "open-road": {
@@ -594,35 +632,43 @@ var require_content = __commonJS({
             flavor: "Juncos donde hab\xEDa lodo agrietado, canales que de verdad fluyen. Un humedal filtra todo aguas abajo de \xE9l: trabajo silencioso y no remunerado.",
             hint: "Sana el Humedal de los Juncos casi de vuelta a su estado.",
             name: "Pantano Restaurado"
+          },
+          "perfectly-equipped": {
+            name: "Equipo Perfecto",
+            flavor: "Cesta, pala y regadera llevadas hasta donde pueden llegar. Ahora la tierra responde un poco m\xE1s r\xE1pido.",
+            hint: "Lleva tu cesta, tu pala y tu regadera hasta el nivel 7."
           }
         },
         animal: {
           "alpine-butterfly": {
-            diet: "Las larvas comen crasas; los adultos liban n\xE9ctar de Sedum y flores de la familia de las margaritas",
-            fact: "Sus p\xE1lidas alas rojas y negras advierten a los depredadores que su sabor es desagradable.",
+            diet: "Sedum cuando es oruga; de adulta, n\xE9ctar de sedum y margaritas",
+            fact: "Sus alas son casi transparentes, como papel encerado a contraluz, y las manchas rojas son una advertencia. Las aves que prueban una casi siempre la escupen enseguida.",
             hint: "El n\xE9ctar hace que los adultos ronden por aqu\xED. El sedum es lo que los retiene de verdad. Planta flores sin la \xFAnica planta de la que come la oruga y solo tendr\xE1s visitas de paso.",
             name: "Mariposa alpina",
-            preferredHabitat: "Laderas alpinas y montanas rocosas y abiertas donde crece la crasa",
-            role: "Una resistente mariposa alpina cuyas orugas se alimentan solo de crasas mientras los adultos liban n\xE9ctar por las flores de la pradera. Sus alas aposem\xE1ticas anuncian un sabor repugnante. Aves y ara\xF1as que ignoran la advertencia a\xFAn atrapan a algunas.",
-            shelter: "Sin nido; las larvas se refugian en la hojarasca y las rocas, invernando como huevos"
+            preferredHabitat: "Laderas alpinas y subalpinas, rocosas y abiertas, donde el sedum crece entre las piedras",
+            role: "Una mariposa que vuela en un aire que la mayor\xEDa de los insectos no soporta. Sus orugas comen sedum y absolutamente nada m\xE1s, as\xED que solo vive donde hay sedum, mientras los adultos van de flor en flor por la pradera en busca de n\xE9ctar. Las bisbitas y los azulejos atrapan a algunas de todos modos.",
+            shelter: "Sin nido: la oruga se desarrolla por completo dentro del huevo, pasa ah\xED el invierno y sale con el deshielo",
+            fieldSign: "Tras aparearse, el macho sella con un tap\xF3n ceroso, el sphragis, la punta del abdomen de la hembra. Ella dispersa los huevos de uno en uno sobre tierra, hojarasca y rocas cerca del sedum, donde pasan el invierno antes de eclosionar."
           },
           "american-badger": {
-            diet: "Desentierra ardillas terrestres, tuzas, campa\xF1oles y ratones; tambi\xE9n insectos",
+            diet: "Ardillas terrestres, tuzas, topillos y ratones sacados directamente de sus t\xFAneles; tambi\xE9n insectos y nidos de abejorro",
             fact: "Los tejones a veces se asocian con coyotes: el tej\xF3n desentierra presas por abajo mientras el coyote captura a las que huyen por arriba.",
             hint: "Suelo profundo y sin piedras que pueda desgarrar, pasto amplio encima y una colonia de ardillas terrestres que cazar. Los montones de rocas son justo lo contrario de lo que quiere.",
             name: "Tej\xF3n americano",
-            preferredHabitat: "Praderas y pastizales abiertos con suelo excavable y roedores como presa",
-            role: "Un carn\xEDvoro fosorial que caza excavando roedores de madriguera directamente de sus t\xFAneles, manteniendo a raya el n\xFAmero de ardillas terrestres y campa\xF1oles. Sus madrigueras abandonadas benefician a otros animales. Los tejones adultos pr\xE1cticamente no tienen depredadores en esta pradera.",
-            shelter: "Excava sus propias grandes madrigueras subterr\xE1neas; un poderoso excavador"
+            preferredHabitat: "Pastizal abierto con suelo profundo, sin piedras y f\xE1cil de cavar, y una colonia de roedores que cazar",
+            role: "Un carn\xEDvoro que caza excavando: baja por el t\xFAnel de una ardilla o una tuza detr\xE1s de su due\xF1o. Eso solo funciona en suelo profundo y sin piedras, y solo donde hay una colonia de roedores que valga la pena. Los grandes hoyos que deja los reutilizan zorros, coyotes e insectos excavadores durante a\xF1os. Los adultos est\xE1n a salvo de casi todo; las cr\xEDas, no.",
+            shelter: "Cava sus propias madrigueras grandes; es uno de los excavadores m\xE1s r\xE1pidos que existen",
+            fieldSign: "La madriguera del tej\xF3n es un hoyo poco profundo de unos 30 cm de ancho, con tierra fresca lanzada hacia atr\xE1s. Las huellas delanteras miden 9 cm y apuntan hacia adentro, con cinco dedos y marcas largas de garras."
           },
           "american-goldfinch": {
             diet: "Casi por completo semillas: de cardo, girasol, aster y pasto",
-            fact: "Los jilgueros son estrictamente vegetarianos y anidan tarde en verano, cuando el vilano del cardo ya est\xE1 listo para forrar sus nidos.",
+            fact: "Los jilgueros son vegetarianos tan estrictos que casi solo dan semillas a sus pichones. Un pich\xF3n de tordo colado en su nido no puede sobrevivir con esa dieta.",
             hint: "Deja que los girasoles y los cardos nativos se queden en pie y granen. El vilano es lo que forra el nido tard\xEDo, as\xED que no los cortes en oto\xF1o.",
             name: "Jilguero yanqui",
-            preferredHabitat: "Campos con maleza y zonas abiertas con cardo, girasol y asters",
-            role: "Un gran\xEDvoro especialista que prospera con el cardo y otras semillas de compuestas, lo que lo vuelve un importante dispersor de semillas de plantas de maleza por toda la pradera. Al ser peque\xF1o y abundante, es presa de \xE1giles halcones cazadores de aves y de peque\xF1os b\xFAhos.",
-            shelter: "Nido en forma de copa muy tejido y amarrado en lo alto de un arbusto con seda de ara\xF1a"
+            preferredHabitat: "Campos con maleza y terreno abierto donde se dejan en pie los cardos nativos, los girasoles y los \xE1steres",
+            role: "Un especialista en semillas que espera hasta mediados del verano para anidar, cuando por fin hay vilano de cardo para forrar la copa. Alimenta a sus pichones con semillas y no con insectos, algo que casi ninguna otra ave canora hace, y esparce semillas de cardo y girasol por la pradera mientras come. Como es peque\xF1o y est\xE1 en todas partes, es uno de los favoritos de los halcones que cazan aves.",
+            shelter: "Un nido de copa muy apretado, sujeto a un arbusto a poca altura, unido con seda de ara\xF1a y forrado de vilano de cardo",
+            fieldSign: "Los jilgueros anidan en pleno verano, cuando los cardos ya han granado. El nido es una copa de unos 7,5 cm, amarrada a ramas en horqueta con seda de ara\xF1a y forrada de vilano tan apretado que puede retener agua."
           },
           pipit: {
             diet: "Sobre todo insectos y sus larvas, adem\xE1s de ara\xF1as y algunas semillas",
@@ -631,70 +677,78 @@ var require_content = __commonJS({
             name: "Bisbita norteamericana",
             preferredHabitat: "Praderas alpinas abiertas y tundra en la \xE9poca de cr\xEDa",
             role: "Un ave canora esbelta y andarina de las praderas alpinas abiertas que menea la cola sin cesar mientras caza insectos. Espiga presas ateridas en los m\xE1rgenes de los neveros. Halcones y saqueadores de nidos son su principal amenaza.",
-            shelter: "Nido en el suelo hecho de pasto, metido junto a una roca o mata de vegetaci\xF3n"
+            shelter: "Nido en el suelo hecho de pasto, metido junto a una roca o mata de vegetaci\xF3n",
+            fieldSign: "Lo delata su llamada en vuelo: un pi-pit fino y ascendente que se repite en lo alto, casi siempre de un ave que ya est\xE1 en el aire. Los machos en exhibici\xF3n a\xF1aden un chu\xED que se acelera al bajar."
           },
           anemone: {
             diet: "Cangrejos, mejillones desprendidos y peces peque\xF1os aturdidos por sus tent\xE1culos",
-            fact: "Su resplandor verde proviene de algas que viven dentro de sus tejidos y le comparten az\xFAcares.",
+            fact: "Ese verde brillante viene de algas que viven dentro del cuerpo de la an\xE9mona, fabrican az\xFAcar con la luz del sol y se la entregan como si fuera el alquiler. Una an\xE9mona atrapada en la sombra palidece y tiene que vivir de lo que captura.",
             hint: "Una poza soleada con oleaje corriendo por ella, justo debajo de un banco de mejillones. La cena cae desde arriba.",
-            name: "An\xE9mona verde gigante",
-            preferredHabitat: "Pozas de marea claras y alimentadas por el oleaje cerca de bancos de mejillones",
-            role: "Una carn\xEDvora de emboscada de las pozas de marea que captura presas arrastradas de las rocas, mientras cultiva algas simbi\xF3ticas para obtener alimento extra. Es una depredadora menor que ayuda a reciclar mariscos y cangrejos desprendidos.",
-            shelter: "Paredes de las pozas de marea, a menudo bajo los bancos de mejillones"
+            name: "An\xE9mona",
+            preferredHabitat: "Pozas claras y soleadas, renovadas por el oleaje, en la zona baja",
+            role: "Una cazadora inm\xF3vil que espera debajo de los bancos de mejillones y atrapa lo que el oleaje suelta m\xE1s arriba, mientras cultiva sus propias algas para tener comida extra. La mitad de su alimento llega por accidente, ca\xEDdo de las rocas de encima.",
+            shelter: "Paredes y fondos de pozas batidas por el oleaje, t\xEDpicamente justo debajo de los bancos de mejillones",
+            fieldSign: "Con la marea baja recoge los tent\xE1culos y se cierra en un bulto firme de color pardo verdoso, con la columna cubierta de trocitos de concha y granos de arena. La columna llega a medir casi 18 cm de ancho."
           },
           crow: {
             name: "Cuervo americano",
             diet: "cangrejos, mariscos, huevos, insectos, fruta y todo lo que deja la marea",
             shelter: "Un nido voluminoso de ramas en lo alto de un pino costero, reparado y reutilizado a\xF1o tras a\xF1o",
             preferredHabitat: "La franja donde la playa se encuentra con los \xE1rboles, con vista despejada a la l\xEDnea de marea",
-            fact: "Los cuervos deducen que una concha se rompe si la dejan caer sobre roca, y eligen el sitio: uno que ha aprendido el truco sube con una almeja, la suelta y ajusta la altura hasta que la concha cede. Adem\xE1s recuerdan caras durante a\xF1os.",
+            fact: "Los cuervos j\xF3venes suelen quedarse unos a\xF1os con sus padres y ayudan a criar a los siguientes pichones, as\xED que una familia puede llegar a una docena de aves.",
             role: "El ave m\xE1s astuta de la costa. Patrulla la l\xEDnea de marea en busca de cualquier cosa varada, abre a golpes lo que no puede morder y sigue a las gaviotas y a las nutrias para ver qu\xE9 sacan.",
-            hint: "Un \xE1rbol alto retirado de la playa donde anidar, y una l\xEDnea de algas que valga la pena patrullar. Lo dem\xE1s lo encuentra solo."
+            hint: "Un \xE1rbol alto retirado de la playa donde anidar, y una l\xEDnea de algas que valga la pena patrullar. Lo dem\xE1s lo encuentra solo.",
+            fieldSign: "Busca un nido voluminoso de ramitas de 15 a 48 cm de ancho, en una horqueta junto al tronco, en el tercio superior de un \xE1rbol perenne. En invierno los cuervos se re\xFAnen en dormideros comunales de cientos de miles."
           },
           "antelope-squirrel": {
-            diet: "Semillas, fruta, verdes e insectos",
-            fact: "Lleva la cola arqueada sobre el lomo como una sombrilla para protegerse del sol.",
+            diet: "Fruta de cactus, semillas y brotes verdes, con alg\xFAn insecto de vez en cuando",
+            fact: "Corre con la cola doblada sobre el lomo como una sombrilla diminuta y luego se tira panza abajo en suelo fresco y con sombra para soltar el calor que junt\xF3 por el camino.",
             hint: "Las semillas secas por s\xED solas no lo mantendr\xE1n vivo: necesita fruta jugosa, y eso significa recibir antes a las abejas.",
             name: "Ardill\xF3n ant\xEDlope",
-            preferredHabitat: "Desierto abierto con madrigueras",
-            role: "Un omn\xEDvoro diurno y tolerante al calor que come semillas, verdes, fruta e insectos incluso bajo el calor del mediod\xEDa. Es presa de halcones, zorros, gatos monteses y serpientes. Se da sombra con su cola y disipa calor sobre el suelo fresco.",
-            shelter: "Madrigueras y grietas en las rocas"
+            preferredHabitat: "Terreno rocoso con cactus en fruto",
+            role: "El \xFAnico animal que sigue activo al mediod\xEDa, cuando todos los dem\xE1s se han metido bajo tierra a esperar. No puede producir su propia agua, as\xED que vive de la fruta jugosa del cactus, que solo existe si las abejas del cactus llegaron antes a las flores. Lo cazan coyotes, zorros norte\xF1os, halcones, correcaminos y serpientes de cascabel.",
+            shelter: "Madrigueras y grietas bajo rocas y cactus",
+            fieldSign: "Escucha un trino agudo de unos dos segundos, a menudo acompa\xF1ado de golpes con las patas delanteras. La entrada de la madriguera est\xE1 bajo un arbusto del desierto, y la ardilla corre hacia ella con la cola en alto."
           },
           "banana-slug": {
-            diet: "Hojas muertas, hongos, materia en descomposici\xF3n y excrementos de animales; ocasionalmente pl\xE1ntulas vivas",
-            fact: "Las babosas banana pasan semillas viables y esporas de hongos por su intestino, sembrando plantas y redes micorr\xEDzicas a medida que se arrastran.",
+            diet: "Hojas ca\xEDdas, hongos, excrementos de animales y otra materia en descomposici\xF3n; a veces pl\xE1ntulas vivas",
+            fact: "La baba de la babosa banana adormece. Con una sola lamida, casi cualquier animal la escupe enseguida, con la lengua hormigueando.",
             hint: "Hojarasca profunda y h\xFAmeda, sombra con musgo y setas que pastar. S\xE1ltate el estanque: esta bebe por la piel, directamente de la hojarasca.",
             name: "Babosa banana",
-            preferredHabitat: "Suelo de bosque del Pac\xEDfico fresco, sombreado y persistentemente h\xFAmedo",
-            role: "Las babosas banana son descomponedoras primarias que degradan la hojarasca y los excrementos, devolviendo nutrientes al suelo. Dispersan semillas y esporas micorr\xEDzicas, asoci\xE1ndose tanto con las plantas como con las redes de hongos que alimentan a los \xE1rboles del bosque. Su mucosa adormecedora disuade a la mayor\xEDa de los depredadores, dejando a las culebras de jarretera y las musara\xF1as como sus principales consumidores.",
-            shelter: "Bajo troncos y corteza; se sella en un capullo de mucosa durante las \xE9pocas secas"
+            preferredHabitat: "Suelo de bosque fresco, sombreado y siempre h\xFAmedo, con hojarasca profunda, troncos musgosos y filtraciones de agua",
+            role: "La babosa banana es la trituradora del suelo del bosque. Los hongos y las bacterias hacen la qu\xEDmica fina; la babosa mastica, y convierte las hojas ca\xEDdas en migas h\xFAmedas que se pudren mucho m\xE1s r\xE1pido, hasta volver mantillo blando las hojas de todo un oto\xF1o. Tambi\xE9n come hongos, y las esporas pasan intactas por su intestino, as\xED que cada rastro plateado siembra hongos en un sitio nuevo. Las culebras de jarretera y los mapaches son de los poqu\xEDsimos animales dispuestos a aguantar la baba.",
+            shelter: "Bajo troncos y corteza suelta; se sella en un capullo de mucosidad y espera a que pase la sequ\xEDa",
+            fieldSign: "Una cinta plateada de baba seca sobre un tronco o un sendero marca su camino. Busca tambi\xE9n raspaduras en hongos y bordes de hojas, hechas con una r\xE1dula que tiene hasta 27 000 dientes microsc\xF3picos."
           },
           "barn-owl": {
-            diet: "Casi por completo mam\xEDferos peque\xF1os: ratones de campo, ratones y musara\xF1as; caza de noche",
-            fact: "El disco facial en forma de coraz\xF3n de la lechuza com\xFAn canaliza el sonido con tal precisi\xF3n que puede cazar presas en total oscuridad gui\xE1ndose solo por el o\xEDdo.",
+            diet: "Casi solo mam\xEDferos peque\xF1os de menos de unos 100 gramos: topillos, ratones y musara\xF1as",
+            fact: "La lechuza com\xFAn puede atrapar un rat\xF3n en completa oscuridad gui\xE1ndose solo por el o\xEDdo. Tiene una oreja m\xE1s alta que la otra, as\xED que oye en tres dimensiones, y sus alas suaves y con flecos hacen que el rat\xF3n nunca la oiga llegar.",
             hint: "Un pajar oscuro o una caja honda en alto, pasto amplio que peinar y una pradera ya llena de campa\xF1oles. El agua la saca de sus presas.",
             name: "Lechuza com\xFAn",
-            preferredHabitat: "Pastizales y praderas abiertas cazados de noche con vuelo silencioso",
-            role: "La cazadora de roedores del turno nocturno de la pradera, que recorre el pasto a baja altura con vuelo silencioso y traga enteros a ratones de campo y ratones. Esto la convierte en un freno importante para las poblaciones de roedores. En la pradera se ubica cerca de la cima de la red tr\xF3fica, sin depredadores habituales.",
-            shelter: "Anida en huecos de \xE1rboles, grietas de acantilados y cavidades tranquilas de edificios"
+            preferredHabitat: "Pastizal amplio y abierto donde cazar, con un hueco oscuro en alto donde dormir y anidar",
+            role: "La pradera tiene un turno de noche y lo lleva la lechuza. Mientras el halc\xF3n y el puma cazan de d\xEDa, ella recorre el mismo pasto a oscuras con alas silenciosas y vive casi por completo de topillos: una sola familia puede comerse m\xE1s de mil en un a\xF1o. Aqu\xED nada caza a la lechuza.",
+            shelter: "Anida y duerme en un hueco alto y oscuro: un desv\xE1n de granero, un \xE1rbol hueco o una caja nido grande. No construye nada",
+            fieldSign: "Las lechuzas dejan egagr\xF3pilas de pelo apelmazado y huesos enteros, amontonadas bajo sus posaderos en desvanes, campanarios, grietas de acantilado y huecos de \xE1rbol. No ulula: lanza un chillido largo y \xE1spero de unos dos segundos."
           },
           "bat-star": {
             diet: "Algas, detritos y plantas y animales muertos",
-            fact: "Una estrella murci\xE9lago puede tener entre cuatro y nueve brazos, no siempre cinco.",
+            fact: "La estrella murci\xE9lago come sacando el est\xF3mago por la boca y extendi\xE9ndolo sobre la comida, as\xED que digiere fuera de su propio cuerpo. Tampoco se limita a cinco brazos. Tener de cuatro a nueve es perfectamente normal.",
             hint: "Roca partida y cascajo con pasto marino ondeando por encima. Es un animal de fondo rocoso, no de zostera.",
             name: "Estrella murci\xE9lago",
-            preferredHabitat: "Pozas de marea rocosas poco profundas y pasto marino",
-            role: "Una carro\xF1era omn\xEDvora que extiende su est\xF3mago sobre el fondo marino para digerir algas y carro\xF1a. Es la cuadrilla de limpieza de los baj\xEDos, reciclando materia muerta y manteniendo ordenadas las pozas de marea y las praderas de pasto marino.",
-            shelter: "Pozas de marea y praderas de pasto marino"
+            preferredHabitat: "Fondos poco profundos de roca y cascajo con pasto marino o kelp",
+            role: "El equipo de limpieza de los baj\xEDos. Se desliza por el fondo digiriendo algas, sobras y animales muertos justo donde est\xE1n, y hace el mismo trabajo que un hongo o una lombriz en tierra, solo que m\xE1s mojada y con m\xE1s brazos.",
+            shelter: "Fondos de cascajo rocoso, praderas de pasto marino y bases de kelp",
+            fieldSign: "Dale la vuelta a una en una poza de marea baja. En los surcos bajo sus brazos triangulares y palmeados pueden viajar hasta veinte gusanitos, inquilinos inofensivos que viven de las sobras. La estrella mide hasta 20 cm."
           },
           beaver: {
-            diet: "Corteza y c\xE1mbium de sauce y \xE1lamo tembl\xF3n, adem\xE1s de plantas acu\xE1ticas",
-            fact: "Las represas de castores crean humedales que almacenan agua y sostienen a cientos de otras especies.",
+            diet: "Corteza y c\xE1mbium de sauce y \xE1lamo tembl\xF3n, adem\xE1s de rizomas de espada\xF1a y plantas sumergidas",
+            fact: "Los dientes delanteros del castor son anaranjados porque est\xE1n reforzados con hierro, y nunca dejan de crecer. Roer madera los mantiene afilados.",
             hint: "Sauces que talar y comer, una orilla blanda donde hacer la madriguera y agua suficiente para que flote un tronco. Cuando se instale, se podr\xE1n construir siete h\xE1bitats nuevos.",
             name: "Castor americano",
             preferredHabitat: "Canales lentos con orillas de barro y plantas le\xF1osas para talar",
-            role: "El ingeniero del ecosistema del humedal. Al talar \xE1rboles y construir represas, los castores inundan nuevas charcas, elevan el nivel fre\xE1tico y crean h\xE1bitat del que dependen casi todas las dem\xE1s especies del pantano.",
-            shelter: "Madrigueras de ramas y barro con entradas bajo el agua"
+            role: "El ingeniero del pantano y el punto de inflexi\xF3n de toda la restauraci\xF3n. Tala unos sauces, represa un canal y de pronto hay agua profunda y permanente con \xE1rboles inundados en pie: el estanque al que despu\xE9s se mudan la nutria, la serreta, el mart\xEDn pescador, la garza y el \xE1guila.",
+            shelter: "Madrigueras de ramas y barro con entradas bajo el agua",
+            fieldSign: "Las astillas y los tocones ro\xEDdos en la orilla marcan una zona de alimentaci\xF3n. La madriguera es una c\xFApula de metro y medio a casi dos metros de alto y de 6 a 9 m de ancho, con dos o m\xE1s entradas bajo el agua."
           },
           kingfisher: {
             diet: "Peces peque\xF1os y cangrejos de r\xEDo, adem\xE1s de otras presas acu\xE1ticas",
@@ -703,25 +757,28 @@ var require_content = __commonJS({
             name: "Mart\xEDn pescador norteamericano",
             preferredHabitat: "Agua clara con perchas sobre baj\xEDos donde pescar",
             role: "Un especialista en peces que se zambulle en picada, vigila desde una percha y se lanza sobre peces peque\xF1os y cangrejos de r\xEDo. Anida en t\xFAneles excavados varios metros en las orillas de los arroyos.",
-            shelter: "T\xFAneles excavados en orillas de tierra"
+            shelter: "T\xFAneles excavados en orillas de tierra",
+            fieldSign: "Un traqueteo fuerte y seco sobre el agua es la primera pista. El nido es un t\xFAnel de uno a dos metros excavado en un barranco de tierra desnuda, que sube hasta una c\xE1mara con el suelo cubierto de espinas y escamas de pescado."
           },
           "bighorn-sheep": {
             diet: "Principalmente pastos y juncias, con herb\xE1ceas y ramoneo le\xF1oso en invierno",
-            fact: "Los cimarrones huyen por salientes rocosos de apenas unos cent\xEDmetros de ancho para escapar de los depredadores.",
+            fact: "Los machos se embisten y chocan los cuernos con tanta fuerza que se oye a kil\xF3metro y medio. Su cr\xE1neo tiene doble capa para aguantar el golpe, y un cordero ya trepa por la roca al d\xEDa siguiente de nacer.",
             hint: "El buen pasto es solo la mitad. No usar\xE1 una ladera de la que no pueda escapar, as\xED que pon el c\xE9sped pegado al acantilado quebrado, y un salero cerca, porque viajar\xE1 muy lejos por sal.",
             name: "Borrego cimarr\xF3n",
-            preferredHabitat: "Laderas de monta\xF1a abiertas y cubiertas de pasto junto a acantilados rocosos y escarpados",
-            role: "Un pastoreador de borde de acantilado que recorta pastos y herb\xE1ceas en laderas abiertas, nunca lejos de terreno de escape escarpado. Los machos chocan sus cuernos en estruendosos combates de celo cada oto\xF1o. Los pumas cazan a corderos y adultos, y las \xE1guilas pueden llevarse a los m\xE1s j\xF3venes.",
-            shelter: "Camas en salientes rocosos y terreno de escape escarpado cerca de acantilados"
+            preferredHabitat: "Pasto alpino abierto justo al lado de acantilados empinados y quebrados por donde escapar",
+            role: "Un pastador de borde de acantilado que come pasto en laderas abiertas y nunca se aleja de la roca m\xE1s de lo que puede correr de un tir\xF3n. Los pumas cazan adultos y corderos, y las \xE1guilas se llevan de las repisas a los reci\xE9n nacidos.",
+            shelter: "Camas en salientes rocosos y terreno de escape escarpado cerca de acantilados",
+            fieldSign: "En el celo de oto\xF1o, los machos se alzan y se lanzan de frente a velocidades de hasta 65 km/h. El estallido de los cuernos al chocar se oye hasta a kil\xF3metro y medio al otro lado de la cuenca."
           },
           "black-bear": {
-            diet: "Bayas, nueces, pastos y hierbas; insectos, peces y carro\xF1a; cr\xEDas de venado de forma oportunista",
-            fact: "Las cr\xEDas del oso negro nacen durante la hibernaci\xF3n pesando menos de un cuarto de kilo: los reci\xE9n nacidos m\xE1s peque\xF1os respecto al tama\xF1o adulto de cualquier mam\xEDfero placentario.",
+            diet: "Sobre todo bayas, bellotas y nueces; tambi\xE9n pastos y hierbas, insectos y larvas, carro\xF1a y cervatillos en primavera",
+            fact: "Los oseznos del oso negro nacen en pleno invierno, ciegos y con menos de medio kilo, y su madre se despierta para limpiarlos y amamantarlos.",
             hint: "Una despensa llena y una cama de invierno: cosechas abundantes de bayas, robles que den bellotas, agua, y una guarida bajo las ra\xEDces levantadas de un \xE1rbol ca\xEDdo.",
             name: "Oso negro",
-            preferredHabitat: "Bosque denso con sotobosque espeso y abundante fruto de bayas y nueces",
-            role: "Los osos negros son omn\xEDvoros generalistas que dispersan las semillas de las bayas, desentierran y regulan insectos coloniales y toman de forma oportunista cr\xEDas de venado y de alce. Como el carn\xEDvoro grande m\xE1s abundante de los bosques de Norteam\xE9rica, conectan a la vez las capas de fruto, de insectos y de vertebrados. Los adultos pr\xE1cticamente no tienen depredadores naturales.",
-            shelter: "Guaridas en \xE1rboles huecos, masas de ra\xEDces, grietas rocosas o cavidades cavadas; hiberna en invierno"
+            preferredHabitat: "Bosque denso con sotobosque espeso y cosechas fiables de bayas y bellotas",
+            role: "Un oso negro une todo el bosque en un solo animal: bayas, bellotas, larvas arrancadas de troncos podridos, una cr\xEDa de wapit\xED en primavera. Lleva semillas de bayas a kil\xF3metros antes de soltarlas, y cada tronco que destroza se pudre m\xE1s r\xE1pido. El a\xF1o de un oso es en realidad un a\xF1o de bellotas: cuando la cosecha falla, los osos recorren distancias enormes, y un bosque sin robles no puede retenerlos. Aqu\xED nada caza a un oso adulto.",
+            shelter: "Guaridas de invierno bajo ra\xEDces volcadas, en \xE1rboles huecos y cavidades rocosas, o cavadas en un talud",
+            fieldSign: "Los \xE1rboles donde se rasca quedan maltrechos, con mechones de pelo grueso enganchados en la corteza, junto a las sendas que los osos marcan. Sus excrementos suelen llevar semillas enteras, pieles de bayas, pasto o pelo de la \xFAltima comida."
           },
           puffin: {
             name: "Frailecillo coletudo",
@@ -730,52 +787,58 @@ var require_content = __commonJS({
             preferredHabitat: "Cumbres de acantilado cubiertas de hierba sobre agua profunda, con suelo blando para excavar",
             fact: "Puede sostener una docena de peces de trav\xE9s en el pico a la vez sin que se le caiga ninguno: unas p\xFAas dirigidas hacia atr\xE1s en la lengua y el paladar sujetan cada uno mientras atrapa el siguiente.",
             role: "Un ave marina peque\xF1a que pasa casi toda su vida en mar abierto y solo toca tierra para anidar, excavando una madriguera en el c\xE9sped del acantilado. Su pico solo se vuelve naranja intenso en la \xE9poca de cr\xEDa; despu\xE9s se apaga otra vez para el invierno.",
-            hint: "C\xE9sped blando en lo alto de un acantilado donde excavar una madriguera, y agua profunda debajo llena de peces peque\xF1os."
+            hint: "C\xE9sped blando en lo alto de un acantilado donde excavar una madriguera, y agua profunda debajo llena de peces peque\xF1os.",
+            fieldSign: "Los frailecillos coletudos cavan con las patas y el pico en la tierra profunda del borde de los acantilados. La entrada mide unos 18 cm de ancho y de alto, y el t\xFAnel, en promedio, 86 cm, forrado de pasto, plumas y algas."
           },
           "black-turnstone": {
-            diet: "Percebes, lapas, mejillones y peque\xF1os invertebrados",
-            fact: "Los vuelvepiedras dan vuelta piedras y conchas para atrapar a las criaturas que se esconden debajo.",
+            diet: "B\xE1lanos, lapas, mejillones peque\xF1os, cangrejos ermita\xF1os y otros invertebrados de costa rocosa",
+            fact: "El vuelvepiedras hace justo lo que promete su nombre. Voltea piedras, conchas y montones de algas para atrapar lo que se esconde debajo, y abre b\xE1lanos a martillazos con su pico corto en forma de cincel.",
             hint: "Roca con costra de percebes que martillear cuando baja la marea, y una roca alta y seca donde plantarse cuando no.",
             name: "Vuelvepiedras negro",
-            preferredHabitat: "Costas intermareales rocosas",
-            role: "Un forrajeador de la costa rocosa que desprende percebes y lapas y voltea la arribaz\xF3n para encontrar presas ocultas. Ayuda a mantener a raya el n\xFAmero de invertebrados intermareales y depende de costas rocosas ricas.",
-            shelter: "Costa rocosa y arribaz\xF3n de la playa"
+            preferredHabitat: "Costas rocosas entre mareas con costras de b\xE1lanos y lapas",
+            role: "Un buscador de costa rocosa que arranca b\xE1lanos y lapas y voltea algas varadas en busca de presas escondidas. Tambi\xE9n necesita un lugar seguro donde esperar la marea alta, cuando todas las rocas donde come quedan bajo el agua. Sin esos posaderos la costa pierde a sus vuelvepiedras aunque la comida siga intacta.",
+            shelter: "Costa rocosa; en bandadas apretadas sobre rocas altas cuando sube la marea",
+            fieldSign: "La se\xF1al est\xE1 en la propia roca: lapas y b\xE1lanos arrancados y conchas perforadas por un pico corto en forma de cincel. Busca tambi\xE9n piedras, conchas y algas volteadas a lo largo de la l\xEDnea de marea."
           },
           bobcat: {
             diet: "Carn\xEDvoro obligado: conejos, roedores, ardillas y cr\xEDas de venado; algunas aves y reptiles",
-            fact: "En el este de EE. UU., el n\xFAmero de linces rojos sube y baja de cerca junto con la disponibilidad local de conejos de cola de algod\xF3n.",
+            fact: "El lince rojo puede derribar una presa ocho veces m\xE1s pesada que \xE9l, enterrar las sobras bajo hojas o nieve y volver la noche siguiente.",
             hint: "Sotobosque denso por donde acechar, una guarida de roca resguardada para las cr\xEDas, y presas ya de vuelta en abundancia.",
             name: "Lince rojo",
-            preferredHabitat: "Bosque con sotobosque denso, matorral y terreno rocoso",
-            role: "Los linces rojos son mesodepredadores clave que reducen conejos, roedores y ardillas, aliviando la presi\xF3n de ramoneo sobre las plantas del bosque. Como cazadores de nivel medio, se ubican por debajo de pumas y lobos y por encima de los mam\xEDferos peque\xF1os que capturan. Ayudan a estructurar comunidades enteras de mam\xEDferos peque\xF1os.",
-            shelter: "Guaridas en troncos huecos, montones de ramas, matorrales y grietas rocosas"
+            preferredHabitat: "Bosque con sotobosque denso, bordes de matorral y terreno rocoso quebrado",
+            role: "Sin lobos ni pumas en este bosque, el lince rojo es el cazador principal a ras de suelo y nada caza a un adulto. Come desde ardillas listadas hasta mapaches, zorros e incluso martas pescadoras, y mata por emboscada: se acerca escondido y da una sola carrera corta. Quita el sotobosque y el lince se va, por muchas presas que queden, porque ya no tiene d\xF3nde esconderse.",
+            shelter: "Guaridas bajo repisas de roca, en troncos huecos y matorrales densos; la hembra muda a sus cr\xEDas si la molestan",
+            fieldSign: "Las huellas delanteras miden entre 4 y 5,5 cm y muestran cuatro dedos redondos sin marcas de garras, porque las lleva retra\xEDdas. Al caminar, el lince pone cada pata trasera sobre la huella de la delantera."
           },
           "boreal-toad": {
-            diet: "Escarabajos, hormigas, moscas y otros invertebrados; los renacuajos pastan algas",
-            fact: "Los sapos boreales de las Rocosas se han desplomado por el letal hongo qu\xEDtrido de los anfibios.",
+            diet: "Escarabajos, hormigas, moscas, col\xE9mbolos y otros invertebrados; los renacuajos comen algas",
+            fact: "Pasa de septiembre a mayo bajo tierra y luego sale a reproducirse en charcas que eran hielo s\xF3lido unas semanas antes.",
             hint: "Charcas someras y templadas donde criar, y una madriguera donde pasar los otros ocho meses del a\xF1o. Mant\xE9n las charcas sin peces: las truchas sembradas son la mayor causa de que desaparezcan los anfibios de altura.",
             name: "Sapo boreal",
-            preferredHabitat: "Praderas h\xFAmedas subalpinas y alpinas con pozas de cr\xEDa abiertas",
-            role: "El \xFAnico sapo de las tierras altas, un anfibio insect\xEDvoro que se reproduce en pozas someras de deshielo y tarda a\xF1os en madurar. Sus renacuajos pastan algas. El hongo qu\xEDtrido ha devastado las poblaciones del sur, convirti\xE9ndolo en emblema de la conservaci\xF3n.",
-            shelter: "Madrigueras, cuevas de roedores, troncos y rocas en cobertura h\xFAmeda cerca de las pozas"
+            preferredHabitat: "Praderas h\xFAmedas subalpinas y alpinas con charcas de cr\xEDa poco profundas, tibias por el sol y sin peces",
+            role: "El \xFAnico sapo que vive tan alto. Los adultos comen insectos por millares y los renacuajos pastan algas en charcas poco profundas y soleadas, y casi nada se los come porque su piel sabe muy mal. Lo que de verdad amenaza a este sapo es un hongo de la piel y las truchas soltadas en lagos que nunca tuvieron peces.",
+            shelter: "Madrigueras de roedor, c\xE1maras entre rocas y rincones h\xFAmedos por encima de las charcas de cr\xEDa",
+            fieldSign: "En los bajos de charcas por encima de los 2700 m, busca largos cordones de huevos negros en dos hileras dentro de gelatina, hasta 8000 de una sola hembra. Los machos no tienen saco vocal y solo p\xEDan en voz baja."
           },
           "brant-goose": {
-            diet: "Pasto marino y algas verdes grandes como la lechuga de mar",
-            fact: "Bandadas enteras de barnaclas dependen de las praderas de pasto marino para impulsar sus largas migraciones.",
+            diet: "Zostera, adem\xE1s de lechuga de mar y otras algas verdes",
+            fact: "Las barnaclas vuelan miles de kil\xF3metros para comer b\xE1sicamente una sola cosa: zostera. Si una bah\xEDa la pierde, las barnaclas desaparecen en una o dos temporadas, por muy bonito que se vea el resto.",
             hint: "Pasto marino que pastar y un banco de arena tranquilo donde esperar mientras la marea est\xE1 demasiado alta para comer.",
             name: "Barnacla carinegra",
             preferredHabitat: "Bah\xEDas costeras poco profundas con praderas de pasto marino",
-            role: "Un peque\xF1o ganso marino que pasta casi por completo pasto marino y algas verdes en bah\xEDas poco profundas. Su dependencia del pasto marino convierte a las bandadas sanas de barnaclas en un claro indicador de praderas de pasto marino intactas.",
-            shelter: "Costa abierta y bah\xEDas poco profundas"
+            role: "Una peque\xF1a oca marina que pasta zostera y algas verdes en bah\xEDas poco profundas y casi nada m\xE1s. Como es tan exigente, una bah\xEDa llena de barnaclas es una bah\xEDa con pasto marino sano: son un medidor vivo de la pradera que tienen debajo.",
+            shelter: "Costa abierta, bancos de arena y bah\xEDas poco profundas",
+            fieldSign: "Escucha un graznido grave y gutural que llega lejos sobre el agua abierta. Las bandadas mantienen un murmullo continuo mientras pastan en las praderas de zostera que deja al descubierto la bajamar."
           },
           bumblebee: {
-            diet: "N\xE9ctar para obtener energ\xEDa y polen para prote\xEDna, de muchos tipos de flores",
-            fact: "Los abejorros hacen 'polinizaci\xF3n por vibraci\xF3n': vibran los m\xFAsculos de vuelo para sacudir el polen de flores como el tomate y el ar\xE1ndano.",
+            diet: "N\xE9ctar como combustible y polen como prote\xEDna, de una gran variedad de flores",
+            fact: "Algunas flores no sueltan el polen si no se las sacude. El abejorro se agarra y hace vibrar los m\xFAsculos de vuelo hasta que cae. Los tomates y los ar\xE1ndanos dan m\xE1s fruto cuando las abejas lo hacen.",
             hint: "Las flores son solo la mitad. La reina necesita adem\xE1s un viejo agujero de campa\xF1ol bajo una mata espesa de pasto para fundar su colonia.",
             name: "Abejorro",
-            preferredHabitat: "Praderas y pastizales ricos en flores con floraci\xF3n continua",
+            preferredHabitat: "Praderas llenas de flores, con algo abierto desde la primavera hasta la helada",
             role: "Un polinizador generalista de cuerpo grande que visita una enorme variedad de flores en busca de n\xE9ctar y polen. Su polinizaci\xF3n por vibraci\xF3n libera polen que muchas otras abejas no pueden alcanzar, lo que lo hace vital para la reproducci\xF3n de las plantas de la pradera. Es presa de cazadores al acecho e insect\xEDvoros a\xE9reos.",
-            shelter: "Anida en madrigueras de roedores abandonadas, matas de pasto o cavidades en el suelo"
+            shelter: "Anida en madrigueras de roedores abandonadas, matas de pasto o cavidades en el suelo",
+            fieldSign: "Los abejorros anidan en huecos que no cavaron ellos, casi siempre una vieja madriguera de roedor o la base de una mata de pasto. El t\xFAnel de entrada puede medir m\xE1s de un metro, y la se\xF1al es un ir y venir discreto por un agujero peque\xF1o."
           },
           "alpine-moth": {
             name: "Polilla alpina",
@@ -784,70 +847,78 @@ var require_content = __commonJS({
             preferredHabitat: "Pedregales altos junto a praderas floridas, pero solo en verano; el resto del a\xF1o lo pasa mucho m\xE1s abajo",
             fact: "Cada verano millones de estas polillas suben desde las tierras bajas y se esconden en la roca de los picos m\xE1s altos. Son tan grasas que un oso se pasa el d\xEDa entero volteando piedras para comerlas, y puede tragar cuarenta mil en una sola jornada.",
             role: "El reparto de combustible de la monta\xF1a. Engordan con las flores de las tierras bajas, luego migran cientos de kil\xF3metros cuesta arriba para pasar el verano en la roca fr\xEDa, y cada una llega como un paquetito de grasa m\xE1s rico que cualquier otra cosa que crezca aqu\xED arriba. Osos, aves y casi todo lo que caza en un pedregal se alimenta de ellas. De noche salen a beber n\xE9ctar y polinizan las flores de las alturas; al amanecer est\xE1n otra vez bajo las lajas. Rompe la roca suelta y se va con ella la despensa entera.",
-            hint: "Flores de las que beber por la noche y lajas sueltas bajo las que esconderse de d\xEDa. Solo aparece en pleno verano; el resto del a\xF1o es una oruga muy monta\xF1a abajo."
+            hint: "Flores de las que beber por la noche y lajas sueltas bajo las que esconderse de d\xEDa. Solo aparece en pleno verano; el resto del a\xF1o es una oruga muy monta\xF1a abajo.",
+            fieldSign: "Los adultos pasan julio y agosto apretados en pedregales y taludes de laderas altas, empinadas y soleadas; al levantar una laja salen polillas pardo gris\xE1ceas de unos 4,5 cm. Las larvas desenterradas se enroscan en una C cerrada."
           },
           "burrowing-owl": {
-            diet: "Insectos y peque\xF1os roedores",
+            diet: "Insectos grandes (termitas, saltamontes y grillos), adem\xE1s de roedores peque\xF1os y escorpiones",
             fact: "Emite un siseo \xE1spero que imita a una serpiente de cascabel para ahuyentar a los intrusos de su madriguera.",
             hint: "No sabe cavar. Trae primero a la tortuga y su vieja madriguera ser\xE1 la puerta de entrada, con terreno bajo y abierto delante donde cazar.",
             name: "Tecolote llanero",
-            preferredHabitat: "Mont\xEDculos de madriguera con espacio abierto para cazar",
-            role: "Un peque\xF1o b\xFAho terrestre que anida en madrigueras prestadas y caza insectos de d\xEDa y roedores de noche. Es a la vez insect\xEDvoro y mesodepredador de peque\xF1os mam\xEDferos. Tejones y coyotes lo depredan.",
-            shelter: "Madrigueras subterr\xE1neas excavadas por otros animales"
+            preferredHabitat: "Terreno abierto con plantas bajas y dispersas y madrigueras ya hechas",
+            role: "Un tecolote peque\xF1o de patas largas que caza insectos a plena luz del d\xEDa y roedores al anochecer, parado en su puerta y haciendo reverencias a todo lo que se acerca. Es aqu\xED el ejemplo m\xE1s claro de un animal que no puede hacer su propia casa: cada pareja depende de una madriguera cavada por otro, as\xED que donde faltan los excavadores faltan tambi\xE9n los tecolotes.",
+            shelter: "Madrigueras subterr\xE1neas cavadas por otro animal; no puede cavar la suya",
+            fieldSign: "Busca una entrada de madriguera de 10 a 15 cm de ancho con un mont\xF3n de tierra suelta en la boca. Las manchas blancas de excremento, los restos de presas y el esti\xE9rcol desmenuzado que lleva para forrar el nido indican que est\xE1 ocupada."
           },
           "cactus-wren": {
-            diet: "Ara\xF1as, insectos y algo de fruta",
-            fact: "Los cucaracheros des\xE9rticos usan sus nidos de cholla con forma de bal\xF3n todo el a\xF1o, incluso duermen en ellos.",
+            diet: "Insectos y ara\xF1as, con algo de fruta de cactus y semillas",
+            fact: "El cucarachero construye varios nidos con forma de bal\xF3n de f\xFAtbol americano y guarda los de sobra como dormitorios todo el a\xF1o, as\xED que duerme rodeado de espinas por todos lados.",
             hint: "La cholla es el nido. Nada m\xE1s aqu\xED fuera es lo bastante espinoso, y no necesita beber ni una vez.",
             name: "Cucarachero des\xE9rtico",
-            preferredHabitat: "Desierto abierto con cactus",
-            role: "El cucarachero m\xE1s grande de Norteam\xE9rica, un insect\xEDvoro que espiga ara\xF1as e insectos y consume fruta de cactus. Obtiene casi toda su agua del alimento. Serpientes, correcaminos y halcones lo depredan a \xE9l y a sus nidos.",
-            shelter: "Cactus espinosos y matorral"
+            preferredHabitat: "Desierto con cholla densa y \xE1rboles dispersos",
+            role: "El choch\xEDn m\xE1s grande que vas a conocer: voltea hojas y corteza en busca de insectos y ara\xF1as, y de esa comida saca toda el agua que necesita. Su nido est\xE1 metido en una cholla, donde las espinas mantienen fuera a serpientes y aves ladronas. Si quitas la cholla, no le queda ning\xFAn sitio donde criar.",
+            shelter: "Nidos de pasto con forma de bal\xF3n, construidos en lo profundo de una cholla",
+            fieldSign: "Busca en chollas y arbustos espinosos, entre uno y tres metros de altura, un nido de pasto grueso con forma de bal\xF3n de f\xFAtbol americano, de unos 18 por 30 cm, con un t\xFAnel estrecho de entrada a un lado. Los nidos de sobra le sirven de dormitorio todo el a\xF1o."
           },
           chipmunk: {
-            diet: "Semillas, nueces y fruta, adem\xE1s de insectos, lombrices, babosas, hongos y huevos de aves ocasionales",
-            fact: "Las ardillas listadas no hibernan de verdad: despiertan durante el invierno para comer de despensas de semillas que guardan m\xE1s de un litro de alimento.",
+            diet: "Semillas, bellotas, nueces de carya, bayas y hongos subterr\xE1neos, adem\xE1s de algunos insectos y huevos de ave",
+            fact: "La ardilla listada puede meterse tantas bellotas en los carrillos que la cabeza parece el doble de ancha, y luego las descarga en una despensa subterr\xE1nea con m\xE1s de un litro de semillas. Se despierta durante todo el invierno para comer algo.",
             hint: "Con un mont\xF3n de ramas donde meterse de un salto basta para empezar.",
             name: "Ardilla listada",
-            preferredHabitat: "Bosque maduro caducifolio con troncos, tocones y refugio rocoso",
-            role: "Las ardillas listadas son importantes almacenadoras dispersas que reparten semillas de \xE1rboles y esporas de hongos, favoreciendo la regeneraci\xF3n del bosque. Comen muchos insectos en verano y, como presa abundante, alimentan a un amplio gremio de depredadores, desde comadrejas hasta b\xFAhos. Sus madrigueras airean el suelo y dan refugio a otros animales peque\xF1os.",
-            shelter: "Madrigueras subterr\xE1neas de hasta 10 m de largo con c\xE1maras para nido y para almacenar alimento"
+            preferredHabitat: "Bosque caducifolio maduro con troncos, tocones y suelo f\xE1cil de cavar",
+            role: "La ardilla listada acapara y excava. Cada semilla que se lleva y nunca se come queda plantada en un lugar nuevo, y con ella viajan las esporas de los hongos que desentierra. Sus t\xFAneles aflojan y airean el suelo. Peque\xF1a, com\xFAn y despierta de d\xEDa, es la presa que esperan casi todos los depredadores de aqu\xED, y por eso muchos no pueden volver hasta que vuelva ella.",
+            shelter: "Madrigueras subterr\xE1neas de hasta 10 m con una c\xE1mara para el nido y una despensa de semillas",
+            fieldSign: "La entrada de la madriguera es un agujero limpio de unos 5 cm sin ning\xFAn mont\xF3n de tierra al lado, porque la ardilla se la lleva. Su alarma, un chip repetido, puede durar media hora."
           },
           "chorus-frog": {
             diet: "Insectos peque\xF1os y otros invertebrados diminutos",
-            fact: "El canto en forma de peine de una rana coro se oye hasta a casi un kil\xF3metro a trav\xE9s del pantano.",
+            fact: "La rana coro mide apenas unos 2,5 cm, pero es una de las primeras en cantar cada primavera, a veces desde charcas que todav\xEDa tienen hielo en los bordes.",
             hint: "Agua somera donde cantar y criar, y un mont\xF3n hondo y h\xFAmedo de hojas en tierra firme donde pasar el invierno congelada dentro.",
             name: "Rana coro",
-            preferredHabitat: "Charcas poco profundas rodeadas de ca\xF1as",
-            role: "Un diminuto insect\xEDvoro cuyo coro primaveral llena el pantano. Come invertebrados peque\xF1os y es a su vez una presa vital para garzas, visones y serpientes.",
-            shelter: "Agua poco profunda y vegetaci\xF3n mojada"
+            preferredHabitat: "Charcas poco profundas rodeadas de juncos y pradera h\xFAmeda",
+            role: "Tan peque\xF1a que cabe en una moneda y tan ruidosa que se oye al otro lado del pantano. Se pasa el verano comiendo insectos diminutos y luego alimenta a garzas, visones, nutrias y grullas: es la voz m\xE1s comida del humedal.",
+            shelter: "Hojarasca h\xFAmeda y corteza suelta bajo madera ca\xEDda en invierno; vegetaci\xF3n mojada en verano",
+            fieldSign: "De marzo a mayo los machos lanzan un crrrriiiic vibrante que sube al final y dura cerca de un segundo, como pasar la u\xF1a por un peine de bolsillo. Los huevos aparecen en grupos de 15 a 190 pegados a tallos sumergidos."
           },
           nutcracker: {
             diet: "Semillas de pino almacenadas por millares, adem\xE1s de insectos y peque\xF1os animales",
-            fact: "Puede localizar miles de alijos de semillas enterradas meses despu\xE9s, incluso bajo la nieve.",
+            fact: "Una sola ave entierra decenas de miles de pi\xF1ones en un oto\xF1o y meses despu\xE9s a\xFAn puede encontrarlos bajo la nieve, gui\xE1ndose por rocas y troncos que memoriz\xF3 como puntos de un mapa.",
             hint: "Un l\xEDmite arb\xF3reo en recuperaci\xF3n con semillas que almacenar.",
             name: "Cascanueces de Clark",
             preferredHabitat: "Bosque alto de con\xEDferas y l\xEDmite arb\xF3reo cerca de fuentes de semillas de pino",
             role: "Un c\xF3rvido de monta\xF1a que cosecha y entierra miles de semillas de pino, replantando los mismos bosques de los que depende. Su reserva almacenada le permite reproducirse en pleno invierno. Tambi\xE9n captura insectos y peque\xF1os vertebrados cuando puede.",
-            shelter: "Nido en forma de copa en ramas de con\xEDferas, ubicado cerca de alijos de semillas para el invierno"
+            shelter: "Nido en forma de copa en ramas de con\xEDferas, ubicado cerca de alijos de semillas para el invierno",
+            fieldSign: "Escucha un craaac \xE1spero y met\xE1lico que cruza la cuenca. En suelo de gravilla o piedra p\xF3mez, busca zanjas poco hondas hechas con el pico que guardan grupos de pi\xF1ones; lleva hasta 150 a la vez en una bolsa bajo la lengua."
           },
           "desert-hummingbird": {
             diet: "N\xE9ctar de flores y diminutos insectos",
-            fact: "Los machos en cortejo pasan en picado junto a la hembra con un silbido agudo, destellando sus plumas violetas de la garganta.",
+            fact: "El macho pasa en picada junto a la hembra a toda velocidad con un chillido agudo, pero el sonido sale de las plumas de la cola, no de la garganta. Mientras pasa, abre hacia los lados un bigote de plumas violetas.",
             hint: "Un bebedero de n\xE9ctar junto a un parche de cactus.",
             name: "Colibr\xED de Costa",
             preferredHabitat: "Desierto en floraci\xF3n con fuentes de n\xE9ctar",
             role: "Un peque\xF1o colibr\xED del desierto que se alimenta de n\xE9ctar de agave, chuparrosa y otras flores, m\xE1s diminutos insectos. Es un polinizador importante y un herb\xEDvoro que se alimenta de n\xE9ctar. Serpientes y aves depredadoras lo cazan.",
-            shelter: "Nidos en arbustos y cactus"
+            shelter: "Nidos en arbustos y cactus",
+            fieldSign: "Lo delata el vuelo de cortejo del macho: sube en c\xEDrculo y cae en una U amplia con un silbido fino y agudo. El nido es una copa fr\xE1gil de pelusa vegetal y liquen unida con seda de ara\xF1a, de 3 cm de ancho y entre 1 y 2 m de altura."
           },
           "cottontail-rabbit": {
             diet: "Pastos y tr\xE9bol en verano; ramitas, corteza y brotes en invierno",
-            fact: "Los conejos de cola de algod\xF3n descansan en depresiones poco profundas del suelo llamadas 'camas', en lugar de cavar sus propias madrigueras.",
+            fact: "Este conejo no cava madriguera. Aplasta en el pasto un hueco poco profundo llamado cama y se queda tan quieto dentro que puedes pasar de largo sin verlo.",
             hint: "Una cama de matorral donde refugiarse de un brinco, pasto nativo que pastar y bayas cerca. Casi toda su agua la saca de las plantas verdes.",
             name: "Conejo de cola de algod\xF3n",
-            preferredHabitat: "Praderas y bordes de campos con setos espesos donde refugiarse",
-            role: "Un herb\xEDvoro pastador abundante y una presa fundamental de la pradera. Se alimenta de pastos, tr\xE9bol y ramoneo le\xF1oso, y se reproduce r\xE1pido para compensar la fuerte depredaci\xF3n. Zorros, halcones, b\xFAhos y tejones dependen de estos conejos como fuente de alimento.",
-            shelter: "Descansa en 'camas' poco profundas de pasto; usa montones de ramas y madrigueras viejas"
+            preferredHabitat: "Praderas y bordes de campo con matorral lo bastante cerca para correr hacia \xE9l",
+            role: "Los conejos comen pasto y tr\xE9bol todo el verano y pasan a ramitas y corteza en invierno, y se reproducen lo bastante r\xE1pido para compensar a todo lo que los caza: zorro, coyote, tej\xF3n, halc\xF3n y b\xFAho cuentan con ellos. Sus excrementos alimentan la vida del suelo, una manera educada de decir que los conejos abonan la pradera que se comen.",
+            shelter: "Descansa en camas poco profundas de pasto; huye a montones de ramas y madrigueras viejas",
+            fieldSign: "Lo que muerde un conejo termina en un corte limpio y sesgado, como hecho a cuchillo a 45 grados y sin marcas de dientes, y no pasa de unos 75 cm sobre el suelo o la nieve. Cerca hay bolitas redondas de excremento."
           },
           "mountain-lion": {
             name: "Puma",
@@ -856,88 +927,98 @@ var require_content = __commonJS({
             preferredHabitat: "Ca\xF1ones quebrados con salientes, pe\xF1ascos y matorral para acechar, y agua confiable cerca",
             fact: "El felino m\xE1s grande de aqu\xED no puede rugir. Ronronea como un gato casero, grita como una pesadilla y, desde parado, salta cinco metros hacia arriba hasta un saliente.",
             role: "La cima de la cadena alimenticia del desierto y un cazador de emboscada puro: no persigue, se acerca y estalla. Por eso necesita terreno quebrado y matorral donde esconderse; en el llano abierto se queda con hambre. Arrastra una presa grande hasta la sombra y la entierra bajo palos y arena para volver durante d\xEDas, lo que alimenta de paso a cuervos, zorras y escarabajos. Nada de aqu\xED caza a un puma adulto.",
-            hint: "Primero presas grandes. Luego terreno quebrado para acechar y un saliente resguardado para los cachorros. Este s\xED baja a beber."
+            hint: "Primero presas grandes. Luego terreno quebrado para acechar y un saliente resguardado para los cachorros. Este s\xED baja a beber.",
+            fieldSign: "Sus huellas miden de 7,5 a 13 cm de ancho y no muestran garras. Una presa cubierta de ramas, hojas o tierra es comida guardada, y el puma puede seguir cerca."
           },
           "cactus-bee": {
             diet: "N\xE9ctar y polen de flores de cactus",
-            fact: "Las abejas solitarias de cactus anidan solas, pero se re\xFAnen por miles en colonias compartidas en el suelo.",
+            fact: "Cada hembra cava su propio nido y lo abastece ella sola, pero miles cavan una junto a otra en el mismo trozo de suelo desnudo, as\xED que toda la tierra zumba.",
             hint: "Las flores de cactus son el macizo de flores del desierto.",
             name: "Abeja del desierto",
             preferredHabitat: "Cactus y matorral en floraci\xF3n",
-            role: "Una abeja nativa solitaria y polinizadora clave de cactus del desierto como el nopal y la cholla. Como herb\xEDvora de n\xE9ctar y polen, sostiene la reproducci\xF3n de los cactus. Lagartijas, aves y ara\xF1as la depredan.",
-            shelter: "Diminutos nidos solitarios en el suelo"
+            role: "La abeja que hace posible la fruta del cactus. Sin visitas de abejas no hay fruta, y sin fruta no hay agua en pleno verano para las ardillas, aves y roedores que viven de ella. Necesita suelo desnudo, blando y sin remover donde cavar, justo lo primero que destruyen las pezu\xF1as y las llantas.",
+            shelter: "Diminutos nidos solitarios en el suelo",
+            fieldSign: "En abril y mayo, cuando florecen el nopal y la cholla, el suelo desnudo puede llenarse de cientos de agujeros del ancho de un l\xE1piz, cada uno rodeado de un montoncito de tierra m\xE1s oscura, algunos levantados como peque\xF1as chimeneas de barro."
           },
           "desert-tortoise": {
-            diet: "Pastos, flores silvestres y pencas de cactus",
-            fact: "Las tortugas del desierto pueden vivir 80 a\xF1os y pasar hasta el 98 % de su vida en madrigueras.",
+            diet: "Pastos nativos, flores silvestres de primavera, y pencas y fruta de cactus",
+            fact: "La tortuga del desierto puede vivir 80 a\xF1os y pasa bajo tierra unos 95 de cada 100 d\xEDas. Adem\xE1s lleva una vejiga con agua almacenada de la que puede vivir un a\xF1o si fallan las lluvias.",
             hint: "Una madriguera de caliche en una ladera rocosa, con pasto y flores silvestres que pastar delante. Solo bebe cuando la lluvia encharca, y puede esperar un a\xF1o entero a que pase.",
             name: "Tortuga del desierto",
-            preferredHabitat: "Plantas nativas con sombra y suelo para madrigueras",
-            role: "Un herb\xEDvoro longevo e ingeniero del ecosistema. Sus madrigueras, que pueden superar los 10 metros, dan refugio a serpientes, lagartijas, roedores e insectos. Los adultos casi no tienen depredadores, pero los huevos y las cr\xEDas son muy consumidos.",
-            shelter: "Madrigueras largas y frescas"
+            preferredHabitat: "Laderas rocosas con pastos nativos y flores silvestres",
+            role: "Una pastadora lenta y longeva que adem\xE1s hace de casera. Las guaridas que excava las usan durante a\xF1os tecolotes, serpientes, lagartijas, roedores e insectos que nunca podr\xEDan cavar algo parecido, as\xED que salvar una tortuga salva sin ruido a otra docena de animales. A los adultos casi nada los toca; son las cr\xEDas, de caparaz\xF3n blando durante a\xF1os, las que se llevan cuervos y coyotes.",
+            shelter: "Cuevas de caliche, grietas y guaridas bajo pe\xF1ascos en laderas rocosas",
+            fieldSign: "Busca una abertura en media luna en una ladera rocosa, apenas lo bastante alta para que la tortuga entre sin estirar las patas. Los huecos raspados y poco profundos bajo arbustos bajos marcan sus paradas de descanso."
           },
           dragonfly: {
-            diet: "Insectos voladores de adulta; las larvas acu\xE1ticas comen larvas de mosquito y renacuajos",
+            diet: "De adulta, insectos voladores; la ninfa acu\xE1tica come larvas de jej\xE9n, camarones de agua dulce, renacuajos y cr\xEDas de pez",
             fact: "Las lib\xE9lulas atrapan hasta el 95 % de las presas que persiguen, entre las mejores cazadoras de la Tierra.",
             hint: "Agua limpia y abierta para las ninfas de abajo, y tallos altos en la orilla por los que trepar cuando llegue el momento de cambiar.",
             name: "Lib\xE9lula",
-            preferredHabitat: "Agua limpia con posaderos de ca\xF1as",
-            role: "Un depredador tope entre los invertebrados, tanto en el aire como bajo el agua. Los adultos cazan insectos voladores mientras que las ninfas acu\xE1ticas devoran larvas de mosquito y peces diminutos.",
-            shelter: "Tallos de ca\xF1as emergentes; las larvas viven en el agua"
+            preferredHabitat: "Agua limpia y abierta con tallos que salen de ella por donde trepar",
+            role: "Una cazadora con dos vidas totalmente distintas. La ninfa pasa un a\xF1o bajo el agua disparando un labio inferior plegable contra renacuajos y cr\xEDas de pez; luego trepa por un junco, se abre por la espalda y sale volando a cazar mosquitos sobre el pantano.",
+            shelter: "Tallos de junco sobre el agua para los adultos; las ninfas viven debajo, en el agua",
+            fieldSign: "Lo que hay que encontrar es la muda de la ninfa: una c\xE1scara hueca de 4 a 5 cm, abierta por la espalda y todav\xEDa aferrada a un tallo por encima del agua."
           },
           bluebird: {
             diet: "Sobre todo insectos del suelo (orugas, escarabajos, saltamontes); fruta en invierno",
-            fact: "Los azulejos gorjicanelos pueden detectar un diminuto insecto en el pasto desde unos 18 metros y luego dejarse caer para atraparlo.",
+            fact: "Un azulejo puede ver una oruga en el suelo desde lo alto de un poste a casi veinte metros, caer sobre ella y volver al poste antes de que notes que se fue.",
             hint: "Pasto nativo, un arbusto de bayas y una percha desde donde cazar.",
             name: "Azulejo gorjicanelo",
             preferredHabitat: "Claros con pasto, \xE1rboles dispersos y perchas desde donde cazar",
             role: "Un insect\xEDvoro que anida en cavidades y caza orugas, escarabajos y saltamontes desde perchas, cambiando a bayas en invierno, controlando as\xED los insectos y dispersando semillas de frutos. Compite por huecos de nidificaci\xF3n y es presa de halcones y peque\xF1os b\xFAhos.",
-            shelter: "Nido forrado de pasto en cavidades de \xE1rbol, viejos agujeros de p\xE1jaro carpintero o cajas nido"
+            shelter: "Nido forrado de pasto en cavidades de \xE1rbol, viejos agujeros de p\xE1jaro carpintero o cajas nido",
+            fieldSign: "Dentro de una cavidad o caja nido, el nido es una copa suelta de pasto y agujas de pino forrada de hierba fina, a veces con crin, con entre dos y siete huevos azul p\xE1lido. Los adultos cazan desde cables y se dejan caer al suelo."
           },
           "elf-owl": {
-            diet: "Insectos y escorpiones",
+            diet: "Polillas, escarabajos, grillos y escorpiones",
             fact: "Uno de los b\xFAhos m\xE1s peque\xF1os del mundo le arranca el aguij\xF3n a los escorpiones antes de com\xE9rselos.",
             hint: "Con el cactus no basta. Primero un carpintero tiene que perforar el hueco y dejar que la planta lo selle hasta formar una bota.",
             name: "Tecolote elfo",
-            preferredHabitat: "Desierto de mezquite y saguaro",
-            role: "El b\xFAho m\xE1s peque\xF1o del mundo, un insect\xEDvoro nocturno que caza insectos y escorpiones y anida en viejos huecos de carpintero. Es un mesodepredador de artr\xF3podos del desierto. Serpientes y b\xFAhos mayores lo amenazan.",
-            shelter: "Cavidades en cactus y \xE1rboles"
+            preferredHabitat: "Saguaros y arroyos con mezquites llenos de viejos agujeros de carpintero",
+            role: "Un cazador nocturno y migratorio de polillas y escorpiones que no sabe hacer un agujero ni para salvar la vida. Cada nido que ha usado lo tall\xF3 un carpintero y luego lo endureci\xF3 el cactus hasta volverlo impermeable. Puedes plantar un bosque entero de cactus y no tendr\xE1s tecolotes hasta que el carpintero haya hecho su trabajo.",
+            shelter: "Viejos agujeros de carpintero en cactus y \xE1rboles del desierto; no puede tallar el suyo",
+            fieldSign: "De noche, junto a un viejo agujero de carpintero en un saguaro, escucha de cinco a siete notas nasales que van bajando de tono hacia el final, muy parecidas a los ladridos de un cachorro."
           },
           elk: {
             diet: "Pastos, juncias y hierbas en verano; ramoneo le\xF1oso y corteza en invierno",
-            fact: "En Yellowstone, los wapit\xEDes representan cerca del 85 % de las presas invernales de los lobos, y sus carcasas alimentan al menos a una docena de especies carro\xF1eras.",
+            fact: "El wapit\xED macho echa una cornamenta nueva cada a\xF1o, hasta 2,5 cm de hueso al d\xEDa; luego la pierde a finales del invierno y vuelve a empezar.",
             hint: "Claros herbosos y agua en un bosque sano.",
             name: "Wapit\xED",
             preferredHabitat: "Claros herbosos y bordes de arbolado abierto dentro de bosques m\xE1s grandes",
             role: "El wapit\xED es un herb\xEDvoro grande dominante cuyo intenso pastoreo moldea pastizales, sauces y \xE1lamos temblones; su declive deja que la vegetaci\xF3n se recupere. Como presa principal de lobos, pumas y osos, ancla la red tr\xF3fica de los grandes depredadores, y sus carcasas sostienen a un amplio gremio de carro\xF1eros. Las migraciones redistribuyen nutrientes entre altitudes.",
-            shelter: "Sin refugio fijo; las cr\xEDas se ocultan en vegetaci\xF3n densa; la manada comparte la vigilancia"
+            shelter: "Sin refugio fijo; las cr\xEDas se ocultan en vegetaci\xF3n densa; la manada comparte la vigilancia",
+            fieldSign: "Los machos excavan revolcaderos del tama\xF1o de una ba\xF1era, con barro desplazado en los bordes, pelos p\xE1lidos en el fondo y un hedor a orina en todo el hoyo. Las huellas hendidas miden unos 10 cm de largo por 7,5 de ancho."
           },
           ermine: {
-            diet: "Peque\xF1os roedores, sobre todo campa\xF1oles; tambi\xE9n picas, aves, huevos e insectos",
-            fact: "Su pelaje se vuelve blanco puro en invierno, salvo por una punta de la cola negro azabache.",
+            diet: "Roedores peque\xF1os, sobre todo campa\xF1oles; tambi\xE9n picas j\xF3venes, aves, huevos e insectos",
+            fact: "En invierno el armi\xF1o se vuelve blanco puro salvo la punta negra de la cola, y es tan delgado que puede perseguir a un campa\xF1ol por su propio t\xFAnel.",
             hint: "Se muda a una madriguera que acaba de vaciar, as\xED que trae primero de vuelta a los roedores peque\xF1os.",
             name: "Armi\xF1o",
-            preferredHabitat: "Talud y bordes con arbustos cerca de praderas con densas presas roedoras",
-            role: "Una comadreja peque\xF1a y fiera que se especializa en campa\xF1oles y otros roedores, capturando tambi\xE9n picas j\xF3venes y huevos de aves terrestres. Caza en las madrigueras de sus presas, en las que se cuela sin problema. Zorros, martas y rapaces la depredan a su vez.",
-            shelter: "Madrigueras en cuevas de presas, pilas de rocas y troncos huecos, forradas de pelo"
+            preferredHabitat: "Taludes y bordes de brezal junto a pasto con muchos roedores, usados todo el a\xF1o",
+            role: "Una comadreja con forma de l\xE1piz peludo que vive sobre todo de campa\xF1oles y ratones, y tambi\xE9n come picas j\xF3venes, pichones y huevos. No construye nada. Se muda a la madriguera de lo que se acaba de comer y forra el nido con el pelo del due\xF1o anterior. Est\xE1 aqu\xED en todas las estaciones, no solo cuando hay nieve. A su vez lo matan zorros, martas y \xE1guilas.",
+            shelter: "Guaridas tomadas a sus presas: madrigueras de roedor y grietas forradas con el pelo del due\xF1o anterior",
+            fieldSign: "Las huellas al saltar caen en pares algo desfasados de unos 2,5 cm, con unos 33 cm entre cada grupo. Hace la guarida en madrigueras de roedor o entre rocas, con el nido forrado de pelo de rat\xF3n y una c\xE1mara lateral llena de presas."
           },
           fisher: {
-            diet: "Mam\xEDferos peque\xF1os y medianos: puercoespines, liebres, ardillas, ratones; tambi\xE9n aves y fruta",
-            fact: "La marta pescadora es uno de los pocos depredadores que mata regularmente puercoespines, acuchill\xE1ndoles la cara hasta poder darles vuelta.",
+            diet: "Mam\xEDferos peque\xF1os y medianos (puercoespines, ardillas, liebres), adem\xE1s de aves, carro\xF1a y fruta",
+            fact: "La marta pescadora es uno de los \xFAnicos animales que comen puercoespines. Lo rodea hasta llegar a la cara, el \xFAnico sitio sin p\xFAas, hasta que puede voltearlo y alcanzar el vientre.",
             hint: "Dosel cerrado por encima, un \xE1rbol vivo grande y lo bastante hueco para criar a las cr\xEDas bien alto, y ardillas y puercoespines abajo que cazar.",
             name: "Marta pescadora",
-            preferredHabitat: "Bosque denso de con\xEDferas y mixto con alto cierre de dosel y \xE1rboles huecos",
-            role: "La marta pescadora es un poderoso depredador de bosque de nivel medio y uno de los pocos frenos al n\xFAmero de puercoespines, que de otro modo da\xF1an la madera. En parte llena el nicho de los depredadores apicales desaparecidos, y su presencia indica un bosque maduro y conectado. Las martas pescadoras j\xF3venes son presa de gatos monteses, zorros y linces.",
-            shelter: "Guaridas en \xE1rboles huecos, troncos, tocones y madrigueras; las cr\xEDas en cavidades altas de \xE1rbol"
+            preferredHabitat: "Bosque continuo de con\xEDferas o mixto, con dosel cerrado y grandes \xE1rboles huecos",
+            role: "La marta pescadora usa las copas como si fueran el suelo: persigue ardillas entre las ramas y atrapa ardillas voladoras que casi ning\xFAn depredador llega a ver, y es el principal freno de los puercoespines. Como necesita copas que se toquen de \xE1rbol en \xE1rbol y \xE1rboles grandes y huecos donde criar, encontrar una te dice que el bosque es viejo y est\xE1 conectado, no cortado en pedazos.",
+            shelter: "Guaridas en troncos huecos y madrigueras; las cr\xEDas nacen en una cavidad alta dentro de un \xE1rbol vivo",
+            fieldSign: "Las huellas muestran cinco dedos en las cuatro patas, con garras bien marcadas; las traseras miden de 5 a 11 cm. Avanza a saltos y al trote largo, y deja pares de huellas separados hasta 1,1 m."
           },
           "forest-salamander": {
             diet: "Invertebrados peque\xF1os: \xE1caros, col\xE9mbolos, ara\xF1as, escarabajos, hormigas y lombrices",
             fact: "En algunos bosques del este, el peso combinado de estas diminutas salamandras sin pulmones supera al de todas las aves.",
             hint: "Esta se salta la fase de renacuajo por completo: los huevos eclosionan ya formados dentro de un tronco podrido. No hace falta estanque, solo madera h\xFAmeda y hojarasca profunda.",
             name: "Salamandra de bosque",
-            preferredHabitat: "Suelo de bosque caducifolio fresco y h\xFAmedo con abundantes restos le\xF1osos",
-            role: "Las salamandras de dorso rojo son una especie clave de la red de detritos del suelo del bosque, ya que controlan a los \xE1caros y col\xE9mbolos que descomponen la hojarasca. Su enorme biomasa colectiva las hace un aporte alimenticio clave para serpientes, aves y mam\xEDferos peque\xF1os. Respiran a trav\xE9s de la piel, as\xED que reflejan la humedad del bosque y la salud del suelo.",
-            shelter: "Bajo troncos, rocas y hojarasca h\xFAmeda; se retira a madrigueras en el suelo"
+            preferredHabitat: "Suelo fresco y h\xFAmedo de bosque caducifolio con mucha madera podrida, sin necesitar una charca en ning\xFAn momento de su vida",
+            role: "Esta salamandra es el puente entre la hojarasca y todo lo que hay encima: come los \xE1caros, col\xE9mbolos y gusanitos que trituran las hojas ca\xEDdas, y es tan numerosa que alimenta a serpientes, aves y mam\xEDferos peque\xF1os. Tambi\xE9n rompe la regla que todos aprendemos sobre los anfibios: ni charca ni renacuajo, el ciclo de vida completo dentro de un tronco podrido. Como respira por la piel se seca r\xE1pido, as\xED que el suelo tiene que seguir h\xFAmedo.",
+            shelter: "Bajo troncos, corteza y hojarasca h\xFAmeda; pone los huevos en un hueco dentro de madera podrida y se queda enroscada a su alrededor",
+            fieldSign: "Voltea un tronco podrido y quiz\xE1 encuentres una hembra enroscada alrededor de un grupo de tres a catorce huevos. Algunos adultos tienen la cola cortada, o una cola nueva m\xE1s p\xE1lida que la original."
           },
           lynx: {
             name: "Lince canadiense",
@@ -946,25 +1027,28 @@ var require_content = __commonJS({
             preferredHabitat: "Tierras altas nevadas con espesuras de con\xEDferas enanas donde las liebres puedan esconderse y \xE9l pueda esperarlas",
             fact: "Un lince canadiense pesa m\xE1s o menos lo que un border collie, pero sus patas son tan anchas como las de un puma. Se abren al pisar, as\xED que camina sobre una nieve por la que un zorro se hundir\xEDa.",
             role: "El especialista en liebres de la monta\xF1a, y casi nada m\xE1s le sirve. Cuando hay liebres por todas partes, hay linces por todas partes; cuando las liebres se desploman unos a\xF1os despu\xE9s, los linces se desploman detr\xE1s, y el ciclo entero oscila con un pulso de unos diez a\xF1os. Caza qued\xE1ndose absolutamente quieto en la espesura y dejando que la liebre venga a \xE9l, as\xED que la cobertura baja y enmara\xF1ada le importa m\xE1s que el terreno abierto. Rara vez excava: se muda a un hueco bajo las rocas que abri\xF3 otro. Las \xE1guilas se llevan a sus cr\xEDas.",
-            hint: "Sin liebres no hay nada que hacer: es as\xED de simple. Recupera las espesuras de pino enano para que las liebres tengan d\xF3nde esconderse, y se instalar\xE1 en un hueco bajo las rocas que algo m\xE1s excav\xF3."
+            hint: "Sin liebres no hay nada que hacer: es as\xED de simple. Recupera las espesuras de pino enano para que las liebres tengan d\xF3nde esconderse, y se instalar\xE1 en un hueco bajo las rocas que algo m\xE1s excav\xF3.",
+            fieldSign: "Las huellas son grandes y borrosas, de unos 7 a 11 cm de ancho, porque un pelo denso cubre las almohadillas. Al caminar deja una zancada de 45 a 95 cm y un ancho de rastro de 9 a 28 cm."
           },
           minnow: {
             diet: "Algas, plancton, larvas de insecto e invertebrados peque\xF1os",
-            fact: "Los card\xFAmenes de pececillos son la base de la que dependen garzas, nutrias y visones por igual.",
+            fact: "Estos pececillos huelen el peligro. Cuando uno resulta herido, su piel suelta una sustancia que hace que todos los de alrededor corran a esconderse.",
             hint: "Charcas limpias y conectadas con cobertura de ca\xF1as traen de vuelta a los peces, y a todos los que se alimentan de ellos.",
             name: "Pececillos de agua dulce",
             preferredHabitat: "Charcas limpias y conectadas",
             role: "La base de forraje de la red tr\xF3fica del humedal. Estos peces de cardumen pastan algas y plancton y comen larvas de insecto, y luego alimentan a casi todos los depredadores del pantano.",
-            shelter: "Charcas m\xE1s profundas y ra\xEDces de ca\xF1as"
+            shelter: "Charcas m\xE1s profundas y ra\xEDces de ca\xF1as",
+            fieldSign: "De mayo a septiembre el macho limpia un nido bajo un tronco o una roca sumergidos, y los huevos van en el techo, en una sola capa. Se queda para abanicarlos y frotarlos uno por uno con una almohadilla esponjosa que tiene en el lomo."
           },
           quail: {
             diet: "Semillas, hojas y fruta de cactus",
-            fact: "Un macho centinela llama desde una percha mientras el resto de la bandada se alimenta abajo.",
+            fact: "Un macho vigila desde una rama alta mientras el resto del grupo come abajo. Cuando da la alarma, todos corren a esconderse. La codorniz casi siempre prefiere correr a volar.",
             hint: "Matorral espeso donde ocultar a toda una bandada.",
             name: "Codorniz de Gambel",
             preferredHabitat: "Cobertura de matorral con plantas de semillas",
             role: "Una codorniz social y terrestre que come semillas, verdes y fruta de cactus. Es presa importante de coyotes, gatos monteses y halcones del desierto. Las bandadas apuestan un vig\xEDa mientras el grupo forrajea.",
-            shelter: "Espesuras densas de matorral"
+            shelter: "Espesuras densas de matorral",
+            fieldSign: "La que se separa de su grupo llama con tres o cuatro notas para reunirse, y un grupo en alerta suelta un r\xE1pido chip-chip-chip. Si las espantas, baten las alas con un zumbido fuerte."
           },
           ratsnake: {
             name: "Culebra ratonera negra",
@@ -973,7 +1057,8 @@ var require_content = __commonJS({
             preferredHabitat: "Bosques viejos y bordes de bosque con \xE1rboles grandes de corteza rugosa para trepar y roedores debajo",
             fact: "Puede subir por un tronco desnudo sin nada a lo que agarrarse. Encaja los bordes de sus escamas ventrales en los surcos de la corteza y camina por el costado del \xE1rbol, y luego saquea el nido de arriba.",
             role: "El freno de roedores del bosque, y el \xFAnico cazador de aqu\xED que trabaja en tres dimensiones. En el suelo se lleva ratones, campa\xF1oles y ardillas listadas por docenas; arriba, en la copa, asalta viejos huecos de carpintero y nidos de aves canoras, por lo que todo p\xE1jaro que la oye la acosa. Mata enrosc\xE1ndose y apretando, no con veneno, y cuando se sobresalta se queda r\xEDgida en una forma quebrada que parece exactamente una rama ca\xEDda. Nunca incuba sus huevos: los entierra en madera podrida y deja que el calor de la pudrici\xF3n haga el trabajo. Zorros, martas pescadoras y b\xFAhos cornudos la comen.",
-            hint: "Los \xE1rboles grandes de corteza rugosa son la clave entera: caza tanto por ellos como debajo de ellos. Deja un mont\xF3n de virutas de madera podrida al pie de un toc\xF3n para sus huevos, y s\xE1ltate el estanque: no lo necesita."
+            hint: "Los \xE1rboles grandes de corteza rugosa son la clave entera: caza tanto por ellos como debajo de ellos. Deja un mont\xF3n de virutas de madera podrida al pie de un toc\xF3n para sus huevos, y s\xE1ltate el estanque: no lo necesita.",
+            fieldSign: "En graneros, \xE1rboles huecos y montones de ramaje aparecen mudas de piel de 90 cm a metro y medio. Acorralada, se queda inm\xF3vil con el cuerpo en zigzag, hace vibrar la cola contra las hojas secas y suelta un almizcle apestoso."
           },
           "garter-snake": {
             diet: "Lombrices, anfibios, babosas, peces peque\xF1os, insectos y roedores peque\xF1os",
@@ -982,133 +1067,148 @@ var require_content = __commonJS({
             name: "Culebra de jarretera",
             preferredHabitat: "Praderas y pastizales h\xFAmedos cerca de rocas soleadas y agua",
             role: "Un mesodepredador com\xFAn de la pradera que caza lombrices, anfibios, peces, insectos y roedores peque\xF1os, usando saliva levemente venenosa para someter a las presas peque\xF1as. Ayuda a controlar las poblaciones de invertebrados y anfibios. Es presa de halcones, b\xFAhos y zorros.",
-            shelter: "Se refugia bajo rocas y troncos; pasa el invierno en madrigueras comunales"
+            shelter: "Se refugia bajo rocas y troncos; pasa el invierno en madrigueras comunales",
+            fieldSign: "Mira bajo tablas, piedras planas y otros objetos tirados en el pasto. Si la agarras, te unta un almizcle maloliente que sale de unas gl\xE1ndulas en la base de la cola, y el olor se queda en las manos."
           },
           "cactus-woodpecker": {
             diet: "Insectos, fruta de cactus y bayas",
-            fact: "Sus cavidades abandonadas en el saguaro m\xE1s tarde dan refugio a tecolotes elfos, tecolotes enanos y cern\xEDcalos.",
+            fact: "Talla un agujero en un cactus vivo y luego espera meses mientras la planta sella las paredes con tejido duro de cicatriz. Solo entonces se muda.",
             hint: "Dos parches de cactus para cavidades de anidaci\xF3n.",
             name: "Carpintero del desierto",
             preferredHabitat: "Bosques de saguaro y cactus",
             role: "Un carpintero que anida en cactus y constructor clave del desierto. Come insectos, fruta de cactus y bayas, y sus viejos huecos de nido albergan a muchos otros animales del desierto. Halcones, serpientes y gatos monteses lo depredan.",
-            shelter: "Cavidades excavadas en el cactus saguaro"
+            shelter: "Cavidades excavadas en el cactus saguaro",
+            fieldSign: "La se\xF1al es el agujero: una entrada ovalada de unos 5 cm, tallada en un saguaro a unos 6 m de altura en promedio. Dentro, la c\xE1mara mide unos 18 cm de ancho y 28 cm de hondo."
           },
           "golden-eagle": {
             diet: "Marmotas, liebres, ardillas terrestres, lag\xF3podos y otras aves, adem\xE1s de carro\xF1a",
-            fact: "Las \xE1guilas reales a veces recubren sus nidos con hojas arom\xE1ticas, quiz\xE1s para ahuyentar insectos.",
+            fact: "Cuando caza, el \xE1guila real cae del cielo a m\xE1s de 240 km/h, y su vista es tan aguda que distingue una marmota de vientre amarillo entre las rocas desde unos 800 metros de altura.",
             hint: "Este llega el \xFAltimo, cuando la monta\xF1a vuelve a estar de verdad viva. Necesita un acantilado de verdad para el nido y terreno abierto debajo con mucho movimiento.",
             name: "\xC1guila real",
-            preferredHabitat: "Tierras altas abiertas con acantilados y abundantes presas medianas",
-            role: "El cazador \xE1pice de las tierras altas, que caza marmotas, liebres y lag\xF3podos e incluso carn\xEDvoros m\xE1s peque\xF1os en picados poderosos. Llega solo cuando la monta\xF1a rebosa de presas. Los adultos pr\xE1cticamente no tienen depredadores.",
-            shelter: "Enormes nidos de ramas en acantilados y escarpes pronunciados"
+            preferredHabitat: "Terreno alto y abierto con grandes acantilados donde anidar y muchas presas medianas",
+            role: "La cazadora due\xF1a del aire aqu\xED arriba: atrapa marmotas, liebres y lag\xF3podos coliblancos en largas picadas, y mata a depredadores m\xE1s peque\xF1os cuando tiene ocasi\xF3n. Se lleva corderos y cabritos reci\xE9n nacidos y cr\xEDas de zorro, pero no borregos ni cabras adultos. Su enorme nido de ramas en una repisa crece y se reutiliza durante d\xE9cadas. Los adultos no tienen a nadie por encima.",
+            shelter: "Enormes nidos de ramas en repisas de acantilado, reutilizados durante d\xE9cadas",
+            fieldSign: "Los nidos de acantilado son plataformas de ramas de unos 1,5 a 1,8 m de ancho y 60 cm de alto, a las que a\xF1ade material a\xF1o tras a\xF1o. Las parejas suelen tener dos y alternar entre ellos, y meten hojas arom\xE1ticas en el cuenco."
           },
           grasshopper: {
-            diet: "Herb\xEDvoro que se alimenta de pastos, juncias y hierbas de hoja ancha",
+            diet: "Pastos, juncias y hierbas de hoja ancha",
             fact: "Los saltamontes oyen a trav\xE9s de t\xEDmpanos: membranas parecidas a un o\xEDdo situadas en el primer segmento del abdomen, no en la cabeza.",
             hint: "Vuelve casi tan pronto como lo hace el pasto.",
             name: "Saltamontes",
             preferredHabitat: "Pastizales y praderas soleados ricos en pastos y hierbas",
-            role: "Un herb\xEDvoro dominante y la principal base de presas de la pradera, que convierte pastos y hierbas en alimento para una enorme variedad de depredadores. Su abundancia sostiene a aves, serpientes, mam\xEDferos y otros insectos. Los auges en el n\xFAmero de saltamontes repercuten en toda la red tr\xF3fica.",
-            shelter: "Se refugia entre el pasto y la vegetaci\xF3n baja; pone sus huevos en el suelo"
+            role: "Los saltamontes convierten el pasto en comida para todos los dem\xE1s. Casi todos los carn\xEDvoros de esta pradera los comen en alg\xFAn momento (aves, serpientes, zorros, ara\xF1as, mantis, hasta un tecolote), as\xED que un buen verano de saltamontes es un buen verano para toda la red tr\xF3fica.",
+            shelter: "Se refugia abajo, entre el pasto y la vegetaci\xF3n baja; pone los huevos en suelo firme y desnudo",
+            fieldSign: "Los saltamontes dejan en el suelo c\xE1psulas de huevos: tubos curvos de unos 2,5 cm de largo y 3 mm de ancho, con la mitad superior de espuma seca, metidos entre ra\xEDces de pasto y con los huevos a unos 2 cm de profundidad."
           },
           "great-blue-heron": {
-            diet: "Peces, ranas y animales acu\xE1ticos peque\xF1os; tambi\xE9n ratones de campo y otras aves",
+            diet: "Peces, ranas, salamandras, cangrejos de r\xEDo e insectos grandes",
             fact: "Una garza azul puede atacar como un rayo para arponear un pez o atrapar un rat\xF3n de campo.",
             hint: "Agua somera llena de peces y ranas, y un rodal de \xE1rboles altos para la colonia. Esta anida junto a los de su especie o no anida.",
             name: "Garza azul",
-            preferredHabitat: "Baj\xEDos quietos para cazar con lentitud y paciencia",
+            preferredHabitat: "Aguas quietas y poco profundas para cazar despacio y con paciencia, con \xE1rboles altos cerca donde anidar",
             role: "El alto y paciente centinela de los baj\xEDos y un depredador tope de la comunidad de peces del humedal. Acecha despacio y luego ataca m\xE1s r\xE1pido de lo que el ojo puede seguir.",
-            shelter: "Nidos coloniales de ramas altos en \xE1rboles cerca del agua"
+            shelter: "Nidos de ramas en colonia, en lo alto de \xE1rboles vivos y secos cerca del agua",
+            fieldSign: "Una garza espantada se anuncia con unos cloqueos go-go-go que crecen hasta un graznido \xE1spero que puede durar veinte segundos. En el nido, las parejas chasquean las puntas de los picos una contra otra."
           },
           "great-horned-owl": {
-            diet: "Mam\xEDferos y aves \u2014conejos, ratones de campo, ardillas, ardillas listadas, zorrillos\u2014 adem\xE1s de reptiles y ranas",
-            fact: "Los b\xFAhos cornudos est\xE1n entre los pocos depredadores que matan y comen zorrillos con regularidad, al parecer sin inmutarse por el rociado.",
+            diet: "Mam\xEDferos y aves (conejos, mofetas, incluso otros b\xFAhos), adem\xE1s de ranas",
+            fact: "El b\xFAho cornudo es uno de los \xFAnicos animales que matan y comen mofetas con regularidad. El roc\xEDo no parece molestarle en absoluto.",
             hint: "\xC1rboles altos con el nido viejo de otro, porque este nunca construye el suyo, y presas que ya hayan vuelto al bosque.",
             name: "B\xFAho cornudo",
-            preferredHabitat: "Bosque maduro salpicado de terreno abierto, en casi todos los biomas",
-            role: "El b\xFAho cornudo se ubica en la cima de la red tr\xF3fica nocturna del bosque, con la base de presas m\xE1s variada de cualquier rapaz de Norteam\xE9rica. Regula conejos, ardillas, ardillas listadas e incluso otros b\xFAhos, as\xED que su p\xE9rdida deja que las poblaciones de presas se disparen. Los adultos pr\xE1cticamente no tienen depredadores; solo los huevos y las cr\xEDas son vulnerables.",
-            shelter: "Adopta viejos nidos de ramas de halcones, cuervos o garzas en \xE1rboles grandes; tambi\xE9n \xE1rboles muertos en pie y cornisas"
+            preferredHabitat: "Bosque maduro interrumpido por claros, con \xE1rboles grandes que conserven nidos abandonados de otros animales",
+            role: "El b\xFAho cornudo dirige el turno de noche y come una lista de animales m\xE1s larga que cualquier otra rapaz de aqu\xED: ardillas, murci\xE9lagos, serpientes, patos, hasta puercoespines. Los adultos no tienen a nadie por encima. No construye nada: empieza a criar en pleno invierno ocupando un viejo nido de ardilla o de halc\xF3n que otro hizo la primavera anterior, y por eso las ardillas tienen que volver antes que el b\xFAho.",
+            shelter: "Nunca construye nido: ocupa uno viejo de halc\xF3n, cuervo o ardilla, o la punta rota de un \xE1rbol seco o una repisa",
+            fieldSign: "Bajo su posadero favorito busca egagr\xF3pilas cil\xEDndricas y grises llenas de hueso, pelo y plumas, y manchas blancas de excremento que bajan por el tronco. Su ulular son de tres a seis notas graves, desde finales del verano hasta el invierno."
           },
           "ground-squirrel": {
-            diet: "Sobre todo semillas, pastos y flores, adem\xE1s de insectos como saltamontes",
-            fact: "Ante una serpiente de cascabel, estas ardillas patean arena y agitan la cola caliente: la llenan de sangre para saturar la 'visi\xF3n' infrarroja de la serpiente.",
+            diet: "Sobre todo semillas, pastos, flores y hongos, adem\xE1s de insectos como los saltamontes",
+            fact: "Frente a una serpiente de cascabel, esta ardilla patea arena y agita la cola, y antes la llena de sangre tibia, as\xED que los sensores de calor de la serpiente ven un animal mucho m\xE1s grande del que hay.",
             hint: "Suelo profundo y escarbable para un pueblo de madrigueras, y un muro de piedra desde donde montar guardia.",
             name: "Ardilla terrestre",
-            preferredHabitat: "Praderas y laderas abiertas y herbosas cerca de puntos rocosos de vigilancia",
-            role: "Un omn\xEDvoro excavador cuyas madrigueras airean el suelo y cuyos t\xFAneles abandonados dan refugio a otras especies. Come semillas, verdes e insectos y es una presa importante para halcones, zorros, serpientes y tejones. Sus colonias anclan la red tr\xF3fica de la pradera basada en roedores.",
-            shelter: "Extensos sistemas de madrigueras con varias entradas cavados en terreno abierto"
+            preferredHabitat: "Pradera y laderas abiertas con pasto y un muro de piedra o un talud desde donde vigilar",
+            role: "Una excavadora que come de todo un poco: semillas, hojas verdes, hongos e insectos. Remueve la tierra cada vez que cava, y los t\xFAneles que abandona se vuelven hogar de reinas de abejorro, culebras de jarretera y zorros. Sus colonias son lo que atrae a tejones, halcones y coyotes a la pradera.",
+            shelter: "Grandes madrigueras con varias entradas, cavadas en suelo abierto y profundo",
+            fieldSign: "Las bocas de las madrigueras miden unos 10 cm, a veces m\xE1s si son viejas. Los t\xFAneles van de 1,5 a 9 m de largo y suelen quedar a menos de 60 o 90 cm de la superficie."
           },
           gull: {
-            diet: "Peces, cangrejos, almejas, estrellas de mar y carro\xF1a",
-            fact: "Las gaviotas occidentales rompen las almejas dej\xE1ndolas caer desde el aire sobre las rocas de abajo.",
+            diet: "Peces, cangrejos, mejillones, estrellas de mar y carro\xF1a",
+            fact: "Si una gaviota encuentra un mejill\xF3n que no puede abrir, lo sube muy alto y lo deja caer sobre la roca. Recuerda qu\xE9 roca rompe mejor las conchas y vuelve a la misma toda la temporada.",
             hint: "Playa abierta que patrullar, matorral bajo junto al que anidar, y una roca plana y dura sobre la que bombardear mariscos.",
-            name: "Gaviota occidental",
+            name: "Gaviota",
             preferredHabitat: "Cualquier costa con alimento que carro\xF1ear o capturar",
-            role: "Una generalista atrevida que carro\xF1ea restos y depreda cangrejos, mariscos e incluso estrellas de mar, limpiando la playa y enlazando muchas presas con la cima de la red tr\xF3fica. En tierra, zorros y coyotes cazan gaviotas y sus huevos.",
-            shelter: "Playa abierta, puntas rocosas e islas"
+            role: "Una generalista atrevida y lista que come carro\xF1a y caza cangrejos, mariscos, anchoas y hasta estrellas de mar, y as\xED conecta a docenas de animales peque\xF1os con la cima de la red tr\xF3fica. En esta costa nada caza a una gaviota adulta, y por eso puede permitirse ser tan descarada.",
+            shelter: "Huecos raspados en el suelo de rocas e islotes, al abrigo de madera de deriva, piedras o matorral costero bajo",
+            fieldSign: "Las gaviotas suben almejas y ostras muy alto y las dejan caer sobre la roca, as\xED que bajo su lugar favorito se acumulan conchas rotas. El nido es un hueco raspado en el suelo de unos 30 cm, forrado de algas y restos del mar."
           },
           "harbor-seal": {
-            diet: "Peces, adem\xE1s de calamares, pulpos y crust\xE1ceos",
-            fact: "Las focas comunes pueden dormir bajo el agua, saliendo a respirar sin despertar del todo.",
+            diet: "Peces, sobre todo anchoas y peces planos, adem\xE1s de calamares, pulpos y crust\xE1ceos",
+            fact: "Las focas comunes pueden dormir en el mar, suspendidas en vertical justo bajo la superficie como botellas, y subir a respirar sin despertarse del todo.",
             hint: "Agua profunda donde pescar y rocas tranquilas donde salir del agua, con espacio alrededor. Un varadero no es un cierre de nidificaci\xF3n de aves: construye lo correcto.",
             name: "Foca com\xFAn",
-            preferredHabitat: "Agua calma y limpia con costa de descanso sin perturbaciones",
-            role: "Un depredador marino generalista que come cualquier pez abundante y f\xE1cil de capturar. Tiburones y orcas son sus principales depredadores costa afuera, pero en esta costa restaurada se ubica cerca de la cima de la red tr\xF3fica.",
-            shelter: "Playas y rocas tranquilas para descansar"
+            preferredHabitat: "Agua tranquila y limpia junto a un descansadero al que nadie se acerque",
+            role: "Una cazadora paciente y curiosa que come el pez que sea m\xE1s f\xE1cil de atrapar esa semana. Todo lo que hace en tierra ocurre en su descansadero: reposar, mudar el pelo, parir. Ac\xE9rcate una sola vez y las focas dejan de usarlo. En esta costa nada caza a una foca adulta, pero en el agua profunda hay algo que s\xED.",
+            shelter: "Rocas y bancos de arena de marea baja, sin molestias, donde descansar y parir",
+            fieldSign: "En reposo levanta la cabeza y las aletas traseras y parece un pl\xE1tano. No puede caminar: en tierra avanza ondulando como una oruga. A mediados y finales del verano pasa uno o dos meses fuera del agua mientras muda el pelo."
           },
           "hermit-crab": {
             diet: "Algas, detritos y carro\xF1a recolectada",
             fact: "Cuando aparece una concha mejor, algunos cangrejos ermita\xF1os se ordenan por tama\xF1o e intercambian conchas en cadena.",
             hint: "Con una poza no basta. Deja un surtido de conchas de caracol vac\xEDas, o no habr\xE1 a d\xF3nde mudarse.",
             name: "Cangrejo ermita\xF1o",
-            preferredHabitat: "Pozas de marea con suministro de conchas vac\xEDas",
-            role: "Un carro\xF1ero de las pozas de marea que limpia algas y carro\xF1a y recicla conchas de caracol vac\xEDas como armadura port\xE1til. Es presa com\xFAn de gaviotas, peces y pulpos en la red tr\xF3fica intermareal.",
-            shelter: "Conchas de caracol vac\xEDas prestadas"
+            preferredHabitat: "Pozas de marea y plataformas bajas de roca con conchas de caracol vac\xEDas",
+            role: "El que ordena la poza: come algas y limpia lo muerto. Tambi\xE9n es uno de los grandes recicladores de la costa, porque cada concha que lleva es lo que dej\xF3 un caracol. A los cangrejos ermita\xF1os casi nunca los limita la comida. Los limitan las casas.",
+            shelter: "Conchas de caracol vac\xEDas prestadas",
+            fieldSign: "Una concha negra de caracol turbante que se levanta y camina lleva dentro un cangrejo ermita\xF1o, no un caracol. Este mide hasta 2 cm y se muda a conchas vac\xEDas m\xE1s grandes a medida que crece, peleando por ellas con otros cangrejos."
           },
           merganser: {
             diet: "Peces peque\xF1os, cangrejos de r\xEDo, insectos acu\xE1ticos y anfibios",
-            fact: "Los patitos de la serreta capuchona pueden bucear para conseguir su propio alimento con apenas un d\xEDa de vida.",
+            fact: "La serreta capuchona puede abrir la cresta en abanico o aplanarla en un parpadeo. Los machos levantan un gran abanico blanco en la cabeza para lucirse.",
             hint: "Una caja nido para patos junto a juncos y agua abierta.",
             name: "Serreta capuchona",
             preferredHabitat: "Charcas arboladas y tranquilas",
             role: "Un peque\xF1o pato buceador con un pico serrado para sujetar presas resbaladizas. Persigue peces, cangrejos de r\xEDo e insectos bajo el agua y anida en cavidades de \xE1rbol.",
-            shelter: "Cavidades de \xE1rbol y cajas nido cerca del agua"
+            shelter: "Cavidades de \xE1rbol y cajas nido cerca del agua",
+            fieldSign: "En el cortejo los machos emiten una llamada grave y ondulante, como la de una rana, por la que en Georgia llamaron a esta ave pato rana. Las hembras responden con un gac ronco; el resto del tiempo son patos callados."
           },
           "horned-lizard": {
-            diet: "Sobre todo hormigas, adem\xE1s de otros insectos peque\xF1os",
-            fact: "Los lagartos cornudos de Texas pueden lanzar un chorro de sangre desde los ojos para sobresaltar a los depredadores.",
+            diet: "Sobre todo hormigas cosechadoras, unos nueve bocados de cada diez, adem\xE1s de termitas y alg\xFAn otro insecto",
+            fact: "Con pinta de dinosaurio diminuto, el lagarto cornudo vive casi solo de hormigas. Se sienta junto a una fila y las va comiendo de una en una.",
             hint: "Sin hormigas no hay nada que hacer. Deja los huecos entre los arbustos desnudos y abiertos: ah\xED es exactamente donde las hormigas cosechadoras despejan sus hormigueros.",
             name: "Lagarto cornudo",
-            preferredHabitat: "Terreno abierto y soleado cerca de senderos de hormigas",
-            role: "Un insect\xEDvoro especializado que se alimenta principalmente de hormigas cosechadoras, con un est\xF3mago grande para procesarlas. Es presa de correcaminos, halcones, alcaudones y serpientes. Su defensa de chorro de sangre apunta a los c\xE1nidos.",
-            shelter: "Arena suelta y bordes rocosos"
+            preferredHabitat: "Terreno arenoso abierto entre arbustos, cerca de hormigueros de cosechadoras",
+            role: "Un especialista en hormigas con un est\xF3mago demasiado grande para su cuerpo, porque las cosechadoras alimentan tan poco que tiene que comer cientos cada d\xEDa solo para no perder. Esas hormigas construyen \xFAnicamente en suelo abierto y desnudo, as\xED que cuanto m\xE1s ordenado, verde y pisoteado est\xE1 un desierto, m\xE1s r\xE1pido desaparece este lagarto plano.",
+            shelter: "Se hunde mene\xE1ndose en la arena suelta; se refugia bajo arbustos bajos",
+            fieldSign: "B\xFAscalo en suelo de gravilla cerca de hormigas cosechadoras. Para acostarse hunde en la tierra las escamas de la mand\xEDbula inferior como una sierra, mete la cabeza vibrando y va bajando el cuerpo hasta que casi no se ve nada."
           },
           jackrabbit: {
-            diet: "Pastos, cactus, y ramitas y corteza le\xF1osas",
-            fact: "Las enormes orejas de la liebre funcionan como radiadores, liberando el calor corporal para mantenerla fresca.",
+            diet: "Pastos, flores silvestres, pencas de cactus, y ramitas y corteza de arbustos del desierto",
+            fact: "Esas orejas enormes funcionan como radiadores. La liebre se queda quieta a la sombra y deja que el calor de su cuerpo salga por los vasos sangu\xEDneos que tienen dentro.",
             hint: "Pasto que pastar, arbustos que ramonear y un hoyo a la sombra donde echarse. S\xE1ltate el agua: bebe de las plantas.",
-            name: "Liebre de cola negra",
-            preferredHabitat: "Planicies abiertas con matorral disperso",
-            role: "Un herb\xEDvoro veloz de campo abierto que ramonea pastos, ramitas y cactus. Es presa importante de coyotes, gatos monteses y grandes rapaces. Sus grandes orejas sirven tanto para o\xEDr a los depredadores como para disipar calor.",
-            shelter: "Camas de sombra raspadas bajo el matorral"
+            name: "Liebre",
+            preferredHabitat: "Llanos abiertos con arbustos dispersos y espacio para correr",
+            role: "El herb\xEDvoro com\xFAn m\xE1s grande de aqu\xED y la comida en torno a la que gira el d\xEDa de todos los dem\xE1s. Sus cr\xEDas nacen con pelo y con los ojos abiertos en un hueco poco profundo, porque la liebre no tiene madriguera ni la tendr\xE1: lo apuesta todo a las orejas, a la velocidad y a saber d\xF3nde est\xE1 la sombra.",
+            shelter: "Un hueco sombreado y poco profundo bajo un arbusto; nunca cava madriguera",
+            fieldSign: "No cava madriguera. Deja una cama, un hueco poco profundo aplastado a la sombra de un arbusto o una mata de pasto, donde espera a que pasen las horas de m\xE1s calor. Sus patas traseras miden 13 cm."
           },
           "kangaroo-rat": {
-            diet: "Semillas, cuidadosamente almacenadas bajo tierra",
-            fact: "Las ratas canguro nunca sudan ni jadean y se las arreglan con el agua que producen a partir de las semillas secas que comen.",
+            diet: "Semillas, que lleva a casa en bolsas forradas de pelo en las mejillas y entierra en despensas",
+            fact: "La rata canguro no necesita beber nunca. Obtiene toda el agua de semillas secas, y puede saltar de lado casi dos metros para esquivar el ataque de una serpiente.",
             hint: "Plantas con semillas y suelo blando y escarbable, sobre todo los mont\xEDculos sueltos amontonados en la base de un arbusto. No construyas nada de agua: puede que esta no beba ni una sola vez en toda su vida.",
             name: "Rata canguro",
-            preferredHabitat: "Suelo suelto bajo matorral con semillas",
-            role: "Un roedor gran\xEDvoro y una especie presa clave del desierto. Almacena semillas bajo tierra, influyendo en qu\xE9 plantas crecen. Alimenta a casi todos los depredadores del desierto, desde serpientes de cascabel hasta b\xFAhos y zorros.",
-            shelter: "Sistemas de madrigueras profundas en suelo suelto"
+            preferredHabitat: "Suelo suelto bajo arbustos con semillas y mezquites",
+            role: "La jardinera accidental del desierto. Entierra semillas por todo su territorio y olvida tantas que son esas las plantas que brotan la primavera siguiente. Sus t\xFAneles son el punto de partida de todos los que no cavan bien: los zorros norte\xF1os los ensanchan para hacer guaridas, y la mitad de las madrigueras del bioma empez\xF3 como obra suya. Casi todos los depredadores de aqu\xED la comen.",
+            shelter: "Madrigueras poco profundas bajo arbustos y montones de tierra, tapadas con arena cada amanecer",
+            fieldSign: "Busca aberturas poco profundas en la base de los arbustos del desierto, taponadas con arena: las ratas canguro cierran la puerta mientras duermen de d\xEDa. En cada sistema de t\xFAneles vive un solo adulto."
           },
           "kit-fox": {
-            diet: "Ratas canguro, conejos, insectos y fruta ocasional",
-            fact: "Es el c\xE1nido silvestre m\xE1s peque\xF1o de Norteam\xE9rica; sus enormes orejas le sirven tanto para o\xEDr a sus presas como para liberar calor.",
+            diet: "Ratas canguro y otros roedores, liebres, ardillas, lagartijas, insectos y algo de fruta",
+            fact: "El zorro norte\xF1o tiene pelo en las plantas de las patas, que evita que se queme con la arena caliente y lo ayuda a correr sobre ella.",
             hint: "Primero los roedores; su guarida es una madriguera prestada y agrandada. Nunca necesita que le des de beber.",
             name: "Zorro norte\xF1o",
-            preferredHabitat: "Desierto abierto con abundantes presas peque\xF1as",
-            role: "Un peque\xF1o c\xE1nido nocturno del desierto y mesodepredador que caza roedores y conejos. Rara vez necesita beber, pues obtiene humedad de sus presas. Los coyotes son su principal amenaza.",
-            shelter: "Madrigueras subterr\xE1neas frescas con varias entradas"
+            preferredHabitat: "Desierto abierto con suelo suelto y muchas presas peque\xF1as",
+            role: "Un zorro nocturno que vive casi solo de roedores y apenas bebe: saca el agua de lo que caza. Rara vez cava una guarida desde cero; se muda a la madriguera de una rata canguro, la agranda y mantiene abiertas varias puertas para que un puma nunca pueda acorralarlo dentro.",
+            shelter: "Una guarida subterr\xE1nea fresca con varias puertas, casi siempre una madriguera de roedor ensanchada",
+            fieldSign: "Una guarida de zorro norte\xF1o tiene una o m\xE1s entradas de 13 a 20 cm de ancho, cada una con un peque\xF1o borde de tierra excavada al lado y la vegetaci\xF3n aplastada por el paso constante."
           },
           ladybug: {
             diet: "Depredadora de pulgones y otros insectos peque\xF1os de cuerpo blando",
@@ -1117,7 +1217,8 @@ var require_content = __commonJS({
             name: "Mariquita",
             preferredHabitat: "Praderas y jardines con plantas infestadas de pulgones",
             role: "Un peque\xF1o depredador voraz que controla pulgones y otras plagas de cuerpo blando tanto de larva como de adulto, lo que la vuelve un valioso insecto de control biol\xF3gico. A su vez es comida por aves insect\xEDvoras y depredadores de insectos mayores, conectando la capa de pulgones con el resto de la red tr\xF3fica.",
-            shelter: "Pasa el invierno en la hojarasca y en agrupaciones; se refugia en el follaje"
+            shelter: "Pasa el invierno en la hojarasca y en agrupaciones; se refugia en el follaje",
+            fieldSign: "Estas mariquitas ponen huevos amarillos y alargados de cerca de 1 mm, de pie, en grupos de 10 a 30 sobre hojas y tallos verdes cerca de pulgones. La pupa naranja queda pegada a la hoja."
           },
           skunk: {
             name: "Mofeta rayada",
@@ -1126,16 +1227,18 @@ var require_content = __commonJS({
             preferredHabitat: "Bordes de bosque y claros con tierra blanda y f\xE1cil de escarbar y cobertura abundante",
             fact: "Preferir\xEDa no rociarte. Primero patea con las patas delanteras, luego bufa, luego levanta la cola; y solo si sigues acerc\xE1ndote se da la vuelta y dispara, con punter\xEDa, desde unos tres metros.",
             role: "La jardinera nocturna del bosque. Pasa las horas oscuras cavando peque\xF1os hoyos c\xF3nicos por todo el suelo en busca de larvas de escarabajo, removiendo la tierra a su paso, y casi nada se atreve a cazarla, salvo el b\xFAho cornudo, que apenas tiene olfato.",
-            hint: "Tierra blanda y f\xE1cil de escarbar, llena de larvas, y un tronco hueco donde pasar el d\xEDa durmiendo. Quiere m\xE1s un sitio donde cavar que un sitio donde esconderse."
+            hint: "Tierra blanda y f\xE1cil de escarbar, llena de larvas, y un tronco hueco donde pasar el d\xEDa durmiendo. Quiere m\xE1s un sitio donde cavar que un sitio donde esconderse.",
+            fieldSign: "Las mofetas cavan en el c\xE9sped hoyos de 2,5 a 7,5 cm, uno por cada larva. Las huellas miden unos 5 cm de largo por 2,5 de ancho, con cinco dedos y marcas de garras; el excremento es de puntas romas y algo m\xE1s de 1 cm de grueso."
           },
           mallard: {
             diet: "Semillas y plantas acu\xE1ticas, adem\xE1s de larvas de insecto, caracoles y lombrices",
-            fact: "Los \xE1nades reales pueden dormir con un ojo abierto, descansando la mitad del cerebro a la vez.",
+            fact: "Los \xE1nades reales pueden dormir con un ojo abierto y medio cerebro despierto. En una fila de patos dormidos, los de los extremos dejan abierto el ojo que mira hacia fuera para vigilar.",
             hint: "Agua tranquila y poco profunda con cobertura de ca\xF1as.",
             name: "\xC1nade real",
             preferredHabitat: "Charcas tranquilas con cobertura de ca\xF1as",
             role: "Un omn\xEDvoro de superficie que se inclina hacia adelante para alimentarse de semillas, plantas y peque\xF1os invertebrados. Sus patitos y huevos alimentan a muchos depredadores del pantano.",
-            shelter: "Nidos en el suelo ocultos en las orillas con ca\xF1as"
+            shelter: "Nidos en el suelo ocultos en las orillas con ca\xF1as",
+            fieldSign: "Solo la hembra grazna: una serie de 2 a 10 graznidos que empieza fuerte y se va apagando. El macho nunca grazna; responde con una llamada m\xE1s baja y ronca de una o dos notas."
           },
           "yellow-bellied-marmot": {
             diet: "Pastos, plantas con flor y semillas a finales del verano",
@@ -1144,52 +1247,58 @@ var require_content = __commonJS({
             name: "Marmota de vientre amarillo",
             preferredHabitat: "Parches abiertos de pradera con pe\xF1ascos y terreno para madrigueras",
             role: "Un roedor robusto y amante del sol que pasta plantas de pradera y engorda con semillas antes de una hibernaci\xF3n de ocho meses. Las colonias silban llamadas de alarma desde miradores rocosos. Son presa predilecta de \xE1guilas reales, coyotes y zorros.",
-            shelter: "Sistemas de madrigueras profundas excavadas bajo pe\xF1ascos"
+            shelter: "Sistemas de madrigueras profundas excavadas bajo pe\xF1ascos",
+            fieldSign: "Su alarma es un chirrido de unos cincuenta milisegundos lanzado desde una roca. El ritmo es el mensaje: los chirridos se aceleran cuando la amenaza se acerca y se vuelven un trino cuando el animal se mete en la madriguera."
           },
           "marsh-wren": {
             diet: "Insectos y ara\xF1as recogidos de la vegetaci\xF3n del pantano",
-            fact: "Los machos construyen muchos nidos falsos e incluso destruyen los huevos de los vecinos.",
+            fact: "El macho construye hasta una docena de nidos alrededor de su zona de espada\xF1as y luego deja que la hembra elija su favorito.",
             hint: "Juncos y espada\xF1as de pie dentro del agua: tallos r\xEDgidos entre los que pueda tejer un nido colgante en forma de bola.",
             name: "Choch\xEDn pantanero",
-            preferredHabitat: "Rodales de espada\xF1a y juncia",
-            role: "Un insect\xEDvoro diminuto y aguerrido de los juncos. Espiga insectos y ara\xF1as de los tallos y c\xE9lebremente construye varios nidos se\xF1uelo para cortejar a una pareja.",
-            shelter: "Nidos abovedados tejidos entre espada\xF1as y juncos"
+            preferredHabitat: "Espada\xF1ales y juncales sobre el agua",
+            role: "Un ave del tama\xF1o de un pulgar con un car\xE1cter enorme. Sube y baja por los tallos comiendo ara\xF1as e insectos, teje nidos colgantes en forma de bola entre las ca\xF1as r\xEDgidas y destroza los huevos de todo el que anida demasiado cerca.",
+            shelter: "Nidos abovedados tejidos entre espada\xF1as y juncos",
+            fieldSign: "El macho construye varios nidos abovedados por su territorio, cada uno de unos 18 cm de alto por 13 de ancho, con un agujero peque\xF1o cerca de la parte superior, tejidos en espada\xF1as entre 60 cm y metro y medio sobre el agua."
           },
           "prairie-vole": {
             diet: "pastos, juncias, semillas, ra\xEDces y corteza en invierno",
-            fact: "Los ratones de campo cortan estrechos 'senderos' entre el pasto: peque\xF1as carreteras prolijas que patrullan entre las bocas de sus madrigueras.",
+            fact: "Los ratones de campo forman pareja y siguen juntos, y los dos padres cr\xEDan a los cachorros. Por eso los cient\xEDficos que estudian los v\xEDnculos y la lealtad acaban estudiando a este peque\xF1o roedor marr\xF3n.",
             hint: "Pasto espeso sin segar, con senderos recortados por debajo. Este llega temprano, y casi todo lo que tiene dientes o garras lo est\xE1 esperando.",
             name: "Rat\xF3n de campo",
             preferredHabitat: "Praderas y campos h\xFAmedos y herbosos con densa cobertura del suelo",
             role: "Una especie presa clave y de cr\xEDa prol\xEDfica que convierte las plantas de la pradera en alimento para casi todos los depredadores. Su pastoreo y la creaci\xF3n de senderos moldean la capa de pasto. Su abundancia impulsa las poblaciones de halcones, b\xFAhos, zorros, serpientes y tejones.",
-            shelter: "Madrigueras poco profundas y nidos de pasto conectados por senderos en la superficie"
+            shelter: "Madrigueras poco profundas y nidos de pasto conectados por senderos en la superficie",
+            fieldSign: "Los ratones de campo abren senderos entre el pasto, por encima y por debajo del suelo, con bocas de t\xFAnel a lo largo. Donde han comido, los tallos est\xE1n cortados casi a ras de suelo y quedan en montoncitos junto al sendero."
           },
           "gray-whale": {
             diet: "Anf\xEDpodos y otros diminutos crust\xE1ceos de fondo, cernidos del sedimento",
-            fact: "Las ballenas grises migran hasta 22.500 kil\xF3metros ida y vuelta, entre las mayores de cualquier mam\xEDfero.",
+            fact: "La ballena gris hace una de las migraciones m\xE1s largas de todos los mam\xEDferos: nada hasta 22 500 km entre ida y vuelta cada a\xF1o.",
             hint: "Dale agua profunda y un fondo marino espeso de diminutos anf\xEDpodos parecidos a camarones. Las pozas de marea y las plantaciones de duna nunca lo traer\xE1n.",
             name: "Ballena gris",
-            preferredHabitat: "Vista costa afuera desde una costa totalmente restaurada",
-            role: "Una ballena barbada que se alimenta en el fondo, rodando de costado para succionar sedimento y filtrar diminutos crust\xE1ceos. La orca es su principal depredador; una ballena gris de paso es se\xF1al de una costa plenamente restaurada y productiva.",
-            shelter: "Oc\xE9ano abierto; pasa cerca de costas sanas"
+            preferredHabitat: "Aguas cercanas a la costa con anf\xEDpodos en fondos blandos y nubes de misid\xE1ceos en el borde del kelp",
+            role: "Una ballena barbada que se alimenta en el fondo en vez de filtrar la superficie, as\xED que una ballena que se queda frente a la costa es en realidad un informe sobre el lecho marino y el borde del kelp que tiene debajo. Las adultas son demasiado grandes para que aqu\xED las cacen; las cr\xEDas que viajan con ellas en primavera no, y las orcas lo saben.",
+            shelter: "Oc\xE9ano abierto; pasa cerca de costas sanas",
+            fieldSign: "La ballena gris se alimenta rodando de costado y succionando sedimento del fondo, y deja tras de s\xED largos rastros de lodo y hoyos en el lecho marino. Busca ese lodo de mediados de febrero a mayo."
           },
           mink: {
-            diet: "Peces, ranas, cangrejos de r\xEDo y mam\xEDferos peque\xF1os como ratas almizcleras",
-            fact: "Los visones pueden nadar hasta 30 metros bajo el agua persiguiendo a sus presas.",
+            diet: "Peces, ranas, cangrejos de r\xEDo, ratas almizcleras, y huevos y cr\xEDas de aves del pantano",
+            fact: "El vis\xF3n puede nadar unos 30 metros bajo el agua y tambi\xE9n trepar \xE1rboles. En vez de cavar una guarida, suele mudarse a una vieja madriguera de rata almizclera.",
             hint: "Agua donde cazar y una madriguera en la orilla, pero alguien m\xE1s tiene que excavarla primero.",
             name: "Vis\xF3n americano",
             preferredHabitat: "Orillas con matorral junto a agua concurrida",
-            role: "Un feroz cazador semiacu\xE1tico que captura peces, ranas e incluso ratas almizcleras. Los visones son mesodepredadores vers\xE1tiles que ayudan a regular a las presas peque\xF1as del humedal.",
-            shelter: "Madrigueras en las orillas, a menudo tomadas de las ratas almizcleras"
+            role: "Una peque\xF1a furia marr\xF3n con un men\xFA enorme: peces, ranas, cangrejos, ratas almizcleras, huevos, patitos, lo que ese d\xEDa sea m\xE1s lento. Su casa es siempre de segunda mano, as\xED que sin ratas almizcleras casi nunca hay visones, por muchas presas que haya.",
+            shelter: "Madrigueras en la orilla, casi siempre tomadas a ratas almizcleras y no cavadas por \xE9l",
+            fieldSign: "Busca en orillas lodosas huellas de cinco dedos de 2,5 a 5 cm, en grupos de salto separados de 25 a 60 cm. Su almizcle es tan fuerte que muchos lo consideran peor que el de una mofeta."
           },
           "monarch-butterfly": {
             diet: "Las orugas comen solo algodoncillo; los adultos beben n\xE9ctar de flores",
-            fact: "Las monarcas migran hasta 4.800 kil\xF3metros, pero ninguna mariposa hace sola todo el viaje de ida y vuelta: hacen falta varias generaciones.",
+            fact: "Ninguna monarca hace sola el viaje completo. Las que van al sur en oto\xF1o son bisnietas de las que llegaron al norte en primavera, y aun as\xED encuentran los mismos bosques.",
             hint: "Un macizo extenso de algodoncillo para las orugas (nada m\xE1s sirve) y flores con n\xE9ctar cerca para los adultos.",
             name: "Mariposa monarca",
-            preferredHabitat: "Praderas abiertas y bordes de caminos con algodoncillo y flores de n\xE9ctar",
-            role: "Una especialista del algodoncillo y polinizadora ic\xF3nica cuyas orugas acumulan las toxinas carden\xF3lidas de la planta, lo que vuelve venenosas tanto a larvas como a adultos. Su llamativo color naranja de advertencia mantiene alejadas a casi todas las aves y mam\xEDferos, as\xED que tiene muy pocos depredadores. Los adultos son importantes visitantes de n\xE9ctar a fin de temporada.",
-            shelter: "Se posa en \xE1rboles y arbustos; pasa el invierno agrupada en arboledas densas"
+            preferredHabitat: "Praderas abiertas y bordes de camino con algodoncillo donde criar y flores con n\xE9ctar donde reponer fuerzas",
+            role: "Las orugas de monarca comen algodoncillo y guardan su veneno en el cuerpo, as\xED que el ave que prueba una suele escupirla y recordar ese naranja toda la vida. Eso no las salva de todo: mantis, ara\xF1as, avispas y hormigas se llevan huevos y orugas por millares, y solo unas pocas de cada cien llegan a tener alas.",
+            shelter: "Descansa en \xE1rboles y arbustos; pasa el invierno api\xF1ada en bosques densos muy al sur",
+            fieldSign: "Las orugas m\xE1s peque\xF1as mastican en c\xEDrculo y dejan en la hoja de algodoncillo un agujero en forma de arco muy caracter\xEDstico. El huevo del que salieron es del tama\xF1o de una cabeza de alfiler, con surcos a lo largo, puesto solo bajo una hoja cerca de la punta de la planta."
           },
           "white-throated-swift": {
             name: "Vencejo gorjiblanco",
@@ -1198,34 +1307,38 @@ var require_content = __commonJS({
             preferredHabitat: "Acantilados verticales y riscos quebrados con mucho aire abierto delante donde cazar",
             fact: "Lo hace todo en el aire. Come en el aire, bebe en el aire, y las parejas se aparean en pleno vuelo: se enganchan y caen dando vueltas cientos de metros por la pared del acantilado antes de soltarse.",
             role: "Un ave con forma de cuchilla que vive en el cielo sobre la monta\xF1a, aspirando polillas, escarabajos y todo lo que levante el viento, a velocidades que lo convierten en una de las aves m\xE1s r\xE1pidas en vuelo horizontal. Sus patas solo se agarran, nunca se posan, as\xED que de noche tiene que plegarse dentro de una grieta del acantilado, y fija el nido con su propia saliva. Como solo come lo que vuela, uno trabajando la cresta es prueba de que la vida de insectos de abajo ha vuelto. Casi nada es lo bastante r\xE1pido para atraparlo.",
-            hint: "Una grieta estrecha en un acantilado donde dormir y mucho aire abierto delante. Nunca aterriza para comer y bebe en vuelo, as\xED que le sirve cualquier charca que pueda rozar."
+            hint: "Una grieta estrecha en un acantilado donde dormir y mucho aire abierto delante. Nunca aterriza para comer y bebe en vuelo, as\xED que le sirve cualquier charca que pueda rozar.",
+            fieldSign: "Lo oyes antes de verlo: un chillido \xE1spero y traqueteante que cae desde las aves que pasan rozando el acantilado. Llama en vuelo; las notas sueltas o dobles son menos frecuentes."
           },
           "mountain-chickadee": {
-            diet: "Insectos y ara\xF1as en verano; semillas de con\xEDferas y frutos secos en oto\xF1o e invierno",
-            fact: "Almacena miles de semillas y recuerda d\xF3nde las escondi\xF3.",
+            diet: "Insectos, ara\xF1as y larvas de escarabajo de corteza en verano; semillas de con\xEDfera guardadas en oto\xF1o e invierno",
+            fact: "Esconde miles de semillas de una en una y recuerda d\xF3nde est\xE1n. La parte del cerebro que se encarga de recordarlo crece de verdad en oto\xF1o.",
             hint: "Los \xE1rboles muertos son la clave. Un viejo hueco de carpintero es a la vez refugio y punto de partida: este toma una cavidad ya hecha y la ensancha. Los pinos albares salen de las semillas que olvida.",
             name: "Carbonero monta\xF1\xE9s",
-            preferredHabitat: "Bosques altos de siempreverdes de pino, abeto y p\xEDcea en el oeste",
-            role: "Un atareado insect\xEDvoro del bosque de con\xEDferas que espiga insectos de las ramitas y cambia a semillas de pino almacenadas en invierno. A menudo es el n\xFAcleo de bandadas mixtas de forrajeo, y dispersa semillas de con\xEDferas. Peque\xF1os halcones, comadrejas y martas lo depredan a \xE9l y a sus polluelos.",
-            shelter: "Viejos huecos de carpintero y cavidades naturales en con\xEDferas y \xE1lamos temblones"
+            preferredHabitat: "Bosque de con\xEDferas en el l\xEDmite arbolado, con abetos y pinos albares y \xE1rboles muertos en pie",
+            role: "El pajarito inquieto que parece estar en todas partes entre los \xFAltimos \xE1rboles, colgado boca abajo de las ramitas tras insectos y larvas, y que en invierno pasa a las semillas escondidas. Solo puede anidar donde la madera ya se ha ablandado, as\xED que los \xE1rboles muertos no son desorden, son la guarder\xEDa. Lo cazan comadrejas, zorros y martas.",
+            shelter: "Cavidades ya hechas en con\xEDferas muertas: viejos agujeros de carpintero o madera blanda y podrida que puede agrandar",
+            fieldSign: "Su canto es un silbido claro, fi-bi, con la segunda nota m\xE1s grave que la primera. Si la molestan en el nido, la hembra sisea desde dentro de la cavidad y golpea la pared, imitando a una serpiente."
           },
           "mountain-goat": {
-            diet: "Pastos alpinos, juncias, herb\xE1ceas, ramoneo le\xF1oso, musgos y l\xEDquenes",
-            fact: "Ambos sexos desarrollan cuernos negros permanentes; se pueden contar los anillos anuales para calcular su edad.",
+            diet: "Pastos, juncias y hierbas alpinas en verano; liquen, musgo y ramitas raspados de la roca en invierno",
+            fact: "Las pezu\xF1as de la cabra se abren al pisar y agarran la piedra como la goma de unas zapatillas de escalada, y duerme en una repisa no m\xE1s ancha que un felpudo con 300 metros de ca\xEDda debajo.",
             hint: "Cuanto m\xE1s empinado, mejor. Dale repisas de acantilado donde echarse, c\xE9sped que pastar entre ellas y un salero, porque viajar\xE1 horas por comer tierra salada. No esperes ver uno en el llano abierto.",
             name: "Cabra de las Rocosas",
-            preferredHabitat: "Acantilados alpinos y subalpinos escarpados con terreno de escape sobre el pastizal",
-            role: "Un pastoreador alpino de pisada segura de los acantilados m\xE1s altos, que ramonea pastos, herb\xE1ceas y l\xEDquenes por la roca. Sus pezu\xF1as de almohadilla gomosa se aferran a terrenos que pocos depredadores pueden seguir. A las cr\xEDas y adultos a\xFAn los cazan los pumas, y las \xE1guilas arrebatan reci\xE9n nacidos de los salientes.",
-            shelter: "Camas poco profundas escarbadas en salientes de acantilado y terreno rocoso"
+            preferredHabitat: "Los acantilados y repisas m\xE1s empinados y quebrados sobre el l\xEDmite del bosque, con pasto que comer y una salina natural cerca",
+            role: "La escaladora blanca de los riscos altos, que come pasto y liquen y luego se retira a un terreno tan empinado que casi nada puede seguirla. Ese es todo el truco: las cabras viven donde los dem\xE1s grandes herb\xEDvoros simplemente no llegan. Caminan horas hasta un lamedero de sal y ah\xED se empujan unas a otras. El peligro de verdad son los pumas, mientras que \xE1guilas y glotones se llevan cabritos. En unas sierras las cabras son nativas y a otras las llev\xF3 la gente, as\xED que una cabra blanca en el horizonte no siempre es de la zona.",
+            shelter: "Camas raspadas en repisas estrechas y en cuevas poco profundas bajo salientes",
+            fieldSign: "La muda empieza en junio, y hasta mediados del verano quedan mechones de lana blanca enganchados en rocas y arbustos bajos. El pelo de la cresta del lomo puede pasar de los 20 cm."
           },
           "mule-deer": {
             diet: "arbustos, hierbas, ramitas, brotes y pastos de temporada",
             fact: "El venado bura debe su nombre a sus enormes orejas de mula, que giran de forma independiente para localizar la direcci\xF3n del peligro.",
             hint: "Ramoneo de verdad (ramitas y brotes de guillomo, no c\xE9sped), m\xE1s agua a su alcance todos los d\xEDas.",
             name: "Venado bura",
-            preferredHabitat: "Praderas abiertas y matorrales con ramoneo y agua cerca",
-            role: "Un herb\xEDvoro pastador grande que moldea la vegetaci\xF3n de la pradera al ramonear arbustos y hierbas. Su pastoreo y sus excrementos ayudan a reciclar nutrientes y a mantener el ramoneo bajo control. Sus depredadores habituales (coyotes, pumas) est\xE1n ausentes en esta pradera, as\xED que aqu\xED enfrenta poca depredaci\xF3n.",
-            shelter: "Se echa en cobertura de matorral, pasto alto o bordes de bosque; sin madriguera fija"
+            preferredHabitat: "Praderas abiertas y bordes con arbustos, con ramoneo y agua a diario",
+            role: "El venado bura ramonea m\xE1s de lo que pasta: come ramitas, brotes y plantas de hoja ancha en vez de recortar el pasto, as\xED que da forma a los bordes de la pradera y no al centro. Lo que come y sus excrementos mueven nutrientes de un lado a otro. Los coyotes se llevan cervatillos; un adulto sano es m\xE1s de lo que casi cualquier cazador de aqu\xED quiere enfrentar.",
+            shelter: "Se echa entre matorrales o pasto alto; sin guarida fija",
+            fieldSign: "Los venados no tienen incisivos superiores, as\xED que las ramitas que comen quedan desgarradas, donde un conejo las dejar\xEDa cortadas en limpio. Rara vez ramonean por encima de 1,2 m. Sus echaderos son vegetaci\xF3n aplastada de 90 cm a 1,2 m."
           },
           "grizzly-bear": {
             name: "Oso grizzly",
@@ -1234,124 +1347,138 @@ var require_content = __commonJS({
             preferredHabitat: "Tierras altas abiertas con suelo escarbable, laderas de bayas y sin gente",
             fact: "A finales del verano los osos grizzly suben por encima del l\xEDmite arb\xF3reo para comer polillas: voltean piedras para llegar a ellas y llegan a tragar hasta 40.000 en un d\xEDa, hasta la mitad de la energ\xEDa que necesitan en todo el a\xF1o.",
             role: "Lo m\xE1s grande de la monta\xF1a y la raz\xF3n por la que todo lo dem\xE1s est\xE1 alerta. Destroza laderas enteras escarbando ra\xEDces y ardillas terrestres, lo que remueve el suelo, y a finales del verano sube por encima de los \xE1rboles a comer polillas de los pedregales. Echa a un glot\xF3n de una carro\xF1a sin siquiera aminorar el paso.",
-            hint: "Una ladera alta y abierta, lo bastante blanda para escarbar, piedras que voltear en busca de polillas, y una monta\xF1a ya lo bastante llena como para alimentar algo as\xED de grande."
+            hint: "Una ladera alta y abierta, lo bastante blanda para escarbar, piedras que voltear en busca de polillas, y una monta\xF1a ya lo bastante llena como para alimentar algo as\xED de grande.",
+            fieldSign: "Las huellas delanteras muestran garras de 5 a 10 cm. Los dedos quedan casi en l\xEDnea recta, y una regla colocada debajo de ellos cruza la mitad inferior del dedo peque\xF1o o pasa por debajo."
           },
           muskrat: {
-            diet: "Principalmente eneas, ca\xF1as y ra\xEDces; a veces almejas y peces peque\xF1os",
-            fact: "Las ratas almizcleras pueden permanecer bajo el agua hasta 15 minutos con una sola bocanada de aire.",
+            diet: "Sobre todo espada\xF1as, juncos y ra\xEDces; a veces mejillones de agua dulce y peces peque\xF1os",
+            fact: "La rata almizclera aguanta un cuarto de hora bajo el agua con una sola respiraci\xF3n, y en pleno invierno bucea bajo el hielo para desenterrar ra\xEDces de espada\xF1a congeladas y com\xE9rselas ah\xED abajo, a oscuras.",
             hint: "Espada\xF1as que comer y con las que construir sus caba\xF1as, y agua somera sobre sus ra\xEDces para poder seguir comiendo todo el invierno.",
             name: "Rata almizclera",
             preferredHabitat: "Baj\xEDos con ca\xF1as y abundantes eneas",
-            role: "Un roedor mayormente herb\xEDvoro que corta ca\xF1as y eneas, abriendo canales de agua que usan los patos y otra fauna del pantano. Es una presa importante para el vis\xF3n y las nutrias.",
-            shelter: "Madrigueras abovedadas tejidas con ca\xF1as y t\xFAneles en las orillas"
+            role: "La cosechadora de espada\xF1as. Corta los tallos para hacer sus chozas y abre canales por donde luego cazan patos y garzas, alimenta al vis\xF3n, a la nutria y al \xE1guila, y las madrigueras de orilla que abandona son las \xFAnicas casas a las que se muda el vis\xF3n.",
+            shelter: "Chozas en c\xFApula tejidas con espada\xF1a y junco, y madrigueras cavadas en la orilla",
+            fieldSign: "Montones de espada\xF1a cortada sobre una choza hueca de barro que sobresale unos 30 cm del agua marcan sus rondas de comida. Sus excrementos son oscuros, curvos y cil\xEDndricos, de algo m\xE1s de 1 cm, y los deja en troncos y orillas."
           },
           mussel: {
             diet: "Plancton filtrado del agua de mar",
-            fact: "Un solo mejill\xF3n filtra varios litros de agua de mar por hora mientras se alimenta.",
+            fact: "El mejill\xF3n se pega a la roca con hilos que fabrica con su propio pie. Si no le gusta donde cay\xF3, los corta, se arrastra un poco y vuelve a pegarse.",
             hint: "Un filtrador necesita agua que no deje de moverse. Dale roca batida por el oleaje en vez de una poza quieta, y costra de percebes donde puedan asentarse las cr\xEDas.",
-            name: "Mejill\xF3n de California",
-            preferredHabitat: "Costa rocosa expuesta con agua limpia en movimiento",
-            role: "Un filtrador constructor de arrecifes cuyos bancos crean h\xE1bitat para innumerables animales peque\xF1os. Es la presa clave que enlaza a los depredadores superiores de la costa, desde las estrellas de mar ocre hasta las nutrias marinas y los ostreros.",
-            shelter: "Densos bancos anclados a la roca batida por las olas"
+            name: "Mejill\xF3n",
+            preferredHabitat: "Costa rocosa expuesta con agua limpia en movimiento constante",
+            role: "Un molusco que construye su propio arrecife. Los bancos se vuelven tan gruesos que cientos de animales m\xE1s peque\xF1os viven en los huecos entre las conchas, y la mitad de los cazadores de esta costa (estrellas de mar, ostreros, vuelvepiedras, nutrias) en realidad est\xE1n aqu\xED por los mejillones.",
+            shelter: "Bancos densos anclados con hilos de biso a la roca batida por las olas",
+            fieldSign: "En la l\xEDnea de marea aparecen conchas de hasta 13 cm. En vida, cada mejill\xF3n se agarraba a la roca batida por las olas con hilos de biso, un l\xEDquido que baja por un surco del pie y se endurece en cuanto toca el agua de mar."
           },
           "flying-squirrel": {
             diet: "Sobre todo trufas subterr\xE1neas; tambi\xE9n l\xEDquenes, semillas, nueces, fruta e insectos",
-            fact: "Aparecen esporas de hongos en casi todos los excrementos de la ardilla voladora, lo que la convierte en el principal dispersor de trufas del bosque.",
+            fact: "Las ardillas voladoras no vuelan, planean. Bajo luz ultravioleta su pelo brilla de color rosa chicle, algo que nadie not\xF3 hasta que un investigador apunt\xF3 una linterna ultravioleta a los \xE1rboles en 2017.",
             hint: "Un \xE1rbol para anidar y un toc\xF3n, una vez que las ardillas arbor\xEDcolas hayan vuelto.",
             name: "Ardilla voladora del norte",
             preferredHabitat: "Bosque maduro de con\xEDferas de dosel cerrado, rico en hongos micorr\xEDzicos",
             role: "La ardilla voladora del norte es una mutualista clave, la principal dispersora de los hongos micorr\xEDzicos subterr\xE1neos de los que las con\xEDferas dependen para nutrirse. Esta asociaci\xF3n ardilla-hongo-\xE1rbol sostiene la regeneraci\xF3n del bosque. Tambi\xE9n es una presa preferida de b\xFAhos, martas y martas pescadoras, canalizando la energ\xEDa desde la capa f\xFAngica hacia los depredadores superiores.",
-            shelter: "Cavidades de \xE1rbol, viejos agujeros de p\xE1jaro carpintero y nidos entre ramas; se agrupa en invierno"
+            shelter: "Cavidades de \xE1rbol, viejos agujeros de p\xE1jaro carpintero y nidos entre ramas; se agrupa en invierno",
+            fieldSign: "En nieve fresca busca la marca con forma de cuerpo donde una ardilla termin\xF3 su planeo, con huellas peque\xF1as que van de ah\xED al tronco m\xE1s cercano. Solo se mueven de noche."
           },
           "leopard-frog": {
             diet: "Insectos, ara\xF1as, gusanos y otros animales peque\xF1os",
-            fact: "Las ranas leopardo escapan con saltos err\xE1ticos en zigzag directo de vuelta al agua.",
+            fact: "Una rana leopardo asustada corre hacia el agua en saltos en zigzag, as\xED que cuesta seguirla. En el pasto alto, sus manchas oscuras rompen su silueta y parece desvanecerse.",
             hint: "Una charca con nen\xFAfares y unas cuantas casillas de agua abierta.",
             name: "Rana leopardo norte\xF1a",
             preferredHabitat: "Baj\xEDos bordeados de nen\xFAfares",
             role: "Una generalista de boca ancha que come casi cualquier animal peque\xF1o que pueda tragar, desde insectos hasta ranas m\xE1s peque\xF1as. Es una presa clave para garzas, visones y serpientes.",
-            shelter: "Agua poco profunda y m\xE1rgenes con pasto"
+            shelter: "Agua poco profunda y m\xE1rgenes con pasto",
+            fieldSign: "Su llamada es un ronquido grave y traqueteante cortado por gru\xF1idos, como arrastrar despacio un pulgar mojado sobre un globo. En aguas poco profundas, masas redondas de huevos cuelgan de palos sumergidos."
           },
           nuthatch: {
-            diet: "Insectos y ara\xF1as en verano; semillas, bellotas y nueces almacenadas durante el invierno",
-            fact: "Los trepadores barren insectos malolientes alrededor del agujero de su nido, al parecer para enmascarar su olor ante las ardillas.",
+            diet: "Insectos y ara\xF1as de la corteza en verano; bellotas, nueces de carya y semillas guardadas en invierno",
+            fact: "El trepador baja por los troncos cabeza abajo, y as\xED ve insectos metidos en la corteza que todas las aves que trepan hacia arriba pasan de largo.",
             hint: "Un viejo hueco de carpintero al que pueda mudarse directamente, con robles grandes que recorrer y donde esconder semillas.",
             name: "Trepador",
             preferredHabitat: "Bosque maduro caducifolio y mixto con grandes robles y nogales",
-            role: "Los trepadores depredan insectos que viven en la corteza, incluidas orugas de tienda y barrenadores de la madera, ayudando a controlar las plagas del bosque. Al encajar y almacenar bellotas y semillas en la corteza, favorecen la dispersi\xF3n de semillas a corta distancia. Conectan las capas de insectos y de semillas y sirven de presa a halcones y b\xFAhos.",
-            shelter: "Cavidades de \xE1rboles y viejos agujeros de p\xE1jaro carpintero en \xE1rboles maduros de madera dura; tambi\xE9n cajas nido"
+            role: "El trepador lee la corteza al rev\xE9s, y encuentra escarabajos, huevos de insecto y ara\xF1as desde \xE1ngulos que otras aves nunca ven. En oto\xF1o encaja bellotas y semillas en grietas de la corteza para abrirlas despu\xE9s a golpes, y as\xED mueve semillas por el bosque. No puede hacer su propio agujero, as\xED que se muda al que un carpintero velloso dej\xF3 el a\xF1o anterior: sin carpintero no hay trepador.",
+            shelter: "Cavidades naturales y viejos agujeros de carpintero en \xE1rboles maduros de madera dura; no puede excavar el suyo",
+            fieldSign: "Revisa las grietas de la corteza en troncos rugosos: ah\xED encaja nueces y semillas grandes y las abre a martillazos. Un parloteo nasal e insistente suele delatar d\xF3nde est\xE1."
           },
           "painted-turtle": {
-            diet: "Plantas acu\xE1ticas, insectos, peces peque\xF1os y carro\xF1a",
-            fact: "Las tortugas pintadas pasan el invierno bajo el hielo, tomando ox\xEDgeno a trav\xE9s de la piel.",
+            diet: "De adulta, sobre todo plantas acu\xE1ticas y algas; las cr\xEDas y las j\xF3venes comen muchos m\xE1s insectos y carro\xF1a",
+            fact: "La tortuga pintada pasa todo el invierno bajo el hielo sin subir a respirar. Frena tanto su cuerpo que casi no necesita ox\xEDgeno hasta la primavera.",
             hint: "Agua quieta, fondo de barro blando y un tronco inclinado que sobresalga del agua. Sin tronco al sol no hay digesti\xF3n.",
             name: "Tortuga pintada",
             preferredHabitat: "Agua quieta con troncos para asolearse",
-            role: "Un omn\xEDvoro que se asolea, pasta plantas y caza insectos y peces peque\xF1os, y limpia la carro\xF1a. Las cr\xEDas son sobre todo carn\xEDvoras y, con la edad, se inclinan hacia las plantas.",
-            shelter: "Fondos fangosos de estanque; se asolea sobre troncos"
+            role: "La que toma el sol en el pantano. Una tortuga fr\xEDa no puede digerir nada, as\xED que un tronco al sol es una necesidad para comer y no un lujo. A medida que crecen, las tortugas pintadas pasan de cazar insectos a comer plantas.",
+            shelter: "Fondos lodosos de estanque; sube a los troncos a tomar el sol",
+            fieldSign: "En mayo y junio la hembra cava un hoyo en forma de matraz en suelo arenoso y desnudo, bien lejos del agua, y pone de 5 a 8 huevos blancos y ovalados. Si hay c\xE1scaras rotas alrededor de un hoyo abierto, un mapache o un zorro lleg\xF3 antes."
           },
           "brown-pelican": {
             diet: "Peque\xF1os peces de cardumen, especialmente anchoas",
-            fact: "Los pel\xEDcanos pardos se lanzan en picada desde hasta 20 metros de altura, girando para proteger el cuello en el impacto.",
+            fact: "El pel\xEDcano pardo se zambulle desde hasta 18 m de altura y golpea el agua con fuerza suficiente para aturdir a los peces. Justo antes del impacto gira hacia la izquierda para proteger la tr\xE1quea y la garganta.",
             hint: "Un espacio tranquilo para posarse y agua donde pescar.",
             name: "Pel\xEDcano pardo",
             preferredHabitat: "Agua costera rica en peces con posaderos tranquilos",
             role: "Un especialista en peces que caza en picada y cuya recuperaci\xF3n tras el DDT es un gran \xE9xito de conservaci\xF3n. Su presencia indica card\xFAmenes sanos de peces forrajeros como las anchoas en el agua cercana a la costa.",
-            shelter: "Posaderos tranquilos en rocas y bancos de arena"
+            shelter: "Posaderos tranquilos en rocas y bancos de arena",
+            fieldSign: "Los adultos son casi mudos, as\xED que la se\xF1al es la zambullida: el pel\xEDcano pliega las alas y cae de cabeza desde hasta 20 m de altura. En el nido cierra el pico de golpe con un chasquido fuerte."
           },
           phainopepla: {
-            diet: "Bayas de mu\xE9rdago e insectos voladores",
-            fact: "El capulinero negro es el principal dispersor de semillas del mu\xE9rdago del desierto; ambos dependen uno del otro.",
+            diet: "Bayas de mu\xE9rdago en invierno, insectos voladores el resto del a\xF1o",
+            fact: "El capulinero puede comer m\xE1s de mil bayas de mu\xE9rdago en un d\xEDa, y va esparciendo las semillas pegajosas de rama en rama.",
             hint: "El mu\xE9rdago en un mezquite es toda la historia: las bayas son la cena y la mata es el nido. Aun as\xED baja a beber.",
             name: "Capulinero negro",
-            preferredHabitat: "Desierto con matorral y agua cerca",
-            role: "Un ave canora lustrosa del desierto cuya dieta invernal se compone sobre todo de bayas de mu\xE9rdago del desierto, m\xE1s insectos capturados al vuelo. Es un dispersor crucial de semillas de mu\xE9rdago y un omn\xEDvoro de fruta e insectos. Serpientes y rapaces lo depredan.",
-            shelter: "Matorral alto del desierto"
+            preferredHabitat: "Mezquites con mu\xE9rdago y agua cerca",
+            role: "El \xFAnico jardinero fiable del mu\xE9rdago; casi nadie m\xE1s toca las bayas. La planta solo crece en mezquite, palo fierro y acacia, as\xED que esta ave negra y brillante de ojos rojos necesita esos \xE1rboles tanto como el mu\xE9rdago. Fuera de la temporada de bayas atrapa insectos al vuelo.",
+            shelter: "Un peque\xF1o nido de copa en un mezquite o palo fierro, casi siempre oculto en una mata de mu\xE9rdago",
+            fieldSign: "El nido es una copa pulcra de ramitas de unos 10 cm, unida con seda de ara\xF1a y puesta entre 2 y 5 m de altura, a menudo dentro de una mata de mu\xE9rdago del desierto. Su llamada habitual es un uorp suave."
           },
           pika: {
-            diet: "Pastos, herb\xE1ceas y flores silvestres, recolectados y secados en pajares para el invierno",
-            fact: "Las pikas cortan y secan al sol peque\xF1os montones de plantas para comerlos bajo la nieve del invierno.",
+            diet: "Pastos, hierbas, flores silvestres y liquen, cortados en verde y secados en montones para el invierno",
+            fact: "La pika se pasa todo el verano cortando flores y pasto y apil\xE1ndolos en peque\xF1os almiares bajo las rocas, y luego se los va comiendo a oscuras bajo la nieve.",
             hint: "Talud profundo donde desaparecer con flores a un par de zancadas, y luego un henil. Sin heno curado no aguanta el invierno.",
-            name: "Pika americana",
-            preferredHabitat: "Laderas de talud y pilas de rocas que bordean praderas alpinas floridas",
-            role: "Un diminuto pariente de los conejos que habita el talud y motor de la red tr\xF3fica alpina. Pasa el verano recolectando pajares de herb\xE1ceas y pastos para sobrevivir bajo la nieve. A las pikas las cazan por igual comadrejas, martas, zorros y \xE1guilas.",
-            shelter: "Huecos frescos en lo profundo del talud y la roca fragmentada"
+            name: "Pika",
+            preferredHabitat: "Talud profundo y estable con pasto alpino en flor justo en el borde",
+            role: "Una prima de los conejos con forma de h\xE1mster que vive en los huecos del talud y chilla a todo lo que se acerca. Se sobrecalienta con una hora de sol c\xE1lido, as\xED que trabaja al amanecer y al anochecer, y ya ha desaparecido de los pedregales m\xE1s bajos y calurosos, lo que la convierte en la alarma temprana de la monta\xF1a. La cazan comadrejas, martas, zorros, glotones y \xE1guilas.",
+            shelter: "Huecos frescos en lo profundo del talud y la roca fragmentada",
+            fieldSign: "Bajo el talud, los montones de pasto y flores curados crecen durante el verano y pueden llegar a 90 cm de ancho, apilados en el mismo sitio a\xF1o tras a\xF1o. La delata un silbido agudo o un maullido corto."
           },
           "pileated-woodpecker": {
-            diet: "Hormigas carpinteras y larvas de escarabajos perforadores; tambi\xE9n termitas, bayas y nueces",
-            fact: "Sus profundas excavaciones rectangulares pueden ser tan grandes como para partir en dos un \xE1rbol peque\xF1o.",
+            diet: "Sobre todo hormigas carpinteras y larvas de escarabajos perforadores; tambi\xE9n bayas y nueces",
+            fact: "El picamaderos talla agujeros rectangulares tan profundos en troncos podridos que un \xE1rbol peque\xF1o puede partirse en dos por donde estuvo trabajando.",
             hint: "Troncos secos en pie grandes (en plural, y gruesos), m\xE1s troncos en el suelo lo bastante podridos y huecos como para desgarrarlos de una vez.",
             name: "Picamaderos norteamericano",
-            preferredHabitat: "Bosque maduro y primario con grandes troncos secos en pie y troncos ca\xEDdos",
-            role: "El picamaderos norteamericano es un ingeniero de ecosistemas y especie clave cuyas grandes cavidades se convierten en hogares para patos joyuyo, ardillas voladoras, martas pescadoras, murci\xE9lagos y b\xFAhos barrados. Regula las poblaciones de hormigas carpinteras y escarabajos y abre la madera en descomposici\xF3n a hongos y descomponedores. Se ubica como consumidor secundario y alimenta a rapaces y must\xE9lidos.",
-            shelter: "Excava cada a\xF1o una nueva cavidad de nido rectangular en grandes troncos secos en pie"
+            preferredHabitat: "Bosque maduro con \xE1rboles secos en pie de gran di\xE1metro y muchos troncos grandes ca\xEDdos",
+            role: "Es el casero del bosque. Cada primavera talla un agujero nuevo para anidar y nunca reutiliza el anterior, y los que deja se vuelven hogar de patos joyuyo, ardillas voladoras, martas pescadoras, murci\xE9lagos y b\xFAhos, que no pueden hacer uno por su cuenta. Necesita dos cosas que le faltan a un bosque ordenado: \xE1rboles secos en pie lo bastante gruesos para una cavidad, y troncos ca\xEDdos lo bastante podridos para llenarse de hormigas carpinteras. Devu\xE9lvele eso y lo sigue una docena de especies m\xE1s.",
+            shelter: "Excava cada a\xF1o una cavidad rectangular nueva en un gran \xE1rbol seco y deja atr\xE1s la del a\xF1o anterior",
+            fieldSign: "Excavaciones rectangulares de 30 cm o m\xE1s, talladas a fondo en madera muerta en busca de hormigas carpinteras, con astillas grandes al pie del tronco. Las entradas de los nidos son alargadas, y el tamborileo es un redoble grave de tres segundos."
           },
           "pine-marten": {
             diet: "Campa\xF1oles, ardillas rojas, picas, liebres, aves, huevos, insectos y bayas",
-            fact: "Las martas cazan bajo la capa de nieve invernal por t\xFAneles que otros no pueden alcanzar.",
+            fact: "En invierno la marta caza dentro de la nieve, en los huecos entre el ventisquero y el suelo, donde ning\xFAn otro animal de su tama\xF1o puede seguirla.",
             hint: "El h\xE1bitat de este no se construye con rocas y flores. Necesita un rodal de \xE1rboles de verdad, madera muerta en el suelo y liebres ya viviendo all\xED.",
             name: "Marta americana",
-            preferredHabitat: "Bosque de l\xEDmite arb\xF3reo estructuralmente complejo con cobertura rocosa",
-            role: "Una \xE1gil comadreja del l\xEDmite arb\xF3reo que caza campa\xF1oles, ardillas, picas y liebres j\xF3venes, sumando bayas e insectos seg\xFAn la temporada. Recorre bosque y roca complejos, incluso bajo la capa de nieve. B\xFAhos cornudos, \xE1guilas y carn\xEDvoros mayores la depredan.",
-            shelter: "Madrigueras en cavidades de \xE1rboles, troncos huecos, tocones y grietas de roca"
+            preferredHabitat: "Bosque variado en el l\xEDmite arbolado, con \xE1rboles grandes, madera muerta y rocas",
+            role: "Una comadreja del tama\xF1o de un gato, igual de c\xF3moda en las copas que en los t\xFAneles de nieve. Caza campa\xF1oles, picas, liebres j\xF3venes y aves, y come bayas a finales del verano. Lo que m\xE1s necesita es un bosque con estructura, as\xED que una ladera talada se queda sin martas aunque las presas sigan ah\xED. Las \xE1guilas la cazan.",
+            shelter: "Guaridas en troncos huecos, cavidades de \xE1rbol y grietas, casi siempre bajo nieve profunda",
+            fieldSign: "En nieve profunda el rastro son pares de huellas, un trote de dos en dos en el que una pata cae casi en la huella de la otra. Cada huella delantera muestra cinco dedos y mide entre 4 y 7 cm."
           },
           porcupine: {
-            diet: "Herb\xEDvoro estricto: corteza interna en invierno; brotes, ramitas, hojas y frutos secos en meses c\xE1lidos",
-            fact: "La marta pescadora es uno de los pocos depredadores capaces de matar puercoespines, volte\xE1ndolos para alcanzar el vientre sin p\xFAas.",
+            diet: "Casi por completo herb\xEDvoro (corteza interna en invierno; brotes, ramitas y hojas en verano), aunque roe astas ca\xEDdas y huesos por sus minerales",
+            fact: "El puercoesp\xEDn no puede lanzar las p\xFAas. Simplemente se clavan en lo que choca con \xE9l. Las puntas llevan un antibi\xF3tico natural, as\xED que un puercoesp\xEDn que cae de un \xE1rbol sobre s\xED mismo casi siempre se cura bien.",
             hint: "Corteza de cicuta y de pino de la que vivir todo el invierno, y un tronco hueco o una guarida de roca donde dormir el d\xEDa.",
             name: "Puercoesp\xEDn",
-            preferredHabitat: "Bosque de con\xEDferas y mixto con \xE1rboles de corteza comestible",
-            role: "Los puercoespines son ingenieros del ecosistema cuyo descortezado mata o deforma \xE1rboles, creando \xE1rboles muertos en pie para las aves que anidan en cavidades y diversificando la estructura del bosque. Su consumo de frutos secos compite con venados y ardillas. Son la principal base de presas de las martas pescadoras y una comida complementaria para linces y osos.",
-            shelter: "Guaridas en rocas, troncos huecos y copas de \xE1rboles; reutiliza las mismas guaridas por temporada"
+            preferredHabitat: "Bosque mixto y de con\xEDferas con \xE1rboles de corteza gruesa, sobre todo tsugas, y guaridas de roca o tronco debajo",
+            role: "El puercoesp\xEDn mejora el bosque da\xF1\xE1ndolo. Al arrancar corteza mata ramas y \xE1rboles enteros, y esos \xE1rboles moribundos se vuelven los troncos secos, l\xE1minas de corteza suelta y cavidades a las que se mudan carpinteros, murci\xE9lagos y mam\xEDferos: la cena de un animal es la casa de otro. Come las mismas nueces que las ardillas y los wapit\xEDes, y es la \xFAnica raz\xF3n por la que una marta pescadora se molestar\xEDa en vivir aqu\xED.",
+            shelter: "Guaridas de roca y troncos huecos, reutilizadas temporada tras temporada; tambi\xE9n descansa en lo alto de las copas",
+            fieldSign: "Los excrementos se acumulan dentro y alrededor de la entrada de sus guaridas, en \xE1rboles huecos, tocones y grietas rocosas. Arriba, busca corteza arrancada de troncos y ramas grandes; abajo, ramitas cortadas y trozos de corteza por el suelo."
           },
           "praying-mantis": {
-            diet: "Depredadora de emboscada que come insectos vivos: abejas, saltamontes y m\xE1s",
-            fact: "Una mantis religiosa puede girar la cabeza casi 180 grados, algo \xFAnico entre los insectos, para un amplio campo de visi\xF3n.",
+            diet: "Insectos vivos atrapados por emboscada: saltamontes, abejas, mariposas y todo lo que pase por delante",
+            fact: "La mantis tiene un solo o\xEDdo, en medio del pecho, afinado para las llamadas de los murci\xE9lagos. Cuando oye cazar a uno, pliega las alas y se lanza en picada.",
             hint: "Deja los tallos secos y r\xEDgidos en pie todo el invierno. Ah\xED es donde se pega la ooteca de espuma, y cortarlos en oto\xF1o corta la nidada del verano siguiente.",
             name: "Mantis religiosa",
-            preferredHabitat: "Praderas y bordes de matorral con vegetaci\xF3n densa para emboscar",
-            role: "Un mesodepredador de emboscada que se sienta al acecho y captura presas con sus patas delanteras espinosas en un ataque m\xE1s r\xE1pido que un parpadeo. Como generalista, come saltamontes, abejas, escarabajos y otros insectos, ayudando a regular su n\xFAmero. A su vez es capturada por aves, culebras de jarretera y peque\xF1os b\xFAhos.",
-            shelter: "Se posa inm\xF3vil sobre las plantas; pone huevos en una ooteca espumosa"
+            preferredHabitat: "Praderas y bordes con flores, con vegetaci\xF3n en pie donde tender emboscadas",
+            role: "Una cazadora de emboscada inm\xF3vil que dispara sus patas espinosas m\xE1s r\xE1pido que un parpadeo y gira la cabeza casi por completo para mirarte. No es una especialista en control de plagas: toma lo que pase, y eso incluye saltamontes, pero tambi\xE9n abejorros, abejas cortadoras de hojas y orugas de monarca. A su vez la comen azulejos, praderos, culebras de jarretera y murci\xE9lagos.",
+            shelter: "Se posa inm\xF3vil en las plantas; pega a un tallo firme un estuche de espuma con los huevos para el invierno",
+            fieldSign: "En oto\xF1o la hembra pone en una ramita una masa p\xE1lida y espumosa que se seca en un estuche de huevos marr\xF3n, como de papel, de hasta 4 cm. Ah\xED pasa el invierno, y las ninfas salen a finales del invierno o en primavera."
           },
           "white-tailed-ptarmigan": {
             diet: "Brotes, ramitas, hojas, semillas y flores; el sauce es su \xFAnico alimento invernal",
@@ -1360,25 +1487,28 @@ var require_content = __commonJS({
             name: "Lag\xF3podo coliblanco",
             preferredHabitat: "Tundra alpina sobre el l\xEDmite arb\xF3reo todo el a\xF1o, invernando en cuencas de sauce",
             role: "Un urogallo alpino de camuflaje excelente que pasta brotes, hojas y semillas, sobreviviendo el invierno casi por completo a base de sauce. Cada invierno le crecen 'raquetas' de plumas en las patas. \xC1guilas, zorros, comadrejas y martas lo cazan a \xE9l y a sus polluelos.",
-            shelter: "Camas camufladas en el suelo entre rocas alpinas cubiertas de l\xEDquenes"
+            shelter: "Camas camufladas en el suelo entre rocas alpinas cubiertas de l\xEDquenes",
+            fieldSign: "En invierno la se\xF1al es el refugio en la nieve: un hoyo de hasta 30 cm excavado en un ventisquero, casi siempre en una hondonada con sauces en el l\xEDmite del bosque o por debajo, donde un ave esper\xF3 a que pasaran el fr\xEDo y el viento."
           },
           raccoon: {
-            diet: "Oportunista: cangrejos de r\xEDo, insectos, ranas, peces, mam\xEDferos peque\xF1os, huevos de aves, fruta y nueces",
-            fact: "Las sensibles patas delanteras del mapache tienen unas cuatro veces m\xE1s receptores t\xE1ctiles que receptores de luz tienen sus ojos.",
+            diet: "Oportunista: cangrejos de r\xEDo, insectos, lombrices, ranas, huevos y fruta, con menos presas vertebradas de lo que la gente supone",
+            fact: "El mapache ve con las manos. Sus patas delanteras tienen de cuatro a cinco veces m\xE1s nervios del tacto que las de la mayor\xEDa de los mam\xEDferos, y mira hacia otro lado mientras sus dedos leen el fondo del arroyo.",
             hint: "Un tronco hueco donde hacer la guarida y una orilla somera y pedregosa donde palpar. Caza con las manos, no con los ojos.",
             name: "Mapache",
-            preferredHabitat: "Bosque h\xFAmedo cerca del agua para forrajear y chapotear",
-            role: "Los mapaches son omn\xEDvoros adaptables que regulan cangrejos de r\xEDo, ranas e invertebrados, a la vez que dispersan semillas de fruta y depredan nidos de aves. Su alta densidad los hace un importante conector de nivel medio entre las redes acu\xE1tica y del bosque. Coyotes, b\xFAhos grandes y linces los mantienen en el nivel de los mesodepredadores.",
-            shelter: "Prefiere guaridas en \xE1rboles huecos; tambi\xE9n grietas rocosas, madrigueras y estructuras"
+            preferredHabitat: "Bosque h\xFAmedo junto a agua lo bastante baja para meterse y tantear",
+            role: "El mapache lleva el arroyo al bosque: encuentra a tientas cangrejos e insectos en los bajos y descarga esa energ\xEDa orilla arriba, soltando semillas de fruta por el camino. Tambi\xE9n es el gran ladr\xF3n de nidos de este bosque: el mismo conjunto de cavidades que permite mudarse a patos joyuyo y ardillas voladoras le da al mapache una lista de puertas que probar.",
+            shelter: "Prefiere guaridas en \xE1rboles huecos; tambi\xE9n grietas rocosas, madrigueras y estructuras",
+            fieldSign: "La huella trasera mide de 8 a 11 cm y parece el pie descalzo de un ni\xF1o peque\xF1o; la delantera mide unos 7,5 cm y parece una mano. Las cuatro muestran cinco dedos y garras."
           },
           rattlesnake: {
-            diet: "Roedores y peque\xF1os mam\xEDferos",
+            diet: "Roedores y mam\xEDferos peque\xF1os; de vez en cuando aves y lagartijas",
             fact: "A\xF1ade un segmento al cascabel en cada muda, pero los segmentos se rompen, as\xED que no se puede contar su edad.",
             hint: "Una guarida de invierno profunda a la que pueda volver todos los a\xF1os, roca c\xE1lida donde esperar y roedores movi\xE9ndose cerca.",
-            name: "Serpiente de cascabel occidental",
-            preferredHabitat: "Refugio rocoso cerca de senderos concurridos de roedores",
-            role: "Un depredador venenoso de emboscada y un control clave de las poblaciones de roedores del desierto. Traga a sus presas enteras y come solo cada pocas semanas. Correcaminos, halcones y coyotes est\xE1n entre sus depredadores.",
-            shelter: "Grietas entre rocas y madrigueras"
+            name: "Serpiente de cascabel",
+            preferredHabitat: "Refugio rocoso a tiro de senderos de roedores con mucho tr\xE1nsito",
+            role: "Una cazadora de emboscada que se queda d\xEDas junto a un sendero de roedores, muerde, suelta y luego sigue el rastro de olor hasta el cuerpo. Puede comer solo una vez al mes, lo que la hace un freno lento pero constante para los roedores. Cada invierno vuelve a la misma guarida de roca que us\xF3 el a\xF1o anterior, y el anterior.",
+            shelter: "Grietas de roca y madrigueras; en invierno, una fisura profunda donde no llega la helada",
+            fieldSign: "Cada muda a\xF1ade un segmento al cascabel, y puede mudar de una a cuatro veces al a\xF1o. El sonido viene de los segmentos que chocan entre s\xED cuando la cola vibra 60 o m\xE1s veces por segundo."
           },
           "gray-fox": {
             name: "Zorro gris",
@@ -1387,52 +1517,58 @@ var require_content = __commonJS({
             preferredHabitat: "Bordes de bosque con matorral y viejos claros en regeneraci\xF3n, con cobertura enmara\xF1ada y trepable",
             fact: "Es uno de los dos \xFAnicos c\xE1nidos del mundo que trepan a los \xE1rboles. Clava sus garras curvas en la corteza, sube por el tronco como un gato y duerme la siesta a diez metros de altura, donde nada que lo cace puede seguirlo.",
             role: "El zorro trepador del bosque. Recorre los bordes de matorral en busca de ratones, conejos y aves que anidan en el suelo, y luego sube derecho por un tronco tras ardillas, nidos y uvas. A finales del verano come tanta fruta que sus excrementos son medio semillas, lo que planta la siguiente generaci\xF3n de zarzales a lo largo de todo el borde. Los linces rojos lo matan si lo pillan a descubierto y los b\xFAhos cornudos se llevan a sus cr\xEDas, as\xED que siempre mantiene un \xE1rbol trepable a un sprint de distancia.",
-            hint: "Un borde de matorral por donde cazar, un talud seco donde hacer la madriguera y algo le\xF1oso donde trepar: subir derecho por un tronco es como este escapa de lo que sea m\xE1s grande. Aqu\xED la fruta importa tanto como los ratones."
+            hint: "Un borde de matorral por donde cazar, un talud seco donde hacer la madriguera y algo le\xF1oso donde trepar: subir derecho por un tronco es como este escapa de lo que sea m\xE1s grande. Aqu\xED la fruta importa tanto como los ratones.",
+            fieldSign: "Hace la guarida en troncos huecos, en pie o ca\xEDdos, y en grietas de roca, forradas de corteza y hojas desmenuzadas, a veces a 9 m de altura en una rama hueca, porque es uno de los pocos c\xE1nidos que trepan \xE1rboles."
           },
           "red-fox": {
             diet: "Ratones de campo, conejos, ardillas, aves e insectos; tambi\xE9n bayas y carro\xF1a",
-            fact: "Al 'ratonear', los zorros rojos tienden a saltar orientados hacia el noreste magn\xE9tico, al parecer usando el campo magn\xE9tico de la Tierra como tel\xE9metro para calcular el salto.",
+            fact: "Antes de saltar sobre un rat\xF3n oculto bajo la nieve, el zorro rojo suele girarse hacia el noreste. Los cient\xEDficos creen que podr\xEDa usar el campo magn\xE9tico de la Tierra para calcular el salto.",
             hint: "Solo regresa cuando los animales peque\xF1os han vuelto, con cobertura para hacer madriguera y una pradera equilibrada.",
             name: "Zorro rojo",
             preferredHabitat: "Praderas, bordes de tierras de cultivo y setos por el campo abierto",
             role: "Un mesodepredador generalista que ayuda a controlar las poblaciones de roedores y conejos, cazando al acecho y salto, y completando su dieta con insectos, bayas y carro\xF1a. Con depredadores mayores como los coyotes ausentes de esta lista, se ubica cerca de la cima de la red tr\xF3fica de la pradera.",
-            shelter: "Cava madrigueras de tierra o agranda otras existentes; usa matorrales y huecos"
+            shelter: "Cava madrigueras de tierra o agranda otras existentes; usa matorrales y huecos",
+            fieldSign: "El zorro rojo camina casi en una sola l\xEDnea y pisa con las patas traseras las huellas de las delanteras. Cada huella mide unos 5 cm, y las crestas entre las almohadillas dibujan una X en los huecos."
           },
           "red-tailed-hawk": {
             diet: "Sobre todo mam\xEDferos peque\xF1os (ratones de campo, ardillas terrestres, conejos); tambi\xE9n aves y serpientes",
-            fact: "Ese penetrante grito de '\xE1guila' de las pel\xEDculas casi siempre es en realidad el de un halc\xF3n de cola roja.",
+            fact: "Ese grito de \xE1guila que sale en todas las pel\xEDculas es de un halc\xF3n de cola roja. Las \xE1guilas calvas de verdad suenan como gaviotas chillonas, as\xED que el cine cambi\xF3 el sonido sin decir nada.",
             hint: "La copa de un \xE1rbol alto para el nido de ramas, pasto abierto sobre el que cazar y una pradera ya llena de mam\xEDferos peque\xF1os. El agua la saca de sus presas.",
             name: "Halc\xF3n de cola roja",
             preferredHabitat: "Campo abierto: pastizales, campos y praderas vistos desde lo alto",
-            role: "El cazador diurno dominante de la pradera, que planea con sus amplias alas o vigila desde un posadero a las presas de abajo. Al cazar ratones de campo, ardillas terrestres, conejos y aves, mantiene a raya el n\xFAmero de herb\xEDvoros. Los adultos pr\xE1cticamente no tienen depredadores en la pradera.",
-            shelter: "Voluminoso nido de ramas en la copa de un \xE1rbol alto o en la cornisa de un acantilado"
+            role: "El cazador diurno de esta pradera, que da vueltas con alas anchas y planas o se posa en un poste a mirar el pasto. Es pesado y fuerte, hecho para tomar presas del suelo (topillos, ardillas terrestres, conejos, serpientes) y no para perseguir aves por el aire. El enorme nido de ramas que construye lo hereda un b\xFAho cornudo al invierno siguiente.",
+            shelter: "Voluminoso nido de ramas en la copa de un \xE1rbol alto o en la cornisa de un acantilado",
+            fieldSign: "Lo delata la voz: un chillido ronco, quiiii-arr, que dura de dos a tres segundos y suele lanzar mientras planea. En el cortejo a\xF1ade un chuirc agudo, repetido varias veces."
           },
           "red-winged-blackbird": {
             diet: "Insectos en verano, semillas y grano el resto del a\xF1o",
-            fact: "Los tordos sargento machos pueden ocultar o exhibir a voluntad sus charreteras escarlata.",
+            fact: "El tordo macho puede encender y apagar las manchas rojas de los hombros. Abiertas del todo provocan peleas; escondidas bajo las plumas negras lo dejan cruzar el territorio de un rival sin que nadie lo note.",
             hint: "Tallos en pie con agua debajo. El nido va cosido alrededor de las ca\xF1as, y el agua de abajo es la alarma antirrobo.",
             name: "Tordo sargento",
-            preferredHabitat: "Densos ca\xF1averales y pantanos de eneas",
-            role: "Un ave cantora del pantano abundante y ruidosa que come insectos y semillas. Los machos defienden con fiereza territorios en el ca\xF1averal que pueden albergar una docena de nidos.",
-            shelter: "Nidos en forma de taza tejidos entre las ca\xF1as en pie"
+            preferredHabitat: "Espada\xF1ales y ca\xF1averales densos con agua debajo",
+            role: "El ave m\xE1s ruidosa del pantano y la primera en volver en primavera. Caza insectos todo el verano y come semillas el resto del a\xF1o, y enrolla su nido alrededor de tallos en pie con agua debajo: un foso que el vis\xF3n no quiere cruzar.",
+            shelter: "Nidos de copa enrollados en varios tallos verticales dentro del agua",
+            fieldSign: "El nido es una copa de 10 a 18 cm de ancho, amarrada con fibras vegetales a varios tallos de espada\xF1a en pie justo encima del agua y revocada por dentro con barro. En un nido contaron 142 hojas de espada\xF1a."
           },
           "river-otter": {
-            diet: "Peces, cangrejos de r\xEDo, ranas y otros animales acu\xE1ticos",
-            fact: "Las nutrias de r\xEDo pueden contener la respiraci\xF3n bajo el agua hasta ocho minutos mientras cazan.",
+            diet: "Peces, cangrejos de r\xEDo, mejillones, ranas y otros animales acu\xE1ticos",
+            fact: "El pelaje de la nutria tiene unos 57 000 pelos por cent\xEDmetro cuadrado. Lo que la mantiene caliente en agua helada es el aire atrapado entre tanto pelo, no una capa de grasa.",
             hint: "Mucha agua limpia y conectada, peces y cangrejos de r\xEDo en abundancia, y una vieja madriguera de orilla hecha por castores, con puerta bajo el agua.",
             name: "Nutria de r\xEDo",
-            preferredHabitat: "Agua limpia rica en peces y presas lentas",
-            role: "Un \xE1gil mesodepredador acu\xE1tico que patrulla los canales en busca de peces y cangrejos de r\xEDo. Las nutrias mantienen a raya el n\xFAmero de peces y anfibios y son se\xF1al de agua limpia y bien conectada.",
-            shelter: "Madrigueras en las orillas con entradas bajo el agua"
+            preferredHabitat: "Agua limpia y conectada, rica en peces y presas lentas",
+            role: "La mejor nadadora del pantano y la cazadora principal bajo la superficie. Las nutrias necesitan mucha agua limpia y conectada y una guarida que no cavaron ellas, as\xED que una nutria aqu\xED significa que el castor volvi\xF3 primero, y que las \xE1guilas por fin tienen a qui\xE9n robarle.",
+            shelter: "Guaridas en la orilla con entradas bajo el agua, casi siempre una vieja madriguera de castor",
+            fieldSign: "Las nutrias tienen letrinas en orillas elevadas: vegetaci\xF3n aplastada, montoncitos de plantas rastrilladas y excrementos llenos de escamas y restos de cangrejo. En la nieve su rastro alterna deslizamientos y huellas, como una l\xEDnea de puntos y rayas."
           },
           roadrunner: {
-            diet: "Lagartijas, insectos, escorpiones y peque\xF1as serpientes",
-            fact: "Golpea a sus presas grandes contra las rocas para romperles los huesos, y llega a matar y comer serpientes de cascabel.",
+            diet: "Lagartijas, insectos grandes, milpi\xE9s, escorpiones, tar\xE1ntulas, aves peque\xF1as, roedores y serpientes",
+            fact: "El correcaminos alcanza unos 32 km/h y prefiere correr a volar. Es lo bastante r\xE1pido para atrapar lagartijas e incluso serpientes de cascabel peque\xF1as.",
             hint: "Terreno abierto donde correr a fondo y una espesura espinosa donde anidar, con lagartijas y bichos grandes que perseguir entre lo uno y lo otro.",
             name: "Correcaminos",
-            preferredHabitat: "Terreno de caza abierto con bordes de matorral",
-            role: "Un ave depredadora corredora que persigue lagartijas, insectos, escorpiones y serpientes. Es un mesodepredador clave de peque\xF1os reptiles y artr\xF3podos del desierto. Coyotes y halcones lo cazan.",
-            shelter: "Nidos bajos en matorral y cactus"
+            preferredHabitat: "Terreno abierto donde correr, interrumpido por matorrales espinosos",
+            role: "El terror diurno de todo lo peque\xF1o y r\xE1pido: lagartijas, tar\xE1ntulas, escorpiones, milpi\xE9s, otras aves. Es adem\xE1s una de las poqu\xEDsimas aves que se pelean con una serpiente de cascabel. Necesita las dos mitades de su casa: suelo abierto por donde correr y un espinar lo bastante alto para que un puma no alcance a sus pichones.",
+            shelter: "Nidos bajos en matorral y cactus",
+            fieldSign: "Dos dedos apuntan hacia adelante y dos hacia atr\xE1s, as\xED que la huella es una X clara en el polvo. Su llamada son de seis a ocho arrullos, cada uno m\xE1s grave que el anterior, y suele confundirse con la de una paloma huilota."
           },
           "gray-crowned-rosy-finch": {
             diet: "Diminutas semillas de plantas alpinas e insectos, a menudo recogidos de los neveros",
@@ -1441,115 +1577,128 @@ var require_content = __commonJS({
             name: "Pinz\xF3n monta\xF1\xE9s de corona gris",
             preferredHabitat: "Zonas alpinas sobre el l\xEDmite arb\xF3reo: talud, pedregal, acantilados y glaciares",
             role: "Un ave canora de gran altitud que salta por la nieve y el talud recogiendo semillas transportadas por el viento e insectos ateridos. Anida en grietas de roca sobre el l\xEDmite arb\xF3reo. Halcones y gavilanes son sus principales depredadores.",
-            shelter: "Voluminosa copa de musgo y pasto metida en una grieta de acantilado o el talud"
+            shelter: "Voluminosa copa de musgo y pasto metida en una grieta de acantilado o el talud",
+            fieldSign: "El nido es una copa de musgo, liquen y juncia de unos 11 cm, forrada de pelo y plumas y encajada en lo hondo de una grieta de acantilado o pedregal. Busca aves que saltan por los neveros tras insectos tra\xEDdos por el viento."
           },
           sanderling: {
-            diet: "Cangrejos peque\xF1os, anf\xEDpodos, gusanos y moluscos",
-            fact: "Los playeros blancos persiguen las olas que retroceden en peque\xF1as carreras afanosas para atrapar invertebrados varados.",
+            diet: "Pulgas de playa, pulgas de mar, anf\xEDpodos, gusanos y moluscos peque\xF1os",
+            fact: "El playero blanco anida en el \xC1rtico y pasa el invierno en playas tan lejanas como las de Sudam\xE9rica, a menudo en el mismo tramo de arena cada a\xF1o.",
             hint: "La franja mojada donde se acaban las olas, con arena abierta detr\xE1s. No plantes nada aqu\xED: esta ave come justo donde resbala el agua.",
             name: "Playero blanco",
-            preferredHabitat: "L\xEDnea de oleaje arenosa y playa batida por las olas",
-            role: "Un playero que persigue las olas y se alimenta de peque\xF1os crust\xE1ceos y gusanos removidos por el oleaje. Los halcones son un depredador clave, y sus bandadas de invierno reflejan la salud de las playas de arena abiertas.",
-            shelter: "Playa abierta por encima de la l\xEDnea del oleaje"
+            preferredHabitat: "La franja mojada donde llegan las olas en una playa de arena abierta",
+            role: "Un especialista en la franja de agua que sube y baja al borde del mar, donde come los peque\xF1os crust\xE1ceos que el oleaje remueve sin parar. Sus bandadas dependen de cu\xE1nta vida produce la l\xEDnea de algas varadas, as\xED que una playa rastrillada y limpia es una playa sin playeros.",
+            shelter: "Playa abierta por encima de la l\xEDnea del oleaje",
+            fieldSign: "Al playero blanco le falta el dedo trasero, as\xED que sus huellas muestran tres dedos hacia adelante y ninguna marca atr\xE1s: l\xEDneas de pisadas peque\xF1as que suben y bajan por la arena mojada mientras persigue cada ola."
           },
           "sandhill-crane": {
-            diet: "Granos, tub\xE9rculos, insectos y animales peque\xF1os",
-            fact: "Las grullas canadienses se emparejan de por vida y eligen pareja mediante danzas de saltos y reverencias.",
+            diet: "Granos, tub\xE9rculos, insectos, cangrejos de r\xEDo y animales peque\xF1os",
+            fact: "Las grullas bailan para elegir pareja: saltan, hacen reverencias y lanzan palitos al aire, y las parejas suelen seguir juntas toda la vida. Su llamada llega tan lejos porque la tr\xE1quea se enrolla dentro del estern\xF3n como una trompeta.",
             hint: "Esta quiere espacio y silencio. Construye un pantano amplio y bien equilibrado, y amontona un nido por encima de la l\xEDnea del agua.",
             name: "Grulla canadiense",
             preferredHabitat: "Pantano amplio, tranquilo y restaurado",
-            role: "Un omn\xEDvoro majestuoso del pantano abierto que sondea en busca de tub\xE9rculos y grano y atrapa insectos y animales peque\xF1os. Su presencia se\xF1ala un humedal amplio y sano.",
-            shelter: "Grandes mont\xEDculos en el suelo de plantas de pantano cerca de agua quieta"
+            role: "El ave m\xE1s alta del pantano y la \xFAltima en llegar. Las grullas hurgan en el lodo en busca de tub\xE9rculos y atrapan ranas, cangrejos e insectos, y solo se instalan donde el agua es amplia, tranquila y est\xE1 sana de verdad.",
+            shelter: "Grandes montones de plantas del pantano apiladas en agua poco profunda",
+            fieldSign: "Su trompeteo vibrante se oye hasta a 4 km; cada llamada dura un par de segundos y casi siempre van varias seguidas. Las bandadas suelen llamar desde tan alto que las oyes sin llegar a verlas."
           },
           scorpion: {
-            diet: "Insectos, ara\xF1as y otros peque\xF1os invertebrados",
-            fact: "Los escorpiones brillan azul-verdoso bajo la luz ultravioleta, y nadie sabe con certeza por qu\xE9.",
+            diet: "Milpi\xE9s, termitas, grillos, ara\xF1as, tar\xE1ntulas y otros escorpiones",
+            fact: "La madre escorpi\xF3n lleva a sus cr\xEDas en la espalda durante la primera o las dos primeras semanas, hasta que pueden irse por su cuenta.",
             hint: "Las rocas son solo el felpudo. Lo que de verdad necesita es suelo lo bastante hondo y suelto como para cavar metros hacia abajo.",
-            name: "Escorpi\xF3n del desierto",
-            preferredHabitat: "Cobertura rocosa con terreno para cazar de noche",
+            name: "Escorpi\xF3n",
+            preferredHabitat: "Suelo suelto y f\xE1cil de cavar, con hojarasca y piedras entre las que cazar de noche",
             role: "El escorpi\xF3n m\xE1s grande de Norteam\xE9rica, un depredador nocturno de emboscada de insectos, ara\xF1as e incluso otros escorpiones. Es un mesodepredador de artr\xF3podos y peque\xF1as presas del desierto. B\xFAhos, lagartijas y correcaminos lo cazan.",
-            shelter: "Madrigueras y refugios bajo rocas y corteza"
+            shelter: "Madrigueras y refugios bajo rocas y corteza",
+            fieldSign: "Pasa una luz negra por el suelo de noche y los escorpiones brillan, igual que las mudas que dejan atr\xE1s. Este cava hacia abajo siguiendo la humedad, a veces hasta 2,4 m."
           },
           "sea-otter": {
-            diet: "Erizos de mar, cangrejos, mejillones, almejas y otros mariscos",
-            fact: "Las nutrias marinas se envuelven en kelp antes de dormir para no ir a la deriva.",
+            diet: "Sobre todo erizos de mar, adem\xE1s de mejillones, cangrejos y estrellas de mar",
+            fact: "La nutria marina tiene el pelaje m\xE1s denso de todos los animales, cerca de un mill\xF3n de pelos en un trozo del tama\xF1o de un sello postal. Pasa horas al d\xEDa acical\xE1ndolo para que siga esponjado de aire.",
             hint: "Bosque de kelp vivo donde envolverse, agua tranquila donde acicalarse, y erizos y mariscos que comer. El kelp muerto en la arena no le sirve.",
             name: "Nutria marina",
-            preferredHabitat: "Bosque de kelp y costa rocosa con abundantes mariscos",
-            role: "Una especie clave: al comer erizos de mar impide que estos sobrepasten el kelp, permitiendo prosperar a los bosques de kelp y a la vida que albergan. Tambi\xE9n depreda intensamente mejillones y almejas a lo largo de la costa rocosa.",
-            shelter: "Puntos de anclaje en el dosel de kelp"
+            preferredHabitat: "Bosque de kelp y costa rocosa con muchos mariscos y agua tranquila donde flotar en grupo",
+            role: "El animal del que depende toda esta costa. Al comer erizos impide que arrasen el kelp hasta la roca, y as\xED sobreviven el bosque submarino y todo lo que se refugia en \xE9l. Quita a la nutria y los erizos se multiplican, el kelp desaparece y solo queda un p\xE1ramo. F\xEDjate en d\xF3nde flota: en kelp vivo, no en algas muertas de la playa.",
+            shelter: "Grupos que flotan envueltos en kelp vivo de la superficie, en caletas lo bastante tranquilas para acicalarse",
+            fieldSign: "Busca un grupo de nutrias flotando envueltas en hojas de kelp para que no se las lleve la corriente, y las conchas y erizos rotos que tiran tras golpear a su presa contra una piedra apoyada en el pecho."
           },
           "sea-star": {
-            diet: "Mejillones, percebes, lapas, quitones y caracoles",
-            fact: "La cl\xE1sica depredadora clave: quitarla deja que los mejillones invadan toda la costa.",
+            diet: "Sobre todo mejillones, adem\xE1s de b\xE1lanos, lapas, quitones, caracoles y erizos peque\xF1os",
+            fact: "Es el animal para el que se us\xF3 por primera vez la palabra \xABclave\xBB en ecolog\xEDa. Quita las estrellas de una costa y los mejillones se extienden hasta desplazar casi todo lo dem\xE1s.",
             hint: "Construye primero el banco de mejillones, y hazlo grande. Vive metida entre las conchas, por el borde inferior donde el banco cede paso a la roca desnuda.",
-            name: "Estrella de mar ocre",
-            preferredHabitat: "Intermareal rocoso batido por olas con mariscos",
-            role: "La depredadora clave de manual de la costa rocosa. Al comer mejillones, fija el l\xEDmite inferior del banco de mejillones y mantiene el espacio libre para muchas otras especies, preservando la biodiversidad intermareal.",
-            shelter: "Paredes y grietas rocosas de las pozas de marea"
+            name: "Estrella de mar",
+            preferredHabitat: "Zona rocosa entre mareas batida por las olas, con mejillones arriba y oleaje abajo",
+            role: "La depredadora m\xE1s famosa de la costa rocosa. Sube desde la zona baja comiendo mejillones y as\xED decide d\xF3nde termina el banco, lo que deja roca libre para b\xE1lanos, algas, an\xE9monas y docenas de especies m\xE1s. Sin ella, los mejillones se quedan con todo.",
+            shelter: "Canales h\xFAmedos de oleaje y grietas en el borde inferior del banco de mejillones",
+            fieldSign: "Los bancos de mejillones terminan abajo en un borde limpio: la l\xEDnea hasta donde estas estrellas pueden llegar a comer. M\xE1s abajo quedan conchas vac\xEDas, abiertas por un est\xF3mago que la estrella mete entre las valvas."
           },
           "sea-turtle": {
-            diet: "Sobre todo pastos marinos y algas de adulta; omn\xEDvora de joven",
-            fact: "Las tortugas verdes regresan a anidar en la misma playa donde nacieron d\xE9cadas atr\xE1s.",
+            diet: "Sobre todo pastos marinos, adem\xE1s de lechuga de mar y otras algas blandas",
+            fact: "Las tortugas verdes adultas son las \xFAnicas tortugas marinas que comen sobre todo plantas. Al recortar una y otra vez el mismo tramo de pasto marino lo mantienen corto y sano, como quien corta el c\xE9sped.",
             hint: "Esta viene por el pasto, no por la arena, as\xED que no le construyas una playa de anidaci\xF3n. Agua c\xE1lida de verano, una pradera de zostera bien pastada y fondo tranquilo donde dormir entre comida y comida.",
-            name: "Tortuga verde",
-            preferredHabitat: "Agua limpia y poco profunda con pastos marinos y playa sin perturbaciones",
-            role: "La \xFAnica tortuga marina mayormente herb\xEDvora; las adultas pastan pastos marinos y algas, manteniendo sanos los prados, mientras las juveniles empiezan siendo omn\xEDvoras. Su \xE9xito de anidaci\xF3n es un fuerte indicador de agua limpia y playas sin perturbaciones.",
-            shelter: "Aguas costa afuera; anida en arena tranquila"
+            name: "Tortuga marina",
+            preferredHabitat: "Agua c\xE1lida de verano en una bah\xEDa resguardada con praderas marinas donde pastar",
+            role: "Una visitante de verano que llega desde aguas m\xE1s c\xE1lidas a comer, no a anidar: ninguna tortuga pone huevos en una costa fr\xEDa como esta. Las adultas mantienen el pasto marino recortado y con brotes frescos en vez de largo y enmara\xF1ado, y son los \xFAnicos animales de aqu\xED, junto con la barnacla, que viven de comerse una pradera marina.",
+            shelter: "Duerme encajada bajo repisas o en fondos tranquilos de arena y grava entre una salida a comer y otra",
+            fieldSign: "El rastro de una tortuga verde es sim\xE9trico, de cerca de 1 m de ancho, con marcas iguales de aletas a los dos lados y un surco central donde arrastr\xF3 la cola. Las hembras que anidan cavan grandes hoyos con el cuerpo, a menudo varios en una misma subida."
           },
           "snapping-turtle": {
-            diet: "Peces, plantas acu\xE1ticas, carro\xF1a y casi cualquier cosa que pueda atrapar",
-            fact: "Las tortugas mordedoras adultas casi no tienen depredadores naturales y pueden vivir d\xE9cadas.",
+            diet: "Carro\xF1a, peces, cangrejos de r\xEDo, plantas acu\xE1ticas y casi cualquier otra cosa que pueda atrapar",
+            fact: "La tortuga mordedora es demasiado grande para meterse en su propio caparaz\xF3n. Bajo el agua es tranquila y t\xEDmida y se aleja nadando de ti. La famosa mordida solo aparece cuando queda en tierra firme sin d\xF3nde esconderse.",
             hint: "Agua profunda y quieta con fondo blando, m\xE1s una loma arenosa y c\xE1lida por encima de la l\xEDnea del agua donde las hembras caven sus nidos.",
             name: "Tortuga mordedora",
-            preferredHabitat: "Agua profunda y quieta con fondo de barro blando",
-            role: "Una omn\xEDvora y carro\xF1era fuertemente acorazada que acecha en el fondo de la charca. De adulta se ubica cerca de la cima de la red tr\xF3fica del humedal, comiendo peces, patitos, plantas y carro\xF1a.",
-            shelter: "Fondos fangosos de lagos y charcas"
+            preferredHabitat: "Agua profunda y quieta con fondo de lodo blando y una loma arenosa donde anidar",
+            role: "La excavadora del pantano y su equipo de limpieza: camina por el fondo comiendo carro\xF1a, plantas, peces y alg\xFAn patito. A los adultos casi nada los toca; lo que todos desentierran son los huevos, y por eso un buen banco para anidar importa m\xE1s que cualquier tortuga vieja.",
+            shelter: "Fondos lodosos de estanque; las hembras viajan por tierra hasta orillas arenosas para anidar",
+            fieldSign: "De mediados de mayo a junio la hembra cava en tierra suelta un nido en forma de cuenco de 7,5 a 20 cm de hondo, a menudo muy lejos del agua, y pone de 25 a 45 huevos correosos de color crema, con la forma y el tama\xF1o de pelotas de ping-pong."
           },
           "snowshoe-hare": {
-            diet: "Plantas verdes en verano; brotes, ramitas, corteza y ac\xEDculas de con\xEDferas en invierno",
+            diet: "Plantas verdes en verano; ramitas de sauce y enebro, brotes, corteza y agujas de con\xEDfera en invierno",
             fact: "Su muda de pardo a blanco invernal se activa por la duraci\xF3n del d\xEDa, no por la nieve.",
             hint: "Cobertura baja y enmara\xF1ada donde quedarse inm\xF3vil, un hoyo raspado bajo el krummholz para pasar el d\xEDa, y sauce que ramonear en invierno. Terreno abierto con un mont\xF3n de rocas encima es justo lo contrario de lo que quiere. Come nieve en vez de beber.",
             name: "Liebre americana",
-            preferredHabitat: "Espesuras de matorral y sotobosque denso cerca de pastizal abierto",
-            role: "Una liebre ramoneadora de la cobertura de matorral del l\xEDmite arb\xF3reo cuyo pelaje cambia de pardo a blanco con las estaciones. Sus n\xFAmeros fluct\xFAan cada diez a\xF1os aproximadamente, impulsando las poblaciones de depredadores. Martas, zorros, \xE1guilas y b\xFAhos la cazan.",
-            shelter: "Camas poco profundas bajo arbustos densos y cobertura de con\xEDferas"
+            preferredHabitat: "Matorrales densos de krummholz, enebro y sauce en el l\xEDmite del bosque y justo por debajo",
+            role: "Una liebre ramoneadora de la cobertura espesa del l\xEDmite del bosque, con patas traseras como raquetas que la mantienen encima de la nieve. Se queda inm\xF3vil en vez de correr, as\xED que la mara\xF1a baja lo es todo para ella, y las ramitas de sauce la sostienen en invierno. La cazan martas, zorros, \xE1guilas, glotones y pumas.",
+            shelter: "Camas poco profundas raspadas bajo arbustos densos y ramas bajas de con\xEDferas",
+            fieldSign: "Las huellas al saltar son desparejas: dos marcas traseras grandes, de 8 a 15 cm, caen por delante de un par de huellas delanteras mucho m\xE1s peque\xF1as. Atr\xE1s se marcan cuatro dedos y delante cinco."
           },
           "snowy-plover": {
-            diet: "Invertebrados de playa: crust\xE1ceos, moscas y peque\xF1os moluscos",
-            fact: "Los chorlitos nevados occidentales anidan en diminutas depresiones justo sobre la arena abierta.",
+            diet: "Invertebrados de playa: pulgas de playa, moscas del kelp y sus larvas, crust\xE1ceos y moluscos peque\xF1os",
+            fact: "El nido entero del chorlito nevado es un hoyito en la arena desnuda con unos trocitos de concha. Los pichones corren a las pocas horas de nacer y se quedan planos e inm\xF3viles como guijarros en cuanto les cruza una sombra.",
             hint: "Ni agua ni plantaciones. Arena abierta y desnuda, un tramo acordonado donde nadie pise, y madera flotante junto a la que los pollos puedan esconderse.",
-            name: "Chorlito nevado occidental",
-            preferredHabitat: "Dunas de arena tranquilas y playa abierta",
-            role: "Un chorlito amenazado que anida en la playa y se alimenta de peque\xF1os invertebrados a lo largo de la arena y la l\xEDnea de marea. Extremadamente sensible a las perturbaciones, es un indicador emblem\xE1tico de playas de dunas protegidas y sin perturbaciones.",
-            shelter: "Depresiones poco profundas en la arena abierta"
+            name: "Chorlito nevado",
+            preferredHabitat: "Arena amplia, plana y abierta, con poca vegetaci\xF3n, por encima de la l\xEDnea de marea",
+            role: "Un ave amenazada que anida en la playa y come invertebrados diminutos en la arena y las algas varadas. No anida donde no puede ver llegar a un depredador, as\xED que es uno de los pocos animales de aqu\xED a los que plantar mucho ahuyenta en vez de atraer: lo mejor que puedes construirle es un vac\xEDo por el que no pase nadie.",
+            shelter: "Un hueco raspado en arena abierta, a veces con trocitos de concha; los pichones se refugian junto a madera de deriva y algas varadas",
+            fieldSign: "El nido es un hueco poco profundo raspado en arena seca y abierta, forrado de trocitos de concha, piedritas o espinas de pescado. Los huevos son de color crema, de unos 3 cm, con peque\xF1as manchas y garabatos oscuros."
           },
           "song-sparrow": {
-            diet: "Insectos e invertebrados en verano; semillas y frutos todo el a\xF1o",
-            fact: "Un gorri\xF3n cantor macho puede aprender hasta unas 20 melod\xEDas distintas y cantar cientos de variaciones de ellas.",
+            diet: "Insectos y ara\xF1as en verano; semillas, bayas y espigas de pasto el resto del a\xF1o",
+            fact: "El gorri\xF3n cantor joven aprende canciones de sus vecinos y les da su propio toque. Acaba con ocho o diez que canta toda la vida, as\xED que puedes aprender a distinguir a cada ave de o\xEDdo.",
             hint: "Un rinc\xF3n h\xFAmedo y desordenado con una mata espesa donde esconder el nido y bayas cerca. Le gustan m\xE1s las partes descuidadas.",
             name: "Gorri\xF3n cantor",
             preferredHabitat: "Bordes con matorral, campos de malezas y orillas de pantano con posaderos para cantar",
-            role: "Un omn\xEDvoro que forrajea en el suelo y alterna entre insectos en la \xE9poca de cr\xEDa y semillas y frutos el resto del a\xF1o, as\xED que controla insectos y dispersa semillas a la vez. Su abundancia lo convierte en una presa clave para los halcones y serpientes de la pradera, conectando los invertebrados del suelo con depredadores mayores.",
-            shelter: "Nido en forma de taza oculto en el suelo o bajo en arbustos y matas de pasto"
+            role: "Una de las primeras aves en encontrar una pradera que se recupera y una de las \xFAltimas en dejarla. Trabaja en la franja intermedia y desali\xF1ada, con insectos todo el verano y semillas en invierno.",
+            shelter: "Una copa de pasto escondida abajo en un arbusto o una mata espesa, cerca de suelo h\xFAmedo",
+            fieldSign: "Escucha el canto: de dos a seis frases de dos a cuatro segundos, que abren con notas secas y bien separadas y terminan en un zumbido o un trino. Alarmado, da un chip agudo."
           },
           towhee: {
             diet: "Insectos e invertebrados en verano; semillas, bellotas y bayas en oto\xF1o e invierno",
-            fact: "El rascador moteado se alimenta con un salto hacia atr\xE1s a dos patas que aparta la hojarasca para exponer la comida.",
+            fact: "Ese ruido fuerte entre las hojas secas no suele ser un venado. Es un ave del tama\xF1o de tu mano que patea hacia atr\xE1s con las dos patas a la vez para voltear las hojas y ver qu\xE9 hay debajo.",
             hint: "Un mont\xF3n de ramas y arbustos sobre un lecho de hojarasca.",
             name: "Rascador moteado",
             preferredHabitat: "Bordes de bosque con maleza y chaparral con hojarasca profunda",
             role: "El rascador moteado es un forrajeador de suelo omn\xEDvoro que enlaza las capas de invertebrados y de semillas, comiendo escarabajos de tierra y orugas en verano y dispersando semillas en invierno. Su nidificaci\xF3n en el suelo lo vuelve vulnerable a zorros, mapaches y serpientes, mientras que halcones y b\xFAhos capturan a los adultos. Ayuda a remover y reciclar la hojarasca del suelo del bosque.",
-            shelter: "Densos matorrales espesos y bordes con maleza; anida en el suelo o cerca de \xE9l"
+            shelter: "Densos matorrales espesos y bordes con maleza; anida en el suelo o cerca de \xE9l",
+            fieldSign: "El rascador se delata por el ruido: revuelve la hojarasca con mucho m\xE1s esc\xE1ndalo del que sugiere su tama\xF1o. Del matorral sale un canto de un segundo, dos notas y un trino, o una llamada ascendente de dos partes, chi-uinc."
           },
           "desert-tarantula": {
             diet: "Insectos y otros peque\xF1os invertebrados",
-            fact: "Una tar\xE1ntula del desierto puede vivir 25 a\xF1os, la mayor\xEDa a pocos metros de una sola madriguera.",
+            fact: "La tar\xE1ntula del desierto puede pasar un a\xF1o entero entre una comida y otra. Simplemente espera en su madriguera a que pase algo sabroso.",
             hint: "Suelo firme que pueda forrar de seda, y luego tranquilidad. Una madriguera que ella misma cava puede seguir ocup\xE1ndola veinte a\xF1os despu\xE9s.",
             name: "Tar\xE1ntula del desierto",
             preferredHabitat: "Terreno no perturbado con taludes para madrigueras",
             role: "Un depredador de emboscada longevo y nocturno de insectos y otros invertebrados desde su madriguera. Es un mesodepredador de artr\xF3podos del desierto. Aves, serpientes y la avispa halc\xF3n de tar\xE1ntulas la depredan.",
-            shelter: "Madrigueras en el suelo recubiertas de seda"
+            shelter: "Madrigueras en el suelo recubiertas de seda",
+            fieldSign: "Busca una madriguera de 2,5 a 5 cm de ancho con unos hilos de seda cruzados en la abertura. En invierno est\xE1 tapada con tierra, piedra y seda; de julio a septiembre los machos errantes delatan a la especie."
           },
           "shore-crab": {
             diet: "Principalmente algas, adem\xE1s de detritos, gusanos, caracoles y carro\xF1a",
@@ -1558,61 +1707,68 @@ var require_content = __commonJS({
             name: "Cangrejo de orilla",
             preferredHabitat: "Pozas de marea rocosas y zona de salpicadura intermareal",
             role: "Un abundante herb\xEDvoro-carro\xF1ero intermareal que mantiene las superficies rocosas libres de algas y recicla la carro\xF1a. Es una presa clave para gaviotas, aves playeras y cangrejos mayores, conectando las algas con los depredadores superiores.",
-            shelter: "Rocas y grietas de las pozas de marea"
+            shelter: "Rocas y grietas de las pozas de marea",
+            fieldSign: "Las rocas de las pozas hacen peque\xF1os chasquidos cuando hay cangrejos de orilla activos cerca. Busca en las grietas sus mudas, c\xE1scaras huecas de unos 5 cm que dejaron al endurecer un caparaz\xF3n nuevo debajo."
           },
           "tree-squirrel": {
-            diet: "Bellotas, nueces, semillas, brotes de \xE1rboles y hongos; ocasionalmente insectos y huevos de aves",
-            fact: "Las ardillas grises esconden miles de nueces cada a\xF1o, y las despensas que olvidan se convierten en \xE1rboles nuevos.",
+            diet: "Bellotas, nueces de carya, brotes de \xE1rbol, s\xE1maras y hongos; de vez en cuando insectos y huevos de ave",
+            fact: "Una ardilla entierra miles de nueces al a\xF1o y olvida buena parte. Las olvidadas se vuelven \xE1rboles, as\xED que casi todas las ardillas plantan sin querer un bosque a lo largo de su vida.",
             hint: "Robles de los que comer y donde enterrar, una horcadura alta para el nido de verano y un \xE1rbol grande donde pasar el invierno.",
             name: "Ardilla arbor\xEDcola",
             preferredHabitat: "Bosque maduro caducifolio o mixto rico en robles y nogales",
-            role: "Las ardillas arbor\xEDcolas son grandes consumidoras de semillas y dispersoras accidentales, cuyas nueces enterradas y olvidadas regeneran el dosel del bosque. Tambi\xE9n esparcen esporas de hongos micorr\xEDzicos y de vez en cuando saquean nidos de aves. Como presa abundante, alimentan a casi todos los mesodepredadores y rapaces del bosque.",
-            shelter: "Guaridas en cavidades de \xE1rboles y nidos de hojas y ramitas construidos alto en el dosel"
+            role: "La ardilla gris come semillas y siempre le falla su propio plan, y el bosque sale ganando: las bellotas enterradas que nadie desentierra son la forma en que los robles suben colinas y llenan claros. Sus excrementos esparcen esporas de hongos, los b\xFAhos cornudos ocupan sus nidos de hojas del verano y, como es el animal mediano m\xE1s com\xFAn del bosque, est\xE1 en el men\xFA de casi todos los depredadores de aqu\xED.",
+            shelter: "Cavidades de \xE1rbol en invierno, y nidos de hojas y ramitas en lo alto de las copas en verano",
+            fieldSign: "Cuando caen las hojas, busca entre 5 y 15 m de altura una bola de hojas y ramitas pegada al tronco o a una rama principal. Tambi\xE9n roe la entrada de las cavidades hasta dejarla del tama\xF1o de una pelota de b\xE9isbol."
           },
           "water-strider": {
-            diet: "Insectos y larvas atrapados en la superficie del agua; tambi\xE9n carro\xF1a",
-            fact: "Los zapateros se deslizan por la superficie sobre patas recubiertas de miles de diminutos pelos.",
+            diet: "Insectos y ara\xF1as atrapados en la superficie, adem\xE1s de larvas de mosquito que cuelgan justo debajo",
+            fact: "El zapatero no nada. Se para sobre el agua. Miles de pelitos en cada pata atrapan aire y no se mojan, y lee las ondas como una ara\xF1a lee su tela para encontrar insectos en la superficie.",
             hint: "Este necesita calma. Busca un rinc\xF3n de agua que el viento no pueda rizar, con tallos flotantes donde descansar y poner huevos.",
             name: "Zapatero de agua",
             preferredHabitat: "Cualquier charca tranquila",
-            role: "Un depredador y carro\xF1ero que patina en la superficie y captura insectos atrapados en la pel\xEDcula de agua. Es presa f\xE1cil para peces, ranas y aves zancudas.",
-            shelter: "Superficies de agua quieta entre plantas emergentes"
+            role: "La patrulla de superficie del pantano y uno de los primeros animales en volver cuando el agua est\xE1 limpia y quieta. Patina sobre la pel\xEDcula del agua y se come lo que cae y no puede salir, y es presa f\xE1cil para pececillos, ranas, lib\xE9lulas y tordos.",
+            shelter: "Agua resguardada y sin viento; pasa el invierno bajo la hojarasca de la orilla y los restos flotantes",
+            fieldSign: "Cada pata hunde un hoyuelo en la pel\xEDcula de la superficie en vez de romperla. Tambi\xE9n se comunican con ella: tamborilean ondas para defender su territorio y atraer pareja."
           },
           "western-meadowlark": {
-            diet: "Sobre todo insectos en verano (escarabajos, saltamontes); semillas y grano en invierno",
-            fact: "El canto aflautado del pradero occidental es el himno del ave estatal de seis estados de EE. UU.",
+            diet: "Sobre todo insectos en verano (escarabajos, saltamontes, grillos) y semillas en invierno",
+            fact: "El pradero teje un techo sobre su nido y un t\xFAnel cubierto que lleva hasta \xE9l, as\xED que desde arriba no se ve nada m\xE1s que pasto.",
             hint: "Pasto nativo amplio e ininterrumpido, y una percha desde donde cantar. S\xE1ltate los arbustos: la cobertura le\xF1osa es justo lo que expulsa a este.",
             name: "Pradero occidental",
-            preferredHabitat: "Amplios pastizales y praderas nativas con posaderos para cantar",
+            preferredHabitat: "Pastizal nativo amplio, con perchas donde cantar y sin arbustos que lo invadan",
             role: "Un omn\xEDvoro de pastizal que come grandes cantidades de saltamontes, grillos y escarabajos en verano y semillas en invierno, ayudando a mantener a raya las poblaciones de insectos. Como ave regordeta de suelo, es una presa importante para halcones y mam\xEDferos depredadores de la pradera.",
-            shelter: "Nido de pasto abovedado tejido en el suelo, a menudo con un pasillo cubierto"
+            shelter: "Un nido de pasto en c\xFApula tejido en el suelo, casi siempre con un pasillo cubierto que lleva hasta \xE9l",
+            fieldSign: "El nido est\xE1 en el suelo, en un hoyo o en la huella de una vaca, mide de 18 a 20 cm, tiene encima una c\xFApula de pasto tejido y salen de \xE9l peque\xF1os senderos entre el pasto de alrededor."
           },
           "tiger-salamander": {
             diet: "Lombrices, insectos, invertebrados peque\xF1os e incluso vertebrados peque\xF1os",
-            fact: "Las salamandras tigre est\xE1n entre las salamandras terrestres m\xE1s grandes de Norteam\xE9rica.",
+            fact: "La salamandra tigre pasa casi toda la vida sola bajo tierra, y en la primera noche tibia y lluviosa de la primavera vuelve caminando a la misma charca donde naci\xF3.",
             hint: "Charcas de cr\xEDa tranquilas con orillas blandas para excavar.",
             name: "Salamandra tigre",
             preferredHabitat: "Charcas sin peces con orillas blandas",
             role: "Una voraz carn\xEDvora excavadora que caza lombrices e invertebrados cerca de las charcas de cr\xEDa. Las larvas crecen en agua sin peces e incluso pueden volverse can\xEDbales.",
-            shelter: "Madrigueras h\xFAmedas cerca de charcas de cr\xEDa sin peces"
+            shelter: "Madrigueras h\xFAmedas cerca de charcas de cr\xEDa sin peces",
+            fieldSign: "Tras las lluvias de primavera, busca en el fondo de la charca masas sueltas de gelatina con hasta 100 huevos, sujetas a ramitas hundidas, tallos de pasto y hojas podridas. Son m\xE1s blandas que los globos firmes de la salamandra moteada."
           },
           "wood-duck": {
-            diet: "Bellotas, semillas y plantas acu\xE1ticas; los patitos y las aves de primavera comen tambi\xE9n insectos y caracoles",
-            fact: "Un d\xEDa despu\xE9s de nacer, los patitos del pato joyuyo saltan de las cavidades del nido desde hasta 15 metros de altura y aterrizan ilesos.",
+            diet: "Bellotas, semillas y plantas acu\xE1ticas; los patitos comen insectos y caracoles las primeras semanas",
+            fact: "El patito joyuyo se va de casa al d\xEDa siguiente de nacer: salta de un agujero a hasta quince metros de altura, rebota en el suelo o en el agua y se marcha ileso.",
             hint: "Un viejo hueco de carpintero en un tronco seco en pie sobre agua tranquila, con robles cerca para las bellotas.",
             name: "Pato joyuyo",
-            preferredHabitat: "Bosque de madera dura de tierras bajas y pantanos arbolados con agua lenta y \xE1rboles con cavidades",
-            role: "Los patos joyuyo son consumidores omn\xEDvoros que enlazan las redes tr\xF3ficas del bosque de tierras bajas y del humedal, dispersando semillas de bellota y de plantas acu\xE1ticas y regulando los invertebrados de agua poco profunda. Como presa, alimentan a b\xFAhos cornudos, visones, mapaches y tortugas mordedoras. Al depender de las cavidades del picamaderos, su abundancia indica humedales arbolados sanos.",
-            shelter: "Anidador obligado de cavidades, en huecos de \xE1rbol y cajas nido cerca del agua"
+            preferredHabitat: "Estanques arbolados, ci\xE9nagas y remansos con grandes \xE1rboles huecos dentro o cerca del agua",
+            role: "El pato joyuyo es el inquilino m\xE1s claro del bosque: no puede hacer un agujero y no puede anidar sin uno, as\xED que solo aparece despu\xE9s de los carpinteros. Lleva bellotas y semillas de plantas acu\xE1ticas entre el bosque y el agua, y alimenta a b\xFAhos, mapaches y zorros. Hace un siglo estuvo a punto de desaparecer, y lo que todav\xEDa lo limita son los agujeros.",
+            shelter: "Solo anida en cavidades: viejos agujeros de carpintero y huecos naturales en \xE1rboles sobre el agua o al lado",
+            fieldSign: "Al pato joyuyo casi siempre se le oye antes de verlo. Espantada, la hembra se aleja subiendo entre los \xE1rboles con un uuu-iic fuerte y ascendente, mientras el macho responde con un silbido fino que sube y baja."
           },
           woodpecker: {
-            diet: "Sobre todo insectos \u2014larvas de escarabajo, hormigas, orugas\u2014 con algo de bayas, semillas y savia",
+            diet: "Sobre todo insectos (larvas de escarabajo, hormigas, orugas), con algo de bayas y savia",
             fact: "Los picos velloso son lo bastante peque\xF1os para taladrar las agallas de la vara de oro y sacar larvas de mosca que los p\xE1jaros carpinteros m\xE1s grandes no alcanzan.",
             hint: "Tocones peque\xF1os y muertos con la madera ya reblandecida. No puede cincelar madera sana, as\xED que deja en pie lo que se est\xE1 pudriendo.",
             name: "P\xE1jaro carpintero",
-            preferredHabitat: "Bosque abierto caducifolio y mixto con \xE1rboles muertos en pie llenos de insectos",
-            role: "Los p\xE1jaros carpinteros regulan a los escarabajos barrenadores y a los insectos de la corteza, aliviando la presi\xF3n de plagas sobre los \xE1rboles. Sus cavidades abandonadas alojan a trepadores, chochines y ardillas voladoras, lo que los hace ingenieros del ecosistema. Alimentan a halcones, b\xFAhos y a ardillas y serpientes que saquean nidos.",
-            shelter: "Cavidades excavadas por ellos mismos en madera muerta en pie; descansan en cavidades todo el a\xF1o"
+            preferredHabitat: "Bosque abierto caducifolio y mixto con tocones secos peque\xF1os y ramas muertas en \xE1rboles vivos",
+            role: "El carpintero velloso hace los agujeros peque\xF1os. Solo puede tallar madera que los hongos ya ablandaron, as\xED que \xE9l espera a los descomponedores, y los trepadores y carboneros, que no pueden hacer agujeros, lo esperan a \xE9l. Busca en grietas de corteza y ramitas secas las larvas y hormigas que los carpinteros m\xE1s pesados no alcanzan, y sus huevos alimentan a serpientes trepadoras.",
+            shelter: "Excava su propia cavidad en un toc\xF3n seco peque\xF1o, casi siempre en madera ya ablandada por hongos; duerme en cavidades todo el a\xF1o",
+            fieldSign: "El agujero del nido es una abertura redonda de 2,5 a 4 cm, tallada en la cara inferior de un toc\xF3n muerto e inclinado de unos 18 cm de grosor. Escucha un tamborileo r\xE1pido y parejo y un relincho descendente de dos segundos."
           },
           "snow-flea": {
             name: "Pulga de las nieves",
@@ -1621,7 +1777,8 @@ var require_content = __commonJS({
             preferredHabitat: "Pasto alpino h\xFAmedo, cojines de musgo y hojarasca de deshielo, adem\xE1s de la superficie de la nieve tard\xEDa en los d\xEDas templados",
             fact: "En un d\xEDa templado de invierno, las pulgas de las nieves salen a la nieve por millares, como si alguien hubiera derramado pimienta sobre el ventisquero. Su sangre est\xE1 llena de anticongelante natural, as\xED que siguen movi\xE9ndose cuando todo lo dem\xE1s est\xE1 congelado.",
             role: "El equipo de limpieza de la monta\xF1a y la raz\xF3n por la que las hojas del a\xF1o pasado no se acumulan para siempre. Trituran tallos muertos y pastan filamentos de hongos hasta convertirlos en suelo, y siguen en ello todo el invierno, en el hueco oscuro entre la nieve y la tierra. Bisbitas, pinzones, carboneros, azulejos, cascanueces y sapos se las comen.",
-            hint: "Un manto de hojarasca bajo la nieve que se derrite basta para empezar."
+            hint: "Un manto de hojarasca bajo la nieve que se derrite basta para empezar.",
+            fieldSign: "En los d\xEDas templados de finales del invierno, la nieve al pie de los \xE1rboles parece espolvoreada con pimienta. Cada mota es un col\xE9mbolo gris azulado de unos 2,5 mm que salta varios cent\xEDmetros con una cola en horquilla."
           },
           "purple-sea-urchin": {
             name: "Erizo de mar morado",
@@ -1630,7 +1787,8 @@ var require_content = __commonJS({
             preferredHabitat: "Roca intermareal baja y submareal poco profunda, expuesta al oleaje y cerca del kelp",
             fact: "Un erizo morado mastica un hoyo en la roca s\xF3lida con cinco dientes y luego se queda dentro de \xE9l durante a\xF1os. En algunos arrecifes los erizos desgastan m\xE1s piedra que las olas.",
             role: "El herb\xEDvoro que est\xE1 en el centro de la historia m\xE1s famosa de esta costa. Alimentados con trozos de kelp a la deriva y controlados por las nutrias, los erizos son una parte m\xE1s de un bosque sano. Quita a los depredadores y avanzan por la roca, siegan el kelp hasta dejar la piedra desnuda y dejan atr\xE1s un desierto de erizos.",
-            hint: "Primero el kelp: tiene que tener algo que comer. Despu\xE9s piensa bien en qu\xE9 se lo va a comer a \xE9l."
+            hint: "Primero el kelp: tiene que tener algo que comer. Despu\xE9s piensa bien en qu\xE9 se lo va a comer a \xE9l.",
+            fieldSign: "Los erizos morados tallan hoyos en la roca con cinco dientes \xF3seos y sus espinas, y los hoyos duran m\xE1s que ellos. El que de peque\xF1o excava demasiado hondo puede crecer tanto que ya no sale. El caparaz\xF3n mide de 5 a 10 cm."
           },
           anchovy: {
             name: "Anchoa norte\xF1a",
@@ -1639,7 +1797,8 @@ var require_content = __commonJS({
             preferredHabitat: "Agua fr\xEDa y rica en plancton cerca de la costa, sobre la plataforma",
             fact: "Una anchoa come de dos maneras: da mordiscos a las presas grandes de una en una, o simplemente abre la boca y nada, colando el mar como una red viva.",
             role: "Las anchoas viajan en card\xFAmenes plateados tan densos que oscurecen el agua vista desde abajo. Casi todo lo que caza aqu\xED las captura en alg\xFAn momento \u2014pel\xEDcanos, focas, delfines, gaviotas\u2014, as\xED que cuando fallan las anchoas, toda la costa pasa hambre de golpe.",
-            hint: "El agua fr\xEDa que sube desde lo profundo hace crecer el plancton del que se alimentan, y los bajos tranquilos les dan d\xF3nde desovar."
+            hint: "El agua fr\xEDa que sube desde lo profundo hace crecer el plancton del que se alimentan, y los bajos tranquilos les dan d\xF3nde desovar.",
+            fieldSign: "Los huevos la delatan. Los de anchoa son ovalados y no redondos, a diferencia de casi todos los dem\xE1s huevos de pez que flotan frente a esta costa, as\xED que un solo huevo ovalado en una red de plancton revela el cardumen."
           },
           "beach-hopper": {
             name: "Pulga de playa",
@@ -1648,7 +1807,8 @@ var require_content = __commonJS({
             preferredHabitat: "Playa de arena de pendiente suave con una arribaz\xF3n sin perturbar",
             fact: "Las pulgas de playa pasan todo el d\xEDa encerradas en una madriguera de arena seca y salen en tropel al anochecer a triturar las algas que dej\xF3 la marea. Ac\xE9rcate a una y saldr\xE1 disparada por el aire como una piedrita lanzada de un capirotazo.",
             role: "La sala de m\xE1quinas de la playa. Mastican el kelp varado hasta dejarlo en migas y nutrientes, y al hacerlo convierten las algas muertas en comida para las aves: por eso patrullan la l\xEDnea de marea los chorlitos, los playeros blancos y las gaviotas. Rastrilla la arribaz\xF3n y este enlace desaparece de la noche a la ma\xF1ana.",
-            hint: "Deja las algas donde las suelta la marea. En eso consiste toda la comida."
+            hint: "Deja las algas donde las suelta la marea. En eso consiste toda la comida.",
+            fieldSign: "Levanta un manto de kelp varado en la parte alta de la playa y saltar\xE1n en todas direcciones pulgas del tama\xF1o de un guisante. De d\xEDa se refugian bajo las algas y de noche las van deshaciendo."
           },
           "desert-termite": {
             name: "Termita del desierto",
@@ -1657,34 +1817,38 @@ var require_content = __commonJS({
             preferredHabitat: "Suelo bajo arbustos y pastos donde se acumula la hojarasca",
             fact: "Estas termitas untan un techito de barro sobre un tallo muerto y comen debajo, as\xED que pueden alimentarse a pleno sol sin tocar nunca el aire seco.",
             role: "El animal que de verdad recicla este desierto. Aqu\xED hay muy poca agua para que la hojarasca se pudra como en un bosque, as\xED que las termitas se la comen casi toda, devuelven el nitr\xF3geno y el carbono bajo tierra y dejan t\xFAneles por los que la lluvia se filtra en vez de escurrirse. En las noches de enjambre, todo lo que tenga pico o aguij\xF3n acude al banquete.",
-            hint: "Entierra un poco de madera muerta y la encontrar\xE1n: la madera muerta es la despensa del desierto."
+            hint: "Entierra un poco de madera muerta y la encontrar\xE1n: la madera muerta es la despensa del desierto.",
+            fieldSign: "Tras las lluvias del monz\xF3n aparece de la noche a la ma\xF1ana una costra fina de tierra sobre tallos muertos, madera ca\xEDda y la base de los saguaros. Es tierra unida con saliva y excrementos; si la raspas, debajo se dispersan termitas p\xE1lidas."
           },
           raven: {
             name: "Cuervo com\xFAn",
             diet: "Carro\xF1a sobre todo, adem\xE1s de huevos, polluelos, reptiles j\xF3venes, insectos y fruta de cactus",
             shelter: "Voluminosos nidos de ramas en acantilados, cactus altos y palos fierro; y, cada vez m\xE1s, en postes de luz",
             preferredHabitat: "Desierto abierto con estructuras altas donde anidar y comida segura",
-            fact: "Los cuervos recuerdan rostros humanos concretos y guardan el rencor durante a\xF1os, y una pareja monta un enga\xF1o en equipo: uno arma alboroto mientras el otro roba la comida.",
+            fact: "Los cuervos recuerdan caras humanas durante a\xF1os, y una pareja puede aliarse para robar comida: uno molesta mientras el otro la agarra.",
             role: "El equipo de limpieza y la mayor historia humana del bioma. Las carreteras, los basureros, las granjas y los postes de luz les regalan comida, agua y plataformas para anidar, as\xED que ahora hay muchos m\xE1s de los que este desierto podr\xEDa alimentar por s\xED solo. Y todos esos cuervos de m\xE1s se comen a las tortugas beb\xE9, cuyo caparaz\xF3n sigue blando durante a\xF1os. Cortarles el almuerzo gratis es hoy parte real de salvar a la tortuga.",
-            hint: "Siguen todo lo que se queda tirado por ah\xED: un cad\xE1ver, una percha alta, algo de beber. No piden m\xE1s, y ah\xED est\xE1 justamente el problema."
+            hint: "Siguen todo lo que se queda tirado por ah\xED: un cad\xE1ver, una percha alta, algo de beber. No piden m\xE1s, y ah\xED est\xE1 justamente el problema.",
+            fieldSign: "Escucha un graznido grave y gorgoteante que parece salir del fondo de la garganta y se oye a m\xE1s de kil\xF3metro y medio. Es m\xE1s profundo y musical que el graznido plano del cuervo americano."
           },
           "polyphemus-moth": {
             name: "Polilla polifemo",
             diet: "Hojas de \xE1rbol cuando es oruga \u2014roble, abedul, nogal, arce y sauce\u2014. La adulta no tiene boca funcional y no come absolutamente nada",
             shelter: "Teje un capullo de seda resistente envuelto en una hoja; el capullo cae con las hojas en oto\xF1o y pasa el invierno en el suelo del bosque",
             preferredHabitat: "Bosque caducifolio y sus bordes con robles, abedules y nogales, y una capa de hojarasca sin perturbar debajo",
-            fact: "La polilla adulta no tiene boca. No puede comer absolutamente nada: todo lo que gastar\xE1 buscando pareja y poniendo huevos se lo comi\xF3 meses antes la oruga.",
+            fact: "Cada ala trasera tiene un gran ocelo. Si la molestan los abre de golpe, y parecen la cara de un animal mucho m\xE1s grande.",
             role: "Esta polilla representa la capa de las orugas, el escal\xF3n del que depende casi toda ave del bosque. Las orugas convierten hojas duras y correosas en prote\xEDna blanda, y son las orugas, no las semillas, lo que las aves canoras meten en el pico de sus pollitos. Las adultas que sobreviven alimentan a los murci\xE9lagos al anochecer. Los capullos pasan todo el invierno entre las hojas ca\xEDdas, as\xED que un bosque rastrillado en oto\xF1o tira a la basura las polillas del verano siguiente.",
-            hint: "\xC1rboles de hoja ancha para que coman las orugas, y hojas dejadas en el suelo todo el invierno para los capullos escondidos entre ellas."
+            hint: "\xC1rboles de hoja ancha para que coman las orugas, y hojas dejadas en el suelo todo el invierno para los capullos escondidos entre ellas.",
+            fieldSign: "El capullo es un \xF3valo duro de seda densa tejido dentro de una hoja doblada. La mayor\xEDa cae con las hojas en oto\xF1o y queda en la hojarasca; unos pocos siguen amarrados a las ramitas y cuelgan ah\xED todo el invierno."
           },
           "freshwater-shrimp": {
             name: "Camar\xF3n de agua dulce",
             diet: "Hojas y tallos muertos, los hongos y bacterias que crecen en ellos, y la pel\xEDcula de algas raspada de las plantas",
             shelter: "Entre la hojarasca sumergida, los tallos de las plantas y la capa suelta del sedimento",
             preferredHabitat: "Agua poco profunda y bien oxigenada con una gruesa capa de restos vegetales en descomposici\xF3n",
-            fact: "Los camarones de agua dulce nadan de costado, y los machos cargan a las hembras a cuestas durante d\xEDas antes de aparearse. Saca un pu\xF1ado de hojas empapadas de una charca y habr\xE1 docenas dando coletazos entre ellas.",
+            fact: "Los camarones de agua dulce no son camarones de verdad. Son anf\xEDpodos, primos diminutos de las pulgas de playa, y los machos llevan a las hembras a cuestas durante d\xEDas antes de aparearse.",
             role: "El triturador del pantano. Un solo camar\xF3n mastica una hoja muerta de totora hasta hacerla miles de migas, y en realidad va tras el hongo que recubre la hoja, no tras la hoja misma. As\xED es como un mont\xF3n de plantas muertas se convierte en comida para pececillos, larvas de salamandra y ninfas de lib\xE9lula.",
-            hint: "Un mont\xF3n de hojas en descomposici\xF3n en agua quieta es todo lo que hace falta."
+            hint: "Un mont\xF3n de hojas en descomposici\xF3n en agua quieta es todo lo que hace falta.",
+            fieldSign: "Levanta un pu\xF1ado de hojas empapadas del fondo de la charca y los anf\xEDpodos saldr\xE1n disparados: aplanados de lado a lado, de 6 a 19 mm, nadando de costado."
           },
           crayfish: {
             name: "Cangrejo de r\xEDo",
@@ -1693,16 +1857,18 @@ var require_content = __commonJS({
             preferredHabitat: "Agua lenta y con vegetaci\xF3n, con troncos donde refugiarse y una orilla blanda para excavar",
             fact: "Si pierde una tenaza en una pelea, el cangrejo de r\xEDo simplemente le hace crecer otra, un poco m\xE1s grande en cada muda, hasta igualar a la vieja. Y si lo asustas, da un coletazo y sale disparado hacia atr\xE1s m\xE1s r\xE1pido de lo que puedes agarrarlo.",
             role: "El reciclador del pantano y, pr\xE1cticamente, la cena de todos. Los cangrejos de r\xEDo trituran plantas muertas y limpian los cad\xE1veres, convirtiendo la porquer\xEDa enterrada otra vez en carne viva; y luego vienen a llev\xE1rsela la nutria, el vis\xF3n, el mart\xEDn pescador, la serreta, la grulla, la tortuga mordedora y la garza.",
-            hint: "Una orilla blanda donde excavar, madera sumergida bajo la cual esconderse y muchas plantas en descomposici\xF3n que comer."
+            hint: "Una orilla blanda donde excavar, madera sumergida bajo la cual esconderse y muchas plantas en descomposici\xF3n que comer.",
+            fieldSign: "Busca t\xFAneles cavados en horizontal en la orilla, que se abren por debajo del agua, y madrigueras toscas y poco profundas en el fondo lodoso que usa en \xE9pocas secas. Los adultos llegan a unos 13 cm."
           },
           "freshwater-mussel": {
             name: "Mejill\xF3n de agua dulce",
             diet: "Algas, bacterias y part\xEDculas muertas finas coladas del agua",
             shelter: "Enterrado de pie en sedimento fino y estable, con solo los dos sifones a la vista",
             preferredHabitat: "Agua lenta y asentada sobre limo firme y arena fina",
-            fact: "Un mejill\xF3n beb\xE9 tiene que viajar de avent\xF3n: se prende de las branquias de un pez que pasa y viaja ah\xED semanas antes de soltarse para empezar su vida en el fondo. Y algunas madres agitan un colgajo de carne con forma de pececito para atraer de cerca a un pez.",
+            fact: "Un mejill\xF3n beb\xE9 tiene que viajar de poliz\xF3n. Se engancha a las branquias de un pez que pasa y viaja con \xE9l durante semanas antes de soltarse y empezar su vida en el fondo.",
             role: "El filtro de agua del pantano y uno de los animales m\xE1s longevos que hay en \xE9l. Un solo mejill\xF3n puede colar el mismo trozo de agua durante treinta a\xF1os y dejar caer al fondo lo que atrapa, para los camarones y los cangrejos de r\xEDo. Sin peces no hay mejillones beb\xE9, as\xED que solo regresan despu\xE9s de los pececillos.",
-            hint: "Un lecho asentado que se quede quieto durante a\xF1os, y peces, porque las cr\xEDas viajan a su nuevo hogar prendidas de las branquias."
+            hint: "Un lecho asentado que se quede quieto durante a\xF1os, y peces, porque las cr\xEDas viajan a su nuevo hogar prendidas de las branquias.",
+            fieldSign: "En la orilla aparecen valvas vac\xEDas, de 7,5 a 20 cm y muy abombadas, sin dientes en la charnela y con el interior plateado e iridiscente, te\xF1ido de rosa o salm\xF3n."
           },
           pillbug: {
             name: "Cochinilla de humedad",
@@ -1711,7 +1877,8 @@ var require_content = __commonJS({
             preferredHabitat: "Rincones sombreados y h\xFAmedos de la pradera con madera podrida y una gruesa capa de hojarasca",
             fact: "Una cochinilla de humedad no es un insecto: es un crust\xE1ceo, pariente m\xE1s cercano de un cangrejo que de un escarabajo, y todav\xEDa respira por unas l\xE1minas parecidas a branquias que tienen que seguir mojadas.",
             role: "Las cochinillas hacen el turno de noche bajo los troncos y la paja, triturando hojas muertas y madera podrida blanda hasta dejar migas lo bastante peque\xF1as para que las terminen los hongos y las bacterias. Esa trituraci\xF3n es el primer paso para convertir la pradera del a\xF1o pasado en el suelo del a\xF1o que viene. Las culebras de jarretera y los chorlitos tild\xEDos las cazan, as\xED que el equipo de reciclaje tambi\xE9n alimenta hacia arriba.",
-            hint: "H\xFAmedo, oscuro y en descomposici\xF3n: esa es toda la receta. Un tronco desmoronado, paja profunda y suelo que nunca se seque del todo. Dale la vuelta a una y se enrollar\xE1 como una bolita."
+            hint: "H\xFAmedo, oscuro y en descomposici\xF3n: esa es toda la receta. Un tronco desmoronado, paja profunda y suelo que nunca se seque del todo. Dale la vuelta a una y se enrollar\xE1 como una bolita.",
+            fieldSign: "De d\xEDa se refugian bajo piedras, tablas y hojarasca, y al destaparlas se cierran en una bola apretada. Lo que comen se nota en todo lo que toca suelo h\xFAmedo: pl\xE1ntulas, ra\xEDces nuevas y hojas bajas."
           },
           "garden-spider": {
             name: "Ara\xF1a de jard\xEDn",
@@ -1720,7 +1887,8 @@ var require_content = __commonJS({
             preferredHabitat: "Pradera soleada con vegetaci\xF3n alta y r\xEDgida dejada en pie y muchos insectos voladores",
             fact: "Esta ara\xF1a desmonta casi toda su telara\xF1a cada noche y se come la seda vieja para construir la siguiente, y cose por el medio un zigzag blanco y llamativo que nadie ha logrado explicar del todo.",
             role: "La trampera de la pradera. Tiende una rueda de seda m\xE1s ancha que tu mano entre tallos altos y espera cabeza abajo en el centro a que se estrellen saltamontes, abejas y moscas. Las ara\xF1as son el grupo de depredadores m\xE1s numeroso de cualquier pastizal y lo m\xE1s importante que le faltaba a esta pradera hasta ahora: comen cantidades enormes de insectos y, a su vez, son el alimento principal de la mitad de las aves canoras de aqu\xED.",
-            hint: "Tallos altos y r\xEDgidos dejados en pie, lo bastante separados como para tender una tela grande entre ellos, con flores cerca que atraigan a los insectos."
+            hint: "Tallos altos y r\xEDgidos dejados en pie, lo bastante separados como para tender una tela grande entre ellos, con flores cerca que atraigan a los insectos.",
+            fieldSign: "La telara\xF1a circular mide unos 60 cm y lleva por el centro una banda de seda en zigzag, el estabilimento. A mediados de septiembre la hembra pega a las plantas cercanas sacos de huevos de aspecto de papel, algo menores que una pelota de ping-pong."
           },
           "brown-bat": {
             name: "Murci\xE9lago marr\xF3n grande",
@@ -1729,7 +1897,8 @@ var require_content = __commonJS({
             preferredHabitat: "Aire abierto sobre la pradera y los setos donde cazar, con agua quieta para beber y un posadero c\xE1lido cerca",
             fact: "Un murci\xE9lago marr\xF3n grande encuentra una polilla en plena oscuridad gritando y escuchando el eco, y as\xED puede distinguir algo no m\xE1s grueso que la mina de un l\xE1piz.",
             role: "El turno de noche sobre la pradera. Trabajan el aire sobre el pasto y a lo largo de los setos despu\xE9s del atardecer, cazando escarabajos, polillas y hormigas voladoras; uno solo puede despachar miles de insectos en una sola noche. Beben en pleno vuelo, mojando la mand\xEDbula en el agua quieta sin detenerse, y las madres se juntan en posaderos c\xE1lidos para criar juntas. Los b\xFAhos cornudos los capturan al anochecer.",
-            hint: "Una grieta c\xE1lida donde criar, insectos en el aire sobre el pasto y agua abierta y calma que se pueda rozar para beber sin aterrizar."
+            hint: "Una grieta c\xE1lida donde criar, insectos en el aire sobre el pasto y agua abierta y calma que se pueda rozar para beber sin aterrizar.",
+            fieldSign: "Bajo un refugio en un desv\xE1n o granero caluroso se amontonan excrementos secos y negros del tama\xF1o de un grano de arroz. Al aplastarlos se deshacen y brillan con restos de insectos. Las rendijas muy usadas tienen los bordes manchados de marr\xF3n."
           },
           snail: {
             name: "Caracol de jard\xEDn",
@@ -1738,7 +1907,8 @@ var require_content = __commonJS({
             preferredHabitat: "Rincones sombreados y h\xFAmedos con hojarasca y algo calc\xE1reo que raspar",
             fact: "Un caracol lleva su casa a cuestas y puede cerrar la puerta tras de s\xED: cuando llega la sequ\xEDa se pega a una piedra y duerme hasta que llueve, a veces durante meses.",
             role: "Los caracoles son los recicladores lentos de la pradera. Trituran las hojas ca\xEDdas hasta dejar migas que los hongos y la vida del suelo pueden terminar, y sus conchas devuelven calcio a la tierra cuando mueren.",
-            hint: "Un rinc\xF3n h\xFAmedo y sombreado donde se permita que las hojas se amontonen y se pudran. Aqu\xED hace falta el desorden, no la parte ordenada."
+            hint: "Un rinc\xF3n h\xFAmedo y sombreado donde se permita que las hojas se amontonen y se pudran. Aqu\xED hace falta el desorden, no la parte ordenada.",
+            fieldSign: "Lo que se encuentra es la concha vac\xEDa: amarilla, rosa o marr\xF3n, con hasta cinco bandas oscuras en espiral. Un mont\xF3n de conchas rotas alrededor de una piedra marca el sitio donde un zorzal las abri\xF3 a golpes."
           },
           wolverine: {
             name: "Glot\xF3n",
@@ -1747,34 +1917,38 @@ var require_content = __commonJS({
             preferredHabitat: "Alta monta\xF1a grande y vac\xEDa, con talud y roca fragmentada, y nieve que dura hasta bien entrada la primavera",
             fact: "Un glot\xF3n puede oler un animal muerto bajo tres metros de nieve, desenterrarlo y luego echar de ah\xED a un oso, todo con un cuerpo del tama\xF1o de un perro peque\xF1o.",
             role: "La comadreja m\xE1s grande del mundo y el gran carro\xF1ero de la monta\xF1a, hoy el cazador supremo de estas cumbres. Recorre distancias enormes, mata marmotas, liebres y lag\xF3podos cuando tiene ocasi\xF3n y vive de cad\xE1veres congelados cuando no, partiendo el hueso helado con mand\xEDbulas hechas justo para eso. La nieve es su refrigerador: guarda comida en los ventisqueros y hace la guarida dentro de ellos, as\xED que una hembra solo puede criar donde la nieve aguanta hasta fines de la primavera. Eso lo convierte en el primer animal en desaparecer cuando los inviernos se acortan, y aqu\xED arriba nadie est\xE1 dispuesto a discutirle un cad\xE1ver.",
-            hint: "Aqu\xED hacen falta espacio y nieve, no paisaje. Da ventisqueros lo bastante profundos para que duren hasta fines de la primavera \u2014la guarida y la despensa\u2014, roca fragmentada por donde viajar, y marmotas y liebres ya instaladas en la monta\xF1a."
+            hint: "Aqu\xED hacen falta espacio y nieve, no paisaje. Da ventisqueros lo bastante profundos para que duren hasta fines de la primavera \u2014la guarida y la despensa\u2014, roca fragmentada por donde viajar, y marmotas y liebres ya instaladas en la monta\xF1a.",
+            fieldSign: "Pocas huellas de monta\xF1a son tan grandes: las delanteras miden de 9 a 16 cm y muestran cinco dedos, en un rastro de trote largo que cruza los neveros abiertos en l\xEDnea recta y sin prisa."
           },
           "bottlenose-dolphin": {
             name: "Delf\xEDn nariz de botella",
             diet: "Peces de cardumen, sobre todo anchoas, adem\xE1s de calamares y peces de fondo",
             shelter: "No construye ninguno; viaja y duerme en el mar en grupos peque\xF1os, con medio cerebro despierto por turnos",
             preferredHabitat: "Agua cercana a la costa frente a una playa abierta, con una l\xEDnea de oleaje fuerte y card\xFAmenes mar adentro",
-            fact: "Cada delf\xEDn se inventa su propio silbido personal, y los dem\xE1s repiten ese silbido cuando quieren llamarlo. Frente a una playa abierta, estos delfines cazan dentro de las mismas olas rompientes, surfeando las olas contra las que est\xE1n acorralando a los peces.",
+            fact: "Cada delf\xEDn tiene su propio silbido, parecido a un nombre, y los dem\xE1s lo copian cuando quieren llamarlo.",
             role: "Cazadores r\xE1pidos y sociables que trabajan la l\xEDnea de oleaje en grupos peque\xF1os, empujando los card\xFAmenes de anchoas contra las olas que rompen hasta que los peces no tienen a d\xF3nde ir. Son lo bastante veloces y listos para capturar casi cualquier cosa que forme cardumen aqu\xED, y aun as\xED no son lo m\xE1s grande del agua.",
-            hint: "Agua profunda por donde viajar, corrientes fr\xEDas y bordes de kelp que retengan el pescado, y una l\xEDnea de rompiente de verdad, porque ah\xED es donde este caza."
+            hint: "Agua profunda por donde viajar, corrientes fr\xEDas y bordes de kelp que retengan el pescado, y una l\xEDnea de rompiente de verdad, porque ah\xED es donde este caza.",
+            fieldSign: "En aguas poco profundas, el delf\xEDn se coloca casi en vertical y sacude la aleta caudal contra el fondo para levantar a sus presas. La nube de lodo se sigue viendo en la superficie cuando el animal ya se ha ido."
           },
           orca: {
             name: "Orca",
             diet: "Mam\xEDferos marinos: focas comunes sobre todo, adem\xE1s de delfines, lobos marinos y ballenatos grises",
             shelter: "Ninguno en tierra; descansa en la superficie, en agua profunda y junto a su familia",
             preferredHabitat: "Agua fr\xEDa y profunda pegada a la costa, donde el fondo se desploma junto al borde de kelp, al alcance de los descansaderos de focas",
-            fact: "Las orcas viven en familias que nunca se separan, y distintas familias comen alimentos completamente distintos. Las que cazan en esta costa son especialistas en mam\xEDferos, y lo hacen en silencio \u2014sin chasquidos, sin llamadas\u2014, porque una foca oye llegar de muy lejos a una orca que habla.",
+            fact: "Cada familia de orcas tiene sus propias llamadas, como un acento familiar. Las que cazan focas se quedan en silencio mientras cazan, para que las focas no las oigan llegar.",
             role: "La cima de esta costa, sin nada por encima. Un grupo de orcas cazadoras de mam\xEDferos patrulla el borde donde el fondo del mar se desploma, escucha en los descansaderos de focas y sigue de cerca a las ballenas grises que pasan con cr\xEDas en primavera. Cuando entran en una bah\xEDa, todas las focas de las rocas se quedan quietas y calladas.",
-            hint: "Agua profunda pegada a la orilla y algo grande que cazar, as\xED que trae primero a las focas: son ellas las que la atraen."
+            hint: "Agua profunda pegada a la orilla y algo grande que cazar, as\xED que trae primero a las focas: son ellas las que la atraen.",
+            fieldSign: "La se\xF1al es la aleta. La dorsal de un macho puede alzarse 1,8 m sobre el agua; la de una hembra rara vez pasa de 90 cm. Detr\xE1s est\xE1 la mancha gris en forma de silla, cuya silueta y cicatrices identifican a cada orca."
           },
           "desert-millipede": {
             name: "Milpi\xE9s del desierto",
             diet: "Hojas muertas, tallos, c\xE1scaras de semilla y otra hojarasca seca del suelo",
             shelter: "De d\xEDa, enterrado en el suelo y metido bajo la hojarasca y las lajas de roca; en las noches h\xFAmedas sale a caminar",
             preferredHabitat: "Montones de hojarasca bajo los arbustos, con lajas de roca y suelo excavable cerca",
-            fact: "Un milpi\xE9s del desierto pasa casi todo el a\xF1o bajo tierra y luego sale a cientos tras la primera tormenta de verano; y si lo tocas, se enrolla en una espiral apretada como un caracol de canela y suelta un l\xEDquido pardo y amargo que te mancha los dedos durante d\xEDas.",
+            fact: "El milpi\xE9s del desierto pasa casi todo el a\xF1o bajo tierra y sale por cientos tras la primera gran tormenta del verano. Si lo tocas, se enrosca en una espiral apretada como un rollo de canela.",
             role: "El triturador de hojarasca. Mastica hojas, tallos y c\xE1scaras muertas hasta dejar migas lo bastante peque\xF1as para que las terminen las termitas y los microbios del suelo, y as\xED es como las plantas muertas vuelven a ser tierra por aqu\xED. Tiene cientos de patas y absolutamente ninguna prisa \u2014la armadura y un qu\xEDmico repugnante le permiten pasear tranquilo\u2014, pero los escorpiones y los correcaminos se lo comen igual.",
-            hint: "Deja que las hojas se amontonen bajo los arbustos y deja una laja bajo la cual pueda arrastrarse. La hojarasca h\xFAmeda es a la vez la cena y el escondite; la arena caliente y desnuda no es ninguna de las dos."
+            hint: "Deja que las hojas se amontonen bajo los arbustos y deja una laja bajo la cual pueda arrastrarse. La hojarasca h\xFAmeda es a la vez la cena y el escondite; la arena caliente y desnuda no es ninguna de las dos.",
+            fieldSign: "Tras las tormentas fuertes de verano, milpi\xE9s oscuros de 10 a 13 cm cruzan de noche el terreno abierto. Si lo tocas, se enrosca en una espiral plana y suelta por los poros de los costados un l\xEDquido de sabor asqueroso."
           },
           "desert-hawk": {
             name: "Aguililla de Harris",
@@ -1783,16 +1957,18 @@ var require_content = __commonJS({
             preferredHabitat: "Matorral abierto con cactus y \xE1rboles altos donde anidar y vigilar",
             fact: "Casi ninguna otra rapaz caza en grupo como ellas: una familia de cinco o seis se despliega, y algunas se lanzan contra un arbusto espinoso para asustar a un conejo mientras las otras esperan del otro lado. Y cuando no hay d\xF3nde posarse, se paran unas sobre las espaldas de otras, hasta tres de altura.",
             role: "El depredador supremo del d\xEDa, que trabaja el mismo desierto que el mountain lion trabaja de noche. Dos o tres generaciones viven juntas todo el a\xF1o, comparten cada presa, ayudan a alimentar a los pollitos de las dem\xE1s y se turnan la vigilancia: un trabajo en equipo que les permite derribar liebres mucho m\xE1s pesadas de lo que podr\xEDa cualquiera por su cuenta. Necesitan miradores altos sobre terreno abierto y un cactus grande, lo bastante firme para sostener el nido familiar.",
-            hint: "Uno solo nunca es la historia completa. Una familia necesita un cactus alto lo bastante fuerte para sostener el nido, atalayas altas alrededor y terreno abierto con conejos cruz\xE1ndolo."
+            hint: "Uno solo nunca es la historia completa. Una familia necesita un cactus alto lo bastante fuerte para sostener el nido, atalayas altas alrededor y terreno abierto con conejos cruz\xE1ndolo.",
+            fieldSign: "El nido es una plataforma voluminosa de ramas y cactus de 45 a 60 cm de ancho y unos 23 cm de hondo, puesta en un saguaro o un mezquite. Los nidos que la pareja ya no usa se convierten en comederos."
           },
           "bald-eagle": {
             name: "\xC1guila calva",
             diet: "Sobre todo peces, adem\xE1s de patos, ratas almizcleras y carro\xF1a; y cualquier cosa que pueda arrebatarle a otro cazador",
             shelter: "Un enorme nido de ramas en la copa del \xE1rbol vivo m\xE1s alto junto al agua abierta, al que le agrega material cada a\xF1o",
             preferredHabitat: "Agua abierta y amplia llena de peces, con un \xE1rbol muy alto desde el cual vigilarla",
-            fact: "A un \xE1guila calva, con toda sinceridad, le gusta m\xE1s robar que pescar. Persigue a nutrias y garzas y las hostiga hasta que sueltan su presa, y entonces se la lleva; y el nido que rehace cada a\xF1o puede terminar pesando m\xE1s que un auto peque\xF1o.",
+            fact: "Muchas veces el \xE1guila calva prefiere robar un pez a pescarlo. Persigue a las \xE1guilas pescadoras hasta que sueltan su presa, y su nido, al que a\xF1ade ramas cada a\xF1o, puede acabar pesando m\xE1s que un auto peque\xF1o.",
             role: "El depredador supremo del pantano y tambi\xE9n su mayor abusiva. Captura peces, patos y ratas almizcleras por su cuenta, mata garzas en sus colonias de cr\xEDa y pasa buena parte del d\xEDa rob\xE1ndoles la comida a nutrias y garzas, lo que significa que solo puede instalarse donde a esos cazadores ya les va bien.",
-            hint: "Un \xE1rbol viejo y enorme con vista despejada sobre agua profunda, peces suficientes para vivir, y nutrias y garzas pr\xF3speras abajo a las cuales robarles."
+            hint: "Un \xE1rbol viejo y enorme con vista despejada sobre agua profunda, peces suficientes para vivir, y nutrias y garzas pr\xF3speras abajo a las cuales robarles.",
+            fieldSign: "El nido la delata: una mole de ramas de metro y medio a casi dos metros de ancho y de 60 cm a 1,2 m de alto, en lo alto de una con\xEDfera grande, justo debajo de la copa, a la que a\xF1ade material cada a\xF1o."
           },
           "luna-moth": {
             name: "Polilla luna",
@@ -1801,7 +1977,8 @@ var require_content = __commonJS({
             preferredHabitat: "Bosque caducifolio maduro con hojarasca profunda y sin perturbar bajo los \xE1rboles que le sirven de alimento",
             fact: "Una polilla luna adulta no tiene boca. Sale del capullo con alrededor de una semana de vida, no come ni una sola vez y se pasa esa semana entera buscando pareja.",
             role: "Las orugas de la polilla luna comen hojas de \xE1rbol y las convierten en cuerpos de insecto grasos y llenos de energ\xEDa, y todos cobran esa energ\xEDa, desde los murci\xE9lagos hasta los arrendajos. Las largas colas retorcidas de las alas traseras son un aparato antimurci\xE9lago: giran mientras la polilla vuela y desv\xEDan el eco del murci\xE9lago, as\xED que este agarra una cola en lugar del cuerpo. Como el capullo pasa el invierno entre las hojas ca\xEDdas, un bosque rastrillado pierde sus polillas luna aunque queden en pie todos los \xE1rboles.",
-            hint: "Planta los \xE1rboles de hoja ancha y luego deja las hojas donde caen. Los capullos pasan todo el invierno ah\xED abajo, en la hojarasca."
+            hint: "Planta los \xE1rboles de hoja ancha y luego deja las hojas donde caen. Los capullos pasan todo el invierno ah\xED abajo, en la hojarasca.",
+            fieldSign: "La se\xF1al es el capullo: una envoltura fina de seda tejida entre hojas ca\xEDdas en el suelo, bajo nogales, caryas, liquid\xE1mbares o caquis, donde la pupa espera a que pase el invierno."
           },
           "blue-jay": {
             name: "Arrendajo azul",
@@ -1810,7 +1987,8 @@ var require_content = __commonJS({
             preferredHabitat: "Bosque rico en robles y sus bordes, con terreno abierto cerca donde enterrar semillas",
             fact: "Las plumas del arrendajo azul no son azules en realidad: el pigmento que tienen es marr\xF3n, y el azul es un truco de la luz al rebotar en diminutas bolsas de aire. Aplasta una y el color desaparece.",
             role: "Un solo arrendajo azul puede cargar cinco bellotas a la vez y enterrar unos cuantos miles en un oto\xF1o; adem\xE1s elige las sanas y las empuja en terreno abierto, lo que convierte a los arrendajos en los plantadores de \xE1rboles m\xE1s r\xE1pidos del bosque y en la raz\xF3n de que los robles suban por la ladera despu\xE9s de un incendio. Tambi\xE9n imitan el grito de los halcones, a veces para despejar un lugar de comida y a veces para avisar de que lleg\xF3 un halc\xF3n de verdad, as\xED que todo el bosque los escucha.",
-            hint: "Robles y un trozo de suelo blando y abierto donde enterrar las bellotas. Algunas de las que olvide ser\xE1n tus pr\xF3ximos robles."
+            hint: "Robles y un trozo de suelo blando y abierto donde enterrar las bellotas. Algunas de las que olvide ser\xE1n tus pr\xF3ximos robles.",
+            fieldSign: "La se\xF1al m\xE1s ruidosa es un graznido \xE1spero repetido desde el dosel. Tambi\xE9n imita a los halcones, sobre todo al de hombros rojos, y cuando se altera chasquea el pico o lo golpea con fuerza contra la rama."
           },
           "wood-frog": {
             name: "Rana de bosque",
@@ -1819,7 +1997,8 @@ var require_content = __commonJS({
             preferredHabitat: "Bosque caducifolio h\xFAmedo con charcas sin peces que se llenan en primavera y se secan a fines del verano",
             fact: "Una rana de bosque se congela por completo cada invierno. Su coraz\xF3n se detiene, dos tercios del agua de su cuerpo se vuelven hielo y en primavera se descongela y se va dando saltos.",
             role: "Las ranas de bosque son el primer anfibio que canta en primavera y se reproducen en charcas temporales que se secan antes de que un pez pueda vivir en ellas, que es justamente por lo que sobreviven los renacuajos. Un az\xFAcar que inunda su sangre impide que sus c\xE9lulas revienten mientras est\xE1n congeladas, as\xED que pueden hibernar bajo unos pocos cent\xEDmetros de hojas. De adultas se comen los invertebrados de la hojarasca y son comidas a su vez por serpientes y mapaches, subiendo por la red tr\xF3fica la energ\xEDa del suelo del bosque.",
-            hint: "Una charca que se seca en verano es la buena: sin peces, los renacuajos sobreviven. Deja hojarasca profunda cerca para que se congelen dentro."
+            hint: "Una charca que se seca en verano es la buena: sin peces, los renacuajos sobreviven. Deja hojarasca profunda cerca para que se congelen dentro.",
+            fieldSign: "A principios de la primavera, de las charcas del bosque sale un cuac ronco de un segundo que parece de pato y no llega lejos. Las masas de huevos se ponen en grupo, de 50 a 100 en unos pocos metros cuadrados."
           },
           goshawk: {
             name: "Azor com\xFAn",
@@ -1828,7 +2007,8 @@ var require_content = __commonJS({
             preferredHabitat: "Bosque maduro con dosel alto y cerrado y espacio libre para volar debajo",
             fact: "Un azor caza lanz\xE1ndose de lleno entre las ramas a toda velocidad con las alas medio plegadas, y se abalanza sobre cualquier cosa \u2014incluidas las personas\u2014 que se acerque demasiado a su nido.",
             role: "El azor es el cazador supremo diurno del bosque y la raz\xF3n por la que las ardillas se quedan inm\xF3viles pegadas a los troncos. Las alas cortas y anchas y la larga cola de tim\xF3n le permiten girar dentro del bosque a gran velocidad, as\xED que, a diferencia de una rapaz planeadora, caza bajo el dosel y no por encima. Necesita bosque viejo con ramas gruesas donde anidar y espacio despejado abajo para volar, de modo que su llegada es se\xF1al de que los \xE1rboles por fin crecieron.",
-            hint: "Haz crecer el bosque bien alto y deja despejado el sotobosque. Hace falta una rama gruesa donde poner el nido y sitio para volar fuerte bajo el dosel."
+            hint: "Haz crecer el bosque bien alto y deja despejado el sotobosque. Hace falta una rama gruesa donde poner el nido y sitio para volar fuerte bajo el dosel.",
+            fieldSign: "Cerca de un nido activo, las plumas mudadas de la hembra cubren el suelo desde mayo, y en los tocones y troncos ca\xEDdos donde despluma presas quedan plumas y pelo. A los intrusos les lanza un \xE1spero cac-cac-cac."
           },
           moose: {
             name: "Alce",
@@ -1837,7 +2017,8 @@ var require_content = __commonJS({
             preferredHabitat: "Borde de pantano y charca con matorrales densos de sauce y agua clara y poco profunda llena de plantas sumergidas",
             fact: "Un alce puede aguantar la respiraci\xF3n un minuto y caminar por el fondo de una charca con la cabeza entera bajo el agua, arrancando plantas de ra\xEDz.",
             role: "Los alces vienen al humedal por el sodio, que tienen las plantas sumergidas y no el ramoneo del bosque, y uno grande puede sacar 20 kilogramos de plantas acu\xE1ticas al d\xEDa de los bajos. Ese pastoreo pesado mantiene abiertos pasillos entre los macizos de plantas donde comen los patos y se refugian los peces, y el sauce que ramonean en invierno rebrota m\xE1s denso y m\xE1s bajo, que es mejor cobertura para todo lo peque\xF1o. Sus senderos por el pantano se convierten en canales que retienen agua en los veranos secos.",
-            hint: "Primero haz crecer los macizos de plantas bajo el agua y mant\xE9n el agua bastante clara. Lo que atrae aqu\xED es lo que crece bajo la superficie, no lo de la orilla."
+            hint: "Primero haz crecer los macizos de plantas bajo el agua y mant\xE9n el agua bastante clara. Lo que atrae aqu\xED es lo que crece bajo la superficie, no lo de la orilla.",
+            fieldSign: "Surcos verticales largos en la corteza del \xE1lamo tembl\xF3n a unos dos metros de altura, en una zona pelada del tama\xF1o de una placa de auto. El alce no tiene dientes frontales superiores, as\xED que a finales del invierno raspa hacia arriba con los incisivos inferiores."
           },
           "river-cooter": {
             name: "Tortuga de r\xEDo",
@@ -1846,7 +2027,8 @@ var require_content = __commonJS({
             preferredHabitat: "Agua lenta y llena de plantas, con troncos donde asolearse y una orilla abierta y soleada donde poner huevos",
             fact: "Que de los huevos salgan machos o hembras depende del calor del nido, no de los huevos mismos: un nido fresco da hermanos y uno c\xE1lido da hermanas.",
             role: "Es la gran tortuga herb\xEDvora del humedal: recorta las praderas subacu\xE1ticas para que no ahoguen los bajos, y suelta las semillas intactas en otro lado. Tiene que asolearse durante horas para calentarse lo suficiente y digerir toda esa comida vegetal, y por eso un buen tronco cargado de tortugas es se\xF1al de un pantano que funciona. Sus huevos y sus cr\xEDas alimentan a casi todo lo dem\xE1s, as\xED que pone much\xEDsimos.",
-            hint: "Troncos al sol donde asolearse y una orilla desnuda y c\xE1lida donde enterrar los huevos. Una que no logra calentarse no puede digerir la cena."
+            hint: "Troncos al sol donde asolearse y una orilla desnuda y c\xE1lida donde enterrar los huevos. Una que no logra calentarse no puede digerir la cena.",
+            fieldSign: "De finales de abril a julio la hembra cava un hoyo de unos 13 cm de hondo con una abertura de 7,5 cm en arena elevada cerca del r\xEDo, cubre de 10 a 20 huevos duros de color blanco rosado y se va."
           },
           javelina: {
             name: "Pecar\xED de collar",
@@ -1855,25 +2037,28 @@ var require_content = __commonJS({
             preferredHabitat: "Matorral des\xE9rtico y arroyos secos con cobertura espinosa densa y macizos de nopal",
             fact: "Un pecar\xED se come el nopal entero \u2014espinas incluidas\u2014 y tiene en el lomo una gl\xE1ndula de olor tan fuerte que la manada puede encontrarse en la oscuridad solo por el olfato.",
             role: "Los pecar\xEDes son los procesadores de cactus del desierto: trituran pencas que ninguna otra cosa toca, lo que impide que el nopal se apodere de un arroyo seco, y esparcen sus semillas en el excremento. Al hozar en busca de tub\xE9rculos voltean el suelo endurecido y entierran hojarasca, d\xE1ndoles a las semillas d\xF3nde germinar despu\xE9s de la lluvia. Andan en manadas de seis a doce, y el olor de la manada es tambi\xE9n su sistema de alarma, porque ven p\xE9simo.",
-            hint: "Haz crecer el nopal y deja una mara\xF1a espinosa con sombra donde echarse. La manada duerme el mediod\xEDa y sale a comer al atardecer."
+            hint: "Haz crecer el nopal y deja una mara\xF1a espinosa con sombra donde echarse. La manada duerme el mediod\xEDa y sale a comer al atardecer.",
+            fieldSign: "Unas pencas de nopal mordidas y deshilachadas, con espinas y todo, se\xF1alan el paso de una manada. Cada pata deja solo dos marcas de pezu\xF1a, y la gl\xE1ndula sobre la cola unta un olor almizclado en rocas, arbustos y \xE1rboles."
           },
           "black-swift": {
             name: "Vencejo negro",
             diet: "Hormigas voladoras, pulgones, escarabajos y ef\xEDmeras capturados en pleno vuelo, a menudo a cientos de metros de altura",
             shelter: "Una copa de musgo pegada a una grieta mojada de la roca detr\xE1s o junto a una ca\xEDda de agua, a la que solo se llega por el aire",
             preferredHabitat: "Acantilados con agua fr\xEDa corriendo por ellos y cielo abierto por encima del l\xEDmite arb\xF3reo",
-            fact: "Un vencejo negro puede pasar seis meses en el aire sin posarse ni una vez: come, bebe y duerme volando, y el pollito se queda solo todo el d\xEDa mientras sus padres cazan insectos a 50 km de distancia.",
+            fact: "Un vencejo negro puede pasar ocho meses en el aire sin posarse ni una vez. Come y duerme volando, y mientras cr\xEDa puede cazar insectos a casi 50 km del nido.",
             role: "Los vencejos aspiran los enjambres de insectos que el aire ascendente sube a la monta\xF1a, y llevan esa comida de vuelta convertida en una bolita comprimida: una entrega al d\xEDa le basta al pollito porque la carga viene concentrad\xEDsima. El nido tiene que estar permanentemente mojado y ser inalcanzable, as\xED que solo aparecen donde hay una grieta de acantilado con agua corri\xE9ndole encima. Est\xE1n entre los \xFAltimos visitantes del verano en llegar y los primeros en irse hacia el Amazonas.",
-            hint: "Busca la grieta m\xE1s h\xFAmeda y oscura del acantilado y mant\xE9n el agua cayendo por ella. Este no anidar\xE1 en ning\xFAn sitio al que se pueda llegar caminando."
+            hint: "Busca la grieta m\xE1s h\xFAmeda y oscura del acantilado y mant\xE9n el agua cayendo por ella. Este no anidar\xE1 en ning\xFAn sitio al que se pueda llegar caminando.",
+            fieldSign: "El nido es una copa poco profunda de musgo y barro, de unos 14 por 10 cm y menos de 2,5 cm de hondo, en una repisa oscura detr\xE1s o al lado de una cascada. Contiene un solo huevo blanco."
           },
           "peregrine-falcon": {
             name: "Halc\xF3n peregrino",
             diet: "Otras aves capturadas en pleno vuelo: lag\xF3podos, pinzones monta\xF1eses, vencejos, bisbitas y patos peque\xF1os",
             shelter: "Un simple hoyo raspado con las patas en la grava de una cornisa alta; no construye nido alguno",
             preferredHabitat: "Acantilados y paredes de roca a plomo sobre terreno abierto con muchas aves volando abajo",
-            fact: "Un halc\xF3n peregrino en picada alcanza unos 380 km/h, lo que lo convierte en el animal m\xE1s veloz del planeta, y tiene unos conos de hueso en las fosas nasales que frenan el aire para que la picada no le reviente los pulmones.",
+            fact: "En picada, el halc\xF3n peregrino alcanza unos 390 km/h, y eso lo convierte en el animal m\xE1s r\xE1pido que existe. Unos peque\xF1os conos de hueso en las fosas nasales lo ayudan a respirar a esa velocidad.",
             role: "El halc\xF3n peregrino es el cazador a\xE9reo de la monta\xF1a y captura casi toda su comida en el aire, golpeando desde arriba con el pu\xF1o cerrado en vez de agarrar. Como caza aves y nada m\xE1s, es un freno directo a las bandadas de pinzones, bisbitas y lag\xF3podos que se alimentan por las laderas. Necesita una cornisa de acantilado sin perturbar y aire despejado por debajo, y nada con qu\xE9 construir: solo grava suelta donde raspar un hoyo.",
-            hint: "Una cornisa alta con grava suelta encima y cielo abierto por debajo. No construyas un nido: aqu\xED basta con patear un hoyito en la gravilla."
+            hint: "Una cornisa alta con grava suelta encima y cielo abierto por debajo. No construyas un nido: aqu\xED basta con patear un hoyito en la gravilla.",
+            fieldSign: "No construye nido, solo un hueco raspado: una depresi\xF3n de unos 23 cm de ancho y 5 de hondo, hecha a patadas en la grava o la arena de una repisa, a un tercio de la altura del acantilado contando desde arriba."
           },
           "sand-dollar": {
             name: "Galleta de mar",
@@ -1882,7 +2067,8 @@ var require_content = __commonJS({
             preferredHabitat: "Fondos de arena resguardados justo por debajo de la l\xEDnea de bajamar, donde la corriente es suave",
             fact: "Una galleta de mar viva no es blanca ni lisa: es morada y est\xE1 cubierta de diminutas espinas que se mueven, con las que camina y se pasa la comida hasta la boca. El disco blanco con dibujo de flor es su esqueleto, despu\xE9s de que todo lo dem\xE1s se lav\xF3.",
             role: "Un lecho entero se para medio enterrado de canto, como monedas en una ranura, todas inclinadas hacia la corriente para atrapar lo que pasa a la deriva. Donde el agua es m\xE1s brava se acuestan de plano, para que no las hagan rodar.",
-            hint: "Arena limpia y ondulada justo por debajo de la l\xEDnea de marea, en un sitio lo bastante resguardado como para que la corriente sea suave."
+            hint: "Arena limpia y ondulada justo por debajo de la l\xEDnea de marea, en un sitio lo bastante resguardado como para que la corriente sea suave.",
+            fieldSign: "Las galletas de mar vivas se paran de canto en filas, con el borde delantero enterrado, de color negro p\xFArpura y aterciopeladas por sus espinas cubiertas de cilios. Lo que llega a la playa es el caparaz\xF3n desnudo, blanqueado y con un dibujo descentrado de cinco p\xE9talos."
           },
           octopus: {
             name: "Pulpo",
@@ -1891,16 +2077,18 @@ var require_content = __commonJS({
             preferredHabitat: "Fondo rocoso submareal y pozas de marea profundas con muchas grietas y agua fr\xEDa y limpia",
             fact: "Un pulpo tiene tres corazones, sangre azul y saborea con los brazos todo lo que toca; y como lo \xFAnico duro que tiene es el pico, puede colarse por agujeros sorprendentemente peque\xF1os.",
             role: "El pulpo es el m\xE1ximo cazador invertebrado de la costa rocosa, y el mont\xF3n de conchas vac\xEDas de cangrejo y almeja frente a su guarida es la forma m\xE1s f\xE1cil de encontrar uno. Puede cambiar de color y de textura de piel en menos de un segundo para desaparecer contra la roca o el kelp, aunque no distingue los colores; y a una almeja terca le perfora un agujero limpio y le inyecta algo para que la concha se relaje. Cada pulpo despacha una cantidad enorme de cangrejos, lo que mantiene a raya a los herb\xEDvoros y carro\xF1eros de las pozas de marea.",
-            hint: "Roca partida con huecos donde esconderse, y muchos cangrejos. Deja en paz el mont\xF3n de conchas de la entrada: as\xED es como sabes que hay alguien en casa."
+            hint: "Roca partida con huecos donde esconderse, y muchos cangrejos. Deja en paz el mont\xF3n de conchas de la entrada: as\xED es como sabes que hay alguien en casa.",
+            fieldSign: "El pulpo rojo deja un mont\xF3n de conchas vac\xEDas frente a su guarida. Busca en las de caracol el agujerito que perfor\xF3 con la r\xE1dula antes de inyectar una sustancia que afloja la carne."
           },
           "grasshopper-mouse": {
             name: "Rat\xF3n saltamontes",
             diet: "Escorpiones, ciempi\xE9s, escarabajos y otros ratones",
             shelter: "Se apodera de una madriguera que excav\xF3 otro animal y luego la defiende",
             preferredHabitat: "Planicies arenosas abiertas con matorral disperso y presas de sobra bajo las patas",
-            fact: "Este rat\xF3n caza escorpiones, recibe picaduras en la cara y sigue comiendo: su cuerpo apaga la se\xF1al de dolor del veneno. Despu\xE9s se para en las patas traseras y le a\xFAlla a la luna como un lobito.",
+            fact: "Este rat\xF3n caza escorpiones, recibe picaduras y sigue comiendo, porque su cuerpo apaga la se\xF1al de dolor del veneno. Despu\xE9s se para en las patas traseras y le a\xFAlla a la luna como un lobito.",
             role: "Un rat\xF3n que decidi\xF3 ser depredador. Mantiene a raya a los escorpiones y a los insectos grandes, y es uno de los pocos animales capaces de comerse a los habitantes m\xE1s venenosos del desierto sin inmutarse.",
-            hint: "Una madriguera vieja de la cual apoderarse y terreno abierto donde cazar. Toda el agua que necesita la saca de lo que atrapa."
+            hint: "Una madriguera vieja de la cual apoderarse y terreno abierto donde cazar. Toda el agua que necesita la saca de lo que atrapa.",
+            fieldSign: "En noches sin viento se para en las patas traseras, apunta la nariz hacia arriba y emite un solo tono puro de cerca de un segundo. La llamada se oye a m\xE1s de 90 m."
           },
           "snow-bunting": {
             name: "Escribano nival",
@@ -1909,7 +2097,8 @@ var require_content = __commonJS({
             preferredHabitat: "Crestas barridas por el viento y pedregal donde la nieve no se acumula",
             fact: "Los escribanos nivales anidan m\xE1s al norte que cualquier otra ave canora de la Tierra, tan metidos en las grietas de la roca que el macho tiene que alimentar a la hembra a oscuras mientras ella empolla.",
             role: "Un ave peque\xF1a que trata una ventisca como si fuera clima normal. Las bandadas recorren las crestas peladas recogiendo la semilla que el viento dej\xF3 varada sobre la nieve, y pasan del blanco al marr\xF3n c\xE1lido conforme cambia la estaci\xF3n.",
-            hint: "Una grieta honda y seca en la roca, a resguardo del viento, y terreno pedregoso abierto cerca donde la nieve no cuaje."
+            hint: "Una grieta honda y seca en la roca, a resguardo del viento, y terreno pedregoso abierto cerca donde la nieve no cuaje.",
+            fieldSign: "El nido se esconde en un hueco o grieta entre rocas, tan al fondo que rara vez se ve desde fuera: una copa de musgo y pasto forrada de raicillas, pelo y plumas, a menudo reutilizada durante a\xF1os."
           },
           groundhog: {
             name: "Marmota",
@@ -1918,16 +2107,18 @@ var require_content = __commonJS({
             preferredHabitat: "Bordes de pradera con suelo profundo y bien drenado por donde pueda excavar",
             fact: "Una marmota excava una madriguera con puerta de entrada, puerta de atr\xE1s, dormitorio y un cuarto aparte para ir al ba\xF1o, y mueve unos 320 kilos de tierra al hacerlo. En invierno su coraz\xF3n baja a unos cinco latidos por minuto.",
             role: "La excavadora de la pradera. Sus madrigueras abandonadas se vuelven casas para zorros, serpientes, conejos y la mitad de los animales peque\xF1os de aqu\xED, as\xED que lo que excava una sola sigue sirviendo a\xF1os despu\xE9s de que se fue.",
-            hint: "Suelo profundo y bien drenado al borde del pasto, con un refugio de escape cerca. Aqu\xED importa m\xE1s d\xF3nde excavar que d\xF3nde esconderse."
+            hint: "Suelo profundo y bien drenado al borde del pasto, con un refugio de escape cerca. Aqu\xED importa m\xE1s d\xF3nde excavar que d\xF3nde esconderse.",
+            fieldSign: "La entrada principal mide de 25 a 30 cm de ancho y tiene al lado un gran mont\xF3n de tierra fresca que usa como puesto de vigilancia. De una a tres puertas traseras se cavan desde abajo, bien escondidas y sin mont\xF3n."
           },
           opossum: {
             name: "Zarig\xFCeya",
             diet: "Casi cualquier cosa: insectos, fruta, huevos y carro\xF1a",
             shelter: "Pasa el d\xEDa durmiendo en un tronco hueco o una madriguera prestada, y casi nunca usa la misma dos veces",
             preferredHabitat: "Bordes con matorral, madera hueca, agua cerca y mucho que carro\xF1ear",
-            fact: "Cuando una zarig\xFCeya se hace la muerta no est\xE1 actuando: se desmaya. El cuerpo se le pone r\xEDgido, le cuelga la lengua y despide un olor a cosa muerta hace rato, y no puede salir de ese estado durante varios minutos, aunque te alejes.",
+            fact: "La zarig\xFCeya tiene 50 dientes, m\xE1s que ning\xFAn otro mam\xEDfero terrestre de Norteam\xE9rica, y una cola que puede agarrarse a una rama.",
             role: "El equipo de limpieza de la pradera. Come lo que todos los dem\xE1s dejaron, incluida la carro\xF1a, y es el \xFAnico animal de aqu\xED que carga a sus cr\xEDas en el lomo.",
-            hint: "Madera hueca donde dormir el d\xEDa y bayas a una noche de camino. Cambia de casa todo el tiempo, as\xED que dale m\xE1s de una opci\xF3n."
+            hint: "Madera hueca donde dormir el d\xEDa y bayas a una noche de camino. Cambia de casa todo el tiempo, as\xED que dale m\xE1s de una opci\xF3n.",
+            fieldSign: "La huella trasera parece una mano de 5 cm, con un pulgar que sale en \xE1ngulo recto y no marca garra. La delantera es una estrella de 5 cm con cinco dedos abiertos, y la cola suele arrastrar una l\xEDnea ondulada."
           },
           coyote: {
             name: "Coyote",
@@ -1936,7 +2127,8 @@ var require_content = __commonJS({
             preferredHabitat: "Pastizal abierto y bordes con matorral para la guarida, y agua al alcance",
             fact: "Tres coyotes pueden sonar como una docena. Cada uno desliza el tono mientras a\xFAlla, as\xED que una familia peque\xF1a levanta un muro de voces: los bi\xF3logos lo llaman el efecto 'beau geste'.",
             role: "El animal en la cima de esta pradera y el carn\xEDvoro m\xE1s adaptable de aqu\xED. Caza solo ratones de campo y conejos, en pareja los cervatillos, y entremedio come fruta, insectos y carro\xF1a. Su regreso es lo que por fin presiona a los zorros, los tejones y los venados que nada m\xE1s aqu\xED pod\xEDa tocar; y con gusto seguir\xE1 a un tej\xF3n que excava para atrapar lo que salga huyendo por el otro lado.",
-            hint: "Un talud con matorral para la guarida, pasto amplio lleno de conejos y ratones de campo, y agua cerca. Solo se instala donde ya hay mucho que comer."
+            hint: "Un talud con matorral para la guarida, pasto amplio lleno de conejos y ratones de campo, y agua cerca. Solo se instala donde ya hay mucho que comer.",
+            fieldSign: "La huella del coyote es m\xE1s peque\xF1a de lo que se espera, m\xE1s o menos del tama\xF1o y la forma de un huevo, de 6 cm la delantera, con los dos dedos del centro cerrados hacia adentro. Deja excrementos llenos de pelo en medio del sendero."
           },
           "snowy-owl": {
             name: "B\xFAho nival",
@@ -1945,7 +2137,8 @@ var require_content = __commonJS({
             preferredHabitat: "Terreno amplio, abierto, sin \xE1rboles y azotado por el viento, con una roca alta o un banco de nieve desde donde vigilar",
             fact: "El b\xFAho nival es el b\xFAho m\xE1s pesado de Norteam\xE9rica. Donde anida, en el extremo norte, el sol de verano nunca se pone, as\xED que caza a plena luz del d\xEDa.",
             role: "El cazador blanco de las cumbres abiertas. Se queda quieto mucho rato en una roca alta o un ventisquero, mirando y escuchando, y luego planea sobre campa\xF1oles, picas, liebres y lag\xF3podos. Los b\xFAhos nivales siguen a su comida: donde a los animales peque\xF1os les va bien aparecen, y donde escasean se marchan, as\xED que un b\xFAho en la cresta indica que la red tr\xF3fica de abajo est\xE1 en buena forma.",
-            hint: "Un visitante de invierno del extremo norte. Necesita terreno amplio y abierto sin nada alto que estorbe, un punto alto desde donde vigilar y muchas picas y lag\xF3podos viviendo ya aqu\xED."
+            hint: "Un visitante de invierno del extremo norte. Necesita terreno amplio y abierto sin nada alto que estorbe, un punto alto desde donde vigilar y muchas picas y lag\xF3podos viviendo ya aqu\xED.",
+            fieldSign: "Busca en la nieve abierta un bulto que no encaja con los ventisqueros: el b\xFAho nival se posa en el punto m\xE1s alto, una roca, un poste o un mont\xF3n de nieve. Otras aves que se juntan y llaman cerca pueden delatarlo."
           }
         },
         biome: {
@@ -2400,19 +2593,427 @@ var require_content = __commonJS({
           },
           worms: {
             name: "gusanos"
+          },
+          abalone: {
+            name: "abul\xF3n"
+          },
+          "agave hearts": {
+            name: "corazones de agave"
+          },
+          "algae film": {
+            name: "pel\xEDcula de algas"
+          },
+          "alpine forbs": {
+            name: "hierbas alpinas"
+          },
+          "alpine grasses": {
+            name: "pastos alpinos"
+          },
+          "alpine seeds": {
+            name: "semillas alpinas"
+          },
+          amphipods: {
+            name: "anf\xEDpodos"
+          },
+          "aphids carried up on the wind": {
+            name: "pulgones subidos por el viento"
+          },
+          "aphids on the wind": {
+            name: "pulgones en el viento"
+          },
+          "aquatic fungi": {
+            name: "hongos acu\xE1ticos"
+          },
+          "aquatic invertebrates": {
+            name: "invertebrados acu\xE1ticos"
+          },
+          aspen: {
+            name: "\xE1lamo tembl\xF3n"
+          },
+          "aspen twigs": {
+            name: "ramitas de \xE1lamo tembl\xF3n"
+          },
+          bacteria: {
+            name: "bacterias"
+          },
+          "bacterial film": {
+            name: "pel\xEDcula de bacterias"
+          },
+          "bark beetles": {
+            name: "escarabajos de corteza"
+          },
+          "bark-beetle larvae": {
+            name: "larvas de escarabajo de corteza"
+          },
+          "beach wrack": {
+            name: "algas varadas"
+          },
+          beechnuts: {
+            name: "hayucos"
+          },
+          "beetle grubs": {
+            name: "larvas gruesas de escarabajo"
+          },
+          "benthic amphipods": {
+            name: "anf\xEDpodos del fondo"
+          },
+          "birch leaves": {
+            name: "hojas de abedul"
+          },
+          "bottom fish": {
+            name: "peces de fondo"
+          },
+          bulrush: {
+            name: "junco de laguna"
+          },
+          "buried dead wood": {
+            name: "madera muerta enterrada"
+          },
+          "cactus nectar": {
+            name: "n\xE9ctar de cactus"
+          },
+          "cactus pollen": {
+            name: "polen de cactus"
+          },
+          "cattail rhizomes": {
+            name: "rizomas de espada\xF1a"
+          },
+          chitons: {
+            name: "quitones"
+          },
+          copepods: {
+            name: "cop\xE9podos"
+          },
+          "coralline algae": {
+            name: "algas coralinas"
+          },
+          dandelions: {
+            name: "dientes de le\xF3n"
+          },
+          "dead fish": {
+            name: "peces muertos"
+          },
+          "dead grass and stems": {
+            name: "pasto y tallos muertos"
+          },
+          "dead leaves and stems": {
+            name: "hojas y tallos muertos"
+          },
+          "dead stems": {
+            name: "tallos muertos"
+          },
+          "decaying leaf litter": {
+            name: "hojarasca en descomposici\xF3n"
+          },
+          diatoms: {
+            name: "diatomeas"
+          },
+          "dislodged mussels": {
+            name: "mejillones desprendidos"
+          },
+          "drift kelp": {
+            name: "kelp a la deriva"
+          },
+          droppings: {
+            name: "excrementos"
+          },
+          "dry dung": {
+            name: "esti\xE9rcol seco"
+          },
+          eelgrass: {
+            name: "zostera"
+          },
+          eggs: {
+            name: "huevos"
+          },
+          "fallen fruit": {
+            name: "fruta ca\xEDda"
+          },
+          "fallen insects": {
+            name: "insectos ca\xEDdos"
+          },
+          "fallen leaves": {
+            name: "hojas ca\xEDdas"
+          },
+          "fine detritus": {
+            name: "detritos finos"
+          },
+          "fish stolen from otters and herons": {
+            name: "peces robados a nutrias y garzas"
+          },
+          flatfish: {
+            name: "peces planos"
+          },
+          "flying ants": {
+            name: "hormigas voladoras"
+          },
+          "frozen carcasses": {
+            name: "animales muertos congelados"
+          },
+          grapes: {
+            name: "uvas"
+          },
+          "grass thatch": {
+            name: "paja de pasto"
+          },
+          grasshoppers: {
+            name: "saltamontes"
+          },
+          "green leaves": {
+            name: "hojas verdes"
+          },
+          "green shoots": {
+            name: "brotes verdes"
+          },
+          "ground beetles": {
+            name: "escarabajos de tierra"
+          },
+          "ground birds": {
+            name: "aves de suelo"
+          },
+          grouse: {
+            name: "urogallos"
+          },
+          grubs: {
+            name: "larvas gruesas"
+          },
+          "harvester ants": {
+            name: "hormigas cosechadoras"
+          },
+          "hickory leaves": {
+            name: "hojas de carya"
+          },
+          "hickory nuts": {
+            name: "nueces de carya"
+          },
+          "juniper foliage": {
+            name: "follaje de enebro"
+          },
+          "kelp flies": {
+            name: "moscas del kelp"
+          },
+          krill: {
+            name: "kril"
+          },
+          "leafy plants": {
+            name: "plantas de hoja"
+          },
+          "leaves and roots as a caterpillar": {
+            name: "hojas y ra\xEDces, de oruga"
+          },
+          limpets: {
+            name: "lapas"
+          },
+          lizards: {
+            name: "lagartijas"
+          },
+          "maple leaves": {
+            name: "hojas de arce"
+          },
+          "maple samaras": {
+            name: "s\xE1maras de arce"
+          },
+          "marine worms": {
+            name: "gusanos marinos"
+          },
+          "mesquite pods": {
+            name: "vainas de mezquite"
+          },
+          "mesquite seeds": {
+            name: "semillas de mezquite"
+          },
+          "mosquito larvae": {
+            name: "larvas de mosquito"
+          },
+          mosses: {
+            name: "musgos"
+          },
+          "mule deer": {
+            name: "venado bura"
+          },
+          mushrooms: {
+            name: "hongos"
+          },
+          "mysid shrimp": {
+            name: "misid\xE1ceos"
+          },
+          "native grasses": {
+            name: "pastos nativos"
+          },
+          "nestling birds": {
+            name: "pichones en el nido"
+          },
+          nestlings: {
+            name: "pichones"
+          },
+          "other birds' eggs": {
+            name: "huevos de otras aves"
+          },
+          "other spiders": {
+            name: "otras ara\xF1as"
+          },
+          pipits: {
+            name: "bisbitas"
+          },
+          pondweed: {
+            name: "espiga de agua"
+          },
+          porcupines: {
+            name: "puercoespines"
+          },
+          porpoises: {
+            name: "marsopas"
+          },
+          "prickly pear pads": {
+            name: "pencas de nopal"
+          },
+          "red squirrels": {
+            name: "ardillas rojas"
+          },
+          "roots and tubers": {
+            name: "ra\xEDces y tub\xE9rculos"
+          },
+          "rotting stems": {
+            name: "tallos podridos"
+          },
+          "rotting wood": {
+            name: "madera podrida"
+          },
+          sardines: {
+            name: "sardinas"
+          },
+          "sea lettuce": {
+            name: "lechuga de mar"
+          },
+          "sea lions": {
+            name: "leones marinos"
+          },
+          "seabird eggs": {
+            name: "huevos de aves marinas"
+          },
+          "sedge roots": {
+            name: "ra\xEDces de juncia"
+          },
+          "sedge seeds": {
+            name: "semillas de juncia"
+          },
+          "seed husks": {
+            name: "c\xE1scaras de semillas"
+          },
+          "shed antlers and bones": {
+            name: "astas ca\xEDdas y huesos"
+          },
+          shellfish: {
+            name: "mariscos"
+          },
+          shrimp: {
+            name: "camarones"
+          },
+          "shrub twigs": {
+            name: "ramitas de arbusto"
+          },
+          "small ducks": {
+            name: "patos peque\xF1os"
+          },
+          "small flies": {
+            name: "moscas peque\xF1as"
+          },
+          "small insects": {
+            name: "insectos peque\xF1os"
+          },
+          "small schooling fish": {
+            name: "peces peque\xF1os de cardumen"
+          },
+          "snow algae": {
+            name: "algas de la nieve"
+          },
+          "soft red algae": {
+            name: "algas rojas blandas"
+          },
+          "spring wildflowers": {
+            name: "flores silvestres de primavera"
+          },
+          squid: {
+            name: "calamares"
+          },
+          "stonecrop leaves": {
+            name: "hojas de sedum"
+          },
+          "stranded seaweed": {
+            name: "algas marinas varadas"
+          },
+          "summer greens": {
+            name: "plantas verdes de verano"
+          },
+          "surfgrass leaf litter": {
+            name: "restos de hojas de pasto marino"
+          },
+          swallows: {
+            name: "golondrinas"
+          },
+          "sweetgum leaves": {
+            name: "hojas de liquid\xE1mbar"
+          },
+          "tiny drifting scraps": {
+            name: "restos diminutos a la deriva"
+          },
+          "tree seeds": {
+            name: "semillas de \xE1rbol"
+          },
+          "twigs and bark": {
+            name: "ramitas y corteza"
+          },
+          "walnut leaves": {
+            name: "hojas de nogal"
+          },
+          "water lily leaves": {
+            name: "hojas de nen\xFAfar"
+          },
+          "water lily roots": {
+            name: "ra\xEDces de nen\xFAfar"
+          },
+          "whitebark pine seeds": {
+            name: "pi\xF1ones de pino albar"
+          },
+          "wild sheep": {
+            name: "borregos silvestres"
+          },
+          "willow bark and cambium": {
+            name: "corteza y c\xE1mbium de sauce"
+          },
+          "willow buds and twigs": {
+            name: "brotes y ramitas de sauce"
+          },
+          "willow shoots": {
+            name: "reto\xF1os de sauce"
+          },
+          "willow twigs": {
+            name: "ramitas de sauce"
+          },
+          "wind-blown insects": {
+            name: "insectos arrastrados por el viento"
+          },
+          woodpeckers: {
+            name: "p\xE1jaros carpinteros"
+          },
+          woodrats: {
+            name: "ratas cambalacheras"
+          },
+          zooplankton: {
+            name: "zooplancton"
           }
         },
         habitatObject: {
           "agave-rosette": {
-            description: "Una roseta espinosa cuya alta floraci\xF3n alimenta a los polinizadores del desierto.",
+            description: "Una roseta espinosa que pasa a\xF1os a ras de suelo y luego lanza un solo tallo con flores m\xE1s alto que t\xFA.",
             name: "Roseta de Agave"
           },
           "alder-snag": {
-            description: "Un aliso muerto en pie: percha y nido en cavidad sobre el agua.",
+            description: "Un aliso muerto en pie, ahogado por la subida del agua, con el tronco lleno de cavidades viejas y las ramas desnudas de la copa extendidas sobre el agua abierta.",
             name: "Aliso Seco"
           },
           "alpine-nest-shelf": {
-            description: "Una repisa rocosa resguardada y forrada de musgo para las aves de las alturas.",
+            description: "Una repisa de roca resguardada y forrada de musgo, fuera del viento y con un saliente s\xF3lido encima.",
             name: "Repisa para Nido"
           },
           "alpine-restoration-kit": {
@@ -2424,15 +3025,15 @@ var require_content = __commonJS({
             name: "Nomeolvides alpino"
           },
           "bald-cypress": {
-            description: "Un imponente cipr\xE9s de pantano con agujas plumosas y una base ensanchada de ra\xEDces en rodilla.",
+            description: "Un cipr\xE9s de pantano alt\xEDsimo, de base ancha y con rodillas. Es un \xE1rbol de las tierras bajas del sureste, plantado aqu\xED como ornamental, fuera de su \xE1rea natural en un pantano del norte.",
             name: "Cipr\xE9s Calvo"
           },
           "basking-log": {
-            description: "Un tronco semisumergido donde tortugas y ranas se calientan al sol.",
+            description: "Un tronco medio sumergido que sale inclinado del agua a pleno sol, seco arriba y resbaladizo abajo. Aqu\xED, calentarse bien no es un lujo.",
             name: "Tronco para Asolearse"
           },
           "bat-box": {
-            description: "Una caja refugio alta y estrecha donde los murci\xE9lagos se resguardan durante el d\xEDa.",
+            description: "Una caja de madera alta y estrecha, \xE1spera por dentro y con una ranura abierta en la parte de abajo, montada en alto y de cara al sol. El hueco interior apenas es m\xE1s ancho que un dedo.",
             name: "Caja para Murci\xE9lagos"
           },
           "beach-shrub": {
@@ -2448,11 +3049,11 @@ var require_content = __commonJS({
             name: "Abedul"
           },
           "bird-bath": {
-            description: "Agua fresca para que las aves cantoras beban y se ba\xF1en.",
+            description: "Una pila de piedra sobre un pedestal, no m\xE1s honda que un pulgar, con el fondo \xE1spero para que las patas agarren y agua fresca dentro.",
             name: "Bebedero para Aves"
           },
           "bird-perch": {
-            description: "Un tronco seco alto para cantar y otear.",
+            description: "Un tronco seco, alto y desnudo, con vista despejada en todas direcciones y cielo abierto encima.",
             name: "Percha para Aves"
           },
           birdhouse: {
@@ -2460,11 +3061,11 @@ var require_content = __commonJS({
             name: "Casa para Aves"
           },
           boardwalk: {
-            description: "Una pasarela elevada de tablones que te permite cruzar el pantano sin pisotear los juncos y el lodo de abajo.",
+            description: "Una pasarela elevada de tablones. Aqu\xED nadie la necesita; existe para que no pises fuera: cada paso fuera de ella compacta el lodo, aplasta tallos y abre un camino en plena cobertura.",
             name: "Pasarela del Pantano"
           },
           "brush-pile": {
-            description: "Un mont\xF3n suelto de ramas: cobijo para peque\xF1os mam\xEDferos y aves terrestres.",
+            description: "Un mont\xF3n suelto de ramas, m\xE1s grueso abajo y abierto por el centro, con pasos y huecos a ras de suelo.",
             name: "Mont\xF3n de Ramaje"
           },
           bulrush: {
@@ -2472,11 +3073,11 @@ var require_content = __commonJS({
             name: "Junco de Laguna"
           },
           "burrow-mound": {
-            description: "Un banco de madrigueras inicial para los cavadores. Requiere la pala de restauraci\xF3n.",
+            description: "Un mont\xEDculo de tierra suelta y bien drenada con una cara desnuda, lo bastante blanda para cavar un t\xFAnel de frente. Requiere la pala de restauraci\xF3n.",
             name: "Mont\xEDculo de Madriguera"
           },
           "butterfly-flowers": {
-            description: "Algodoncillo y flores de n\xE9ctar, plantados especialmente para las mariposas.",
+            description: "Un bancal mixto de flores nativas con n\xE9ctar (liatris, \xE1ster y monarda), elegidas para que haya algo abierto desde mediados del verano hasta el final del oto\xF1o. El algodoncillo ahora es una planta propia y hay que sembrarlo aparte.",
             name: "Flores para Mariposas"
           },
           "cactus-patch": {
@@ -2488,15 +3089,15 @@ var require_content = __commonJS({
             name: "Fogata"
           },
           "cattail-stand": {
-            description: "Altas espada\xF1as a la orilla del agua: cobijo para las aves de pantano que anidan y sombra para las aguas poco profundas.",
+            description: "Espada\xF1as altas api\xF1adas en la orilla del agua, densas en la base, que dan sombra a los bajos que tienen detr\xE1s.",
             name: "Espada\xF1al"
           },
           "cliff-nest-niche": {
-            description: "Una hendidura resguardada en la cara del acantilado, con musgo y bien escondida para las aves de las alturas.",
+            description: "Una hendidura resguardada en el acantilado, con musgo y bien metida hacia dentro, seca bajo un labio saliente.",
             name: "Nicho de Nido en el Acantilado"
           },
           "clover-patch": {
-            description: "Tr\xE9bol bajo y loto: n\xE9ctar para las abejas y forraje para los conejos.",
+            description: "Tr\xE9bol y loto introducidos, suaves y verdes al pisar. Desplazan a las hierbas nativas: tr\xE1talos como un trozo de jard\xEDn, no como restauraci\xF3n.",
             name: "Parche de Tr\xE9bol"
           },
           "coast-live-oak": {
@@ -2504,7 +3105,7 @@ var require_content = __commonJS({
             name: "Encino de Costa"
           },
           "coastal-nesting-area": {
-            description: "Un tramo tranquilo y acordonado de playa alta para anidar.",
+            description: "Un tramo tranquilo de playa alta acordonado con postes y cuerda. Protege el terreno en general; los cierres m\xE1s peque\xF1os son mucho m\xE1s exigentes con lo que cubren.",
             name: "Zona de Anidaci\xF3n Costera"
           },
           "crystal-cairn": {
@@ -2516,7 +3117,7 @@ var require_content = __commonJS({
             name: "Manantial de Deshielo Cristalino"
           },
           "daisy-patch": {
-            description: "Alegres margaritas mayores que se abren con el sol de la ma\xF1ana.",
+            description: "Margaritas de campo: bonitas, pero tra\xEDdas de Europa y clasificadas como maleza nociva en varios lugares. Decoraci\xF3n alegre, no restauraci\xF3n de pradera nativa.",
             name: "Parche de Margaritas"
           },
           "desert-brush": {
@@ -2536,15 +3137,15 @@ var require_content = __commonJS({
             name: "Pileta de Roc\xEDo"
           },
           "dew-lantern": {
-            description: "Un globo de vidrio con roc\xEDo matinal brillante que arroja una suave luz verde.",
+            description: "Decoraci\xF3n. Un globo de vidrio con roc\xEDo brillante de la ma\xF1ana que da una suave luz verde. Es inventado, no es h\xE1bitat.",
             name: "Farol de Roc\xEDo"
           },
           "dragonfly-pond": {
-            description: "Una poza clara rodeada de juncos: agua abierta donde las lib\xE9lulas cazan y las ranas y tritones se reproducen.",
+            description: "Una poza clara rodeada de juncos, con agua abierta y soleada en el centro y tallos que van del fondo hasta m\xE1s all\xE1 de la superficie.",
             name: "Estanque de Lib\xE9lulas"
           },
           "driftwood-pile": {
-            description: "Una mara\xF1a de madera de deriva blanqueada por el sol que cobija la vida de la costa.",
+            description: "Una mara\xF1a de madera de deriva blanqueada por el sol, gris plateada y de sonido hueco, con sombra h\xFAmeda bajo las piezas m\xE1s bajas.",
             name: "Mont\xF3n de Madera de Deriva"
           },
           "driftwood-shelter": {
@@ -2552,23 +3153,23 @@ var require_content = __commonJS({
             name: "Refugio de Madera de Deriva"
           },
           "dry-stone-wall": {
-            description: "Un muro bajo de piedras apiladas con huecos frescos y sombreados para las peque\xF1as criaturas.",
+            description: "Un muro bajo de piedras apiladas sin mortero, con huecos frescos y sombreados entre ellas.",
             name: "Muro de Piedra Seca"
           },
           "duck-nest-box": {
-            description: "Una caja de madera elevada donde las aves acu\xE1ticas que anidan en cavidades cr\xEDan a sus polluelos.",
+            description: "Una caja de madera elevada en un poste sobre el agua, con una entrada redonda en lo alto de una cara y un lecho de virutas dentro.",
             name: "Caja Nido para Patos"
           },
           "dune-grass": {
-            description: "Hierba de ra\xEDces profundas que ancla las dunas y esconde los nidos de las aves playeras.",
+            description: "Hierba de dunas nativa de Am\xE9rica (Leymus mollis), que sujeta la arena en matas abiertas y dispersas en vez de formar un muro denso.",
             name: "Hierba de Dunas"
           },
           "eelgrass-bed": {
-            description: "Zostera ondulante: guarder\xEDa para peces y pastura para los gansos marinos.",
+            description: "Zostera (Zostera marina) que se mece, arraigada en el lodo blando de una bah\xEDa resguardada: una pradera bajo el agua, tan densa que se puede desaparecer en ella.",
             name: "Pradera de Zostera"
           },
           "fallen-branch-shelter": {
-            description: "Un mont\xF3n suelto de ramaje. Humilde, pero todos se esconden en \xE9l.",
+            description: "Un mont\xF3n suelto de ramas echadas juntas, no apiladas, con ramitas y todo. Humilde y lleno de huecos donde esconderse.",
             name: "Refugio de Ramas Ca\xEDdas"
           },
           "fern-grove": {
@@ -2604,11 +3205,11 @@ var require_content = __commonJS({
             name: "Kit de Restauraci\xF3n del Bosque"
           },
           foxglove: {
-            description: "Altas espigas de dedalera rosada: la favorita de los abejorros.",
+            description: "Dedalera: introducida, venenosa en todas sus partes e invasora en algunas regiones. Solo decorativa.",
             name: "Dedalera"
           },
           "frostflower-planter": {
-            description: "Una jardinera de p\xE1lidas flores de hielo que conservan su forma mucho despu\xE9s de que la nieve se ha ido.",
+            description: "Decoraci\xF3n. Una jardinera de p\xE1lidas flores de hielo imaginarias: una flor inventada, no una planta que puedas cultivar.",
             name: "Jardinera de Flor de Escarcha"
           },
           "frostflower-vase": {
@@ -2616,7 +3217,7 @@ var require_content = __commonJS({
             name: "Florero de Flor de Escarcha"
           },
           "garden-arch": {
-            description: "Un arco florido que enmarca un sendero y alimenta a los polinizadores que pasan.",
+            description: "Un arco en flor que enmarca un sendero, cargado de flores a mediados del verano. Es bonito, pero es un adorno de jard\xEDn y no h\xE1bitat, y aqu\xED nada depende de \xE9l.",
             name: "Arco de Jard\xEDn"
           },
           "garden-gnome": {
@@ -2644,11 +3245,11 @@ var require_content = __commonJS({
             name: "Hamaca"
           },
           binoculars: {
-            description: "Lentes pulidas a mano con agarre tejido. Una vez creados son tuyos para siempre: los animales que a\xFAn no has anotado en tu diario reflejan la luz con un suave destello.",
+            description: "Lentes pulidas a mano en una empu\xF1adura tejida. Una vez fabricados son tuyos para siempre: los animales que a\xFAn no has anotado en tu diario brillan con un destello suave.",
             name: "Binoculares de Campo"
           },
           headlamp: {
-            description: "Una l\xE1mpara de cuerda con correa tejida. Una vez creada es tuya para siempre: despu\xE9s del anochecer, un c\xE1lido haz ilumina el suelo a tu alrededor all\xE1 donde vayas.",
+            description: "Una l\xE1mpara de cuerda manual en una correa tejida. Una vez fabricada es tuya para siempre: tras el anochecer, un haz c\xE1lido ilumina el suelo a tu alrededor vayas donde vayas.",
             name: "Linterna Frontal"
           },
           "heather-mat": {
@@ -2656,11 +3257,11 @@ var require_content = __commonJS({
             name: "Alfombra de Brezo"
           },
           "heron-rookery": {
-            description: "Un alto tronco seco del pantano coronado con un nido de ramas: exactamente la percha alta y segura donde garzas y garcetas cr\xEDan a sus polluelos.",
+            description: "Un grupo de \xE1rboles altos, secos y vivos, con una docena de voluminosas plataformas de ramas, todas a la vista unas de otras. Una colonia es eso, no una sola estructura: una plataforma aislada no es lo mismo.",
             name: "Colonia de Garzas"
           },
           "hollow-log": {
-            description: "Un tronco ca\xEDdo abierto con cuidado hasta formar una guarida. A los peque\xF1os mam\xEDferos y zorros les encanta.",
+            description: "Un tronco ca\xEDdo, abierto con cuidado por el centro hasta formar una c\xE1mara seca y estrecha con entrada por un extremo.",
             name: "Tronco Hueco"
           },
           "home-aquarium": {
@@ -2752,7 +3353,7 @@ var require_content = __commonJS({
             name: "Reloj de Pared"
           },
           "insect-hotel": {
-            description: "Una pila de tallos huecos y corteza donde anidan las abejas solitarias y los escarabajos.",
+            description: "Una pila de tallos huecos y con m\xE9dula, bloques taladrados y corteza llena de viejos agujeros de insectos, metida en un marco bajo un techito. Tubos de todos los anchos, desde un l\xE1piz hasta un pelo.",
             name: "Hotel de Insectos"
           },
           "juniper-thicket": {
@@ -2760,7 +3361,7 @@ var require_content = __commonJS({
             name: "Matorral de Enebro"
           },
           "kelp-wrack": {
-            description: "Una l\xEDnea protegida de kelp varado: un banquete para toda la playa.",
+            description: "Una l\xEDnea protegida de kelp varado que se deja donde la marea lo solt\xF3, cada vez m\xE1s blando y oscuro por debajo. Si lo quitas, la playa pierde la \xFAnica comida de verdad que recibe.",
             name: "Kelp Varado"
           },
           "krummholz-pine": {
@@ -2772,19 +3373,19 @@ var require_content = __commonJS({
             name: "Cofre Grande"
           },
           "leaf-litter-pile": {
-            description: "Un mont\xEDculo de hojas h\xFAmedas y musgo lleno de vida del suelo del bosque.",
+            description: "Un mont\xF3n de hojas h\xFAmedas y musgo que se deja donde cay\xF3, tibio en el centro y convirti\xE9ndose despacio en tierra.",
             name: "Mont\xF3n de Hojarasca"
           },
           "lichen-boulder": {
-            description: "Una roca curtida cubierta de liquen de mapa: lento pastoreo alpino y un punto de apoyo para la nueva vida.",
+            description: "Un pe\xF1asco gastado cubierto de liquen geogr\xE1fico. Crece cerca de un mil\xEDmetro cada diez a\xF1os y va deshaciendo la roca, sin ruido, en los primeros granos de suelo alpino.",
             name: "Roca con Liquen"
           },
           "lily-pool": {
-            description: "Agua quieta y limpia cubierta de hojas de nen\xFAfar: un criadero de lib\xE9lulas y ranas.",
+            description: "Agua quieta y limpia cubierta de orilla a orilla por hojas de nen\xFAfar, con agua fresca y sombreada debajo.",
             name: "Estanque de Nen\xFAfares"
           },
           "log-shelter": {
-            description: "Troncos ca\xEDdos apilados. Peque\xF1os mam\xEDferos, salamandras e insectos se mudan r\xE1pido.",
+            description: "Troncos ca\xEDdos en un mont\xF3n suelto, con huecos que lo atraviesan por el centro. H\xFAmedo por debajo y abland\xE1ndose poco a poco.",
             name: "Refugio de Troncos"
           },
           "lupine-patch": {
@@ -2792,11 +3393,11 @@ var require_content = __commonJS({
             name: "Parche de Lupino"
           },
           "marsh-log": {
-            description: "Un tronco semihundido para que tortugas y ranas se asoleen y las nutrias se deslicen por debajo.",
+            description: "Un tronco medio hundido, con un extremo al sol y el otro perdido bajo el agua. Por debajo lo recorren de punta a punta huecos oscuros y estrechos.",
             name: "Tronco del Pantano"
           },
           "marsh-marigold": {
-            description: "Doradas caltas palustres que rodean las aguas poco profundas en primavera.",
+            description: "Calta palustre dorada que rodea en primavera los bajos encharcados, antes que casi todo lo dem\xE1s. Una se\xF1al fiable de que el borde de pradera h\xFAmeda funciona.",
             name: "Calta Palustre"
           },
           "medium-chest": {
@@ -2812,23 +3413,23 @@ var require_content = __commonJS({
             name: "Se\xF1al de Ruta Migratoria"
           },
           "monterey-cypress": {
-            description: "Un cipr\xE9s costero aplanado por el viento, esculpido por la brisa marina.",
+            description: "Un cipr\xE9s costero aplastado y esculpido por la brisa del mar. Est\xE1 plantado aqu\xED, no es nativo: el cipr\xE9s de Monterrey silvestre solo sobrevive en dos bosquetes relictos de la pen\xEDnsula de Monterrey.",
             name: "Cipr\xE9s de Monterrey"
           },
           "moss-cushion": {
-            description: "Un mullido coj\xEDn de musgo salpicado de diminutas flores.",
+            description: "Un coj\xEDn mullido de silene musgo y driada alpina, prieto como un tapizado y claramente tibio y h\xFAmedo por dentro.",
             name: "Coj\xEDn de Musgo"
           },
           "mossy-path": {
-            description: "Viejas piedras cubiertas de suave musgo verde: el bosque lo aprueba.",
+            description: "Piedras viejas cubiertas de suave musgo verde: mantienen las botas fuera del suelo mojado sin compactarlo.",
             name: "Sendero Musgoso"
           },
           "mud-bank": {
-            description: "Una orilla blanda modelada para cavar y asolearse. Requiere la pala de restauraci\xF3n.",
+            description: "Una orilla de tierra desnuda, blanda y h\xFAmeda que baja hasta el agua, abierta al sol y f\xE1cil de cavar. Requiere la pala de restauraci\xF3n.",
             name: "Orilla de Lodo"
           },
           "mushroom-log": {
-            description: "Un tronco h\xFAmedo y musgoso sembrado de hongos. A las salamandras y babosas les encanta la sombra.",
+            description: "Un tronco h\xFAmedo y musgoso sembrado de hongos. El trabajo de verdad lo hace el hongo: digiere la madera, y eso convierte un tronco muerto en comida, suelo y refugio para todos los dem\xE1s.",
             name: "Tronco con Hongos"
           },
           "mushroom-ring": {
@@ -2836,27 +3437,27 @@ var require_content = __commonJS({
             name: "Corro de Hongos"
           },
           "native-grass-patch": {
-            description: "Hierba amacollada nativa de ra\xEDces profundas. Alimento y cobijo para la vida de la pradera.",
+            description: "Pasto nativo en matas de ra\xEDz profunda, que baja m\xE1s de lo que sube. Sujeta la tierra y mantiene el suelo cubierto todo el a\xF1o.",
             name: "Parche de Hierba Nativa"
           },
           "nectar-feeder": {
-            description: "Un dulce bebedero de n\xE9ctar de agave que atrae colibr\xEDes y murci\xE9lagos nectar\xEDvoros.",
+            description: "Un bebedero de agua con az\xFAcar en un gancho. Es bonito y divertido de mirar, pero el agua con az\xFAcar no es comida, as\xED que tr\xE1talo como decoraci\xF3n y no como h\xE1bitat.",
             name: "Bebedero de N\xE9ctar"
           },
           "nesting-bluff": {
-            description: "Un banco arenoso elevado con repisas para las aves marinas que anidan en acantilados.",
+            description: "Un barranco arenoso elevado, con repisas estrechas talladas en la cara, cortado a pico por debajo y fuera de alcance desde el suelo.",
             name: "Barranco para Anidar"
           },
           "nesting-platform": {
-            description: "Una plataforma elevada y tranquila, a salvo de inundaciones y pisadas.",
+            description: "Una plataforma elevada y tranquila en campo abierto, con la parte de arriba ancha y plana y nada encima. No sustituye a una cavidad de \xE1rbol, un t\xFAnel en la orilla ni una colonia de cr\xEDa.",
             name: "Plataforma para Anidar"
           },
           "nesting-tree": {
-            description: "Un \xE1rbol nativo de crecimiento r\xE1pido plantado para ardillas, b\xFAhos y trepadores.",
+            description: "Un \xE1rbol joven nativo de crecimiento r\xE1pido. Dale unas temporadas y ser\xE1 lo bastante alto para sostener peso en la copa.",
             name: "\xC1rbol para Anidar"
           },
           "oak-tree": {
-            description: "Un roble crecido de bellota. Ardillas y arrendajos te lo agradecer\xE1n por d\xE9cadas.",
+            description: "Un roble nacido de una bellota. Lento al principio y luego, durante d\xE9cadas, el \xE1rbol m\xE1s productivo que puedes plantar: ning\xFAn otro en Norteam\xE9rica sostiene tanta vida.",
             name: "Roble"
           },
           "obsidian-totem": {
@@ -2868,7 +3469,7 @@ var require_content = __commonJS({
             name: "Ocotillo"
           },
           "oyster-bed": {
-            description: "Un arrecife de mariscos agrupados que filtra la marea y alimenta a las aves playeras.",
+            description: "Un arrecife restaurado de ostras ol\xEDmpicas nativas (Ostrea lurida), la ostra propia de la costa del Pac\xEDfico y un objetivo real de restauraci\xF3n, no la ostra del Pac\xEDfico introducida.",
             name: "Banco de Ostras"
           },
           "palo-verde-tree": {
@@ -2876,7 +3477,7 @@ var require_content = __commonJS({
             name: "Palo Verde"
           },
           "pearl-display": {
-            description: "Una pulida cuna de conchas que luce las perlas m\xE1s raras que la costa entrega: el orgullo de un litoral restaurado.",
+            description: "Una cuna de concha pulida para tesoros recogidos en la playa. Nota: en esta costa no hay pesca natural de perlas, y tomar moluscos vivos por sus perlas no es restauraci\xF3n. Exhibe solo lo que entreg\xF3 la marea.",
             name: "Exhibici\xF3n de Perlas"
           },
           "picnic-blanket": {
@@ -2884,7 +3485,7 @@ var require_content = __commonJS({
             name: "Manta de Picnic"
           },
           "pika-haypile": {
-            description: "Una reserva de hierbas y flores secas, curadas como los pikas acopian heno para el largo invierno.",
+            description: "Una reserva de pastos y flores cortados en verde y secados bajo un saliente de roca, bien apretada y a salvo de la lluvia.",
             name: "Almiar de Pika"
           },
           "pine-tree": {
@@ -2900,15 +3501,15 @@ var require_content = __commonJS({
             name: "Sendero de Tablones"
           },
           "planter-box": {
-            description: "Una jardinera de madera rebosante de flores.",
+            description: "Una caja de madera con plantas nativas del desierto: incienso, penstemon y malva del desierto en vez de flores de jard\xEDn.",
             name: "Jardinera"
           },
           "pollinator-garden": {
-            description: "Un banquete denso y de toda la temporada para abejas y mariposas.",
+            description: "Un bancal denso de floraciones que se solapan, planeado para que siempre haya algo abierto, de la primera semana c\xE1lida a la \xFAltima. N\xE9ctar y polen toda la temporada en un solo lugar.",
             name: "Jard\xEDn de Polinizadores"
           },
           "poppy-patch": {
-            description: "Brillantes amapolas de campo, crecidas de semilla en un bancal regado.",
+            description: "Amapolas silvestres, una vieja maleza de los campos europeos. Preciosas en un jard\xEDn; no forman parte de una pradera nativa.",
             name: "Parche de Amapolas"
           },
           "prickly-pear": {
@@ -2916,7 +3517,7 @@ var require_content = __commonJS({
             name: "Nopal"
           },
           "quaking-aspen": {
-            description: "\xC1lamo de corteza blanca cuyas hojas doradas tiemblan en el viento alpino.",
+            description: "\xC1lamo tembl\xF3n de corteza blanca cuyas hojas doradas tiemblan con el viento. Crece en hondonadas subalpinas resguardadas, muy por debajo de la tundra y nunca por encima del l\xEDmite del bosque.",
             name: "\xC1lamo Tembl\xF3n"
           },
           "quartz-lantern": {
@@ -2924,7 +3525,7 @@ var require_content = __commonJS({
             name: "Farol de Cuarzo"
           },
           "rain-basin": {
-            description: "Un cuenco de piedra tallado que atrapa el agua de lluvia: un bebedero para la fauna que visita.",
+            description: "Un cuenco de piedra tallada que recoge el agua de lluvia y la guarda. Es valioso aqu\xED y rara vez sigue lleno mucho tiempo.",
             name: "Pileta de Lluvia"
           },
           "sifting-screen": {
@@ -2952,15 +3553,15 @@ var require_content = __commonJS({
             name: "Pararrayos"
           },
           "reed-bed": {
-            description: "Densos juncos replantados: guarder\xEDa para ranas, lib\xE9lulas y tordos.",
+            description: "Juncos densos replantados en agua poco profunda, tan espesos que puedes meterte y perder de vista la orilla.",
             name: "Ca\xF1averal"
           },
           "rock-crevice": {
-            description: "Losas apiladas que dejan grietas sombreadas donde los reptiles se refugian del calor.",
+            description: "Losas apiladas que dejan grietas estrechas y sombreadas, m\xE1s profundas de lo que alcanzas a ver y frescas incluso al mediod\xEDa.",
             name: "Grieta Rocosa"
           },
           "rock-pile": {
-            description: "Piedras calentadas por el sol con huecos frescos debajo: insectos, lagartijas y pikas lo aprueban.",
+            description: "Piedras planas amontonadas sin apretar, para que el sol caliente la parte de arriba mientras los huecos de abajo siguen frescos y h\xFAmedos.",
             name: "Mont\xF3n de Piedras"
           },
           "scree-slope": {
@@ -2984,7 +3585,7 @@ var require_content = __commonJS({
             name: "Armeria Marina"
           },
           "sedge-tussock": {
-            description: "Juncias amacolladas a lo largo de las aguas poco profundas: cobijo para anidar de las aves de pantano.",
+            description: "Juncias en matas dentro del agua baja, cada una un penacho denso que llega a la rodilla, con apoyo seco en el centro.",
             name: "Macolla de Juncia"
           },
           "shaded-rock-shelter": {
@@ -2992,15 +3593,15 @@ var require_content = __commonJS({
             name: "Refugio Rocoso Sombreado"
           },
           "shallow-water-pool": {
-            description: "Una poza de suave pendiente, segura para que los animales peque\xF1os vadeen y beban.",
+            description: "Una poza de pendiente suave con un borde largo, bajo y soleado que cruzar\xEDas sin mojarte las rodillas. Es poco profunda y tibia: no sustituye al agua honda.",
             name: "Poza de Agua Poco Profunda"
           },
           "shore-pine": {
-            description: "Un pino curvado por la sal que ancla las dunas traseras y cobija a las aves playeras.",
+            description: "Un pino doblado por la sal, bajo y ancho, que sujeta las dunas traseras y frena el viento que llega del agua.",
             name: "Pino de Costa"
           },
           shrub: {
-            description: "Un joven arbusto nativo. Cobijo r\xE1pido para cualquiera que pase.",
+            description: "Un arbusto nativo joven que da cobertura r\xE1pida y densa a la altura de la rodilla. Pero una pradera es un pastizal, y si dejas que los arbustos la invadan se convierte en otra cosa.",
             name: "Arbusto"
           },
           "simple-path": {
@@ -3016,15 +3617,15 @@ var require_content = __commonJS({
             name: "Estanque Peque\xF1o"
           },
           "snowbank-roost": {
-            description: "Un ventisquero compacto de nieve que perdura: un posadero fresco y un hilo de agua de deshielo para las lag\xF3podas y las liebres.",
+            description: "Un ventisquero compacto de nieve tard\xEDa, lo bastante firme arriba para caminar y lo bastante blando abajo para meterse. Dentro de uno as\xED el viento se detiene por completo.",
             name: "Posadero en el Ventisquero"
           },
           "snowmelt-pool": {
-            description: "Una poza revestida de piedra que atrapa el agua fr\xEDa y limpia del deshielo.",
+            description: "Una poza revestida de piedra que recoge el agua fr\xEDa y limpia del deshielo y la mantiene clara. No le sueltes peces: el agua de alta monta\xF1a no los ten\xEDa de forma natural, y lo que se mete en ella ya no sale.",
             name: "Poza de Deshielo"
           },
           "standing-deadwood": {
-            description: "Un tronco seco anclado con seguridad. Propiedad de los p\xE1jaros carpinteros.",
+            description: "Un \xE1rbol muerto que se deja en pie y bien anclado. Cuanto m\xE1s grueso, mejor: un toc\xF3n delgado es f\xE1cil de tallar, pero solo un tronco completo puede alojar algo grande.",
             name: "Madera Muerta en Pie"
           },
           "stone-cairn": {
@@ -3064,7 +3665,7 @@ var require_content = __commonJS({
             name: "Reloj de Sol"
           },
           "sunflower-patch": {
-            description: "Altos girasoles que alimentan a las aves gran\xEDvoras toda la temporada.",
+            description: "Girasoles comunes altos (Helianthus annuus), nativos de verdad de Norteam\xE9rica, que se dejan en pie todo el oto\xF1o en vez de cortarlos: las cabezas de semillas se secan duras en el tallo y ah\xED se quedan.",
             name: "Parche de Girasoles"
           },
           "prairie-flax": {
@@ -3072,11 +3673,11 @@ var require_content = __commonJS({
             name: "Lino de la Pradera"
           },
           "sunstone-cairn": {
-            description: "Una pila de piedras horneadas por el sol que conservan el calor del d\xEDa hasta la fresca tarde.",
+            description: "Decoraci\xF3n. Un mont\xF3n de piedras tostadas por el sol que guardan el calor del d\xEDa hasta bien entrada la noche fresca. Es bonito, pero aqu\xED nadie lo necesita.",
             name: "Moj\xF3n de Piedra Solar"
           },
           "talus-pile": {
-            description: "Un revoltijo de roca partida: las madrigueras y corredoras que los pikas adoran.",
+            description: "Un revoltijo de roca partida con espacios profundos entre los bloques: pasillos y huecos que bajan hasta el fondo del mont\xF3n.",
             name: "Mont\xF3n de Talud"
           },
           "tide-chime": {
@@ -3084,7 +3685,7 @@ var require_content = __commonJS({
             name: "Campanilla de Marea"
           },
           tidepool: {
-            description: "Una poza rocosa restaurada que retiene el mar entre mareas.",
+            description: "Una poza rocosa restaurada que se queda con un poco de mar cuando baja la marea. Solo un poco: se calienta, se vuelve salada y espera.",
             name: "Poza de Marea"
           },
           "trail-signpost": {
@@ -3092,15 +3693,15 @@ var require_content = __commonJS({
             name: "Poste Indicador del Sendero"
           },
           "trail-tent": {
-            description: "Una acogedora tienda de lona en la que puedes entrar y decorar: una peque\xF1a base lejos de casa. Monta una en cada bioma silvestre m\xE1s all\xE1 de la pradera.",
+            description: "Una tienda de lona acogedora en la que puedes entrar y decorar: un peque\xF1o hogar lejos del hogar. Monta una en cada bioma silvestre m\xE1s all\xE1 de la pradera.",
             name: "Tienda de Campa\xF1a"
           },
           "tree-stump": {
-            description: "Un viejo toc\xF3n musgoso lleno de cavidades para guaridas y larvas.",
+            description: "Un toc\xF3n viejo y musgoso, lleno de agujeros y madera blanda, que cada a\xF1o se deshace un poco m\xE1s en el suelo.",
             name: "Toc\xF3n de \xC1rbol"
           },
           "water-tupelo": {
-            description: "Un \xE1rbol de humedal de copa redondeada cuya base ensanchada se yergue justo en el agua.",
+            description: "Un \xE1rbol de humedal de copa redonda cuya base hinchada est\xE1 dentro del agua. Es una especie de las tierras bajas del sureste, plantada aqu\xED como ornamental y fuera de su \xE1rea natural.",
             name: "Tupelo de Agua"
           },
           "wetland-restoration-kit": {
@@ -3108,7 +3709,7 @@ var require_content = __commonJS({
             name: "Kit de Restauraci\xF3n del Humedal"
           },
           "whitebark-cache": {
-            description: "Una despensa oculta de pi\xF1ones de pino albar: el banco de semillas del que viven cascanueces y picogruesos.",
+            description: "Una despensa oculta de pi\xF1ones de pino albar enterrados a unos cent\xEDmetros: semilla rica y aceitosa que se conserva todo el invierno.",
             name: "Reserva de Semillas de Pino Albar"
           },
           "wildflower-patch": {
@@ -3124,11 +3725,11 @@ var require_content = __commonJS({
             name: "Campanillas de Viento"
           },
           "wooden-bench": {
-            description: "Una banca curtida: un lugar tranquilo para sentarse a observar la fauna.",
+            description: "Un banco gastado, plateado por la sal y el sol: un lugar tranquilo para sentarse un buen rato y solo mirar.",
             name: "Banca de Madera"
           },
           "wooden-bridge": {
-            description: "Un robusto puente de tablones: col\xF3calo sobre agua abierta para cruzar tus r\xEDos y lagos.",
+            description: "Un puente de tablones resistente. Col\xF3calo sobre un estanque o una zanja h\xFAmeda para que las botas no pisen el suelo blando.",
             name: "Puente de Madera"
           },
           "wooden-fence": {
@@ -3136,7 +3737,7 @@ var require_content = __commonJS({
             name: "Cerca de Madera"
           },
           "woodland-pool": {
-            description: "Una poza sombreada del bosque alimentada por un manantial fr\xEDo. Venados, mapaches y salamandras vienen todos a beber.",
+            description: "Una poza de bosque sombreada, alimentada por un manantial fr\xEDo. Sombra profunda, agua fr\xEDa y limpia, y una orilla de lodo blando por la que puedes bajar caminando.",
             name: "Poza del Bosque"
           },
           "hiking-boots": {
@@ -4102,6 +4703,114 @@ var require_content = __commonJS({
           "wrack-rack": {
             name: "Secadero de Algas",
             description: "Un secadero junto al Centro de Descubrimiento Costero. Las tormentas arrancan el kelp mar adentro y lo lanzan a la playa; el secadero guarda lo que trajo la \xFAltima. Casi toda la resaca conviene dejarla en la playa para los animales que viven en ella, as\xED que el secadero solo toma un poco."
+          },
+          "bunchgrass-sod-plug": {
+            name: "Plant\xF3n de Pasto Nativo",
+            description: "Un plant\xF3n de pasto nativo cortado a mano, con ra\xEDces y tierra juntas. Ponlo en suelo desnudo y se extiende solo."
+          },
+          "home-antlerrack": {
+            name: "Perchero de Asta",
+            description: "Un asta ca\xEDda sobre una tabla. Cuatro puntas, cuatro sombreros, ninguna pregunta."
+          },
+          "home-birdflock": {
+            name: "Bandada de P\xE1jaros Tallados",
+            description: "Cinco p\xE1jaros de madera fijados a la pared en pleno vuelo, subiendo hacia la esquina."
+          },
+          "home-bottlerack": {
+            name: "Estante de Botellas con Mensaje",
+            description: "Un estante de botellas con corcho, cada una con una nota que todav\xEDa no has enviado."
+          },
+          "home-cactusribs": {
+            name: "Escultura de Costillas de Cactus",
+            description: "El esqueleto le\xF1oso de un saguaro, que sobresale de la pared como un arpa."
+          },
+          "home-cocoastand": {
+            name: "Calentador de Cacao",
+            description: "Una ollita sobre un soporte que, de alg\xFAn modo, siempre est\xE1 caliente. Nadie pregunta c\xF3mo."
+          },
+          "home-dragonflies": {
+            name: "Vuelo de Lib\xE9lulas Mural",
+            description: "Tres lib\xE9lulas de junco y vidrio montadas en pleno vuelo por la pared."
+          },
+          "home-findsboard": {
+            name: "Tablero de Hallazgos",
+            description: "Un tablero de corcho con plumas, vainas de semillas y notas para ti. Se llena r\xE1pido."
+          },
+          "home-fossilplaque": {
+            name: "Placa F\xF3sil",
+            description: "Una concha en espiral separada de la roca, m\xE1s antigua que el ca\xF1\xF3n del que sali\xF3."
+          },
+          "home-frogplaques": {
+            name: "Placas de Coro de Ranas",
+            description: "Tres ranas de barro en la pared, todas a media canci\xF3n y ninguna afinada."
+          },
+          "home-glowjar": {
+            name: "Farol de Frasco Luminoso",
+            description: "Un frasco de musgo luminoso sobre un peque\xF1o soporte: la luz m\xE1s suave de la casa."
+          },
+          "home-heronprint": {
+            name: "Grabado de Garza",
+            description: "Una garza en tinta sobre papel de junco, parada en el mismo palmo de agua, con la misma paciencia."
+          },
+          "home-kelppress": {
+            name: "Marco de Kelp Prensado",
+            description: "Una fronda de kelp prensada y enmarcada como una l\xE1mina bot\xE1nica, con volantes y todo."
+          },
+          "home-lighthouselamp": {
+            name: "L\xE1mpara Faro",
+            description: "Un faro que llega a la rodilla y cuyo haz da vueltas despacio por la habitaci\xF3n toda la noche."
+          },
+          "home-lilystool": {
+            name: "Taburete de Nen\xFAfar",
+            description: "Un asiento verde y redondo con una muesca, igual que la hoja de verdad."
+          },
+          "home-modelboat": {
+            name: "Barco a Escala",
+            description: "Un barco peque\xF1o sobre un soporte, con aparejo de hilo de verdad. Nunca se ha mojado."
+          },
+          "home-mosspouf": {
+            name: "Puf de Musgo",
+            description: "Un asiento de suelo redondo y blandito relleno de musgo seco. Suspira cuando te sientas."
+          },
+          "home-mousedoor": {
+            name: "Puertecita de Rat\xF3n",
+            description: "Una puertecita con arco al pie de la pared. Ah\xED no vive nadie. Probablemente."
+          },
+          "home-mushroomlamp": {
+            name: "L\xE1mpara de Hongo",
+            description: "Un sombrero enorme sobre un tallo p\xE1lido, iluminado desde abajo. Nada pr\xE1ctico."
+          },
+          "home-paperbutterflies": {
+            name: "Enjambre de Mariposas de Papel",
+            description: "Mariposas de papel recortado que suben por una pared en una espiral suelta y alegre."
+          },
+          "home-pebblefountain": {
+            name: "Fuente de Guijarros",
+            description: "Agua que resbala sobre guijarros apilados, dentro de casa, para siempre. Totalmente innecesaria."
+          },
+          "home-sandgarden": {
+            name: "Jard\xEDn de Arena Rastrillada",
+            description: "Una bandeja poco profunda con arena roja y tres piedras. Lo importante es rastrillarla."
+          },
+          "home-snowglobe": {
+            name: "Bola de Nieve",
+            description: "Toda la cresta bajo el vidrio, y una ventisca cuando t\xFA quieras."
+          },
+          "home-snowshoes": {
+            name: "Raquetas de Nieve Cruzadas",
+            description: "Un par gastado, cruzado en la pared, que todav\xEDa lleva encima el invierno pasado."
+          },
+          "home-starchart": {
+            name: "Carta Estelar",
+            description: "Las constelaciones sobre la cresta, dibujadas en tela oscura con estrellas de cuarzo."
+          },
+          "home-sunstonebowl": {
+            name: "Cuenco de Piedra Solar",
+            description: "Un cuenco de barro con trozos de piedra solar que devuelve la luz de la tarde mucho despu\xE9s de anochecer."
+          },
+          "home-wallfern": {
+            name: "Helecho en Soporte Mural",
+            description: "Un helecho en un soporte forjado que da verde a un tramo de pared desnuda."
           }
         },
         recipe: {
@@ -5220,6 +5929,144 @@ var require_content = __commonJS({
           },
           "floating-treatment-wetland": {
             name: "Humedal Flotante"
+          },
+          "alpine-mineral-lick": {
+            name: "Lamedero Mineral"
+          },
+          "bramble-ground-nest": {
+            name: "Nido entre Zarzas"
+          },
+          "breaking-surf-line": {
+            name: "L\xEDnea de Rompientes"
+          },
+          "canyon-ledge-den": {
+            name: "Guarida del Ca\xF1\xF3n"
+          },
+          "deep-canyon-edge": {
+            name: "Borde del Ca\xF1\xF3n Profundo"
+          },
+          "deep-snow-den": {
+            name: "Guarida en la Nieve"
+          },
+          "eagle-nest-crown": {
+            name: "Nido de \xC1guila"
+          },
+          "eelgrass-grazing-lawn": {
+            name: "Pastura de Tortugas"
+          },
+          "elk-wallow": {
+            name: "Revolcadero de Wapit\xED"
+          },
+          "goat-cliff-ledge": {
+            name: "Saliente para Cabras"
+          },
+          "home-antlerrack": {
+            name: "Perchero de Asta"
+          },
+          "home-birdflock": {
+            name: "Bandada de P\xE1jaros Tallados"
+          },
+          "home-bottlerack": {
+            name: "Estante de Botellas con Mensaje"
+          },
+          "home-cactusribs": {
+            name: "Escultura de Costillas de Cactus"
+          },
+          "home-cocoastand": {
+            name: "Calentador de Cacao"
+          },
+          "home-dragonflies": {
+            name: "Vuelo de Lib\xE9lulas Mural"
+          },
+          "home-findsboard": {
+            name: "Tablero de Hallazgos"
+          },
+          "home-fossilplaque": {
+            name: "Placa F\xF3sil"
+          },
+          "home-frogplaques": {
+            name: "Placas de Coro de Ranas"
+          },
+          "home-glowjar": {
+            name: "Farol de Frasco Luminoso"
+          },
+          "home-heronprint": {
+            name: "Grabado de Garza"
+          },
+          "home-kelppress": {
+            name: "Marco de Kelp Prensado"
+          },
+          "home-lighthouselamp": {
+            name: "L\xE1mpara Faro"
+          },
+          "home-lilystool": {
+            name: "Taburete de Nen\xFAfar"
+          },
+          "home-modelboat": {
+            name: "Barco a Escala"
+          },
+          "home-mosspouf": {
+            name: "Puf de Musgo"
+          },
+          "home-mousedoor": {
+            name: "Puertecita de Rat\xF3n"
+          },
+          "home-mushroomlamp": {
+            name: "L\xE1mpara de Hongo"
+          },
+          "home-paperbutterflies": {
+            name: "Enjambre de Mariposas de Papel"
+          },
+          "home-pebblefountain": {
+            name: "Fuente de Guijarros"
+          },
+          "home-sandgarden": {
+            name: "Jard\xEDn de Arena Rastrillada"
+          },
+          "home-snowglobe": {
+            name: "Bola de Nieve"
+          },
+          "home-snowshoes": {
+            name: "Raquetas de Nieve Cruzadas"
+          },
+          "home-starchart": {
+            name: "Carta Estelar"
+          },
+          "home-sunstonebowl": {
+            name: "Cuenco de Piedra Solar"
+          },
+          "home-wallfern": {
+            name: "Helecho en Soporte Mural"
+          },
+          "moth-scree-crack": {
+            name: "Grieta de Roca"
+          },
+          "puffball-turf-ring": {
+            name: "Corro de Bejines"
+          },
+          "saguaro-crown-nest": {
+            name: "Nido en Cactus Gigante"
+          },
+          "sedge-tussock-nest": {
+            name: "Macolla de Pradera"
+          },
+          "snake-egg-mound": {
+            name: "Mont\xEDculo de Huevos"
+          },
+          "still-water-cove": {
+            name: "Caleta de Agua Quieta"
+          },
+          "swift-cliff-seam": {
+            name: "Fisura del Acantilado"
+          },
+          "tarantula-silk-burrow": {
+            name: "Madriguera de Seda"
+          },
+          "winter-sleep-burrow": {
+            name: "Madriguera de Hibernaci\xF3n"
+          },
+          "wooden-fence": {
+            name: "Cerca de Madera"
           }
         },
         resource: {
@@ -5355,6 +6202,18 @@ var require_content = __commonJS({
               "4": {
                 effect: "Carga hasta 800 materiales y recolecta de a 4 a la vez.",
                 name: "Morral de Naturalista"
+              },
+              "5": {
+                name: "Morral de Relevo",
+                effect: "Carga hasta 1100 materiales y recolecta de a 5 a la vez. Con la cesta llena, lo que sobra va a tu cofre m\xE1s cercano en vez de impedirte seguir."
+              },
+              "6": {
+                name: "Mochila de Armaz\xF3n",
+                effect: "Carga hasta 1500 materiales y recolecta de a 6 a la vez. Un armaz\xF3n r\xEDgido aligera el peso de la piedra, la arcilla y la arena."
+              },
+              "7": {
+                name: "Mochila de Cosecha",
+                effect: "Carga hasta 2000 materiales y recolecta de a 7 a la vez. De una pasada recoges todo lo que haya en un punto de recolecci\xF3n."
               }
             }
           },
@@ -5377,6 +6236,18 @@ var require_content = __commonJS({
               "4": {
                 effect: "Modela el suelo m\xE1s duro y recolecta 4 materiales cavados a la vez.",
                 name: "Pala del Moldeatierra"
+              },
+              "5": {
+                name: "Pala Ancha",
+                effect: "Cava de a 5 a la vez. A\xF1ade un pincel de 3\xD73 a tu pala: el\xEDgelo cuando quieras; hasta entonces sigue en una sola casilla."
+              },
+              "6": {
+                name: "Pala de Prospecci\xF3n",
+                effect: "Cava de a 6 a la vez. Ahora sabes leer el terreno: los materiales enterrados se ven donde est\xE1n, y desenterrarlos es seguro."
+              },
+              "7": {
+                name: "Pala de Recuperaci\xF3n",
+                effect: "Cava de a 7 a la vez. A\xF1ade un pincel de 9\xD79, y despejar el suelo devuelve el agua y el material que hab\xEDa absorbido."
               }
             }
           },
@@ -5399,114 +6270,126 @@ var require_content = __commonJS({
               "4": {
                 effect: "Recoge 4 de agua a la vez: inunda canales enteros en unos pocos viajes.",
                 name: "C\xE1ntaro Atrapanubes"
+              },
+              "5": {
+                name: "Regadera de Pico Largo",
+                effect: "Recoge 5 de agua a la vez. A\xF1ade un pincel de 3\xD73 para regar un bancal o toda una zona. T\xFA eliges; de entrada, una casilla."
+              },
+              "6": {
+                name: "Cubo de Inmersi\xF3n",
+                effect: "Recoge 6 de agua a la vez y se llena directamente en cualquier agua abierta que hayas creado."
+              },
+              "7": {
+                name: "C\xE1ntaro de Canal",
+                effect: "Recoge 7 de agua a la vez. A\xF1ade un pincel de 9\xD79 para llenar un canal de una pasada, hasta donde alcance tu agua."
               }
             }
           },
           "journal-meadow": {
             description: "Tus notas sobre la Pradera de los Sauces, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Pradera de los Sauces",
+            name: "Gu\xEDa de Campo de la Pradera de los Sauces",
             tiers: {
               "1": {
                 effect: "Nombres, bocetos y una pista de cuidador para cada vecino de la Pradera de los Sauces.",
-                name: "Apuntes de Bolsillo de Pradera de los Sauces"
+                name: "Apuntes de Bolsillo de la Pradera de los Sauces"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Pradera de los Sauces"
+                name: "Gu\xEDa de Campo de la Pradera de los Sauces"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Pradera de los Sauces"
+                name: "Gu\xEDa Ampliada de la Pradera de los Sauces"
               }
             }
           },
           "journal-forest": {
             description: "Tus notas sobre el Bosque de la Vieja Hondonada, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Bosque de la Vieja Hondonada",
+            name: "Gu\xEDa de Campo del Bosque de la Vieja Hondonada",
             tiers: {
               "1": {
-                effect: "Nombres, bocetos y una pista de cuidador para cada vecino de el Bosque de la Vieja Hondonada.",
-                name: "Apuntes de Bolsillo de Bosque de la Vieja Hondonada"
+                effect: "Nombres, bocetos y una pista de cuidador para cada vecino del Bosque de la Vieja Hondonada.",
+                name: "Apuntes de Bolsillo del Bosque de la Vieja Hondonada"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Bosque de la Vieja Hondonada"
+                name: "Gu\xEDa de Campo del Bosque de la Vieja Hondonada"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Bosque de la Vieja Hondonada"
+                name: "Gu\xEDa Ampliada del Bosque de la Vieja Hondonada"
               }
             }
           },
           "journal-wetland": {
-            description: "Tus notas sobre el Humedal de Aguas Juncosas, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Humedal de Aguas Juncosas",
+            description: "Tus notas sobre el Humedal de los Juncos, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
+            name: "Gu\xEDa de Campo del Humedal de los Juncos",
             tiers: {
               "1": {
-                effect: "Nombres, bocetos y una pista de cuidador para cada vecino de el Humedal de Aguas Juncosas.",
-                name: "Apuntes de Bolsillo de Humedal de Aguas Juncosas"
+                effect: "Nombres, bocetos y una pista de cuidador para cada vecino del Humedal de los Juncos.",
+                name: "Apuntes de Bolsillo del Humedal de los Juncos"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Humedal de Aguas Juncosas"
+                name: "Gu\xEDa de Campo del Humedal de los Juncos"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Humedal de Aguas Juncosas"
+                name: "Gu\xEDa Ampliada del Humedal de los Juncos"
               }
             }
           },
           "journal-desert": {
             description: "Tus notas sobre el Matorral de Piedra Roja, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Matorral de Piedra Roja",
+            name: "Gu\xEDa de Campo del Matorral de Piedra Roja",
             tiers: {
               "1": {
-                effect: "Nombres, bocetos y una pista de cuidador para cada vecino de el Matorral de Piedra Roja.",
-                name: "Apuntes de Bolsillo de Matorral de Piedra Roja"
+                effect: "Nombres, bocetos y una pista de cuidador para cada vecino del Matorral de Piedra Roja.",
+                name: "Apuntes de Bolsillo del Matorral de Piedra Roja"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Matorral de Piedra Roja"
+                name: "Gu\xEDa de Campo del Matorral de Piedra Roja"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Matorral de Piedra Roja"
+                name: "Gu\xEDa Ampliada del Matorral de Piedra Roja"
               }
             }
           },
           "journal-alpine": {
-            description: "Tus notas sobre las Alturas de Viento Gris, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Alturas de Viento Gris",
+            description: "Tus notas sobre las Cumbres del Viento Gris, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
+            name: "Gu\xEDa de Campo de las Cumbres del Viento Gris",
             tiers: {
               "1": {
-                effect: "Nombres, bocetos y una pista de cuidador para cada vecino de las Alturas de Viento Gris.",
-                name: "Apuntes de Bolsillo de Alturas de Viento Gris"
+                effect: "Nombres, bocetos y una pista de cuidador para cada vecino de las Cumbres del Viento Gris.",
+                name: "Apuntes de Bolsillo de las Cumbres del Viento Gris"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Alturas de Viento Gris"
+                name: "Gu\xEDa de Campo de las Cumbres del Viento Gris"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Alturas de Viento Gris"
+                name: "Gu\xEDa Ampliada de las Cumbres del Viento Gris"
               }
             }
           },
           "journal-coastal": {
             description: "Tus notas sobre la Costa del Pel\xEDcano, encuadernadas a medida que las llenas. La gu\xEDa de campo abre la ficha completa de cada vecino que ha regresado; la edici\xF3n ampliada detalla exactamente qu\xE9 espera cada uno de los que a\xFAn faltan.",
-            name: "Gu\xEDa de Campo de Costa del Pel\xEDcano",
+            name: "Gu\xEDa de Campo de la Costa del Pel\xEDcano",
             tiers: {
               "1": {
                 effect: "Nombres, bocetos y una pista de cuidador para cada vecino de la Costa del Pel\xEDcano.",
-                name: "Apuntes de Bolsillo de Costa del Pel\xEDcano"
+                name: "Apuntes de Bolsillo de la Costa del Pel\xEDcano"
               },
               "2": {
                 effect: "Abre la ficha completa de cada animal de aqu\xED: su papel, la red tr\xF3fica, cu\xE1ndo se deja ver y el h\xE1bitat que ocupa.",
-                name: "Gu\xEDa de Campo de Costa del Pel\xEDcano"
+                name: "Gu\xEDa de Campo de la Costa del Pel\xEDcano"
               },
               "3": {
                 effect: "Detalla exactamente qu\xE9 espera cada animal de aqu\xED \u2014 h\xE1bitat, salud, agua y clima \u2014 en el diario y en tus metas.",
-                name: "Gu\xEDa Ampliada de Costa del Pel\xEDcano"
+                name: "Gu\xEDa Ampliada de la Costa del Pel\xEDcano"
               }
             }
           }
@@ -5729,6 +6612,36 @@ var require_content = __commonJS({
             flavor: "El viento y la lluvia intensa barren el lugar.",
             name: "Tormenta"
           }
+        },
+        kind: {
+          amphibian: {
+            name: "anfibio",
+            plural: "anfibios"
+          },
+          bird: {
+            name: "ave",
+            plural: "aves"
+          },
+          fish: {
+            name: "pez",
+            plural: "peces"
+          },
+          insect: {
+            name: "insecto",
+            plural: "insectos"
+          },
+          invertebrate: {
+            name: "invertebrado",
+            plural: "invertebrados peque\xF1os"
+          },
+          mammal: {
+            name: "mam\xEDfero",
+            plural: "mam\xEDferos"
+          },
+          reptile: {
+            name: "reptil",
+            plural: "reptiles"
+          }
         }
       }
     };
@@ -5861,6 +6774,9 @@ function setLocaleResolver(fn) {
 function current() {
   return localeResolver?.() ?? activeLocale;
 }
+function getLocale() {
+  return current();
+}
 var SIMPLE_SUFFIX = ":simple";
 var simpleText = false;
 var simpleLocale = (locale) => locale + SIMPLE_SUFFIX;
@@ -5882,6 +6798,9 @@ function t(key, params) {
   if (Array.isArray(v)) return interpolate(v[0] ?? key, params);
   const form = params?.count === 1 || params?.count === -1 ? v.one : v.other;
   return interpolate(form, params);
+}
+function hasKey(key) {
+  return lookup(key) !== void 0;
 }
 function content(kind, id, field, fallback) {
   const v = lookup(`content.${kind}.${id}.${field}`);
@@ -6792,11 +7711,62 @@ var server_default = {
     comma: ", ",
     and: " and ",
     or: " or "
+  },
+  homeStyle: {
+    cabin: "Log Cabin",
+    cottage: "Meadow Cottage",
+    stone: "Stone Hearth"
+  },
+  unlockNeed: {
+    health: "{biome} at {pct}% health",
+    balance: "{biome} at {pct}% ecological balance",
+    animal: "{animal} back in {biome}",
+    animals: {
+      one: "{count} animal back in {biome}",
+      other: "{count} animals back in {biome}"
+    },
+    kind: "{count} {kind} back in {biome}",
+    totalAnimals: {
+      one: "{count} animal back across the preserve",
+      other: "{count} animals back across the preserve"
+    },
+    crafted: "craft {item}",
+    craftedDistinct: "craft {count} different things",
+    placed: "have {count}\xD7 {item} in {biome}",
+    water: "{count} tiles of open water in {biome}",
+    lake: "a pond of {count} connected water tiles in {biome}",
+    river: "a stream {count} tiles long in {biome}",
+    tool: "upgrade to {tool}",
+    home: "upgrade your home's {track} to level {level}",
+    station: "build {station} to Tier {tier}",
+    homeBuilt: "build yourself a home",
+    phase: "see your first {phase}",
+    achievement: "earn the \u201C{name}\u201D achievement",
+    biomesOpen: "{count} areas of the preserve open"
+  },
+  homeTrack: {
+    space: "space",
+    comfort: "comfort",
+    decor: "furnishings",
+    light: "warmth"
   }
 };
 
 // src/i18n/server.ts
 registerCatalog("en", { server: server_default });
+
+// server/names.ts
+function named(kind, def, fallback = "") {
+  return def ? content(kind, def.id, "name", def.name) : fallback;
+}
+function toolTierName(tool, tier, fallback = "") {
+  const t2 = (tool?.tiers || []).find((x) => x.tier === tier);
+  return t2 ? content("tool", tool.id, `tiers.${tier}.name`, t2.name) : named("tool", tool, fallback);
+}
+var resourceName = (id) => content("resource", id, "name", id);
+var weatherWord = (id) => content("weather", id, "name", id).toLowerCase();
+var seasonWord = (id) => content("weather", `season.${id}`, "label", id).toLowerCase();
+var phaseWord = (id) => content("weather", `dayPhase.${id}`, "label", id).toLowerCase();
 
 // data/weather.json
 var weather_default = {
@@ -33654,8 +34624,8 @@ var CURATOR_PIECES_FULL = 38;
 var CURATOR_VARIETY_FULL = 30;
 var CURATOR_BALANCE_FULL = 8;
 function cozyKindOf(def) {
-  const named = def?.cozyKind;
-  if (named && COZY_KINDS.includes(named)) return named;
+  const named2 = def?.cozyKind;
+  if (named2 && COZY_KINDS.includes(named2)) return named2;
   if (def?.mount === "wall") return "art";
   if (def?.plantable || def?.yield) return "greenery";
   if (def?.isChest) return "storage";
@@ -35025,6 +35995,7 @@ function nameOf(d, kind, id) {
   if (!id) return "";
   return content(CONTENT_KIND[kind], id, "name", d[kind]?.get(id)?.name || id);
 }
+var kindName = (kind) => kind ? content("kind", kind, "name", kind) : t("server.goal.creature");
 var GOAL_ICON = {
   craft: "hammer",
   build: "hammer",
@@ -35299,15 +36270,16 @@ function goalText(goal, ctx) {
     case "welcome":
       return t("server.goal.welcome", { animal: nameOf(d, "animal", goal.animalId) });
     case "attract":
-      return t("server.goal.attract", { kind: d.animal.get(goal.animalId)?.kind || t("server.goal.creature") });
+      return t("server.goal.attract", { kind: kindName(d.animal.get(goal.animalId)?.kind) });
     case "welcomeTotal":
       return t("server.goal.welcomeTotal", { count: goal.target });
     case "home":
-      return goal.track === "build" ? t("server.goal.buildHome", { style: HOME_STYLES[goal.styleId || ""]?.name || t("server.goal.aHouse") }) : t("server.goal.home", { track: t(`server.goal.track.${goal.track}`), level: goal.target });
+      return goal.track === "build" ? t("server.goal.buildHome", {
+        style: HOME_STYLES[goal.styleId || ""] ? t(`server.homeStyle.${goal.styleId}`) : t("server.goal.aHouse")
+      }) : t("server.goal.home", { track: t(`server.goal.track.${goal.track}`), level: goal.target });
     case "tool": {
       const td = d.tool.get(goal.toolId);
-      const tier = (td?.tiers || []).find((tt) => tt.tier === goal.target);
-      return t("server.goal.tool", { tool: tier?.name || td?.name || goal.toolId });
+      return t("server.goal.tool", { tool: toolTierName(td, goal.target, goal.toolId) });
     }
     case "unlock":
       return t("server.goal.unlock", { biome: nameOf(d, "biome", goal.biomeId) });
@@ -35470,7 +36442,7 @@ var BUG_KINDS = /* @__PURE__ */ new Set(["invertebrate", "insect"]);
 function meadowBugSteps(ctx) {
   const back = new Set(ctx.discoveries.map((x) => x.animalId));
   const all = ctx.d?.animal ? [...ctx.d.animal.values()] : [];
-  return all.filter((a) => a.biome === "meadow" && BUG_KINDS.has(a.kind)).map((a) => ({ text: a.name, done: back.has(a.id), animalId: a.id })).sort((a, b) => Number(b.done) - Number(a.done));
+  return all.filter((a) => a.biome === "meadow" && BUG_KINDS.has(a.kind)).map((a) => ({ text: content("animal", a.id, "name", a.name), done: back.has(a.id), animalId: a.id })).sort((a, b) => Number(b.done) - Number(a.done));
 }
 var STARTER_VISIBLE = 3;
 var STARTER_SEEDS = 10;
@@ -37351,7 +38323,7 @@ function whyReturnedText(animal, d) {
   const req = animal.requirements || {};
   const parts = [];
   const objs = Object.entries(req.objects || {}).map(
-    ([id, q]) => t("server.whyReturned.objectQty", { qty: q, name: d.object.get(id)?.name || id })
+    ([id, q]) => t("server.whyReturned.objectQty", { qty: q, name: named("habitatObject", d.object.get(id), id) })
   );
   if (objs.length) parts.push(t("server.whyReturned.habitat", { objects: objs.join(t("server.list.comma")) }));
   if (req.water) {
@@ -37365,17 +38337,17 @@ function whyReturnedText(animal, d) {
   if (req.animals?.length)
     parts.push(
       t("server.whyReturned.animals", {
-        animals: req.animals.map((a) => d.animal.get(a)?.name || a).join(t("server.list.and"))
+        animals: req.animals.map((a) => named("animal", d.animal.get(a), a)).join(t("server.list.and"))
       })
     );
   const cond = req.conditions;
   if (cond) {
     const bits = [];
-    if (cond.weather?.length) bits.push(cond.weather.join(t("server.list.or")));
+    if (cond.weather?.length) bits.push(cond.weather.map(weatherWord).join(t("server.list.or")));
     if (cond.season?.length)
-      bits.push(t("server.whyReturned.inSeason", { seasons: cond.season.join(t("server.list.or")) }));
+      bits.push(t("server.whyReturned.inSeason", { seasons: cond.season.map(seasonWord).join(t("server.list.or")) }));
     if (cond.dayPhase?.length)
-      bits.push(t("server.whyReturned.atPhase", { phases: cond.dayPhase.join(t("server.list.or")) }));
+      bits.push(t("server.whyReturned.atPhase", { phases: cond.dayPhase.map(phaseWord).join(t("server.list.or")) }));
     if (bits.length) parts.push(t("server.whyReturned.moment", { conditions: bits.join(t("server.list.comma")) }));
   }
   return t("server.whyReturned.sentence", { reasons: parts.join(t("server.list.comma")) });
@@ -37704,7 +38676,7 @@ async function consumeMaterials(player, materials, wid = player.id) {
     const inChests = chests.reduce((sum, c) => sum + (c.contents?.[resId] || 0), 0);
     if (inInv + inChests < qty) {
       throw new GameError(
-        t("server.err.notEnough", { resource: resId, need: qty, have: inInv + inChests }),
+        t("server.err.notEnough", { resource: resourceName(resId), need: qty, have: inInv + inChests }),
         400,
         "server.err.notEnough"
       );
@@ -37735,7 +38707,11 @@ async function consumeMaterials(player, materials, wid = player.id) {
       }
     }
     if (remaining > 0)
-      throw new GameError(t("server.err.notEnoughShort", { resource: resId }), 400, "server.err.notEnoughShort");
+      throw new GameError(
+        t("server.err.notEnoughShort", { resource: resourceName(resId) }),
+        400,
+        "server.err.notEnoughShort"
+      );
   }
   await patchPlayer(player.id, { inventory });
   for (const chest of chests) {
@@ -37744,6 +38720,67 @@ async function consumeMaterials(player, materials, wid = player.id) {
     }
   }
   return { usedFrom, inventory };
+}
+
+// src/unlockText.ts
+function recipeUnlockText(recipe) {
+  const u = recipe.unlock;
+  if (!u) return "";
+  if (getLocale() === "en") return u.label;
+  let missing = false;
+  const name = (kind, id, field = "name") => {
+    const s = content(kind, id, field, "");
+    if (!s) missing = true;
+    return s;
+  };
+  const need = (key, params) => t(`server.unlockNeed.${key}`, params);
+  const biome = name("biome", recipe.unlockBiome);
+  const parts = [];
+  if (u.minHealth) parts.push(need("health", { biome, pct: u.minHealth }));
+  if (u.minBalance) parts.push(need("balance", { biome, pct: u.minBalance }));
+  if (u.requiresBiome)
+    parts.push(need("health", { biome: name("biome", u.requiresBiome.biome), pct: u.requiresBiome.minHealth }));
+  if (u.requiresAnimal) parts.push(need("animal", { biome, animal: name("animal", u.requiresAnimal) }));
+  if (u.animalsReturned) parts.push(need("animals", { biome, count: u.animalsReturned }));
+  if (u.requiresKind)
+    parts.push(
+      need("kind", {
+        biome,
+        count: u.requiresKind.count,
+        kind: name("kind", u.requiresKind.kind, "plural")
+      })
+    );
+  if (u.totalAnimals) parts.push(need("totalAnimals", { count: u.totalAnimals }));
+  if (u.requiresCrafted) parts.push(need("crafted", { item: name("habitatObject", u.requiresCrafted) }));
+  if (u.craftedDistinct) parts.push(need("craftedDistinct", { count: u.craftedDistinct }));
+  if (u.requiresPlaced)
+    parts.push(
+      need("placed", {
+        biome,
+        count: u.requiresPlaced.count,
+        item: name("habitatObject", u.requiresPlaced.objectId)
+      })
+    );
+  if (u.requiresWater?.tiles) parts.push(need("water", { biome, count: u.requiresWater.tiles }));
+  if (u.requiresWater?.lake) parts.push(need("lake", { biome, count: u.requiresWater.lake }));
+  if (u.requiresWater?.river) parts.push(need("river", { biome, count: u.requiresWater.river }));
+  if (u.requiresTool)
+    parts.push(need("tool", { tool: name("tool", u.requiresTool.id, `tiers.${u.requiresTool.tier}.name`) }));
+  if (u.requiresHome)
+    parts.push(need("home", { track: t(`server.goal.track.${u.requiresHome.track}`), level: u.requiresHome.level }));
+  if (u.requiresStation) {
+    const key = `panels.stations.${u.requiresStation.biome}.name`;
+    if (!hasKey(key)) missing = true;
+    parts.push(need("station", { station: t(key), tier: u.requiresStation.tier }));
+  }
+  if (u.homeBuilt) parts.push(need("homeBuilt", {}));
+  if (u.phaseSeen?.length)
+    parts.push(need("phase", { phase: name("weather", `dayPhase.${u.phaseSeen[0]}`, "label").toLowerCase() }));
+  if (u.requiresAchievement) parts.push(need("achievement", { name: name("achievement", u.requiresAchievement) }));
+  if (u.biomesOpen) parts.push(need("biomesOpen", { count: u.biomesOpen }));
+  if (missing || !parts.length) return u.label;
+  const line = parts.join(t("server.list.and"));
+  return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
 // src/lessonArt.ts
@@ -113589,7 +114626,11 @@ var CollectResource = class extends PublicEndpoint {
       if (!biome)
         throw new GameError(t("server.err.unknownBiome", { biome: biomeId }), 400, "server.err.unknownBiome");
       if (!(player.unlockedBiomes || []).includes(biomeId))
-        throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+        throw new GameError(
+          t("server.err.biomeLocked", { biome: named("biome", biome) }),
+          403,
+          "server.err.biomeLocked"
+        );
       const resDef = d.resource.get(resourceId);
       if (!resDef)
         throw new GameError(
@@ -113604,11 +114645,15 @@ var CollectResource = class extends PublicEndpoint {
           (at) => gatherResourceIdFor(biomeId, weatherTypeAt(wid, biomeId, Math.max(0, at))) === resourceId
         );
         if (!matches) {
-          throw new GameError(t("server.err.weatherOnly", { resource: resDef.name }), 409, "server.err.weatherOnly");
+          throw new GameError(
+            t("server.err.weatherOnly", { resource: named("resource", resDef) }),
+            409,
+            "server.err.weatherOnly"
+          );
         }
       } else if (!(biome.resources || []).includes(resourceId)) {
         throw new GameError(
-          t("server.err.resourceNotInBiome", { resource: resourceId, biome: biome.name }),
+          t("server.err.resourceNotInBiome", { resource: resourceName(resourceId), biome: named("biome", biome) }),
           400,
           "server.err.resourceNotInBiome"
         );
@@ -113728,7 +114773,7 @@ var ChestTransfer = class extends PublicEndpoint {
       if (direction === "deposit") {
         if ((inventory[resourceId] || 0) < amount)
           throw new GameError(
-            t("server.err.notEnoughInBasket", { resource: resourceId }),
+            t("server.err.notEnoughInBasket", { resource: resourceName(resourceId) }),
             400,
             "server.err.notEnoughInBasket"
           );
@@ -113740,7 +114785,7 @@ var ChestTransfer = class extends PublicEndpoint {
       } else if (direction === "withdraw") {
         if ((contents[resourceId] || 0) < amount)
           throw new GameError(
-            t("server.err.notEnoughInChest", { resource: resourceId }),
+            t("server.err.notEnoughInChest", { resource: resourceName(resourceId) }),
             400,
             "server.err.notEnoughInChest"
           );
@@ -113804,13 +114849,17 @@ var CraftItem = class extends PublicEndpoint {
     const outObj = d.object.get(recipe.output.itemId);
     if (outObj?.plantable) {
       throw new GameError(
-        t("server.err.plantedNotCrafted", { name: recipe.name }),
+        t("server.err.plantedNotCrafted", { name: named("recipe", recipe) }),
         400,
         "server.err.plantedNotCrafted"
       );
     }
     if (!player.devUnlockAll && outObj?.homeMin && (homeOf(player).space || 1) < outObj.homeMin) {
-      throw new GameError(t("server.err.needsProperHouse", { name: recipe.name }), 403, "server.err.needsProperHouse");
+      throw new GameError(
+        t("server.err.needsProperHouse", { name: named("recipe", recipe) }),
+        403,
+        "server.err.needsProperHouse"
+      );
     }
     const devUnlock = !!player.devUnlockAll;
     if (!devUnlock && recipe.unlockBiome && !(player.unlockedBiomes || []).includes(recipe.unlockBiome)) {
@@ -113820,7 +114869,7 @@ var CraftItem = class extends PublicEndpoint {
       const ctx = await recipeUnlockContext(wid, recipe.unlockBiome, player, d, recipe.unlock);
       if (!recipeUnlockMet(recipe, ctx)) {
         throw new GameError(
-          t("server.err.recipeLocked", { label: recipe.unlock.label }),
+          t("server.err.recipeLocked", { label: recipeUnlockText(recipe) }),
           403,
           "server.err.recipeLocked"
         );
@@ -113829,13 +114878,13 @@ var CraftItem = class extends PublicEndpoint {
     if (recipe.requiresTool && (player.tools?.[recipe.requiresTool.id] || 1) < recipe.requiresTool.tier) {
       const tool = d.tool.get(recipe.requiresTool.id);
       throw new GameError(
-        t("server.err.requiresUpgradedTool", { tool: tool?.name || recipe.requiresTool.id }),
+        t("server.err.requiresUpgradedTool", { tool: named("tool", tool, recipe.requiresTool.id) }),
         403,
         "server.err.requiresUpgradedTool"
       );
     }
     if (recipe.once && (player.craftedEver?.[recipe.output.itemId] || 0) > 0) {
-      throw new GameError(t("server.err.craftOnce", { name: recipe.name }), 409, "server.err.craftOnce");
+      throw new GameError(t("server.err.craftOnce", { name: named("recipe", recipe) }), 409, "server.err.craftOnce");
     }
     const cost = craftCost(recipe, player);
     const { usedFrom, inventory } = await consumeMaterials(player, cost, wid);
@@ -113933,9 +114982,17 @@ var PlaceObject = class extends PublicEndpoint {
       if (!def)
         throw new GameError(t("server.err.unknownObject", { object: objectId }), 400, "server.err.unknownObject");
       if (def.placement === "none")
-        throw new GameError(t("server.err.kitNotPlaceable", { name: def.name }), 400, "server.err.kitNotPlaceable");
+        throw new GameError(
+          t("server.err.kitNotPlaceable", { name: named("habitatObject", def) }),
+          400,
+          "server.err.kitNotPlaceable"
+        );
       if ((player.craftedItems?.[objectId] || 0) <= 0)
-        throw new GameError(t("server.err.noneCrafted", { name: def.name }), 400, "server.err.noneCrafted");
+        throw new GameError(
+          t("server.err.noneCrafted", { name: named("habitatObject", def) }),
+          400,
+          "server.err.noneCrafted"
+        );
       let tx = Math.round(Number(x));
       let ty = Math.round(Number(y));
       const grid = areaGrid(d, area);
@@ -113947,43 +115004,79 @@ var PlaceObject = class extends PublicEndpoint {
       const tentBiome = tentBiomeOf(area);
       if (area === "home") {
         if (def.placement === "outdoor")
-          throw new GameError(t("server.err.outdoorOnly", { name: def.name }), 400, "server.err.outdoorOnly");
+          throw new GameError(
+            t("server.err.outdoorOnly", { name: named("habitatObject", def) }),
+            400,
+            "server.err.outdoorOnly"
+          );
         if (def.homeMin && (homeOf(player).space || 1) < def.homeMin) {
-          throw new GameError(t("server.err.needsBiggerHome", { name: def.name }), 403, "server.err.needsBiggerHome");
+          throw new GameError(
+            t("server.err.needsBiggerHome", { name: named("habitatObject", def) }),
+            403,
+            "server.err.needsBiggerHome"
+          );
         }
         const r = homeRoom(player);
         const spot = interiorSpotFor(def, r, tx, ty, occupied);
-        if (typeof spot === "string") throw new GameError(t(spot, { name: def.name }), 400, spot);
+        if (typeof spot === "string") throw new GameError(t(spot, { name: named("habitatObject", def) }), 400, spot);
         tx = spot.x;
         ty = spot.y;
         if (blocksDoorway(objectId, r, tx, ty))
-          throw new GameError(t("server.err.bedBlocksDoor", { name: def.name }), 400, "server.err.bedBlocksDoor");
+          throw new GameError(
+            t("server.err.bedBlocksDoor", { name: named("habitatObject", def) }),
+            400,
+            "server.err.bedBlocksDoor"
+          );
       } else if (tentBiome) {
         const biome = d.biome.get(tentBiome);
         if (!biome) throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
         if (!(player.unlockedBiomes || []).includes(tentBiome))
-          throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+          throw new GameError(
+            t("server.err.biomeLocked", { biome: named("biome", biome) }),
+            403,
+            "server.err.biomeLocked"
+          );
         if (def.placement === "outdoor")
-          throw new GameError(t("server.err.outdoorOnly", { name: def.name }), 400, "server.err.outdoorOnly");
+          throw new GameError(
+            t("server.err.outdoorOnly", { name: named("habitatObject", def) }),
+            400,
+            "server.err.outdoorOnly"
+          );
         if (def.homeMin && def.homeMin > 1)
-          throw new GameError(t("server.err.tentTooSmall", { name: def.name }), 403, "server.err.tentTooSmall");
+          throw new GameError(
+            t("server.err.tentTooSmall", { name: named("habitatObject", def) }),
+            403,
+            "server.err.tentTooSmall"
+          );
         const r = tentRoom();
         const spot = interiorSpotFor(def, r, tx, ty, occupied);
-        if (typeof spot === "string") throw new GameError(t(spot, { name: def.name }), 400, spot);
+        if (typeof spot === "string") throw new GameError(t(spot, { name: named("habitatObject", def) }), 400, spot);
         tx = spot.x;
         ty = spot.y;
         if (blocksDoorway(objectId, r, tx, ty))
-          throw new GameError(t("server.err.bedBlocksDoor", { name: def.name }), 400, "server.err.bedBlocksDoor");
+          throw new GameError(
+            t("server.err.bedBlocksDoor", { name: named("habitatObject", def) }),
+            400,
+            "server.err.bedBlocksDoor"
+          );
       } else {
         const biome = d.biome.get(area);
         if (!biome) throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
         if (!(player.unlockedBiomes || []).includes(area))
-          throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+          throw new GameError(
+            t("server.err.biomeLocked", { biome: named("biome", biome) }),
+            403,
+            "server.err.biomeLocked"
+          );
         if (def.placement === "indoor")
-          throw new GameError(t("server.err.indoorOnly", { name: def.name }), 400, "server.err.indoorOnly");
+          throw new GameError(
+            t("server.err.indoorOnly", { name: named("habitatObject", def) }),
+            400,
+            "server.err.indoorOnly"
+          );
         if (!(def.biomes || []).includes(area))
           throw new GameError(
-            t("server.err.wrongHabitat", { name: def.name, biome: biome.name }),
+            t("server.err.wrongHabitat", { name: named("habitatObject", def), biome: named("biome", biome) }),
             400,
             "server.err.wrongHabitat"
           );
@@ -113995,8 +115088,8 @@ var PlaceObject = class extends PublicEndpoint {
       if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
         throw new GameError(
           t("server.err.placeRequiresTool", {
-            name: def.name,
-            tool: d.tool.get(def.requiresTool.id)?.name || def.requiresTool.id
+            name: named("habitatObject", def),
+            tool: named("tool", d.tool.get(def.requiresTool.id), def.requiresTool.id)
           }),
           403,
           "server.err.placeRequiresTool"
@@ -114010,7 +115103,11 @@ var PlaceObject = class extends PublicEndpoint {
         throw new GameError(t("server.err.spotTaken"), 409, "server.err.spotTaken");
       }
       if (def.onePerArea && placements.some((p) => p.objectId === objectId)) {
-        throw new GameError(t("server.err.onePerArea", { name: def.name }), 409, "server.err.onePerArea");
+        throw new GameError(
+          t("server.err.onePerArea", { name: named("habitatObject", def) }),
+          409,
+          "server.err.onePerArea"
+        );
       }
       const indoors = area === "home" || !!tentBiome;
       const tileHere = indoors ? null : await findTerrainAt(t2.TerrainTile, wid, area, tx, ty);
@@ -114024,7 +115121,11 @@ var PlaceObject = class extends PublicEndpoint {
         throw new GameError(t("server.err.bridgeNeedsWater"), 409, "server.err.bridgeNeedsWater");
       }
       if (def.nearWater && !indoors && !await hasWaterBeside(t2.TerrainTile, wid, area, tx, ty)) {
-        throw new GameError(t("server.err.needsWaterBeside", { name: def.name }), 409, "server.err.needsWaterBeside");
+        throw new GameError(
+          t("server.err.needsWaterBeside", { name: named("habitatObject", def) }),
+          409,
+          "server.err.needsWaterBeside"
+        );
       }
       const craftedItems = { ...player.craftedItems || {} };
       craftedItems[objectId] -= 1;
@@ -114098,12 +115199,16 @@ var Plant = class extends PublicEndpoint {
     const biome = d.biome.get(area);
     if (!biome) throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
     if (!(player.unlockedBiomes || []).includes(area))
-      throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+      throw new GameError(
+        t("server.err.biomeLocked", { biome: named("biome", biome) }),
+        403,
+        "server.err.biomeLocked"
+      );
     const def = d.object.get(plantId);
     if (!def || !def.plantable) throw new GameError(t("server.err.notPlantable"), 400, "server.err.notPlantable");
     if (!(def.biomes || []).includes(area))
       throw new GameError(
-        t("server.err.wouldNotTakeRoot", { name: def.name, biome: biome.name }),
+        t("server.err.wouldNotTakeRoot", { name: named("habitatObject", def), biome: named("biome", biome) }),
         400,
         "server.err.wouldNotTakeRoot"
       );
@@ -114209,7 +115314,7 @@ var HarvestPlacement = class extends PublicEndpoint {
         );
         if (!ok) {
           throw new GameError(
-            t("server.err.harvestWeatherOnly", { name: def.name }),
+            t("server.err.harvestWeatherOnly", { name: named("habitatObject", def) }),
             409,
             "server.err.harvestWeatherOnly"
           );
@@ -114300,12 +115405,12 @@ var MoveObject = class extends PublicEndpoint {
         (px, py) => here.some((p) => p.id !== placementId && p.x === px && p.y === py)
       );
       if (typeof spot === "string")
-        throw new GameError(t(spot, { name: movingDef?.name || placement.objectId }), 400, spot);
+        throw new GameError(t(spot, { name: named("habitatObject", movingDef, placement.objectId) }), 400, spot);
       tx = spot.x;
       ty = spot.y;
       if (blocksDoorway(placement.objectId, movingRoom, tx, ty)) {
         throw new GameError(
-          t("server.err.bedBlocksDoor", { name: movingDef?.name || placement.objectId }),
+          t("server.err.bedBlocksDoor", { name: named("habitatObject", movingDef, placement.objectId) }),
           400,
           "server.err.bedBlocksDoor"
         );
@@ -114333,8 +115438,8 @@ var MoveObject = class extends PublicEndpoint {
       if (carrying)
         throw new GameError(
           t("server.err.clearSurfaceFirst", {
-            name: movingDef?.name || placement.objectId,
-            item: d.object.get(carrying.objectId)?.name || carrying.objectId
+            name: named("habitatObject", movingDef, placement.objectId),
+            item: named("habitatObject", d.object.get(carrying.objectId), carrying.objectId)
           }),
           409,
           "server.err.clearSurfaceFirst"
@@ -114353,7 +115458,7 @@ var MoveObject = class extends PublicEndpoint {
     }
     if (movingDef?.nearWater && !await hasWaterBeside(t2.TerrainTile, wid, placement.area, tx, ty)) {
       throw new GameError(
-        t("server.err.needsWaterBeside", { name: movingDef.name }),
+        t("server.err.needsWaterBeside", { name: named("habitatObject", movingDef) }),
         409,
         "server.err.needsWaterBeside"
       );
@@ -114400,8 +115505,8 @@ var RemoveObject = class extends PublicEndpoint {
         if (carrying)
           throw new GameError(
             t("server.err.clearSurfaceFirst", {
-              name: def?.name || placement.objectId,
-              item: d.object.get(carrying.objectId)?.name || carrying.objectId
+              name: named("habitatObject", def, placement.objectId),
+              item: named("habitatObject", d.object.get(carrying.objectId), carrying.objectId)
             }),
             409,
             "server.err.clearSurfaceFirst"
@@ -114496,14 +115601,14 @@ var UpgradeTool = class extends PublicEndpoint {
       const currentTier = player.tools?.[toolId] || 1;
       const nextTier = (toolDef.tiers || []).find((tt) => tt.tier === currentTier + 1);
       if (!nextTier)
-        throw new GameError(t("server.err.toolMaxed", { tool: toolDef.name }), 400, "server.err.toolMaxed");
+        throw new GameError(t("server.err.toolMaxed", { tool: named("tool", toolDef) }), 400, "server.err.toolMaxed");
       if (nextTier.requires?.biome) {
         const bs = await findBiomeState(t2.BiomeState, wid, nextTier.requires.biome);
         if ((bs?.health || 0) < (nextTier.requires.minHealth || 0)) {
           const biome = d.biome.get(nextTier.requires.biome);
           throw new GameError(
             t("server.err.restoreFirst", {
-              biome: biome?.name || nextTier.requires.biome,
+              biome: named("biome", biome, nextTier.requires.biome),
               health: nextTier.requires.minHealth
             }),
             403,
@@ -114545,7 +115650,7 @@ var UpgradeHome = class extends PublicEndpoint {
       const next = def.levels[level];
       if (!next)
         throw new GameError(
-          t("server.err.trackMaxed", { track: def.name.toLowerCase() }),
+          t("server.err.trackMaxed", { track: t(`server.homeTrack.${track}`) }),
           400,
           "server.err.trackMaxed"
         );
@@ -114556,7 +115661,7 @@ var UpgradeHome = class extends PublicEndpoint {
           const biome = d.biome.get(next.requires.biome);
           throw new GameError(
             t("server.err.restoreFirst", {
-              biome: biome?.name || next.requires.biome,
+              biome: named("biome", biome, next.requires.biome),
               health: next.requires.minHealth
             }),
             403,
@@ -114697,7 +115802,7 @@ var SetHomeStyle = class extends PublicEndpoint {
         const biome = d.biome.get(styleDef.requires.biome);
         throw new GameError(
           t("server.err.restoreFirst", {
-            biome: biome?.name || styleDef.requires.biome,
+            biome: named("biome", biome, styleDef.requires.biome),
             health: styleDef.requires.minHealth
           }),
           403,
@@ -114793,7 +115898,7 @@ var UpgradeStation = class extends PublicEndpoint {
       const tier = stationTier(player, biome);
       if (tier < 1)
         throw new GameError(
-          t("server.err.biomeLocked", { biome: biomeDef?.name || biome }),
+          t("server.err.biomeLocked", { biome: named("biome", biomeDef, biome) }),
           403,
           "server.err.biomeLocked"
         );
@@ -114806,7 +115911,7 @@ var UpgradeStation = class extends PublicEndpoint {
         const key = next.gate?.animals ? "server.err.stationGateAnimals" : "server.err.stationGateHealth";
         throw new GameError(
           t(key, {
-            biome: biomeDef?.name || biome,
+            biome: named("biome", biomeDef, biome),
             health: next.gate?.minHealth ?? 0,
             animals: next.gate?.animals ?? 0
           }),
@@ -114853,7 +115958,7 @@ var CompleteActivity = class extends PublicEndpoint {
         const d = await defs();
         const biome = d.biome.get(lesson.biome);
         throw new GameError(
-          t("server.err.biomeLocked", { biome: biome?.name || lesson.biome }),
+          t("server.err.biomeLocked", { biome: named("biome", biome, lesson.biome) }),
           403,
           "server.err.biomeLocked"
         );
@@ -115058,7 +116163,11 @@ var Terraform = class extends PublicEndpoint {
       const biome = d.biome.get(area);
       if (!biome) throw new GameError(t("server.err.terraformOutdoors"), 400, "server.err.terraformOutdoors");
       if (!(player.unlockedBiomes || []).includes(area))
-        throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+        throw new GameError(
+          t("server.err.biomeLocked", { biome: named("biome", biome) }),
+          403,
+          "server.err.biomeLocked"
+        );
       const tx = Math.round(Number(x));
       const ty = Math.round(Number(y));
       const grid = areaGrid(d, area);
@@ -115143,7 +116252,11 @@ var Terraform = class extends PublicEndpoint {
         const cost = 1;
         const newType = existing.type === "tilled" ? "watered" : "water";
         if (newType === "water" && biome.canFlood === false) {
-          throw new GameError(t("server.err.tooDryToFlood", { biome: biome.name }), 400, "server.err.tooDryToFlood");
+          throw new GameError(
+            t("server.err.tooDryToFlood", { biome: named("biome", biome) }),
+            400,
+            "server.err.tooDryToFlood"
+          );
         }
         if (newType === "water" && blocksGateTrail(tx, ty, gateGeomOf(d, area))) {
           throw new GameError(t("server.err.gateMustStayClear"), 400, "server.err.gateMustStayClear");
@@ -115274,7 +116387,11 @@ var SyncPlayer = class extends PublicEndpoint {
       if (!biome || !isLiveStation(stationBiome))
         throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
       if (!(player.unlockedBiomes || []).includes(stationBiome)) {
-        throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+        throw new GameError(
+          t("server.err.biomeLocked", { biome: named("biome", biome) }),
+          403,
+          "server.err.biomeLocked"
+        );
       }
       patch.area = area;
     } else if (tentBiomeOf(area)) {
@@ -115282,7 +116399,11 @@ var SyncPlayer = class extends PublicEndpoint {
       const biome = d.biome.get(tb);
       if (!biome) throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
       if (!(player.unlockedBiomes || []).includes(tb)) {
-        throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+        throw new GameError(
+          t("server.err.biomeLocked", { biome: named("biome", biome) }),
+          403,
+          "server.err.biomeLocked"
+        );
       }
       const wid = worldOf(player);
       const hasTent = (await byArea(t2.Placement, wid, tb)).some((p) => p.objectId === "trail-tent");
@@ -115292,10 +116413,18 @@ var SyncPlayer = class extends PublicEndpoint {
       const biome = d.biome.get(area);
       if (!biome) throw new GameError(t("server.err.unknownArea", { area }), 400, "server.err.unknownArea");
       if (!(player.unlockedBiomes || []).includes(area)) {
-        throw new GameError(t("server.err.biomeLocked", { biome: biome.name }), 403, "server.err.biomeLocked");
+        throw new GameError(
+          t("server.err.biomeLocked", { biome: named("biome", biome) }),
+          403,
+          "server.err.biomeLocked"
+        );
       }
       if (!biome.explorable) {
-        throw new GameError(t("server.err.notExplorable", { biome: biome.name }), 403, "server.err.notExplorable");
+        throw new GameError(
+          t("server.err.notExplorable", { biome: named("biome", biome) }),
+          403,
+          "server.err.notExplorable"
+        );
       }
       patch.area = area;
       const visited = player.visitedBiomes || ["meadow"];
@@ -116584,7 +117713,7 @@ var DevTools = class extends PublicEndpoint {
         );
         if (!usable.length)
           throw new GameError(
-            t("server.err.noPlaceableObjects", { biome: biome.name }),
+            t("server.err.noPlaceableObjects", { biome: named("biome", biome) }),
             400,
             "server.err.noPlaceableObjects"
           );

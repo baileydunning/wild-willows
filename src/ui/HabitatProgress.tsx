@@ -91,7 +91,7 @@ export function HabitatProgress() {
 			<ul>
 				{rows.map((p) => {
 					const known = seen.has(p.animal.id);
-					const kind = content('animal', p.animal.id, 'kind', p.animal.kind);
+					const kind = content('kind', p.animal.kind, 'name', p.animal.kind);
 					const name = known
 						? content('animal', p.animal.id, 'name', p.animal.name)
 						: t('app.habitat.unknown', { kind });

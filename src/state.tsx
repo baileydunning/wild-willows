@@ -1744,7 +1744,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 			act(
 				() => api.upgradeTool(toolId),
 				(r) => {
-					toast(t('app.toast.toolUpgraded', { name: r?.upgraded?.name || toolId }));
+					toast(
+						t('app.toast.toolUpgraded', {
+							name: content('tool', toolId, `tiers.${r?.upgraded?.tier}.name`, r?.upgraded?.name || toolId),
+						}),
+					);
 					bridge.emit('audio-sfx', { id: 'upgrade' });
 				},
 			),
@@ -1758,7 +1762,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 				(r) => {
 					toast(
 						t('app.toast.homeUpgraded', {
-							name: r?.upgraded?.name || t('app.fallback.home'),
+							name: r?.upgraded ? t(`panels.home.track.${track}.name`) : t('app.fallback.home'),
 							level: r?.upgraded?.level || '',
 						}),
 						'unlock',
@@ -1775,7 +1779,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 				(r) => {
 					toast(
 						t('app.toast.homeBuilt', {
-							name: r?.built || t('app.fallback.homeBuilt'),
+							name: r?.built ? t(`server.homeStyle.${style}`) : t('app.fallback.homeBuilt'),
 						}),
 						'unlock',
 					);

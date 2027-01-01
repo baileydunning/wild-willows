@@ -4308,6 +4308,36 @@
 				"name": "Wrack Rack"
 			}
 		},
+		"kind": {
+			"amphibian": {
+				"name": "amphibian",
+				"plural": "amphibians"
+			},
+			"bird": {
+				"name": "bird",
+				"plural": "birds"
+			},
+			"fish": {
+				"name": "fish",
+				"plural": "fish"
+			},
+			"insect": {
+				"name": "insect",
+				"plural": "insects"
+			},
+			"invertebrate": {
+				"name": "invertebrate",
+				"plural": "small invertebrates"
+			},
+			"mammal": {
+				"name": "mammal",
+				"plural": "mammals"
+			},
+			"reptile": {
+				"name": "reptile",
+				"plural": "reptiles"
+			}
+		},
 		"recipe": {
 			"acorn-cache-scatter": {
 				"name": "Acorn Cache"

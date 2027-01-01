@@ -7,6 +7,8 @@
 // Split out of the single server/resources.ts; see that file for the whole map.
 
 import { t as tr } from '../src/i18n/server';
+import { named, resourceName } from './names';
+import { recipeUnlockText } from '../src/unlockText';
 import {
 	PATH_SHAPES,
 	STATION_SITES,
@@ -1223,7 +1225,11 @@ export class CollectResource extends PublicEndpoint {
 			if (!biome)
 				throw new GameError(tr('server.err.unknownBiome', { biome: biomeId }), 400, 'server.err.unknownBiome');
 			if (!(player.unlockedBiomes || []).includes(biomeId))
-				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+					403,
+					'server.err.biomeLocked',
+				);
 			const resDef = d.resource.get(resourceId);
 			if (!resDef)
 				throw new GameError(
@@ -1267,11 +1273,15 @@ export class CollectResource extends PublicEndpoint {
 							(at) => gatherResourceIdFor(biomeId, weatherTypeAt(wid, biomeId, Math.max(0, at))) === resourceId,
 						);
 				if (!matches) {
-					throw new GameError(tr('server.err.weatherOnly', { resource: resDef.name }), 409, 'server.err.weatherOnly');
+					throw new GameError(
+						tr('server.err.weatherOnly', { resource: named('resource', resDef) }),
+						409,
+						'server.err.weatherOnly',
+					);
 				}
 			} else if (!(biome.resources || []).includes(resourceId)) {
 				throw new GameError(
-					tr('server.err.resourceNotInBiome', { resource: resourceId, biome: biome.name }),
+					tr('server.err.resourceNotInBiome', { resource: resourceName(resourceId), biome: named('biome', biome) }),
 					400,
 					'server.err.resourceNotInBiome',
 				);
@@ -1465,7 +1475,7 @@ export class ChestTransfer extends PublicEndpoint {
 			if (direction === 'deposit') {
 				if ((inventory[resourceId] || 0) < amount)
 					throw new GameError(
-						tr('server.err.notEnoughInBasket', { resource: resourceId }),
+						tr('server.err.notEnoughInBasket', { resource: resourceName(resourceId) }),
 						400,
 						'server.err.notEnoughInBasket',
 					);
@@ -1477,7 +1487,7 @@ export class ChestTransfer extends PublicEndpoint {
 			} else if (direction === 'withdraw') {
 				if ((contents[resourceId] || 0) < amount)
 					throw new GameError(
-						tr('server.err.notEnoughInChest', { resource: resourceId }),
+						tr('server.err.notEnoughInChest', { resource: resourceName(resourceId) }),
 						400,
 						'server.err.notEnoughInChest',
 					);
@@ -1557,7 +1567,7 @@ export class CraftItem extends PublicEndpoint {
 		const outObj = d.object.get(recipe.output.itemId);
 		if (outObj?.plantable) {
 			throw new GameError(
-				tr('server.err.plantedNotCrafted', { name: recipe.name }),
+				tr('server.err.plantedNotCrafted', { name: named('recipe', recipe) }),
 				400,
 				'server.err.plantedNotCrafted',
 			);
@@ -1565,7 +1575,11 @@ export class CraftItem extends PublicEndpoint {
 		// Dev override (dev save only): skip the biome + progress gates entirely.
 		// House-only furniture can't be crafted until your home's Space is upgraded.
 		if (!player.devUnlockAll && outObj?.homeMin && (homeOf(player).space || 1) < outObj.homeMin) {
-			throw new GameError(tr('server.err.needsProperHouse', { name: recipe.name }), 403, 'server.err.needsProperHouse');
+			throw new GameError(
+				tr('server.err.needsProperHouse', { name: named('recipe', recipe) }),
+				403,
+				'server.err.needsProperHouse',
+			);
 		}
 		const devUnlock = !!player.devUnlockAll;
 		if (!devUnlock && recipe.unlockBiome && !(player.unlockedBiomes || []).includes(recipe.unlockBiome)) {
@@ -1577,7 +1591,7 @@ export class CraftItem extends PublicEndpoint {
 			const ctx = await recipeUnlockContext(wid, recipe.unlockBiome, player, d, recipe.unlock);
 			if (!recipeUnlockMet(recipe, ctx)) {
 				throw new GameError(
-					tr('server.err.recipeLocked', { label: recipe.unlock.label }),
+					tr('server.err.recipeLocked', { label: recipeUnlockText(recipe) }),
 					403,
 					'server.err.recipeLocked',
 				);
@@ -1586,14 +1600,14 @@ export class CraftItem extends PublicEndpoint {
 		if (recipe.requiresTool && (player.tools?.[recipe.requiresTool.id] || 1) < recipe.requiresTool.tier) {
 			const tool = d.tool.get(recipe.requiresTool.id);
 			throw new GameError(
-				tr('server.err.requiresUpgradedTool', { tool: tool?.name || recipe.requiresTool.id }),
+				tr('server.err.requiresUpgradedTool', { tool: named('tool', tool, recipe.requiresTool.id) }),
 				403,
 				'server.err.requiresUpgradedTool',
 			);
 		}
 		// One-time recipes (restoration kits) can only ever be crafted once.
 		if (recipe.once && (player.craftedEver?.[recipe.output.itemId] || 0) > 0) {
-			throw new GameError(tr('server.err.craftOnce', { name: recipe.name }), 409, 'server.err.craftOnce');
+			throw new GameError(tr('server.err.craftOnce', { name: named('recipe', recipe) }), 409, 'server.err.craftOnce');
 		}
 
 		// Fine Fittings (Furnishings 5): the house makes its own trim. Anything in
@@ -1742,9 +1756,17 @@ export class PlaceObject extends PublicEndpoint {
 			if (!def)
 				throw new GameError(tr('server.err.unknownObject', { object: objectId }), 400, 'server.err.unknownObject');
 			if (def.placement === 'none')
-				throw new GameError(tr('server.err.kitNotPlaceable', { name: def.name }), 400, 'server.err.kitNotPlaceable');
+				throw new GameError(
+					tr('server.err.kitNotPlaceable', { name: named('habitatObject', def) }),
+					400,
+					'server.err.kitNotPlaceable',
+				);
 			if ((player.craftedItems?.[objectId] || 0) <= 0)
-				throw new GameError(tr('server.err.noneCrafted', { name: def.name }), 400, 'server.err.noneCrafted');
+				throw new GameError(
+					tr('server.err.noneCrafted', { name: named('habitatObject', def) }),
+					400,
+					'server.err.noneCrafted',
+				);
 
 			let tx = Math.round(Number(x));
 			let ty = Math.round(Number(y));
@@ -1771,48 +1793,84 @@ export class PlaceObject extends PublicEndpoint {
 			if (area === 'home') {
 				// decorating your home interior — indoor or 'both' items, on the floor only
 				if (def.placement === 'outdoor')
-					throw new GameError(tr('server.err.outdoorOnly', { name: def.name }), 400, 'server.err.outdoorOnly');
+					throw new GameError(
+						tr('server.err.outdoorOnly', { name: named('habitatObject', def) }),
+						400,
+						'server.err.outdoorOnly',
+					);
 				// some furniture needs a real house, not the starter tent
 				if (def.homeMin && (homeOf(player).space || 1) < def.homeMin) {
-					throw new GameError(tr('server.err.needsBiggerHome', { name: def.name }), 403, 'server.err.needsBiggerHome');
+					throw new GameError(
+						tr('server.err.needsBiggerHome', { name: named('habitatObject', def) }),
+						403,
+						'server.err.needsBiggerHome',
+					);
 				}
 				const r = homeRoom(player);
 				// Floor items want the floor; a wall item slides to the nearest free
 				// spot on the wall it was aimed at.
 				const spot = interiorSpotFor(def, r, tx, ty, occupied);
-				if (typeof spot === 'string') throw new GameError(tr(spot, { name: def.name }), 400, spot);
+				if (typeof spot === 'string') throw new GameError(tr(spot, { name: named('habitatObject', def) }), 400, spot);
 				tx = spot.x;
 				ty = spot.y;
 				if (blocksDoorway(objectId, r, tx, ty))
-					throw new GameError(tr('server.err.bedBlocksDoor', { name: def.name }), 400, 'server.err.bedBlocksDoor');
+					throw new GameError(
+						tr('server.err.bedBlocksDoor', { name: named('habitatObject', def) }),
+						400,
+						'server.err.bedBlocksDoor',
+					);
 			} else if (tentBiome) {
 				// decorating a trail-tent interior — indoor rules, tent-sized floor,
 				// and only furniture that fits a tent (homeMin 1)
 				const biome = d.biome.get(tentBiome);
 				if (!biome) throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 				if (!(player.unlockedBiomes || []).includes(tentBiome))
-					throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+					throw new GameError(
+						tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+						403,
+						'server.err.biomeLocked',
+					);
 				if (def.placement === 'outdoor')
-					throw new GameError(tr('server.err.outdoorOnly', { name: def.name }), 400, 'server.err.outdoorOnly');
+					throw new GameError(
+						tr('server.err.outdoorOnly', { name: named('habitatObject', def) }),
+						400,
+						'server.err.outdoorOnly',
+					);
 				if (def.homeMin && def.homeMin > 1)
-					throw new GameError(tr('server.err.tentTooSmall', { name: def.name }), 403, 'server.err.tentTooSmall');
+					throw new GameError(
+						tr('server.err.tentTooSmall', { name: named('habitatObject', def) }),
+						403,
+						'server.err.tentTooSmall',
+					);
 				const r = tentRoom();
 				const spot = interiorSpotFor(def, r, tx, ty, occupied);
-				if (typeof spot === 'string') throw new GameError(tr(spot, { name: def.name }), 400, spot);
+				if (typeof spot === 'string') throw new GameError(tr(spot, { name: named('habitatObject', def) }), 400, spot);
 				tx = spot.x;
 				ty = spot.y;
 				if (blocksDoorway(objectId, r, tx, ty))
-					throw new GameError(tr('server.err.bedBlocksDoor', { name: def.name }), 400, 'server.err.bedBlocksDoor');
+					throw new GameError(
+						tr('server.err.bedBlocksDoor', { name: named('habitatObject', def) }),
+						400,
+						'server.err.bedBlocksDoor',
+					);
 			} else {
 				const biome = d.biome.get(area);
 				if (!biome) throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 				if (!(player.unlockedBiomes || []).includes(area))
-					throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+					throw new GameError(
+						tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+						403,
+						'server.err.biomeLocked',
+					);
 				if (def.placement === 'indoor')
-					throw new GameError(tr('server.err.indoorOnly', { name: def.name }), 400, 'server.err.indoorOnly');
+					throw new GameError(
+						tr('server.err.indoorOnly', { name: named('habitatObject', def) }),
+						400,
+						'server.err.indoorOnly',
+					);
 				if (!(def.biomes || []).includes(area))
 					throw new GameError(
-						tr('server.err.wrongHabitat', { name: def.name, biome: biome.name }),
+						tr('server.err.wrongHabitat', { name: named('habitatObject', def), biome: named('biome', biome) }),
 						400,
 						'server.err.wrongHabitat',
 					);
@@ -1829,8 +1887,8 @@ export class PlaceObject extends PublicEndpoint {
 			if (def.requiresTool && (player.tools?.[def.requiresTool.id] || 1) < def.requiresTool.tier) {
 				throw new GameError(
 					tr('server.err.placeRequiresTool', {
-						name: def.name,
-						tool: d.tool.get(def.requiresTool.id)?.name || def.requiresTool.id,
+						name: named('habitatObject', def),
+						tool: named('tool', d.tool.get(def.requiresTool.id), def.requiresTool.id),
 					}),
 					403,
 					'server.err.placeRequiresTool',
@@ -1853,7 +1911,11 @@ export class PlaceObject extends PublicEndpoint {
 			// home base in each wild biome, not a tent city). World-scoped, because
 			// each tent opens into one shared interior per biome (like the home).
 			if (def.onePerArea && placements.some((p) => p.objectId === objectId)) {
-				throw new GameError(tr('server.err.onePerArea', { name: def.name }), 409, 'server.err.onePerArea');
+				throw new GameError(
+					tr('server.err.onePerArea', { name: named('habitatObject', def) }),
+					409,
+					'server.err.onePerArea',
+				);
 			}
 			// terrain/water rules only apply outdoors — interiors have no terrain
 			const indoors = area === 'home' || !!tentBiome;
@@ -1868,7 +1930,11 @@ export class PlaceObject extends PublicEndpoint {
 				throw new GameError(tr('server.err.bridgeNeedsWater'), 409, 'server.err.bridgeNeedsWater');
 			}
 			if (def.nearWater && !indoors && !(await hasWaterBeside(t.TerrainTile, wid, area, tx, ty))) {
-				throw new GameError(tr('server.err.needsWaterBeside', { name: def.name }), 409, 'server.err.needsWaterBeside');
+				throw new GameError(
+					tr('server.err.needsWaterBeside', { name: named('habitatObject', def) }),
+					409,
+					'server.err.needsWaterBeside',
+				);
 			}
 
 			const craftedItems = { ...(player.craftedItems || {}) };
@@ -1975,13 +2041,17 @@ export class Plant extends PublicEndpoint {
 		const biome = d.biome.get(area);
 		if (!biome) throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 		if (!(player.unlockedBiomes || []).includes(area))
-			throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+			throw new GameError(
+				tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+				403,
+				'server.err.biomeLocked',
+			);
 
 		const def = d.object.get(plantId);
 		if (!def || !def.plantable) throw new GameError(tr('server.err.notPlantable'), 400, 'server.err.notPlantable');
 		if (!(def.biomes || []).includes(area))
 			throw new GameError(
-				tr('server.err.wouldNotTakeRoot', { name: def.name, biome: biome.name }),
+				tr('server.err.wouldNotTakeRoot', { name: named('habitatObject', def), biome: named('biome', biome) }),
 				400,
 				'server.err.wouldNotTakeRoot',
 			);
@@ -2143,7 +2213,7 @@ export class HarvestPlacement extends PublicEndpoint {
 						);
 				if (!ok) {
 					throw new GameError(
-						tr('server.err.harvestWeatherOnly', { name: def.name }),
+						tr('server.err.harvestWeatherOnly', { name: named('habitatObject', def) }),
 						409,
 						'server.err.harvestWeatherOnly',
 					);
@@ -2265,12 +2335,12 @@ export class MoveObject extends PublicEndpoint {
 				here.some((p) => p.id !== placementId && p.x === px && p.y === py),
 			);
 			if (typeof spot === 'string')
-				throw new GameError(tr(spot, { name: movingDef?.name || placement.objectId }), 400, spot);
+				throw new GameError(tr(spot, { name: named('habitatObject', movingDef, placement.objectId) }), 400, spot);
 			tx = spot.x;
 			ty = spot.y;
 			if (blocksDoorway(placement.objectId, movingRoom, tx, ty)) {
 				throw new GameError(
-					tr('server.err.bedBlocksDoor', { name: movingDef?.name || placement.objectId }),
+					tr('server.err.bedBlocksDoor', { name: named('habitatObject', movingDef, placement.objectId) }),
 					400,
 					'server.err.bedBlocksDoor',
 				);
@@ -2310,8 +2380,8 @@ export class MoveObject extends PublicEndpoint {
 			if (carrying)
 				throw new GameError(
 					tr('server.err.clearSurfaceFirst', {
-						name: movingDef?.name || placement.objectId,
-						item: d.object.get(carrying.objectId)?.name || carrying.objectId,
+						name: named('habitatObject', movingDef, placement.objectId),
+						item: named('habitatObject', d.object.get(carrying.objectId), carrying.objectId),
 					}),
 					409,
 					'server.err.clearSurfaceFirst',
@@ -2330,7 +2400,7 @@ export class MoveObject extends PublicEndpoint {
 		}
 		if (movingDef?.nearWater && !(await hasWaterBeside(t.TerrainTile, wid, placement.area, tx, ty))) {
 			throw new GameError(
-				tr('server.err.needsWaterBeside', { name: movingDef.name }),
+				tr('server.err.needsWaterBeside', { name: named('habitatObject', movingDef) }),
 				409,
 				'server.err.needsWaterBeside',
 			);
@@ -2393,8 +2463,8 @@ export class RemoveObject extends PublicEndpoint {
 				if (carrying)
 					throw new GameError(
 						tr('server.err.clearSurfaceFirst', {
-							name: def?.name || placement.objectId,
-							item: d.object.get(carrying.objectId)?.name || carrying.objectId,
+							name: named('habitatObject', def, placement.objectId),
+							item: named('habitatObject', d.object.get(carrying.objectId), carrying.objectId),
 						}),
 						409,
 						'server.err.clearSurfaceFirst',
@@ -2522,7 +2592,7 @@ export class UpgradeTool extends PublicEndpoint {
 			const currentTier = player.tools?.[toolId] || 1;
 			const nextTier = (toolDef.tiers || []).find((tt: any) => tt.tier === currentTier + 1);
 			if (!nextTier)
-				throw new GameError(tr('server.err.toolMaxed', { tool: toolDef.name }), 400, 'server.err.toolMaxed');
+				throw new GameError(tr('server.err.toolMaxed', { tool: named('tool', toolDef) }), 400, 'server.err.toolMaxed');
 
 			if (nextTier.requires?.biome) {
 				const bs = await findBiomeState(t.BiomeState, wid, nextTier.requires.biome);
@@ -2530,7 +2600,7 @@ export class UpgradeTool extends PublicEndpoint {
 					const biome = d.biome.get(nextTier.requires.biome);
 					throw new GameError(
 						tr('server.err.restoreFirst', {
-							biome: biome?.name || nextTier.requires.biome,
+							biome: named('biome', biome, nextTier.requires.biome),
 							health: nextTier.requires.minHealth,
 						}),
 						403,
@@ -2578,7 +2648,7 @@ export class UpgradeHome extends PublicEndpoint {
 			const next = def.levels[level]; // levels[level] is the (level+1)th entry
 			if (!next)
 				throw new GameError(
-					tr('server.err.trackMaxed', { track: def.name.toLowerCase() }),
+					tr('server.err.trackMaxed', { track: tr(`server.homeTrack.${track}`) }),
 					400,
 					'server.err.trackMaxed',
 				);
@@ -2590,7 +2660,7 @@ export class UpgradeHome extends PublicEndpoint {
 					const biome = d.biome.get(next.requires.biome);
 					throw new GameError(
 						tr('server.err.restoreFirst', {
-							biome: biome?.name || next.requires.biome,
+							biome: named('biome', biome, next.requires.biome),
 							health: next.requires.minHealth,
 						}),
 						403,
@@ -2832,7 +2902,7 @@ export class SetHomeStyle extends PublicEndpoint {
 				const biome = d.biome.get(styleDef.requires.biome);
 				throw new GameError(
 					tr('server.err.restoreFirst', {
-						biome: biome?.name || styleDef.requires.biome,
+						biome: named('biome', biome, styleDef.requires.biome),
 						health: styleDef.requires.minHealth,
 					}),
 					403,
@@ -2960,7 +3030,7 @@ export class UpgradeStation extends PublicEndpoint {
 			const tier = stationTier(player, biome);
 			if (tier < 1)
 				throw new GameError(
-					tr('server.err.biomeLocked', { biome: biomeDef?.name || biome }),
+					tr('server.err.biomeLocked', { biome: named('biome', biomeDef, biome) }),
 					403,
 					'server.err.biomeLocked',
 				);
@@ -2977,7 +3047,7 @@ export class UpgradeStation extends PublicEndpoint {
 				const key = next.gate?.animals ? 'server.err.stationGateAnimals' : 'server.err.stationGateHealth';
 				throw new GameError(
 					tr(key, {
-						biome: biomeDef?.name || biome,
+						biome: named('biome', biomeDef, biome),
 						health: next.gate?.minHealth ?? 0,
 						animals: next.gate?.animals ?? 0,
 					}),
@@ -3041,7 +3111,7 @@ export class CompleteActivity extends PublicEndpoint {
 				const d = await defs();
 				const biome = d.biome.get(lesson.biome);
 				throw new GameError(
-					tr('server.err.biomeLocked', { biome: biome?.name || lesson.biome }),
+					tr('server.err.biomeLocked', { biome: named('biome', biome, lesson.biome) }),
 					403,
 					'server.err.biomeLocked',
 				);
@@ -3345,7 +3415,11 @@ export class Terraform extends PublicEndpoint {
 			const biome = d.biome.get(area);
 			if (!biome) throw new GameError(tr('server.err.terraformOutdoors'), 400, 'server.err.terraformOutdoors');
 			if (!(player.unlockedBiomes || []).includes(area))
-				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+					403,
+					'server.err.biomeLocked',
+				);
 
 			const tx = Math.round(Number(x));
 			const ty = Math.round(Number(y));
@@ -3527,7 +3601,11 @@ export class Terraform extends PublicEndpoint {
 				const newType = existing.type === 'tilled' ? 'watered' : 'water';
 				// dry biomes (e.g. the desert) can ready soil beds but cannot be flooded
 				if (newType === 'water' && biome.canFlood === false) {
-					throw new GameError(tr('server.err.tooDryToFlood', { biome: biome.name }), 400, 'server.err.tooDryToFlood');
+					throw new GameError(
+						tr('server.err.tooDryToFlood', { biome: named('biome', biome) }),
+						400,
+						'server.err.tooDryToFlood',
+					);
 				}
 				// ...and the trail gates stay walkable: water there would seal the
 				// way into the next biome (see blocksGateTrail)
@@ -3716,7 +3794,11 @@ export class SyncPlayer extends PublicEndpoint {
 			if (!biome || !isLiveStation(stationBiome))
 				throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 			if (!(player.unlockedBiomes || []).includes(stationBiome)) {
-				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+					403,
+					'server.err.biomeLocked',
+				);
 			}
 			patch.area = area;
 		} else if (tentBiomeOf(area)) {
@@ -3726,7 +3808,11 @@ export class SyncPlayer extends PublicEndpoint {
 			const biome = d.biome.get(tb);
 			if (!biome) throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 			if (!(player.unlockedBiomes || []).includes(tb)) {
-				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+					403,
+					'server.err.biomeLocked',
+				);
 			}
 			const wid = worldOf(player);
 			const hasTent = (await byArea(t.Placement, wid, tb)).some((p) => p.objectId === 'trail-tent');
@@ -3736,10 +3822,18 @@ export class SyncPlayer extends PublicEndpoint {
 			const biome = d.biome.get(area);
 			if (!biome) throw new GameError(tr('server.err.unknownArea', { area }), 400, 'server.err.unknownArea');
 			if (!(player.unlockedBiomes || []).includes(area)) {
-				throw new GameError(tr('server.err.biomeLocked', { biome: biome.name }), 403, 'server.err.biomeLocked');
+				throw new GameError(
+					tr('server.err.biomeLocked', { biome: named('biome', biome) }),
+					403,
+					'server.err.biomeLocked',
+				);
 			}
 			if (!biome.explorable) {
-				throw new GameError(tr('server.err.notExplorable', { biome: biome.name }), 403, 'server.err.notExplorable');
+				throw new GameError(
+					tr('server.err.notExplorable', { biome: named('biome', biome) }),
+					403,
+					'server.err.notExplorable',
+				);
 			}
 			patch.area = area;
 			// Record the first walk into this area — this is what enables fast-travel

@@ -439,7 +439,8 @@
 		"customOutfit": "Custom outfit color",
 		"customHat": "Custom hat color",
 		"recolorCrown": "Recolor the crown — every bloom re-tints together",
-		"recolorHat": "Recolor this hat"
+		"recolorHat": "Recolor this hat",
+		"previewAria": "Your character"
 	},
 	"settings": {
 		"title": "Settings",

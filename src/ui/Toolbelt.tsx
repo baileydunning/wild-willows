@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGame, useGameFeed } from '../state';
+import { dateLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Icon } from './icons';
 import { BIND_ACTIONS, getBindings, keyLabel } from '../keybindings';
@@ -240,20 +241,31 @@ export function Toolbelt() {
 	);
 }
 
-// Built once, not once per row. toLocaleTimeString/toLocaleDateString construct a
-// fresh Intl formatter on every call, and this runs for every entry in a feed
-// that holds up to 100 of them — a few hundred Intl operations per render of the
-// Feed panel. These use the browser's default locale exactly as the old calls did
-// (`[]` and `undefined` mean the same thing to Intl), so the output is unchanged.
-const FEED_TIME_FMT = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
-const FEED_DATE_FMT = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+// Built once per language, not once per row. toLocaleTimeString/toLocaleDateString
+// construct a fresh Intl formatter on every call, and this runs for every entry in
+// a feed that holds up to 100 of them — a few hundred Intl operations per render of
+// the Feed panel.
+const feedFormats = new Map<string | undefined, { time: Intl.DateTimeFormat; date: Intl.DateTimeFormat }>();
+function feedFormat() {
+	const locale = dateLocale();
+	let f = feedFormats.get(locale);
+	if (!f) {
+		f = {
+			time: new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }),
+			date: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }),
+		};
+		feedFormats.set(locale, f);
+	}
+	return f;
+}
 
 function feedTime(at: number): string {
 	const d = new Date(at);
 	const today = new Date();
 	const sameDay = d.toDateString() === today.toDateString();
-	const time = FEED_TIME_FMT.format(d);
-	return sameDay ? time : `${FEED_DATE_FMT.format(d)} · ${time}`;
+	const fmt = feedFormat();
+	const time = fmt.time.format(d);
+	return sameDay ? time : `${fmt.date.format(d)} · ${time}`;
 }
 
 /** The full activity feed as a panel (F) — scroll back through the last 100 notable moments. */

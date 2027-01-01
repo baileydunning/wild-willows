@@ -10,12 +10,15 @@ name: i18n
 #   keys         A key the code asks for that no catalog answers, or one English
 #                has and Spanish doesn't. Seconds. Runs --strict, so an
 #                untranslated key fails here even though `npm run check` only
-#                warns about it locally.
+#                warns about it locally. Also Spanish whose English has since
+#                been rewritten: the key is there, it just says something else.
 #
 #   catalogs     The catalogs agreeing with each other: es mirroring en
 #                key-for-key with the same {placeholder} tokens and the same
 #                line-pool lengths, and the simple-text overlay resolving per key
-#                with fallback.
+#                with fallback. Also that es covers every name and fact in
+#                data/*.json, that text built from data comes out Spanish, and
+#                that no English is written straight into the code.
 #
 #   render       What a player actually sees. The first two jobs pass on a build
 #                whose Spanish panels render in English, because core.ts falls
@@ -61,6 +64,15 @@ jobs:
       # because of --strict — any key English has that Spanish does not.
       - name: Check catalog keys
         run: npm run i18n:check:strict
+
+      # The UI catalogs are only half the text. Names, facts and descriptions live
+      # in data/*.json, and the template is the list of what a language must cover.
+      - name: Check the content template is current
+        run: npm run i18n:extract:check
+
+      # Fails when English changed and its translation did not.
+      - name: Check for out-of-date translations
+        run: npm run i18n:stale
 
   catalogs:
     name: Catalog tests (en · es · simpler wording)

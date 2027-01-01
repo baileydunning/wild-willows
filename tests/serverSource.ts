@@ -43,6 +43,7 @@ export const LAYERS = [
 	'home',
 	'player',
 	'metrics',
+	'names',
 	'biome',
 	'tasks',
 	'rate-limit',

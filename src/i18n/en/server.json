@@ -294,5 +294,43 @@
 		"comma": ", ",
 		"and": " and ",
 		"or": " or "
+	},
+	"homeStyle": {
+		"cabin": "Log Cabin",
+		"cottage": "Meadow Cottage",
+		"stone": "Stone Hearth"
+	},
+	"unlockNeed": {
+		"health": "{biome} at {pct}% health",
+		"balance": "{biome} at {pct}% ecological balance",
+		"animal": "{animal} back in {biome}",
+		"animals": {
+			"one": "{count} animal back in {biome}",
+			"other": "{count} animals back in {biome}"
+		},
+		"kind": "{count} {kind} back in {biome}",
+		"totalAnimals": {
+			"one": "{count} animal back across the preserve",
+			"other": "{count} animals back across the preserve"
+		},
+		"crafted": "craft {item}",
+		"craftedDistinct": "craft {count} different things",
+		"placed": "have {count}× {item} in {biome}",
+		"water": "{count} tiles of open water in {biome}",
+		"lake": "a pond of {count} connected water tiles in {biome}",
+		"river": "a stream {count} tiles long in {biome}",
+		"tool": "upgrade to {tool}",
+		"home": "upgrade your home's {track} to level {level}",
+		"station": "build {station} to Tier {tier}",
+		"homeBuilt": "build yourself a home",
+		"phase": "see your first {phase}",
+		"achievement": "earn the “{name}” achievement",
+		"biomesOpen": "{count} areas of the preserve open"
+	},
+	"homeTrack": {
+		"space": "space",
+		"comfort": "comfort",
+		"decor": "furnishings",
+		"light": "warmth"
 	}
 }

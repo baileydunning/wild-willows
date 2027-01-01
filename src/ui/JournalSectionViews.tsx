@@ -1,4 +1,5 @@
 import { useGame } from '../state';
+import { dateLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
 import { STATION_BIOMES, type StationBiome } from '../structures';
@@ -112,12 +113,12 @@ export function StationsSection({ item, open }: { item?: string; open: (item?: s
 				<div className="journal-card">
 					<ObjectIcon shape={home.styleLocked ? `house-${home.style}` : 'trailtent'} size={44} />
 					<div className="grow">
-						<b>{home.styleLocked && style ? style.name : t('panels.journalStations.tent')}</b>
+						<b>{home.styleLocked && style ? t(`server.homeStyle.${home.style}`) : t('panels.journalStations.tent')}</b>
 						<div className="muted small">
 							{TRACK_ORDER.filter((k) => tracks[k])
 								.map((k) =>
 									t('panels.journalStations.track', {
-										name: tracks[k].name,
+										name: t(`panels.home.track.${k}.name`),
 										level: (home as any)[k] || 1,
 									}),
 								)
@@ -183,7 +184,7 @@ function StationRecord({ biome, back }: { biome: StationBiome; back: () => void 
 					<p className="muted small" key={n}>
 						{t('panels.journalStations.built', {
 							tier: n,
-							date: new Date(history[n]).toLocaleDateString(),
+							date: new Date(history[n]).toLocaleDateString(dateLocale()),
 						})}
 					</p>
 				))}
@@ -239,7 +240,7 @@ export function LessonsSection({ item, open }: { item?: string; open: (item?: st
 					<div className="lesson lesson-takeaway">
 						<p className="muted small">
 							{stationName(t, picked.biome)} ·{' '}
-							{t('panels.lesson.finished', { date: new Date(done[picked.id]).toLocaleDateString() })}
+							{t('panels.lesson.finished', { date: new Date(done[picked.id]).toLocaleDateString(dateLocale()) })}
 						</p>
 						<h3>{t('panels.lesson.takeawayTitle')}</h3>
 						<p>{t(`narrative.lessons.${picked.id}.takeaway`)}</p>
@@ -347,7 +348,9 @@ export function FloraSection({ item, open }: { item?: string; open: (item?: stri
 							{(picked.biomes || []).map((b) => biomeName(data, content, b)).join(' · ')}
 						</div>
 						<div className="muted small">
-							{t('panels.journalFlora.firstGrown', { date: new Date(grown[picked.id]).toLocaleDateString() })}
+							{t('panels.journalFlora.firstGrown', {
+								date: new Date(grown[picked.id]).toLocaleDateString(dateLocale()),
+							})}
 						</div>
 					</div>
 				</div>
@@ -497,7 +500,10 @@ function DogRecord({
 					<h3 className="station-tier">{breedName}</h3>
 					<div className="small">
 						{mine.adoptedAt
-							? t('panels.journalDogs.yours', { name: shown, date: new Date(mine.adoptedAt).toLocaleDateString() })
+							? t('panels.journalDogs.yours', {
+									name: shown,
+									date: new Date(mine.adoptedAt).toLocaleDateString(dateLocale()),
+								})
 							: t('panels.journalDogs.yoursNoDate', { name: shown })}
 					</div>
 					<div className="muted small">{t('panels.journalDogs.lives', { name: shown })}</div>

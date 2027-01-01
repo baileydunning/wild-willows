@@ -6,6 +6,7 @@
 
 import { onReservedTile } from '../src/structures';
 import { t as tr } from '../src/i18n/server';
+import { named } from './names';
 import { buildStamp } from './pages';
 import { SEASONS, WEATHER_TYPES, nextPhaseAt } from './weather';
 
@@ -1595,7 +1596,7 @@ export class DevTools extends PublicEndpoint {
 				);
 				if (!usable.length)
 					throw new GameError(
-						tr('server.err.noPlaceableObjects', { biome: biome.name }),
+						tr('server.err.noPlaceableObjects', { biome: named('biome', biome) }),
 						400,
 						'server.err.noPlaceableObjects',
 					);

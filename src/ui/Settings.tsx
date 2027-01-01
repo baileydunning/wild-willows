@@ -5,7 +5,7 @@ import { sendFeedback } from '../feedback';
 import { DEMO } from '../demo';
 import { bridge } from '../game/bridge';
 import { useGame } from '../state';
-import { hasKey, LOCALE_NAMES, chooseLocale } from '../i18n';
+import { hasKey, LOCALE_NAMES, chooseLocale, dateLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import {
 	usePrefs,
@@ -1153,7 +1153,9 @@ export function SettingsPanel() {
 						</div>
 					</div>
 					{error && <p className="form-error">{error}</p>}
-					<p className="build-stamp">{t('app.settings.build', { time: new Date(__BUILD_TIME__).toLocaleString() })}</p>
+					<p className="build-stamp">
+						{t('app.settings.build', { time: new Date(__BUILD_TIME__).toLocaleString(dateLocale()) })}
+					</p>
 				</div>
 			</div>
 		</div>

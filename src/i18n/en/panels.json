@@ -184,7 +184,70 @@
 		},
 		"perkGrows": "Every upgrade strengthens it.",
 		"perkMax": "Fully strengthened.",
-		"addGoal": "Set as a goal"
+		"addGoal": "Set as a goal",
+		"track": {
+			"space": {
+				"name": "Space",
+				"blurb": "A bigger place — and, past the first rooms, a real floor plan."
+			},
+			"comfort": {
+				"name": "Comfort",
+				"blurb": "Carry much more on every gathering trip (+capacity)."
+			},
+			"decor": {
+				"name": "Furnishings",
+				"blurb": "Better trim and fittings — everything you place counts for more."
+			},
+			"light": {
+				"name": "Warmth",
+				"blurb": "Windows and a hearth — a night in keeps you quick for longer, and the animals notice."
+			}
+		},
+		"plan": {
+			"3": "Two-Room Cabin",
+			"4": "Five-Room House",
+			"5": "Courtyard House",
+			"6": "Highland Lodge",
+			"7": "Shorewood Hall"
+		},
+		"ability": {
+			"lightLoad": {
+				"name": "Packed Well",
+				"blurb": "Bulk earth and stone ride in the basket as though they were light."
+			},
+			"homeOverflow": {
+				"name": "Standing Order",
+				"blurb": "A full basket never turns you away — the spare goes home to your own chests, from anywhere in the preserve."
+			},
+			"briskStep": {
+				"name": "Second Wind",
+				"blurb": "You walk quicker everywhere, rested or not — the comfort of the place follows you out the door."
+			},
+			"fineFittings": {
+				"name": "Fine Fittings",
+				"blurb": "You make your own trim now: anything for the house costs a quarter less to craft."
+			},
+			"curatorsEye": {
+				"name": "Curator's Eye",
+				"blurb": "You know how to arrange a room: variety and balance pay far sooner than they used to."
+			},
+			"showcase": {
+				"name": "Showcase",
+				"blurb": "There is a rung above Beloved after all. A storied house carries more, and sends you out quicker still."
+			},
+			"openHearth": {
+				"name": "Open Hearth",
+				"blurb": "Sit still and the animals set off sooner, and come from further across the area."
+			},
+			"hearthsong": {
+				"name": "Hearthsong",
+				"blurb": "The gathering grows: eight animals settle around you instead of five, and they settle closer in."
+			},
+			"emberWatch": {
+				"name": "Ember Watch",
+				"blurb": "You no longer need a seat. Stand still anywhere and they come — ten of them."
+			}
+		}
 	},
 	"weather": {
 		"title": "Weather & Seasons",

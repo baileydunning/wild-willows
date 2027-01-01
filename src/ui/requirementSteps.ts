@@ -98,7 +98,7 @@ export function requirementSteps(
 			// show its kind instead (e.g. "another bird needs to return first").
 			text:
 				a && !seen.has(id)
-					? t('panels.journal.animalReqUnknown', { kind: content('animal', a.id, 'kind', a.kind) })
+					? t('panels.journal.animalReqUnknown', { kind: content('kind', a.kind, 'name', a.kind) })
 					: t('panels.journal.animalReq', { name: a ? content('animal', a.id, 'name', a.name) : id }),
 			done: seen.has(id),
 		});

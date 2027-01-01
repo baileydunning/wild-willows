@@ -229,8 +229,8 @@
 		"track": {
 			"space": "el espacio",
 			"comfort": "la comodidad",
-			"decor": "la decoración",
-			"light": "la luz"
+			"decor": "el mobiliario",
+			"light": "la calidez"
 		},
 		"hint": {
 			"craft": "Abre la fabricación (C) y créalo — la caja emergente indica los materiales que necesita.",
@@ -294,5 +294,43 @@
 		"comma": ", ",
 		"and": " y ",
 		"or": " o "
+	},
+	"homeStyle": {
+		"cabin": "Cabaña de Troncos",
+		"cottage": "Casita de la Pradera",
+		"stone": "Casa de Piedra"
+	},
+	"unlockNeed": {
+		"health": "{biome} al {pct}% de salud",
+		"balance": "{biome} al {pct}% de equilibrio ecológico",
+		"animal": "{animal} de regreso en {biome}",
+		"animals": {
+			"one": "{count} animal de regreso en {biome}",
+			"other": "{count} animales de regreso en {biome}"
+		},
+		"kind": "{count} {kind} de regreso en {biome}",
+		"totalAnimals": {
+			"one": "{count} animal de regreso en toda la reserva",
+			"other": "{count} animales de regreso en toda la reserva"
+		},
+		"crafted": "fabricar {item}",
+		"craftedDistinct": "fabricar {count} cosas distintas",
+		"placed": "tener {count}× {item} en {biome}",
+		"water": "{count} casillas de agua abierta en {biome}",
+		"lake": "un estanque de {count} casillas de agua conectadas en {biome}",
+		"river": "un arroyo de {count} casillas de largo en {biome}",
+		"tool": "conseguir {tool}",
+		"home": "mejorar {track} de tu hogar al nivel {level}",
+		"station": "llevar {station} al nivel {tier}",
+		"homeBuilt": "construir tu hogar",
+		"phase": "ver por primera vez: {phase}",
+		"achievement": "conseguir el logro «{name}»",
+		"biomesOpen": "{count} áreas de la reserva abiertas"
+	},
+	"homeTrack": {
+		"space": "espacio",
+		"comfort": "comodidad",
+		"decor": "mobiliario",
+		"light": "calidez"
 	}
 }
