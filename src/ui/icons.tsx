@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { hatPalette, flowerPalette } from '../color';
 import { bridge } from '../game/bridge';
+import { t } from '../i18n';
 import type { Appearance } from '../types';
 
 const PATHS: Record<string, React.ReactNode> = {
@@ -523,7 +524,7 @@ export function CharacterPreview({ appearance, size = 150 }: { appearance: Appea
 		hat === 'cat-ears' ||
 		hat === 'flower';
 	return (
-		<svg width={size} height={size * 1.13} viewBox="0 0 100 113" aria-label="Your character">
+		<svg width={size} height={size * 1.13} viewBox="0 0 100 113" aria-label={t('app.appearance.previewAria')}>
 			<ellipse cx="50" cy="104" rx={26 + bw / 2} ry="7" fill="#000" opacity="0.12" />
 			{/* long styles fall behind the body */}
 			{hairstyle === 'long' && <path d="M29 30 Q26 78 34 86 L66 86 Q74 78 71 30 Z" fill={hair} />}

@@ -147,7 +147,9 @@ export function CompletionView() {
 	const homeTrack = tracks.find((r) => r.id === 'home');
 	const homeCfg = state.player.home as { style?: string; styleLocked?: boolean } | undefined;
 	const homeStyle = homeCfg?.styleLocked
-		? data.homeStyles?.[homeCfg.style || '']?.name || t('panels.completion.row.home')
+		? data.homeStyles?.[homeCfg.style || '']
+			? t(`server.homeStyle.${homeCfg.style}`)
+			: t('panels.completion.row.home')
 		: null;
 	const healthOf = (id: string) => Math.round(state.biomeStates.find((s) => s.biomeId === id)?.health || 0);
 	const animalsIn = (id: string) => data.animals.filter((a) => a.biome === id).length;

@@ -13,7 +13,7 @@ import {
 	type SaveMeta,
 } from '../api';
 import { useGame } from '../state';
-import { LOCALE_NAMES, chooseLocale } from '../i18n';
+import { LOCALE_NAMES, chooseLocale, dateLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { DEMO } from '../demo';
 import { APP_VERSION } from '../platform';
@@ -660,8 +660,11 @@ export function WelcomeScreen() {
 											<span className="save-slot-info">
 												<span className="save-slot-name">{s.name}</span>
 												<span className="muted small">
-													{new Date(s.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ·{' '}
-													{new Date(s.updatedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}
+													{new Date(s.updatedAt).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ·{' '}
+													{new Date(s.updatedAt).toLocaleTimeString(dateLocale(), {
+														hour: 'numeric',
+														minute: '2-digit',
+													})}
 												</span>
 											</span>
 										</button>

@@ -74,6 +74,19 @@ export async function chooseLocale(locale: string): Promise<void> {
 	await applyLocale(locale);
 }
 
+/**
+ * The locale to format dates and times in. The browser's own regional format when
+ * it is already in the game's language (so es-MX stays es-MX, and English players
+ * see what they always did); otherwise the game's language, so a Spanish player on
+ * an English system doesn't read "Dec 31" in a Spanish sentence.
+ */
+export function dateLocale(): string | undefined {
+	const locale = getLocale();
+	if (locale === 'en') return undefined;
+	const own = typeof navigator === 'undefined' ? '' : String(navigator.language || '');
+	return own.toLowerCase().split('-')[0] === locale ? undefined : locale;
+}
+
 /** Apply without saving it — for the first-run guess from the browser. */
 async function applyLocale(locale: string): Promise<void> {
 	if (!loadedLocales.has(locale)) {

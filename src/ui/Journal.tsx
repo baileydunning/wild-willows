@@ -3,7 +3,7 @@ import { useGame } from '../state';
 import type { AnimalDef, Discovery, GameData, FoodEdge } from '../types';
 import { customGoalsUnlocked, guideToolId, hasGuide, hasExpandedGuide } from '../types';
 import { animalSpriteDataUri } from '../game/sprites';
-import { t, content } from '../i18n';
+import { t, content, dateLocale } from '../i18n';
 import { useI18n } from '../i18n/react';
 import { Icon, ObjectIcon } from './icons';
 import { journalNav, type JournalLoc } from './journalNav';
@@ -414,7 +414,7 @@ function FoodWebLinks({ animal }: { animal: AnimalDef }) {
 			>
 				{seen
 					? nameOf(id)
-					: t('panels.journal.unknownChip', { kind: a ? content('animal', a.id, 'kind', a.kind) : '' }).trim()}
+					: t('panels.journal.unknownChip', { kind: a ? content('kind', a.kind, 'name', a.kind) : '' }).trim()}
 				{stage ? <span className="web-chip-stage"> {t(`panels.journal.stage.${stage}`)}</span> : null}
 			</button>
 		);
@@ -476,7 +476,7 @@ function JournalEntry({ animal, disc, full }: { animal: AnimalDef; disc?: Discov
 					<img className="ani-thumb" src={animalSpriteDataUri(animal.id, animal.kind, { silhouette: true })} alt="" />
 				</div>
 				<div className="grow">
-					<b>{t('panels.journal.unknownEntry', { kind: content('animal', animal.id, 'kind', animal.kind) })}</b>{' '}
+					<b>{t('panels.journal.unknownEntry', { kind: content('kind', animal.kind, 'name', animal.kind) })}</b>{' '}
 					<span className="muted small">({content('animal', animal.id, 'rarity', animal.rarity)})</span>
 					<RequirementHints animal={animal} full={full} />
 				</div>
@@ -665,7 +665,7 @@ function FoodWebView({ animals, discs }: { animals: AnimalDef[]; discs: Map<stri
 										title={
 											seen
 												? content('animal', a.id, 'name', a.name)
-												: t('panels.journal.undiscovered', { kind: content('animal', a.id, 'kind', a.kind) })
+												: t('panels.journal.undiscovered', { kind: content('kind', a.kind, 'name', a.kind) })
 										}
 									>
 										<img className="ani-thumb" src={animalSpriteDataUri(a.id, a.kind, { silhouette: !seen })} alt="" />
@@ -1221,7 +1221,7 @@ export function AnimalCard() {
 								<Icon name="leaf" size={11} /> {biomeName}
 							</span>
 							<span className="dot">·</span>
-							{content('animal', animal.id, 'kind', animal.kind)}
+							{content('kind', animal.kind, 'name', animal.kind)}
 							<span className="dot">·</span>
 							{content('animal', animal.id, 'rarity', animal.rarity)}
 						</p>
@@ -1239,7 +1239,7 @@ export function AnimalCard() {
 						<p className="muted small card-seen">
 							{t('panels.journal.observed', {
 								count: disc.timesObserved,
-								date: new Date(disc.firstObservedAt).toLocaleDateString(),
+								date: new Date(disc.firstObservedAt).toLocaleDateString(dateLocale()),
 							})}
 						</p>
 					)}
@@ -1371,7 +1371,10 @@ interface Find {
 /** The day an animal first turned up. Short form on the board (there is one on
  *  every card and the year is noise); long form on the note itself. */
 const findDate = (disc: Discovery, long = false) =>
-	new Date(disc.firstObservedAt).toLocaleDateString(undefined, long ? undefined : { month: 'short', day: 'numeric' });
+	new Date(disc.firstObservedAt).toLocaleDateString(
+		dateLocale(),
+		long ? undefined : { month: 'short', day: 'numeric' },
+	);
 
 /** A pinned card. The newest find is the same card drawn as a wide banner. */
 function FindNote({

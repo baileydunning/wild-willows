@@ -33,6 +33,7 @@ import { extname, join, dirname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
+import { expandPress } from './press-content.mjs';
 import { SITE_PAGES } from './site-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -240,7 +241,8 @@ const server = createServer((req, res) => {
 	const pageFile = PAGES[pathname] || PAGES[pathname + '.html'];
 	if (pageFile) {
 		try {
-			let html = expandIncludes(readFileSync(join(root, pageFile), 'utf8'), pageFile);
+			const locale = SITE_PAGES.find((p) => p.src === pageFile)?.locale;
+			let html = expandPress(expandIncludes(readFileSync(join(root, pageFile), 'utf8'), pageFile), locale);
 			for (const absolute of API_ABSOLUTE) html = html.split(absolute).join('/GameData');
 			res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-store' });
 			res.end(html);

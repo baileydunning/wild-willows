@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { expandPress } from './press-content.mjs';
 import { DEFAULT_LOCALE, SITE_ORIGIN, SITE_PAGES, alternatesByGroup, assertTableSound } from './site-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,21 +61,21 @@ const buildDate = (() => {
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 })();
 
-/** YYYY-MM-DD the file last changed, or null if we cannot honestly say. */
-const lastmodFor = (relPath) => {
+/** YYYY-MM-DD the newest of these files last changed, or null if we cannot honestly say. */
+const lastmodFor = (...relPaths) => {
 	if (isShallow) return null;
 
 	// `git status --porcelain` prints NOTHING for a clean file — the same falsy
 	// value the helper returns when git itself failed. Those two cases must not
 	// collapse: one means "provably unchanged since the last commit", the other
 	// means "we know nothing". Compare against null explicitly.
-	const status = git('status', '--porcelain', '--', relPath);
+	const status = git('status', '--porcelain', '--', ...relPaths);
 	if (status === null) return null;
 	// Uncommitted edits mean the committed date is already stale — the version
 	// about to ship is the one on disk right now, so today is the truthful answer.
 	if (status !== '') return buildDate;
 
-	const date = git('log', '-1', '--format=%cs', '--', relPath);
+	const date = git('log', '-1', '--format=%cs', '--', ...relPaths);
 	return /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : null;
 };
 
@@ -238,7 +239,8 @@ let out =
 const builtHtml = new Map();
 for (const [name, path] of Object.entries(pages)) {
 	const page = pageByConst.get(name);
-	const html = withHreflang(expandIncludes(readFileSync(join(root, path), 'utf8'), path), page);
+	const source = expandPress(expandIncludes(readFileSync(join(root, path), 'utf8'), path), page.locale, buildDate);
+	const html = withHreflang(source, page);
 	builtHtml.set(page.key, html);
 	out += `/** Inlined from ${path} — serves ${page.path} */\nexport const ${name}: string = ${JSON.stringify(html)};\n\n`;
 }
@@ -385,11 +387,14 @@ console.log(
 // never emits. The PDFs' filenames are only known once pickPdf() has matched
 // them, which is why this is built here and not in site-pages.mjs.
 const sitemapSources = Object.fromEntries(
-	SITE_PAGES.filter((p) => p.sitemap).map((p) => [p.path, p.pdf ? `public/pdfs/${pickPdf(p.pdf)}` : p.src]),
+	SITE_PAGES.filter((p) => p.sitemap).map((p) => [
+		p.path,
+		p.pdf ? [`public/pdfs/${pickPdf(p.pdf)}`] : [p.src, p.data].filter(Boolean),
+	]),
 );
 const pageLastmod = {};
-for (const [urlPath, srcPath] of Object.entries(sitemapSources)) {
-	const date = lastmodFor(srcPath);
+for (const [urlPath, srcPaths] of Object.entries(sitemapSources)) {
+	const date = lastmodFor(...srcPaths);
 	if (date) pageLastmod[urlPath] = date;
 }
 const lastmodOut =

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Press kit for Wild Willows, a cozy restoration game</title>
-<meta name="description" content="Press kit for Wild Willows: fact sheet, key art, header images, screenshots, logos and a single download with every full-size file.">
+<title>Press kit and coverage for Wild Willows, a cozy restoration game</title>
+<meta name="description" content="Press coverage, showcases, fact sheet, key art, screenshots and logos for Wild Willows, with one download that has every full-size file.">
 <link rel="canonical" href="https://wildwillows.app/press">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2b3149">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wild Willows">
 <meta property="og:title" content="Wild Willows press kit">
-<meta property="og:description" content="Fact sheet, key art, screenshots and logos for Wild Willows, a cozy nature-restoration game by Bailey Dunning.">
+<meta property="og:description" content="Press coverage, fact sheet, key art, screenshots and logos for Wild Willows, a cozy nature-restoration game by Bailey Dunning.">
 <meta property="og:url" content="https://wildwillows.app/press">
 <meta property="og:image" content="https://wildwillows.app/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="The Wild Willows wordmark over all six restored biomes: meadow, forest, wetland, scrubland, alpine heights and shore, each full of plants, ponds and animals.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wild Willows press kit">
-<meta name="twitter:description" content="Fact sheet, key art, screenshots and logos for Wild Willows, a cozy nature-restoration game.">
+<meta name="twitter:description" content="Press coverage, fact sheet, key art, screenshots and logos for Wild Willows, a cozy nature-restoration game.">
 <meta name="twitter:image" content="https://wildwillows.app/og-image.jpg?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
       "@type": "WebPage",
       "name": "Wild Willows press kit",
       "url": "https://wildwillows.app/press",
-      "description": "Fact sheet, key art, screenshots and logos for Wild Willows.",
+      "description": "Press coverage, fact sheet, key art, screenshots and logos for Wild Willows.",
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Wild Willows", "url": "https://wildwillows.app/" },
       "about": {
@@ -53,6 +53,7 @@
   ]
 }
 </script>
+<!-- @press jsonld -->
 
 <!-- Runs before <body> so a reader who chose dark never sees a flash of cream. -->
 <script>
@@ -101,6 +102,31 @@
 .tile figcaption b{color:var(--ink)}
 .wide{max-width:66rem;margin:0 auto 1.2rem}
 
+/* key art: even thumbnails, the last one counting what the gallery still holds */
+.art-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;max-width:66rem;margin:0 auto}
+.art-tiles .win{position:relative;aspect-ratio:16/9}
+.art-tiles .win img{width:100%;height:100%;object-fit:cover;object-position:top}
+.art-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(23,27,39,.76);color:#fff;font-size:2.2rem;font-weight:700}
+.art-tiles a:hover .art-more{background:rgba(23,27,39,.64)}
+.art-all{font-size:.86rem;margin:.5rem .2rem 0}
+[data-art]:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:700px){.art-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .8rem}}
+
+/* the gallery, dressed like the home page's */
+.gallery{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:2.4rem 4.5rem;border:0;background:rgba(23,27,39,.94);color:#e8e2cc;overflow:hidden}
+.gallery[open]{display:flex;align-items:center;justify-content:center}
+.gallery figure{margin:0;text-align:center;max-width:100%}
+.gallery img{display:block;margin:0 auto;max-width:min(1100px,100%);max-height:76vh;width:auto;height:auto;border-radius:10px}
+.gallery figcaption{margin-top:.85rem;font-size:.95rem}
+.gallery figcaption span{margin-left:.8rem;color:#b9b8a4;font-variant-numeric:tabular-nums}
+.gallery button{position:absolute;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#343a4c;color:#f2f0dd;font:700 1.5rem/1 var(--f);cursor:pointer}
+.gallery button:hover{background:#4b5268}
+.gallery button:focus-visible{outline:2px solid #f2f0dd;outline-offset:2px}
+.g-close{top:1rem;right:1rem}
+.g-prev{left:.9rem;top:50%;transform:translateY(-50%)}
+.g-next{right:.9rem;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.gallery{padding:4.5rem 1rem 5.5rem}.g-prev,.g-next{top:auto;bottom:1.2rem;transform:none}.g-prev{left:calc(50% - 58px)}.g-next{right:calc(50% - 58px)}}
+
 /* logos on light and dark grounds */
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1.2rem;max-width:66rem;margin:0 auto}
 .swatch{border-radius:var(--rlg);border:1.5px solid var(--panel-edge);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:1.4rem}
@@ -114,10 +140,24 @@
   background:var(--panel);border:1.5px solid var(--panel-edge);border-radius:999px;padding:.25rem .75rem .25rem .3rem}
 .colors i{width:1.1rem;height:1.1rem;border-radius:50%;display:inline-block}
 
-.coverage{max-width:46rem;margin:0 auto;display:grid;gap:1rem}
-.coverage .card{display:block;text-decoration:none}
-.coverage .card:hover h3{text-decoration:underline}
-.coverage .src{font-size:.82rem;font-weight:700;color:var(--green-deep);text-transform:uppercase;letter-spacing:.04em;margin:0 0 .3rem}
+/* coverage, showcases and teaching materials: ruled rows, a label column beside the entry */
+.log{list-style:none;max-width:52rem;margin:0 auto;padding:0;border-bottom:1.5px solid var(--panel-edge)}
+.log-row{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.35rem 1.8rem;padding:1.4rem 0;border-top:1.5px solid var(--panel-edge);scroll-margin-top:66px}
+.log-meta{display:flex;flex-direction:column;font-size:.88rem;color:var(--ink-soft)}
+.log-meta b{font-size:1.02rem;color:var(--ink)}
+.log-row h3{font-size:1.12rem;line-height:1.3;margin:0 0 .35rem;overflow-wrap:anywhere}
+.log-row h3 a{text-decoration-thickness:1px;text-underline-offset:.18em}
+.log-row h3 a:hover{text-decoration-thickness:2px}
+.log-row p{color:var(--ink-soft);font-size:.98rem;margin:0}
+.log-row .log-kind{font-size:.88rem;font-weight:700;color:var(--ink);margin:0 0 .2rem}
+.log-row .log-by{font-size:.88rem;margin:.35rem 0 0}
+.band .log,.band .log-row{border-color:#d3c8a5}
+[data-theme='dark'] .band .log,[data-theme='dark'] .band .log-row{border-color:var(--panel-edge)}
+@media(max-width:640px){.log-row{grid-template-columns:minmax(0,1fr)}.log-meta{flex-direction:row;flex-wrap:wrap;gap:0 .8rem;align-items:baseline}}
+
+/* The site's --ink-soft is under AA on cream. Same darker value the classroom
+   pages use (see ww-runner.css); the dark theme keeps its own. */
+:root:not([data-theme='dark']){--ink-soft:#61624b}
 .dl-note{text-align:center;color:var(--ink-soft);font-size:.92rem;margin:1.6rem auto 0;max-width:40rem}
 .center-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
 
@@ -166,6 +206,7 @@ section[id]{scroll-margin-top:66px}
   <a class="brand" href="/"><svg viewBox="80 110 860 860" aria-hidden="true"><path d="M251 552 240 589 233 625 229 660 229 692 231 728 237 765 246 801 256 832 288 839 323 843 358 844 393 841 427 836 461 827 493 816 527 800Z" fill="#E3A35B"/><path d="M305 445 287 473 274 498 260 528 251 554 525 801 549 788 575 771 601 752 624 733Z" fill="#8DBA4F"/><path d="M374 363 355 382 335 405 320 425 304 447 623 734 641 717 661 696 678 677 696 653Z" fill="#4F7A55"/><path d="M460 291 412 328 373 364 695 655 727 609 758 559Z" fill="#46AE8C"/><path d="M578 223 546 240 514 257 484 275 459 292 757 560 772 532 787 500 801 466 813 435Z" fill="#4F8AC9"/><path d="M813 437 836 365 855 293 870 217 881 137 844 142 801 151 759 160 719 171 681 183 643 196 607 211 577 224Z" fill="#A7BBCF"/><path d="M 256 832 L 168 930" stroke="#C4C8CC" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M 214 881 C 384 719 555 591 626 463 C 697 335 583 264 519 328 C 467 382 519 442 566 404" stroke="#C4C8CC" stroke-width="27" stroke-linecap="round" fill="none"/></svg> Wild Willows</a>
   <div class="links">
     <a class="hide-sm" href="#facts">Fact sheet</a>
+    <a class="hide-sm" href="#coverage">Coverage</a>
     <a class="hide-sm" href="#art">Key art</a>
     <a class="hide-sm" href="#screenshots">Screenshots</a>
     <a class="hide-sm" href="#logos">Logos</a>
@@ -212,7 +253,7 @@ section[id]{scroll-margin-top:66px}
       <a class="btn btn-go" href="/press-kit.zip" data-track="press-kit" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Download the press kit</a>
       <a class="btn btn-paper" href="https://www.youtube.com/@wildwillows_game" rel="noopener" data-track="youtube">YouTube channel</a>
     </div>
-    <p class="platline"><span>ZIP, about 5 MB</span> &middot; key art, headers, screenshots, logos, sprites and a fact sheet</p>
+    <p class="platline"><span>ZIP, about 7 MB</span> &middot; key art, headers, screenshots, logos, sprites and a fact sheet</p>
   </div>
 </header>
 
@@ -227,7 +268,7 @@ section[id]{scroll-margin-top:66px}
         <dt>Music &amp; sound</dt><dd>Jon Licht</dd>
         <dt>Released</dt><dd>2026</dd>
         <dt>Platforms</dt><dd>macOS, Windows, Linux, and a free browser demo</dd>
-        <dt>Stores</dt><dd><a href="https://apps.apple.com/us/app/wild-willows/id6787300760?mt=12" rel="noopener" data-track="appstore">Mac App Store</a>, <a href="https://bai13y.itch.io/wild-willows" rel="noopener" data-track="itch">itch.io</a>, Steam coming soon</dd>
+        <dt>Stores</dt><dd><a href="https://apps.apple.com/us/app/wild-willows/id6787300760?mt=12" rel="noopener" data-track="appstore">Mac App Store</a>, <a href="https://bai13y.itch.io/wild-willows" rel="noopener" data-track="itch">itch.io</a>. The Steam version is not out yet.</dd>
         <dt>Demo</dt><dd><a href="https://play.wildwillows.app/?lang=en" data-track="play">play.wildwillows.app</a></dd>
         <dt>Price</dt><dd>One-time purchase. Free demo.</dd>
         <dt>Languages</dt><dd>English, Spanish</dd>
@@ -255,28 +296,61 @@ section[id]{scroll-margin-top:66px}
   </div>
 </div></section>
 
-<section class="band" id="art"><div class="wrap">
+<section class="band" id="coverage"><div class="wrap">
+  <div class="head">
+    <h2>Press coverage</h2>
+  </div>
+  <!-- @press coverage -->
+</div></section>
+
+<section id="showcases"><div class="wrap">
+  <div class="head">
+    <h2>Exhibitions and showcases</h2>
+    <p>In-person events with Wild Willows in the lineup.</p>
+  </div>
+  <!-- @press showcases -->
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <div class="head">
+    <h2>In education</h2>
+    <p>Free teaching materials built on the game and its data. No accounts, nothing to install.</p>
+  </div>
+  <ul class="log">
+    <li class="log-row">
+      <div class="log-meta"><b>Science</b><span>Grades 5&ndash;8</span></div>
+      <div>
+        <h3><a href="/teachers/science" data-track="edu-nav">Ecosystems &amp; Habitat</a></h3>
+        <p>Students restore a damaged meadow in the free demo and work out why each animal came back. Includes an educator guide and six worksheets.</p>
+      </div>
+    </li>
+    <li class="log-row">
+      <div class="log-meta"><b>Computer science</b><span>Grades 9&ndash;12</span></div>
+      <div>
+        <h3><a href="/teachers/coding" data-track="edu-nav">Intro to APIs &amp; Web Development</a></h3>
+        <p>A ten-chapter lesson and a browser code editor. Students build a webpage with the game's data.</p>
+      </div>
+    </li>
+    <li class="log-row">
+      <div class="log-meta"><b>Public API</b><span>Free, no key</span></div>
+      <div>
+        <h3><a href="/developers/api" data-track="api-docs">Wild Willows game data</a></h3>
+        <p>The species, habitat and biome data behind the game, including all 150 animals, as JSON.</p>
+      </div>
+    </li>
+  </ul>
+  <p class="dl-note">The kits reference NGSS and CSTA standards. The mapping is the developer's own, and neither organization has endorsed it.</p>
+</div></section>
+
+<section id="art"><div class="wrap">
   <div class="head">
     <h2>Key art and headers</h2>
     <p>Use these for article headers, thumbnails and banners. The kit has each one at full size.</p>
   </div>
-  <figure class="tile wide">
-    <a class="win" href="/img/press-key-art-552106ae.webp" target="_blank" rel="noopener"><img decoding="async" width="1400" height="776" src="/img/press-key-art-552106ae.webp" alt="Wild Willows key art: the Wild Willows wordmark on a cream band between six caretaker characters, above and below a grid of animal portraits in six colored columns, one for each biome."></a>
-    <figcaption><b>Key art</b> &middot; 2100&times;1164, plus 1920&times;1080 and 1200&times;630 social crops</figcaption>
-  </figure>
-  <div class="tiles">
-    <figure class="tile">
-      <a class="win" href="/img/press-banner-609cfe48.webp" target="_blank" rel="noopener"><img decoding="async" loading="lazy" width="1400" height="467" src="/img/press-banner-609cfe48.webp" alt="A wide 3 to 1 Wild Willows banner: the wordmark and six characters on a cream band, with one row of animal portraits above and below."></a>
-      <figcaption><b>Banner</b> &middot; 3:1 at 2100&times;700 and 1500&times;500</figcaption>
-    </figure>
-    <figure class="tile">
-      <a class="win" href="/img/press-title-strip-c627b3dc.webp" target="_blank" rel="noopener"><img decoding="async" loading="lazy" width="1400" height="158" src="/img/press-title-strip-c627b3dc.webp" alt="A thin cream strip with the Wild Willows wordmark in the middle and three caretaker characters on each side."></a>
-      <figcaption><b>Title strip</b> &middot; characters and wordmark on cream, 2100&times;237, with no animal grid</figcaption>
-    </figure>
-  </div>
+  <!-- @press art -->
 </div></section>
 
-<section id="screenshots"><div class="wrap">
+<section class="band" id="screenshots"><div class="wrap">
   <div class="head">
     <h2>Screenshots</h2>
     <p>Nine in-game screenshots at 1920&times;1200 are in the kit. Here are six.</p>
@@ -309,7 +383,7 @@ section[id]{scroll-margin-top:66px}
   </div>
 </div></section>
 
-<section class="band" id="logos"><div class="wrap">
+<section id="logos"><div class="wrap">
   <div class="head">
     <h2>Logos</h2>
     <p>The banded leaf is the game's mark: one leaf, six bands, one for each biome. SVG and PNG versions for light and dark backgrounds are in the kit.</p>
@@ -330,19 +404,6 @@ section[id]{scroll-margin-top:66px}
     <span><i style="background:#A7BBCF"></i>Heights #A7BBCF</span>
   </div>
   <p class="dl-note">The title font is Fredoka. The site and the game's interface use Quicksand. The kit also has every animal and character sprite as a transparent PNG.</p>
-</div></section>
-
-<section id="coverage"><div class="wrap">
-  <div class="head">
-    <h2>Press coverage</h2>
-  </div>
-  <div class="coverage">
-    <a class="card" href="https://phaser.io/news/2026/08/wild-willows-phaser-cozy-restoration-sim" rel="noopener">
-      <p class="src">Phaser &middot; September 4, 2026</p>
-      <h3>Wild Willows: A Cozy Nature-Restoration Sim Built with Phaser 3 and React</h3>
-      <p>A look at how the game is built: a single Phaser scene with a React interface, art drawn in code with no image files, and the free public API.</p>
-    </a>
-  </div>
 </div></section>
 
 <section class="band" id="developer"><div class="wrap">
@@ -401,6 +462,35 @@ section[id]{scroll-margin-top:66px}
       sessionStorage.setItem('ww_press_seen','1');track('click','press-page');
     }catch(e){track('click','press-page');}
   }
+  /* The key art gallery. A native modal dialog, so focus stays inside it, Escape
+     closes it and focus goes back to the tile that opened it. */
+  var gallery=document.getElementById('art-gallery');
+  if(gallery&&gallery.showModal){
+    var slides=gallery.querySelectorAll('figure'),at=0;
+    var show=function(i){
+      slides[at].hidden=true;
+      at=(i+slides.length)%slides.length;
+      slides[at].hidden=false;
+    };
+    document.querySelectorAll('[data-art]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();show(Number(a.getAttribute('data-art')));gallery.showModal();
+      });
+    });
+    gallery.querySelector('.g-prev').addEventListener('click',function(){show(at-1);});
+    gallery.querySelector('.g-next').addEventListener('click',function(){show(at+1);});
+    gallery.querySelector('.g-close').addEventListener('click',function(){gallery.close();});
+    gallery.addEventListener('click',function(e){if(e.target===gallery)gallery.close();});
+    gallery.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft')show(at-1);
+      else if(e.key==='ArrowRight')show(at+1);
+    });
+  }
+  /* Drop the "Upcoming" label once an event's last day is over. */
+  document.querySelectorAll('[data-until]').forEach(function(el){
+    if(new Date()>new Date(el.getAttribute('data-until')+'T23:59:59-07:00'))el.remove();
+  });
   if(window.requestIdleCallback)requestIdleCallback(sendPageView,{timeout:3000});
   else setTimeout(sendPageView,500);
   window.addEventListener('pagehide',sendPageView);

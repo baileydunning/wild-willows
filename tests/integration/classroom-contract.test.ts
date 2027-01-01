@@ -276,11 +276,11 @@ describe('the claims /learn/web-development makes about specific records', () =>
 		expect(typeof fox.fact).toBe('string');
 	});
 
-	it('chapter 9 challenge 5 has the 17 apex predators it promises', async () => {
-		// The challenge text says "There are 17 of them", which is how a student
+	it('chapter 9 challenge 5 has the 15 apex predators it promises', async () => {
+		// The challenge text says "There are 15 of them", which is how a student
 		// checks their own answer. A number in prose is a contract like any other.
 		const apex = (await catalog()).animals.filter((a: any) => a.trophic === 'apex-predator');
-		expect(apex.length).toBe(17);
+		expect(apex.length).toBe(15);
 	});
 
 	it("the biome named in chapter 6's empty-state guard still does not exist", async () => {

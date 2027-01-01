@@ -310,7 +310,7 @@
 				"hint": "Plant a patch of clover. The aphids show up on their own, and that is the whole invitation.",
 				"diet": "aphids and other small, soft bugs",
 				"shelter": "Winters in leaf litter in big groups. Rests on leaves",
-				"fact": "One ladybug can eat about 5,000 aphids in its life. That is about 50 a day.",
+				"fact": "One ladybug can eat about 100 aphids in a day.",
 				"role": "A small hunter that eats aphids and other soft bugs, both when young and when grown. That makes it a great helper in gardens. Birds and bigger bugs then eat it, which links the aphids up the food web."
 			},
 			"western-meadowlark": {
@@ -486,7 +486,7 @@
 			"bumblebee": {
 				"diet": "nectar and pollen, from many kinds of flower",
 				"shelter": "Nests in old mouse burrows, grass clumps, or holes in the ground",
-				"fact": "Bumblebees shake their flight muscles to knock pollen loose. Tomatoes and blueberries need this to make fruit.",
+				"fact": "Bumblebees shake their flight muscles to knock pollen loose. Tomatoes and blueberries make more fruit when bees do this.",
 				"role": "A big, fuzzy bee that visits many kinds of flowers for nectar and pollen. It buzzes to shake pollen loose, which most bees cannot do. That makes it key to meadow plants. Spiders and birds hunt it."
 			},
 			"grasshopper": {
@@ -1129,7 +1129,7 @@
 				"diet": "Shore crabs, clams, mussels, snails, and shrimp, cracked open or drilled through",
 				"shelter": "A crack or an empty shell, with a rock pulled across behind it and a heap of empty shells outside the door",
 				"preferredHabitat": "Rocky sea floor and deep tidepools with lots of cracks and cold, clean water",
-				"fact": "An octopus has three hearts and blue blood, and it tastes everything it touches with its arms. The only hard part of it is its beak. So one the size of a dinner plate can squeeze through a hole the size of a grape.",
+				"fact": "An octopus has three hearts and blue blood, and it tastes everything it touches with its arms. The only hard part of it is its beak. So it can squeeze through a very small hole.",
 				"role": "The top hunter without a backbone on the rocky shore. The pile of empty crab and clam shells outside its den is the easiest way to find one. It can change color and skin texture in under a second to vanish against rock or kelp, even though it is colorblind. If a clam will not open, it drills a neat hole and puts in a drug that makes the shell relax. Each octopus works through a huge number of crabs, which keeps the grazers and cleaners of the tidepools in check.",
 				"hint": "Broken rock with gaps to hide in, and plenty of crabs. Leave the shell pile outside the den alone. That pile is how you know somebody is home."
 			},
@@ -1158,11 +1158,11 @@
 				"hint": "Deep, well-drained soil at the edge of the grass, with a bolt-hole close by. It wants a place to dig more than a place to hide."
 			},
 			"opossum": {
-				"diet": "Almost anything: bugs, fruit, eggs, dead animals, and a huge number of ticks",
+				"diet": "Almost anything: bugs, fruit, eggs, and dead animals",
 				"shelter": "Sleeps the day in a hollow log or a borrowed burrow. It rarely uses the same one twice",
 				"preferredHabitat": "Brushy edges with hollow wood, water nearby, and plenty to scavenge",
 				"fact": "When an opossum plays dead, it is not acting. It faints. The body goes stiff, the tongue lolls out, and it gives off a smell like something long dead. It cannot snap out of it for several minutes, even if you walk away.",
-				"role": "The meadow's clean-up crew. It eats what everything else has left, including dead animals and huge numbers of ticks. It is the only animal here that carries its young around on its back.",
+				"role": "The meadow's clean-up crew. It eats what everything else has left, including dead animals. It is the only animal here that carries its young around on its back.",
 				"hint": "Hollow wood to sleep the day away in, and berries within a night's walk. It moves house all the time, so give it more than one option."
 			},
 			"coyote": {

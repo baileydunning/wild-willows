@@ -17,6 +17,10 @@ function nameOf(d: any, kind: keyof typeof CONTENT_KIND, id: string | undefined)
 	if (!id) return '';
 	return content(CONTENT_KIND[kind], id, 'name', d[kind]?.get(id)?.name || id);
 }
+/** What a hidden animal is called on the board: "bird", "mammal". */
+const kindName = (kind: string | undefined): string =>
+	kind ? content('kind', kind, 'name', kind) : tr('server.goal.creature');
+import { toolTierName } from './names';
 import { nodeRegenSecondsFor } from '../src/dogs';
 import { isWeatherGatheredResource, weatherSnapshot } from './weather';
 
@@ -799,17 +803,18 @@ function goalText(goal: CustomGoal, ctx: TaskCtx): string {
 		case 'welcome':
 			return tr('server.goal.welcome', { animal: nameOf(d, 'animal', goal.animalId) });
 		case 'attract':
-			return tr('server.goal.attract', { kind: d.animal.get(goal.animalId)?.kind || tr('server.goal.creature') });
+			return tr('server.goal.attract', { kind: kindName(d.animal.get(goal.animalId)?.kind) });
 		case 'welcomeTotal':
 			return tr('server.goal.welcomeTotal', { count: goal.target });
 		case 'home':
 			return goal.track === 'build'
-				? tr('server.goal.buildHome', { style: HOME_STYLES[goal.styleId || '']?.name || tr('server.goal.aHouse') })
+				? tr('server.goal.buildHome', {
+						style: HOME_STYLES[goal.styleId || ''] ? tr(`server.homeStyle.${goal.styleId}`) : tr('server.goal.aHouse'),
+					})
 				: tr('server.goal.home', { track: tr(`server.goal.track.${goal.track}`), level: goal.target });
 		case 'tool': {
 			const td = d.tool.get(goal.toolId);
-			const tier = (td?.tiers || []).find((tt: any) => tt.tier === goal.target);
-			return tr('server.goal.tool', { tool: tier?.name || td?.name || goal.toolId });
+			return tr('server.goal.tool', { tool: toolTierName(td, goal.target, goal.toolId) });
 		}
 		case 'unlock':
 			return tr('server.goal.unlock', { biome: nameOf(d, 'biome', goal.biomeId) });
@@ -1046,7 +1051,7 @@ function meadowBugSteps(ctx: TaskCtx): { text: string; done: boolean; animalId: 
 	const all: any[] = ctx.d?.animal ? [...ctx.d.animal.values()] : [];
 	return all
 		.filter((a) => a.biome === 'meadow' && BUG_KINDS.has(a.kind))
-		.map((a) => ({ text: a.name, done: back.has(a.id), animalId: a.id }))
+		.map((a) => ({ text: content('animal', a.id, 'name', a.name), done: back.has(a.id), animalId: a.id }))
 		.sort((a, b) => Number(b.done) - Number(a.done));
 }
 

@@ -5,7 +5,7 @@ import { lessonById } from '../lessons';
 import { dogsWaiting } from '../dogs';
 import { LessonFixture } from './Lesson';
 import { useI18n } from '../i18n/react';
-import { content as contentOf } from '../i18n';
+import { content as contentOf, dateLocale } from '../i18n';
 import { Icon, ObjectIcon, ResourceIcon } from './icons';
 import { useLinkedChests } from './Panels';
 import { stationSpriteDataUri } from '../game/sprites';
@@ -127,7 +127,7 @@ export function StationPanel() {
 					<p className="muted small">{t(`panels.stations.${biome}.tiers.${tier}`)}</p>
 					{history[tier] && (
 						<p className="muted small">
-							{t('panels.station.reached', { date: new Date(history[tier]).toLocaleDateString() })}
+							{t('panels.station.reached', { date: new Date(history[tier]).toLocaleDateString(dateLocale()) })}
 						</p>
 					)}
 				</div>

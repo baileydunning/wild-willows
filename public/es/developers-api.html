@@ -322,14 +322,14 @@ Barn Owl</pre>
 
   <h3>Papeles tróficos</h3>
   <div class="vocab">
-    <div class="vrow"><b>herbivore</b><span>Come plantas. 44 especies, el grupo más grande.</span></div>
-    <div class="vrow"><b>insectivore</b><span>Come insectos. 29.</span></div>
-    <div class="vrow"><b>mesopredator</b><span>Un cazador que también es cazado. 24.</span></div>
-    <div class="vrow"><b>omnivore</b><span>Come de todo. 19.</span></div>
-    <div class="vrow"><b>apex-predator</b><span>Nada del conjunto de datos se lo come. 17, y <code>eatenBy</code> está vacío en todos ellos.</span></div>
+    <div class="vrow"><b>herbivore</b><span>Come plantas. 38 especies, el grupo más grande.</span></div>
+    <div class="vrow"><b>insectivore</b><span>Come insectos. 28.</span></div>
+    <div class="vrow"><b>mesopredator</b><span>Un cazador que también es cazado. 27.</span></div>
+    <div class="vrow"><b>omnivore</b><span>Come de todo. 25.</span></div>
+    <div class="vrow"><b>apex-predator</b><span>Nada del conjunto de datos se lo come. 15, y <code>eatenBy</code> está vacío en todos ellos.</span></div>
     <div class="vrow"><b>detritivore</b><span>Come materia muerta y en descomposición. 10.</span></div>
-    <div class="vrow"><b>filter-feeder</b><span>Filtra su alimento del agua. 4.</span></div>
-    <div class="vrow"><b>scavenger</b><span>Come lo que no cazó. 2.</span></div>
+    <div class="vrow"><b>filter-feeder</b><span>Filtra su alimento del agua. 5.</span></div>
+    <div class="vrow"><b>scavenger</b><span>Come lo que no cazó. 1.</span></div>
     <div class="vrow"><b>decomposer</b><span>Vuelve a descomponer la materia. 1.</span></div>
   </div>
 </section>
@@ -420,14 +420,14 @@ data = requests.get("https://wildwillows.app/GameData", timeout=30).json()
 counts = Counter(a["trophic"] for a in data["animals"])
 for role, n in counts.most_common():
     print(f"{role:16} {n}")</pre>
-  <pre class="hcode">herbivore        44
-insectivore      29
-mesopredator     24
-omnivore         19
-apex-predator    17
+  <pre class="hcode">herbivore        38
+insectivore      28
+mesopredator     27
+omnivore         25
+apex-predator    15
 detritivore      10
-filter-feeder    4
-scavenger        2
+filter-feeder    5
+scavenger        1
 decomposer       1</pre>
 
   <h3>3. Quién se come a quién</h3>

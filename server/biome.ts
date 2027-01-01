@@ -10,6 +10,7 @@ import { SCENERY_WATER, isStationBiome } from '../src/structures';
 import { capacityWithDogs, comfortFloor, nodeRegenSecondsFor, returnsPerChange, ridesLight } from '../src/dogs';
 import { stationTier } from '../src/stations';
 import { t as tr } from '../src/i18n/server';
+import { named, phaseWord, resourceName, seasonWord, weatherWord } from './names';
 import { dayPhaseAt, nextPhaseAt, phasesSeen, seasonAt, weatherSnapshot, weatherTypeAt } from './weather';
 
 import { BASE_HEALTH, FIRST_ANIMAL_ID, GameError, NODE_REGEN_SECONDS, clamp, db, hash32, seededRng } from './core';
@@ -852,7 +853,7 @@ export function whyReturnedText(animal: any, d: any): string {
 	const req = animal.requirements || {};
 	const parts: string[] = [];
 	const objs = Object.entries(req.objects || {}).map(([id, q]) =>
-		tr('server.whyReturned.objectQty', { qty: q as number, name: d.object.get(id)?.name || id }),
+		tr('server.whyReturned.objectQty', { qty: q as number, name: named('habitatObject', d.object.get(id), id) }),
 	);
 	if (objs.length) parts.push(tr('server.whyReturned.habitat', { objects: objs.join(tr('server.list.comma')) }));
 	if (req.water) {
@@ -866,17 +867,17 @@ export function whyReturnedText(animal: any, d: any): string {
 	if (req.animals?.length)
 		parts.push(
 			tr('server.whyReturned.animals', {
-				animals: req.animals.map((a: string) => d.animal.get(a)?.name || a).join(tr('server.list.and')),
+				animals: req.animals.map((a: string) => named('animal', d.animal.get(a), a)).join(tr('server.list.and')),
 			}),
 		);
 	const cond = req.conditions;
 	if (cond) {
 		const bits: string[] = [];
-		if (cond.weather?.length) bits.push(cond.weather.join(tr('server.list.or')));
+		if (cond.weather?.length) bits.push(cond.weather.map(weatherWord).join(tr('server.list.or')));
 		if (cond.season?.length)
-			bits.push(tr('server.whyReturned.inSeason', { seasons: cond.season.join(tr('server.list.or')) }));
+			bits.push(tr('server.whyReturned.inSeason', { seasons: cond.season.map(seasonWord).join(tr('server.list.or')) }));
 		if (cond.dayPhase?.length)
-			bits.push(tr('server.whyReturned.atPhase', { phases: cond.dayPhase.join(tr('server.list.or')) }));
+			bits.push(tr('server.whyReturned.atPhase', { phases: cond.dayPhase.map(phaseWord).join(tr('server.list.or')) }));
 		if (bits.length) parts.push(tr('server.whyReturned.moment', { conditions: bits.join(tr('server.list.comma')) }));
 	}
 	return tr('server.whyReturned.sentence', { reasons: parts.join(tr('server.list.comma')) });
@@ -1490,7 +1491,7 @@ export async function consumeMaterials(player: any, materials: Record<string, nu
 		const inChests = chests.reduce((sum, c) => sum + (c.contents?.[resId] || 0), 0);
 		if (inInv + inChests < qty) {
 			throw new GameError(
-				tr('server.err.notEnough', { resource: resId, need: qty, have: inInv + inChests }),
+				tr('server.err.notEnough', { resource: resourceName(resId), need: qty, have: inInv + inChests }),
 				400,
 				'server.err.notEnough',
 			);
@@ -1523,7 +1524,11 @@ export async function consumeMaterials(player: any, materials: Record<string, nu
 			}
 		}
 		if (remaining > 0)
-			throw new GameError(tr('server.err.notEnoughShort', { resource: resId }), 400, 'server.err.notEnoughShort'); // defensive; checked above
+			throw new GameError(
+				tr('server.err.notEnoughShort', { resource: resourceName(resId) }),
+				400,
+				'server.err.notEnoughShort',
+			); // defensive; checked above
 	}
 
 	await patchPlayer(player.id, { inventory });

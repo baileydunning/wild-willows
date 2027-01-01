@@ -213,7 +213,11 @@ export function HUD() {
 	const stationBiome = stationAreaBiome(area);
 	const home = state.player.home;
 	const homeBuilt = !!home?.styleLocked;
-	const homeName = homeBuilt ? data.homeStyles?.[home!.style]?.name || t('app.hud.yourHome') : t('app.hud.canvasTent');
+	const homeName = homeBuilt
+		? data.homeStyles?.[home!.style]
+			? t(`server.homeStyle.${home!.style}`)
+			: t('app.hud.yourHome')
+		: t('app.hud.canvasTent');
 	const homePlacements = state.placements.filter((p) => p.area === 'home');
 	const homeDecor = homePlacements.length;
 	// How cozy the room actually is, computed HERE from the placements the client
@@ -362,9 +366,9 @@ export function HUD() {
 											<span
 												key={k}
 												className={`hud-home-track ${lv >= max ? 'maxed' : ''}`}
-												title={`${homeTrackDefs[k].name} — ${homeTrackDefs[k].blurb}`}
+												title={`${t(`panels.home.track.${k}.name`)} — ${t(`panels.home.track.${k}.blurb`)}`}
 											>
-												{homeTrackDefs[k].name} {t('app.hud.trackLevel', { level: lv })}
+												{t(`panels.home.track.${k}.name`)} {t('app.hud.trackLevel', { level: lv })}
 											</span>
 										);
 									})}

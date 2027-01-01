@@ -184,7 +184,70 @@
 		},
 		"perkGrows": "Cada mejora la fortalece.",
 		"perkMax": "Al máximo de fuerza.",
-		"addGoal": "Fijar como objetivo"
+		"addGoal": "Fijar como objetivo",
+		"track": {
+			"space": {
+				"name": "Espacio",
+				"blurb": "Un lugar más grande y, pasadas las primeras habitaciones, un plano de verdad."
+			},
+			"comfort": {
+				"name": "Comodidad",
+				"blurb": "Carga mucho más en cada salida de recolección (+capacidad)."
+			},
+			"decor": {
+				"name": "Mobiliario",
+				"blurb": "Mejores acabados y accesorios: todo lo que colocas cuenta más."
+			},
+			"light": {
+				"name": "Calidez",
+				"blurb": "Ventanas y un hogar encendido: dormir en casa te mantiene ágil más tiempo, y los animales lo notan."
+			}
+		},
+		"plan": {
+			"3": "Cabaña de Dos Cuartos",
+			"4": "Casa de Cinco Habitaciones",
+			"5": "Casa con Patio",
+			"6": "Refugio de las Alturas",
+			"7": "Casona de la Costa"
+		},
+		"ability": {
+			"lightLoad": {
+				"name": "Bien Empacado",
+				"blurb": "La tierra y la piedra viajan en la cesta como si no pesaran."
+			},
+			"homeOverflow": {
+				"name": "Envío a Casa",
+				"blurb": "Una cesta llena nunca te detiene: lo que sobra va a tus propios cofres desde cualquier lugar de la reserva."
+			},
+			"briskStep": {
+				"name": "Segundo Aire",
+				"blurb": "Caminas más rápido en todas partes, hayas descansado o no: la comodidad de la casa te acompaña al salir."
+			},
+			"fineFittings": {
+				"name": "Acabados Finos",
+				"blurb": "Ahora haces tus propios acabados: todo lo de la casa cuesta una cuarta parte menos de fabricar."
+			},
+			"curatorsEye": {
+				"name": "Ojo de Curador",
+				"blurb": "Sabes cómo arreglar una habitación: la variedad y el equilibrio dan resultado mucho antes que antes."
+			},
+			"showcase": {
+				"name": "Casa de Exhibición",
+				"blurb": "Hay un nivel por encima de Hogar querido. Un hogar con historia carga más y te hace salir aún más rápido."
+			},
+			"openHearth": {
+				"name": "Hogar Abierto",
+				"blurb": "Siéntate sin moverte y los animales se acercan antes y vienen desde más lejos."
+			},
+			"hearthsong": {
+				"name": "Canto del Hogar",
+				"blurb": "La reunión crece: ocho animales se acomodan a tu alrededor en vez de cinco, y más cerca."
+			},
+			"emberWatch": {
+				"name": "Guardia de las Brasas",
+				"blurb": "Ya no necesitas un asiento. Quédate quieto en cualquier lugar y vienen hasta diez."
+			}
+		}
 	},
 	"weather": {
 		"title": "Clima y estaciones",
@@ -867,8 +930,8 @@
 		"track": {
 			"space": "Espacio",
 			"comfort": "Comodidad",
-			"decor": "Decoración",
-			"light": "Luz"
+			"decor": "Mobiliario",
+			"light": "Calidez"
 		},
 		"label": {
 			"craft": "Fabrica {count}× {item}",

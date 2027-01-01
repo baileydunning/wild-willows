@@ -864,6 +864,11 @@ export class WorldScene extends Phaser.Scene {
 		return content('biome', id, 'name', this.biomeDef(id)?.name || fallback);
 	}
 
+	/** What opening a biome takes, as the trail signs read it. */
+	private unlockLabel(id: string): string {
+		return content('biome', id, 'unlock.label', this.biomeDef(id)?.unlock?.label || '');
+	}
+
 	/**
 	 * Boot the scene.
 	 *
@@ -4357,7 +4362,7 @@ export class WorldScene extends Phaser.Scene {
 			action: () => {
 				if (forestOpen) bridge.emit('request-area', { area: 'forest' });
 				else {
-					const label = this.biomeDef('forest')?.unlock?.label || t('game.toast.restoreMeadowFirst');
+					const label = this.unlockLabel('forest') || t('game.toast.restoreMeadowFirst');
 					bridge.emit('toast', {
 						text: t('game.toast.forestOvergrown', { label }),
 						kind: 'info',
@@ -4402,11 +4407,10 @@ export class WorldScene extends Phaser.Scene {
 					bridge.emit('request-area', { area: 'wetland' });
 					return;
 				}
-				const wetland = this.biomeDef('wetland');
 				const text = wetlandUnlocked
 					? t('game.toast.wetlandUnlocked')
 					: t('game.toast.wetlandWashedOut', {
-							label: wetland?.unlock?.label || '',
+							label: this.unlockLabel('wetland'),
 						});
 				bridge.emit('toast', { text, kind: 'info' });
 			},
@@ -4450,11 +4454,10 @@ export class WorldScene extends Phaser.Scene {
 					bridge.emit('request-area', { area: 'desert' });
 					return;
 				}
-				const desert = this.biomeDef('desert');
 				const text = desertUnlocked
 					? t('game.toast.desertUnlocked')
 					: t('game.toast.desertBlocked', {
-							label: desert?.unlock?.label || '',
+							label: this.unlockLabel('desert'),
 						});
 				bridge.emit('toast', { text, kind: 'info' });
 			},
@@ -4498,11 +4501,10 @@ export class WorldScene extends Phaser.Scene {
 					bridge.emit('request-area', { area: 'alpine' });
 					return;
 				}
-				const alpine = this.biomeDef('alpine');
 				const text = alpineUnlocked
 					? t('game.toast.alpineUnlocked')
 					: t('game.toast.alpineBlocked', {
-							label: alpine?.unlock?.label || '',
+							label: this.unlockLabel('alpine'),
 						});
 				bridge.emit('toast', { text, kind: 'info' });
 			},
@@ -4548,11 +4550,10 @@ export class WorldScene extends Phaser.Scene {
 					bridge.emit('request-area', { area: 'coastal' });
 					return;
 				}
-				const coastal = this.biomeDef('coastal');
 				const text = coastalUnlocked
 					? t('game.toast.coastalUnlocked')
 					: t('game.toast.coastalSnowedIn', {
-							label: coastal?.unlock?.label || '',
+							label: this.unlockLabel('coastal'),
 						});
 				bridge.emit('toast', { text, kind: 'info' });
 			},
